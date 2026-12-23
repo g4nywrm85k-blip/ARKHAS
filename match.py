@@ -502,7 +502,7 @@ def main(csv_path, out="site/list.json"):
     except Exception:
         history = {}
 
-    items, offers_by_id, new_hist = [], {}, {}
+    items, offers_by_id, new_hist, full = [], {}, {}, {}
     for g in group(keep):
         # one line per store: its cheapest in-stock listing
         per = {}
@@ -526,6 +526,7 @@ def main(csv_path, out="site/list.json"):
                       "k": len(live) or len(offers), "x": bool(live), "d": max(gap, own), "m": " ".join(found[:4])})
         offers_by_id[pid] = [[o["store"], o["price_jod"], o["old_price_jod"], o["in_stock"], o["url"], o.get("note", "")]
                              for o in offers]
+        full[pid] = offers
         # price history: store the lowest in-stock price only when it changes
         h = history.get(pid, [])
         if live:
@@ -540,6 +541,18 @@ def main(csv_path, out="site/list.json"):
     for pid, h in history.items():  # keep history of products missing today for 60 days
         if pid not in new_hist and h and (today - datetime.datetime.strptime(h[-1][0], "%Y%m%d").date()).days < 60:
             new_hist[pid] = h
+
+    # every matched price of today, for the archive (archive.py) and the market reports (report.py)
+    names = {p["i"]: p for p in items}
+    with open(pathlib.Path(csv_path).parent / "matched.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "name", "brand", "category", "kind", "model", "store", "price", "old", "stock", "title", "sku", "url"])
+        for pid, offers in full.items():
+            p = names[pid]
+            for o in offers:
+                title = f'{o["title"]} {o["variant"]}'.strip()
+                w.writerow([pid, p["n"], p["b"], p["c"], o["kind"], p["m"], o["store"], o["price_jod"], o["old_price_jod"] or "",
+                            int(o["in_stock"]), title, o["sku"], o["url"]])
 
     items.sort(key=lambda p: (-p["k"], -p["d"]))
     working = {r["store"] for r in keep}  # only stores that really gave prices today

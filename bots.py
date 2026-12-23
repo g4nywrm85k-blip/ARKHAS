@@ -333,4 +333,37 @@ def sitemap(store):
     return rows
 
 
-BOTS = {"sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
+# ---------- Magento (Darwish) ----------
+def magento(store):
+    rows, seen = [], set()
+    for path in store["pages"]:
+        page = 1
+        while page <= store.get("max_pages", 200):
+            r = requests.get(store["base"] + path, params={"p": page}, headers=HEADERS, timeout=60)
+            r.raise_for_status()
+            new = 0
+            main = BeautifulSoup(r.text, "html.parser")
+            for c in main.select(".products .product-item, .products .item.product"):
+                a = c.select_one("a.product-item-link")
+                now = c.select_one('[data-price-type="finalPrice"][data-price-amount]')
+                old = c.select_one('[data-price-type="oldPrice"][data-price-amount]')
+                if not (a and now) or a.get("href") in seen:
+                    continue
+                seen.add(a["href"])
+                new += 1
+                form = c.select_one("[data-product-sku]")
+                rows.append({"store": store["name"], "title": a.get_text(" ", strip=True), "variant": "",
+                             "sku": form["data-product-sku"] if form else "",
+                             "price_jod": _num(now["data-price-amount"]),
+                             "old_price_jod": _num(old["data-price-amount"]) if old else None,
+                             "in_stock": not c.select_one(".stock.unavailable"),
+                             "url": a["href"], "category": path.strip("/").split("/")[-1].replace(".html", "").replace("all-products-0", ""),
+                             "image": _img(c, store["base"])})
+            if not new:  # past the last page Magento repeats the last one
+                break
+            page += 1
+            time.sleep(PAUSE)
+    return rows
+
+
+BOTS = {"magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}

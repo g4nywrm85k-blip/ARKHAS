@@ -20,6 +20,9 @@ STORES = [
      "product": r"hmg\.jo/product/", "swap": (r"hmg\.jo/product/", "hmg.jo/en/product/"), "status": "ready"},
     {"name": "Smart Touch", "bot": "sitemap", "base": "https://www.smarttouchjo.com",
      "product": r"/p/\d+", "status": "ready"},
+    # Darwish answers our bot with 403 Forbidden (checked 2026-12-23). Off until the store agrees.
+    {"name": "Darwish", "bot": "magento", "base": "https://darwishelectronics.jo",
+     "pages": ["/en/all-products-0.html"], "status": "off"},
     # JoCell is now called Cart (same store, already above)
 
     # WooCommerce: store API (checked; lang=en gives English names)
