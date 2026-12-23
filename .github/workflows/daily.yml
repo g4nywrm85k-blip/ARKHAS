@@ -33,7 +33,7 @@ jobs:
           else mkdir -p /tmp/last; fi
           for f in pages.json.gz ids.json.gz good.json; do cp "/tmp/last/$f" data/ 2>/dev/null || echo "no $f yet"; done
           if [ -f /tmp/last/history.json.gz ]; then gunzip -c /tmp/last/history.json.gz > site/history.json
-          else curl -sfL --retry 5 https://habibideal.com/history.json -o site/history.json; fi
+          else echo '{}' > site/history.json; fi
           python -c "import json;print('history of', len(json.load(open('site/history.json'))), 'products')"
       - run: python -u run.py
         env:
@@ -42,7 +42,7 @@ jobs:
       # one page per product and per category in Arabic and English, so Google can find them. The site still goes out if this fails
       - run: python seo.py
         continue-on-error: true
-      # save tonight on the "data" branch, also if a step above failed. Raw prices: last 60 days, for the market reports
+      # save tonight on the "data" branch, also if a step above failed. Raw prices: last 40 days, for the market reports
       - if: ${{ !cancelled() && hashFiles('data/prices-*.csv') != '' }}
         run: |
           U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
@@ -50,12 +50,26 @@ jobs:
           cp data/prices-*.csv data/health-*.txt data/alert.txt data/*.json.gz data/good.json /tmp/last/
           gzip -9c site/history.json > /tmp/last/history.json.gz
           cd /tmp/last && gzip -9f prices-*.csv
-          ls prices-*.csv.gz | sort | head -n -60 | xargs -r rm; ls health-*.txt | sort | head -n -60 | xargs -r rm
+          ls prices-*.csv.gz | sort | head -n -40 | xargs -r rm; ls health-*.txt | sort | head -n -60 | xargs -r rm
           rm -f matched.csv.gz
+          # older days keep only what the market reports need (no links and pictures), so 40 days stay small
+          python - <<'PY'
+          import csv, glob, gzip, os
+          KEEP = ["store", "title", "variant", "sku", "price_jod", "old_price_jod", "in_stock", "category", "gtin"]
+          for f in sorted(glob.glob("prices-*.csv.gz"))[:-1]:
+              if os.path.getsize(f) < 100: continue
+              with gzip.open(f, "rt", encoding="utf-8", newline="") as i:
+                  rows = csv.DictReader(i)
+                  if "url" not in (rows.fieldnames or []): continue
+                  with gzip.open(f + ".tmp", "wt", encoding="utf-8", newline="", compresslevel=9) as o:
+                      out = csv.DictWriter(o, KEEP, extrasaction="ignore", restval=""); out.writeheader(); out.writerows(rows)
+              os.replace(f + ".tmp", f)
+          PY
           git init -q && git checkout -q -b data && git add .
           git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "prices $(date +%F)"
           for i in 1 2 3; do git push -fq "$U" data && exit 0; sleep 20; done; exit 1
       - run: cat data/health-*.txt data/alert.txt
+      - run: rm -f site/history.json site/home.json && du -sh site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

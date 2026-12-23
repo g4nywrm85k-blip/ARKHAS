@@ -1,9 +1,8 @@
 out/
 __pycache__/
 data/
-site/list.json
 site/history*.json
-site/offers-*.json
+site/d/
 site/ar/
 site/en/
 site/sitemap.xml

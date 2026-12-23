@@ -7,6 +7,7 @@ groups the same product and updates the site by itself.
 stores.py       the list of stores (switch one off with "status": "off")
 bots.py         how each kind of store website is read
 run.py          collects prices       -> data/prices-DATE.csv, health-DATE.txt, alert.txt (what broke)
+sections.py     what is a tool, toy, perfume... (everything that is not electronics)
 match.py        groups products       -> site/list.json, offers-*.json, history-*.json
 seo.py          pages for Google     -> site/ar/, site/en/, site/sitemap.xml
 site/index.html the website itself (Arabic and English)
@@ -22,7 +23,7 @@ weekly_email.py builds the weekly deals email
 | ids.json.gz | which product each store page belongs to, so history and shared links never break |
 | pages.json.gz | what each product page said last time |
 | good.json, alert.txt | last good count of each store, and tonight's problems |
-| prices-DATE.csv.gz | raw prices, last 60 days |
+| prices-DATE.csv.gz | raw prices, last 40 days |
 
 ## Run it on a computer
 ```
@@ -39,7 +40,7 @@ cd site && python -m http.server 8000   # open http://localhost:8000
 3. Actions > "Daily prices" > **Run workflow**.
 
 ## Stores
-Xmart, Cart, SmartBuy, Jafar Shop, iGeek, Haider Murad, Smart Touch, IKEA, Straps JO, DNA, Cellbay, eStore, Ward Mobile, iService, PC Circle, WeTechJo, YouCam, New Vision, Homeplug, Garmin Jordan, City Center, GTS, MIDTeks, Oriental Store, Eagle Computer, Ayyad PC, The Professional, Abu Tawileh, Newton, Action Market, Leaders Center, Orange, Samsung, Talabat Mart.
+Xmart, Cart, SmartBuy, Jafar Shop, iGeek, Haider Murad, Smart Touch, IKEA, Straps JO, DNA, Cellbay, eStore, Ward Mobile, iService, PC Circle, WeTechJo, YouCam, New Vision, Homeplug, Garmin Jordan, City Center, GTS, MIDTeks, Oriental Store, Eagle Computer, Ayyad PC, The Professional, Abu Tawileh, Newton, Action Market, Bashiti Hardware, Bashiti Depot, Bashiti Stores, Amman Hardware, Safari Hardware, Al Mashreq, Istiklal Library, Samir & Ghassan, Shalati, Kenzi, The Outfit, Bambini JO, HUNA, Zananiri, Beauty Box, Taj Class, Skinior, Top Beauty, Health Boutique, Brothers Sport, Baraka Sports, Anker Jordan, Leaders Center, Orange, Samsung, Talabat Mart.
 
 Off: Darwish, Zain, Carrefour, Ubuy.
 

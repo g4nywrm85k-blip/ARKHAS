@@ -38,8 +38,16 @@ def _img(card, base):
 def shopify(store):
     rows, page = [], 1
     while True:
-        r = requests.get(f"{store['base']}/products.json",
-                         params={"limit": 250, "page": page}, headers=HEADERS, timeout=30)
+        for go in range(4):  # big shops answer slowly now and then
+            try:
+                r = requests.get(f"{store['base']}{store.get('lang', '')}/products.json",
+                                 params={"limit": 250, "page": page}, headers=HEADERS, timeout=60)
+                if r.status_code not in (429, 430, 500, 502, 503, 504):
+                    break
+            except requests.RequestException:
+                if go == 3:
+                    raise
+            time.sleep(20 * (go + 1))
         if r.status_code == 400:  # Shopify stops at page 100; keep what we have
             break
         r.raise_for_status()
@@ -59,7 +67,8 @@ def shopify(store):
                     "in_stock": bool(v.get("available", True)),
                     # open the page on this exact size/colour, so the shopper sees this price
                     "url": f"{store['base']}/products/{p.get('handle')}" + (f"?variant={v['id']}" if many and v.get("id") else ""),
-                    "category": p.get("product_type", ""),
+                    "category": p.get("product_type", "") or (", ".join(p.get("tags") or [])[:200] if store.get("section") or store.get("tags") else ""),
+                    "vendor": p.get("vendor") or "",
                     "image": (p.get("images") or [{}])[0].get("src", ""),
                 })
         page += 1
@@ -374,7 +383,7 @@ def _page_row(store, page, html):
         img = img[0] if isinstance(img, list) and img else img
         img = img.get("url", "") if isinstance(img, dict) else img
         price = _num(offer.get("price") or offer.get("lowPrice")) if offer.get("priceCurrency", "JOD") == "JOD" else None
-        name, sku, cat = p.get("name", ""), p.get("mpn") or p.get("model") or p.get("sku") or "", p.get("category") or ""
+        name, sku, cat = (p.get("alternateName") or p.get("name", "")) if store.get("alt") else p.get("name", ""), p.get("mpn") or p.get("model") or p.get("sku") or "", p.get("category") or ""
         sku = sku.get("name", "") if isinstance(sku, dict) else sku
         gone = re.search(r"outofstock|soldout|discontinued", str(offer.get("availability", "")), re.I)
     else:  # older shops write the same facts as itemprop="..." (Newton)
@@ -387,8 +396,10 @@ def _page_row(store, page, html):
             if not h or not now:
                 return None
             pic = s.select_one('meta[property="og:image"]')
-            return {"store": store["name"], "title": "Garmin " + re.sub(r"^garmin\s+", "", h.get_text(" ", strip=True), flags=re.I), "variant": "",
-                    "sku": page.rstrip("/").split("/")[-1], "price_jod": _num(now[1]), "old_price_jod": None,
+            title, b = h.get_text(" ", strip=True), store.get("prefix", "")
+            text = text[now.start():now.start() + 200] if store.get("near") else text  # the rest of the page shows other products
+            return {"store": store["name"], "title": f"{b} " + re.sub(rf"^{b}\s+", "", title, flags=re.I) if b else title, "variant": "",
+                    "sku": page.rstrip("/").split("/")[-1] if b else "", "price_jod": _num(now[1]), "old_price_jod": None,
                     "in_stock": not re.search(r"out of stock", text, re.I), "url": page, "category": store.get("category", ""), "image": pic["content"] if pic else ""}
         if val("priceCurrency") != "JOD":
             return None
@@ -396,8 +407,12 @@ def _page_row(store, page, html):
         gone = re.search(r"out of stock", s.get_text(" "), re.I)
     if not price or not name:
         return None
+    if not cat and store.get("urlcat"):  # the address says the section: /en/calculators-1065/casio-...
+        cat = " ".join(page.split("/")[4:-1]).replace("-", " ")
+    ean = str((found[0].get("gtin13") or found[0].get("gtin") or "") if found else "")
     return {"store": store["name"], "title": BeautifulSoup(str(name), "html.parser").get_text().strip(),
-            "variant": "", "sku": str(sku).strip(), "price_jod": price, "old_price_jod": None, "in_stock": not gone,
+            "gtin": ean if re.fullmatch(r"\d{12,14}", ean) else "", "vendor": (lambda b: (b.get("name") if isinstance(b, dict) else b) or "")(found[0].get("brand")) if found else "",
+            "variant": BeautifulSoup(str(found[0].get("name", "")), "html.parser").get_text().strip() if store.get("alt") and found[0].get("alternateName") else "", "sku": str(sku).strip(), "price_jod": price, "old_price_jod": None, "in_stock": not gone,
             "url": page, "category": BeautifulSoup(str(cat), "html.parser").get_text() if isinstance(cat, str) else "",
             "image": (store["base"] + img) if str(img).startswith("/") else str(img)}
 
@@ -439,6 +454,39 @@ def sitemap(store):
         if e and e[1] and (PAGES.age(u) <= 2 or not e[1]["in_stock"]):
             out.append({**e[1], "store": store["name"]})
     return out
+
+
+# ---------- shops where the category pages already show name, price and picture (Kenzi, Samir & Ghassan) ----------
+def cards(store):
+    out, base = {}, store["base"]
+    for start in store["pages"]:
+        for n in range(1, 400):
+            r = requests.get(base + start, params={"limit": 100, "page": n}, headers=HEADERS, timeout=90)
+            r.raise_for_status()
+            s, new = BeautifulSoup(r.text, "html.parser"), 0
+            for c in s.select(store["card"]):
+                a, pr = c.select_one(store["name_at"]), c.select_one(store["price_at"])
+                a = a if a is None or a.name == "a" else a.find_parent("a")
+                if not a or not a.get("href") or not pr:
+                    continue
+                url = a["href"].split("?")[0]
+                url = url if url.startswith("http") else base + url
+                if url in out:
+                    continue
+                now = pr.select_one(store.get("now_at", ".price-new")) or pr
+                was = pr.select_one(store.get("was_at", ".price-old"))
+                price, old, text = _num(now.get_text(" ", strip=True)), _num(was.get_text(" ", strip=True)) if was else None, c.get_text(" ", strip=True)
+                i = next((x for x in c.select("img") if re.search(r"/image/", x.get("data-src") or x.get("src") or "")), None)
+                new += 1
+                out[url] = {"store": store["name"], "title": a.get("title") or a.get_text(" ", strip=True), "variant": "", "sku": "", "price_jod": price,
+                            "old_price_jod": old if old and price and old > price else None,
+                            "in_stock": not re.search(r"out of stock|sold out|available:\s*(?:0\b|out)", text, re.I), "url": url,
+                            "image": (i.get("data-src") or i.get("src")) if i else "",
+                            "category": " ".join(url.split("/")[4:-1]).replace("-", " ") or start.strip("/").replace("-", " ")}
+            time.sleep(store.get("pause", PAUSE))
+            if not new:
+                break
+    return list(out.values())
 
 
 # ---------- IKEA Jordan ----------
@@ -506,4 +554,4 @@ def magento(store):
     return rows
 
 
-BOTS = {"ikea": ikea, "magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
+BOTS = {"cards": cards, "ikea": ikea, "magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}

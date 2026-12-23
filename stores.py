@@ -42,7 +42,7 @@ STORES = [
     {"name": "Homeplug", "bot": "magento", "base": "https://homeplug.jo", "status": "ready",
      "pages": ["/en/shop-by-category/built-in.html", "/en/shop-by-category/freestanding.html", "/en/shop-by-category.html"]},
     {"name": "Garmin Jordan", "bot": "sitemap", "base": "https://garmin.jo", "product": r"garmin\.jo/p/", "plain": True,
-     "category": "Smart watches", "status": "ready"},  # authorised distributor, 7th Circle
+     "prefix": "Garmin", "category": "Smart watches", "status": "ready"},  # authorised distributor, 7th Circle
     {"name": "City Center", "bot": "sitemap", "base": "https://citycenter.jo", "product": r"citycenter\.jo/[^/?]{12,}$", "status": "ready"},
     {"name": "GTS", "bot": "sitemap", "base": "https://gts.jo", "product": r"gts\.jo/[^/?]{12,}$", "status": "ready"},
     {"name": "MIDTeks", "bot": "sitemap", "base": "https://midteks.com", "product": r"midteks\.com/[^/?]{12,}$", "status": "ready"},
@@ -55,8 +55,46 @@ STORES = [
     {"name": "Newton", "bot": "sitemap", "base": "https://newtonstores.com", "product": r"newtonstores\.com/shop/(?!category|cart)", "status": "ready"},
     {"name": "Action Market", "bot": "sitemap", "base": "https://action.jo", "child": r"/en/product",
      "product": r"/en/product/", "status": "ready"},
+    # ---- more than electronics, added 2026-12-23. "section" = what a specialist shop sells; it decides how unclear titles are filed.
+    # Tools & hardware
+    {"name": "Bashiti Hardware", "bot": "shopify", "base": "https://bashitihardware.com", "section": "tools", "status": "ready"},        # Sweileh, since the 1970s
+    {"name": "Bashiti Depot", "bot": "woocommerce", "base": "https://bashitidepot.com", "section": "tools", "status": "ready"},          # Tla' Al Ali
+    {"name": "Bashiti Stores", "bot": "shopify", "base": "https://www.bashitistores.com", "lang": "/en", "section": "tools", "status": "ready"},  # Yousef Bashiti & Sons, Bayader and Wehdat
+    {"name": "Amman Hardware", "bot": "shopify", "base": "https://www.ammanhardware.com", "lang": "/en", "section": "tools", "status": "ready"},  # online shop of the Bashiti group
+    {"name": "Safari Hardware", "bot": "sitemap", "base": "https://www.safarihardware.com", "product": r"/product/", "section": "tools", "status": "ready"},
+    {"name": "ESCO", "bot": "sitemap", "base": "https://esco.jo", "sitemaps": ["https://esco.jo/sitemap-products.xml"], "product": r"/en/products/",
+     "alt": True, "section": "tools", "status": "off"},  # its pages say price 0: prices only on request (checked 2026-12-23)
+    # Stationery and toys
+    {"name": "Al Mashreq", "bot": "shopify", "base": "https://www.almashreqjo.com", "section": "stationery", "status": "ready"},
+    {"name": "Istiklal Library", "bot": "shopify", "base": "https://istiklallibrary.com", "section": "stationery", "status": "ready"},   # since 1940
+    {"name": "Samir & Ghassan", "bot": "cards", "base": "https://samirandghassan.com", "section": "stationery", "status": "ready", "pages": ["/art-supplies"],
+     "card": ".product-layout", "name_at": "h4 a", "price_at": ".price"},                                                               # since 1978
+    {"name": "Shalati", "bot": "sitemap", "base": "https://www.shalati.com", "sitemaps": ["https://www.shalati.com/sitemap/sitemap.xml"], "child": "products",
+     "product": r"/en/", "urlcat": True, "section": "toys", "status": "ready"},
+    {"name": "Kenzi", "bot": "cards", "base": "https://www.kenzionline.com", "section": "toys", "status": "ready", "pages": ["/en/toys-834"],
+     "card": ".product-card", "name_at": ".product-title", "price_at": ".price-section", "now_at": ".current-price", "was_at": ".old-price"},
+    {"name": "The Outfit", "bot": "woocommerce", "base": "https://theoutfit.me", "section": "toys", "status": "ready"},                  # Mecca Street
+    # Baby, home and mixed
+    {"name": "Bambini JO", "bot": "shopify", "base": "https://www.bambinijo.com", "tags": True, "status": "ready"},
+    {"name": "HUNA", "bot": "shopify", "base": "https://shophuna.com", "tags": True, "status": "ready"},                                 # marketplace
+    {"name": "Zananiri", "bot": "shopify", "base": "https://www.zananirijo.com", "lang": "/en", "section": "kitchen", "status": "ready"},  # Tefal agent
+    # Perfume and beauty. Shops selling "Dior" or "Chanel" for 12-60 JOD without saying they are inspired copies are left out on purpose.
+    {"name": "Beauty Box", "bot": "shopify", "base": "https://beautyboxjo.com", "section": "beauty", "status": "ready"},
+    {"name": "Taj Class", "bot": "shopify", "base": "https://tajclass.com", "section": "beauty", "status": "ready"},
+    {"name": "Skinior", "bot": "sitemap", "base": "https://skinior.com", "product": r"skinior\.com/shop/(?!category|brand)", "section": "beauty", "status": "ready"},
+    {"name": "Top Beauty", "bot": "sitemap", "base": "https://topbeautyjo.com", "product": r"topbeautyjo\.com/shop/", "plain": True, "near": True, "pause": 2,
+     "section": "beauty", "status": "ready"},
+    {"name": "Health Boutique", "bot": "shopify", "base": "https://healthboutiquejo.com", "section": "beauty", "status": "ready"},
+    # Sports
+    {"name": "Brothers Sport", "bot": "shopify", "base": "https://brotherssportjo.com", "section": "sports", "status": "ready"},
+    {"name": "Baraka Sports", "bot": "shopify", "base": "https://www.barakasports.com", "section": "sports", "status": "ready"},         # since 1975
+    # Not added: Dumyah and Bath & Body Works (answer our reader with "forbidden"), ACE (its site is an empty page), Total Tools (no prices shown),
+    # V Perfumes, Abu Laila, Blue Moon, Genie (not clear that the perfumes are original), Kanzooz and Abdeen (a handful of products).
     # Not added: OfficeJo, Maysaloon, Umniat, Al Baraka Sooq (block our reader), Markat (robots.txt says no),
     # Catchy and Amman Hardware (no shop address on their site), TechWave and AmmanZone (site down on 2026-12-23).
+
+    # Golden Connector: exclusive Anker agent ("Anker Jordan"), Mobile Street, 7th Circle
+    {"name": "Anker Jordan", "bot": "shopify", "base": "https://www.goldjo.com", "status": "ready"},
 
     # WooCommerce: store API (checked; lang=en gives English names)
     {"name": "Leaders Center", "bot": "woocommerce", "base": "https://leaders.jo", "status": "ready"},

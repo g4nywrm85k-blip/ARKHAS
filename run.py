@@ -23,7 +23,7 @@ from bots import BOTS, PAGES
 MIN_PRODUCTS = 5  # fewer than this = treat the store as broken and alert
 
 FIELDS = ["store", "title", "variant", "sku", "price_jod", "old_price_jod",
-          "in_stock", "url", "image", "category", "note", "scraped_at"]
+          "in_stock", "url", "image", "category", "note", "scraped_at", "vendor", "gtin"]
 
 
 def alert(health, today):

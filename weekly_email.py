@@ -1,6 +1,6 @@
-"""Build the weekly deals email from site/list.json (fixed template).
+"""Build the weekly deals email from data/list.json (fixed template).
 
-  python weekly_email.py site/list.json out/weekly.html
+  python weekly_email.py data/list.json out/weekly.html
 
 Sections (always in this order; a section is skipped if it has nothing to show):
   1. Header bar (brand)
@@ -112,7 +112,7 @@ To unsubscribe, reply with "unsubscribe".</td></tr>
 
 
 if __name__ == "__main__":
-    src = sys.argv[1] if len(sys.argv) > 1 else "site/list.json"
+    src = sys.argv[1] if len(sys.argv) > 1 else "data/list.json"
     out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "out/weekly.html")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(build(json.loads(pathlib.Path(src).read_text(encoding="utf-8"))), encoding="utf-8")

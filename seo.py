@@ -17,8 +17,9 @@ from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 ROOT = "https://habibideal.com"
 SITE = pathlib.Path("site")
-MIN_BRAND = 8   # a brand gets its own page only when there is enough on it
-MAX_LIST = 80
+MIN_BRAND = 12  # a brand gets its own page only when there is enough on it
+MAX_LIST = 60
+MAX_PAGES = 12000
 E = lambda v: html.escape(str(v or ""), quote=True)
 
 
@@ -105,12 +106,10 @@ def crumbs(ar, trail):
 
 
 def main():
-    data = json.loads((SITE / "list.json").read_text(encoding="utf-8"))
+    data = json.loads(pathlib.Path("data/list.json").read_text(encoding="utf-8"))
     items, updated = data["items"], data["updated"]
-    offers, hist = {}, {}
-    for ch in "0123456789abcdef":
-        offers.update(json.loads((SITE / f"offers-{ch}.json").read_text(encoding="utf-8")))
-        hist.update(json.loads((SITE / f"history-{ch}.json").read_text(encoding="utf-8")))
+    more = json.loads(pathlib.Path("data/offers.json").read_text(encoding="utf-8"))
+    offers, hist = more["offers"], more["history"]
     AR, KN = names()
     AR["Storage"] = "وحدات تخزين"  # on the main page the same word is the filter for GB
     for lang in ("ar", "en"):
@@ -118,6 +117,9 @@ def main():
     (SITE / "pages.css").write_text(CSS, encoding="utf-8")
     d = datetime.date.fromisoformat(updated)
     has = {p["i"] for p in items if p["x"] and len(offers.get(p["i"], [])) > 1}
+    # Google reads a new site slowly, and the whole site must stay under 1 GB: the most compared products get a page
+    if len(has) > MAX_PAGES:
+        has = {p["i"] for p in sorted((p for p in items if p["i"] in has), key=lambda p: (-p["k"], -p["d"], p["i"]))[:MAX_PAGES]}
     of = collections.defaultdict(list)
     for p in items:
         if p["x"] and p["t"] in KN:
@@ -166,7 +168,7 @@ def main():
         name, sname = p["n"], short(p["n"])
         img = p["g"] if (p["g"] or "").startswith("https://") else ""
         h = hist.get(i, [])
-        rel = [x for x in near.get((k, b)) or near[(k, "")] if x["i"] != i][:8]
+        rel = [x for x in near.get((k, b)) or near[(k, "")] if x["i"] != i][:5]
         for ar in (True, False):
             kn = AR.get(KN[k], KN[k]) if ar else KN[k]
             trail = [(kn, f"{kslug[k]}/")] + ([(b, f"{kslug[k]}/{slug(b)}/")] if b in brands[k] else [])
@@ -188,8 +190,7 @@ def main():
 <h2>{'الأسعار في متاجر الأردن' if ar else 'Prices at stores in Jordan'}</h2><table><thead><tr><th>{'المتجر' if ar else 'Store'}</th><th>{'السعر' if ar else 'Price'}</th><th>{'التوفر' if ar else 'Stock'}</th><th></th></tr></thead><tbody>{rows}</tbody></table><p class="m">{'آخر تحديث' if ar else 'Updated'} {updated}</p>"""
             if rel:
                 body += f"<h2>{'منتجات مشابهة' if ar else 'Similar products'}</h2><ul class=\"g\">" + "".join(card(x, ar) for x in rel) + "</ul>"
-            product = {"@type": "Product", "name": name, "offers": {"@type": "AggregateOffer", "priceCurrency": "JOD", "lowPrice": lo, "highPrice": hi, "offerCount": len(live), "availability": "https://schema.org/InStock",
-                       "offers": [{"@type": "Offer", "price": o[1], "priceCurrency": "JOD", "availability": "https://schema.org/InStock", "url": o[4], "seller": {"@type": "Organization", "name": o[0]}} for o in live]}}
+            product = {"@type": "Product", "name": name, "offers": {"@type": "AggregateOffer", "priceCurrency": "JOD", "lowPrice": lo, "highPrice": hi, "offerCount": len(live), "availability": "https://schema.org/InStock"}}
             if img:
                 product["image"] = img
             if b:
@@ -201,7 +202,7 @@ def main():
     for ar in (True, False):
         lang = "ar" if ar else "en"
         order = sorted(of, key=lambda k: -len(of[k]))
-        h1 = "أسعار الإلكترونيات والأجهزة المنزلية في الأردن" if ar else "Electronics and appliance prices in Jordan"
+        h1 = "مقارنة الأسعار في الأردن" if ar else "Compare prices in Jordan"
         intro = f"منقارن {len(items):,} منتج من {len(data['stores'])} متجر أردني كل يوم." if ar else f"We compare {len(items):,} products from {len(data['stores'])} stores in Jordan every day."
         body = f"<h1>{h1}</h1><p>{intro}</p>"
         body += "<h2>" + ("الأقسام" if ar else "Categories") + '</h2><div class="t">' + "".join(f'<a href="/{lang}/{kslug[k]}/">{E(AR.get(KN[k], KN[k]) if ar else KN[k])}</a>' for k in order) + "</div>"
