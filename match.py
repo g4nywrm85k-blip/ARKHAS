@@ -15,6 +15,7 @@ If unsure, products stay separate. A missed match is better than a false saving.
 import collections
 import csv
 import datetime
+import gzip
 import hashlib
 import json
 import pathlib
@@ -600,7 +601,9 @@ def main(csv_path, out="site/list.json"):
     shops = [s for s in STORES if s["name"] in working]
     order = {s["name"]: n for n, s in enumerate(shops)}
     items, offers_by_id, new_hist, full = [], {}, {}, {}
-    for g in group(keep):
+    groups = group(keep)
+    ids = assign_ids(groups, pathlib.Path(csv_path).parent / "ids.json.gz", today)
+    for g, pid in zip(groups, ids):
         # one line per store: its cheapest in-stock listing
         per = {}
         for o in sorted(g, key=lambda o: (not o["in_stock"], o["price_jod"])):
@@ -608,9 +611,6 @@ def main(csv_path, out="site/list.json"):
         offers = sorted(per.values(), key=lambda o: (not o["in_stock"], o["price_jod"]))
         live = [o for o in offers if o["in_stock"]]
         best = (live or offers)[0]
-        pid = stable_id(g)
-        while pid in offers_by_id:  # never two products on one page
-            pid = hashlib.sha1((pid + best["url"] + str(best["price_jod"])).encode()).hexdigest()[:10]
         name = show_name(offers)
         img = small_image(next((o.get("image") for o in offers if o.get("image")), ""))
         old = best["old_price_jod"] if best["old_price_jod"] and best["old_price_jod"] > best["price_jod"] else None
@@ -648,8 +648,10 @@ def main(csv_path, out="site/list.json"):
                     h.append([day, best["price_jod"]])
         if h:
             new_hist[pid] = h[-120:]
-    for pid, h in history.items():  # keep history of products missing today for 60 days
-        if pid not in new_hist and h and (today - datetime.datetime.strptime(h[-1][0], "%Y%m%d").date()).days < 60:
+    # keep the history of products missing today (sold out, or their store failed tonight).
+    # The date is that of the last price CHANGE, so a steady price can be old: keep it well over a year.
+    for pid, h in history.items():
+        if pid not in new_hist and h and (today - datetime.datetime.strptime(h[-1][0], "%Y%m%d").date()).days < 540:
             new_hist[pid] = h
 
     # every matched price of today, for the archive (archive.py) and the market reports (report.py)
@@ -682,6 +684,44 @@ def main(csv_path, out="site/list.json"):
     multi = sum(1 for v in offers_by_id.values() if len(v) > 1)
     print(f"{total} prices, {len(keep)} electronics -> {len(items)} products + {len(furniture)} furniture ({multi} found in 2+ stores), "
           f"{len(working)} stores -> {site}/list.json")
+
+
+def assign_ids(groups, path, today):
+    """Give every product the id it had before, found through its store pages.
+
+    Without this, a product's id could change when a store joins, leaves or fails for a night,
+    and its price history and shared links would be lost. File: {store page: [id, last seen]}.
+    """
+    try:
+        last = json.loads(gzip.decompress(path.read_bytes()))
+    except (OSError, ValueError):
+        last = {}
+    pages = lambda g: {f'{o["store"]}|{o["url"].split("?")[0]}|{o["f"]["gb"]}|{min(o["f"]["inch"], default=0)}|{int(o["f"].get("esim", False))}' for o in g}
+    keys, ids, used = [pages(g) for g in groups], [None] * len(groups), set()
+    votes = []
+    for n, ks in enumerate(keys):
+        for pid, c in collections.Counter(last[k][0] for k in ks if k in last).items():
+            votes.append((-c, -len(ks), n, pid))
+    for _, _, n, pid in sorted(votes):  # the group with most of the old pages keeps the id
+        if ids[n] is None and pid not in used:
+            ids[n] = pid
+            used.add(pid)
+    taken = used | {v[0] for v in last.values()}
+    for n, g in enumerate(groups):
+        if ids[n] is None:
+            pid = stable_id(g)
+            while pid in taken:  # never two products on one page
+                pid = hashlib.sha1((pid + g[0]["url"] + str(n)).encode()).hexdigest()[:10]
+            ids[n] = pid
+            taken.add(pid)
+    day = today.isoformat()
+    old = (today - datetime.timedelta(days=540)).isoformat()
+    new = {k: v for k, v in last.items() if v[1] > old}
+    for ks, pid in zip(keys, ids):
+        for k in ks:
+            new[k] = [pid, day]
+    path.write_bytes(gzip.compress(json.dumps(new, ensure_ascii=False, separators=(",", ":")).encode(), 6))
+    return ids
 
 
 def stable_id(g):

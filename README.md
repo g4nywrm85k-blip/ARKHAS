@@ -1,47 +1,51 @@
-# Habibi Deals: daily electronics prices in Jordan
+# Habibi Deals: daily prices in Jordan
 
-Every night: collect prices from 7 official stores -> group the same product -> update the website.
+Website: https://habibideal.com (domain at Porkbun). Every night at 3:00 Amman time GitHub collects prices from 34 stores,
+groups the same product and updates the site by itself.
 
 ```
-run.py    collects prices      -> data/prices-DATE.csv, data/health-DATE.txt
-match.py  groups products      -> site/list.json
-site/     the website (index.html reads list.json)
+stores.py       the list of stores (switch one off with "status": "off")
+bots.py         how each kind of store website is read
+run.py          collects prices       -> data/prices-DATE.csv, health-DATE.txt, alert.txt (what broke)
+match.py        groups products       -> site/list.json, home.json, offers-*.json, history-*.json
+site/index.html the website itself (Arabic and English)
+archive.py, report.py   long-term archive and market reports (not connected yet: need a private place)
+weekly_email.py builds the weekly deals email
+.github/workflows/daily.yml   the nightly update
 ```
 
-## Test on your computer
+## What is remembered between nights ("data" branch)
+| File | What |
+|---|---|
+| history.json.gz | price history of every product |
+| ids.json.gz | which product each store page belongs to, so history and shared links never break |
+| pages.json.gz | what each product page said last time |
+| good.json, alert.txt | last good count of each store, and tonight's problems |
+| prices-DATE.csv.gz | raw prices, last 60 days |
+
+## Run it on a computer
 ```
 pip install -r requirements.txt
 python -m playwright install chromium
-python run.py --test        # first 3 products + count for each store
-python run.py               # full run
-python match.py             # build site/list.json
+python run.py --test Xmart Cart         # try some stores, saves nothing
+MINUTES=5 python run.py && python match.py
 cd site && python -m http.server 8000   # open http://localhost:8000
 ```
-Send the `--test` output back for any store marked LOW or FAIL.
 
-## Run it automatically (free, on GitHub)
-1. Create a GitHub account and a new repository, and upload this folder.
-2. Settings > Pages > Source: **GitHub Actions**.
-3. Actions tab > "Daily prices" > **Run workflow** (first run by hand).
-It then runs every night at 3:00 Amman time and the site updates itself.
-The site address is https://habibideal.com/ (domain at Porkbun).
+## Put it on a new GitHub account from the backup
+1. New repository, upload this folder. Settings > Pages > Source: **GitHub Actions**, custom domain habibideal.com.
+2. Create a branch called `data` with the files of the backup's data folder.
+3. Actions > "Daily prices" > **Run workflow**.
 
-## Store status
-| Store | Bot | Checked on live site |
-|---|---|---|
-| Xmart, Cart, SmartBuy | Shopify feed | yes |
-| Leaders Center | WooCommerce API | yes |
-| Orange | browser bot | yes |
-| Talabat Mart | browser bot | yes |
-| Samsung | own bot (samsung.com/levant) | see latest run |
-| Zain | off | excluded: connection from GitHub times out |
-| Ubuy | off | excluded: site returns errors |
-| Carrefour | off | address no longer exists |
+## Stores
+Xmart, Cart, SmartBuy, Jafar Shop, iGeek, Haider Murad, Smart Touch, IKEA, Straps JO, DNA, Cellbay, eStore, Ward Mobile, iService, PC Circle, WeTechJo, YouCam, New Vision, Homeplug, Garmin Jordan, City Center, GTS, MIDTeks, Oriental Store, Eagle Computer, Ayyad PC, The Professional, Abu Tawileh, Newton, Action Market, Leaders Center, Orange, Samsung, Talabat Mart.
+
+Off: Darwish, Zain, Carrefour, Ubuy.
 
 ## How matching works
-Only electronics and home appliances are kept. The same maker model number (UA65M70HAUXTW), or for
-phones the same model name + storage + RAM, joins stores. See the top of `match.py`.
+The same maker model number (UA65M70HAUXTW), or for phones the same model name + storage + RAM, joins stores.
+If unsure, products stay separate. See the top of `match.py`.
 
 ## Not built yet
-- Price alerts (the button is there; sending needs WhatsApp/email setup)
-- Click tracking for store commissions
+- Price alerts (the button is there; sending needs an email or WhatsApp setup)
+- Click counter: ready in `site/index.html` (`COUNTER`), needs the free GoatCounter account code

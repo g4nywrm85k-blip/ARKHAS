@@ -24,25 +24,34 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
-      # what each product page said last night, and each store's last good count
+      # everything we remember from last night: product pages, product ids, each store's last good count, price history
       - run: |
           mkdir -p data
-          git clone -q --depth 1 -b data https://github.com/${{ github.repository }}.git /tmp/last && cp /tmp/last/pages.json.gz /tmp/last/good.json data/ || true
+          if git ls-remote --exit-code --heads https://github.com/${{ github.repository }}.git data; then
+            for i in 1 2 3; do git clone -q --depth 1 -b data https://github.com/${{ github.repository }}.git /tmp/last && break || sleep 20; done
+            test -d /tmp/last/.git   # stop here rather than start again from nothing
+          else mkdir -p /tmp/last; fi
+          for f in pages.json.gz ids.json.gz good.json; do cp "/tmp/last/$f" data/ 2>/dev/null || echo "no $f yet"; done
+          if [ -f /tmp/last/history.json.gz ]; then gunzip -c /tmp/last/history.json.gz > site/history.json
+          else curl -sfL --retry 5 https://habibideal.com/history.json -o site/history.json; fi
+          python -c "import json;print('history of', len(json.load(open('site/history.json'))), 'products')"
       - run: python -u run.py
         env:
           MINUTES: ${{ inputs.minutes || '150' }}
-      # keep the last 20 days of raw prices on the "data" branch, so no day is lost for the market reports
-      - run: |
-          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          git clone -q --depth 1 -b data "$U" /tmp/d || mkdir -p /tmp/d
-          rm -rf /tmp/d/.git && cp data/*.csv data/*.txt data/pages.json.gz data/good.json /tmp/d/ && gzip -9f /tmp/d/*.csv
-          ls /tmp/d/prices-*.csv.gz | sort | head -n -20 | xargs -r rm; ls /tmp/d/health-*.txt | sort | head -n -20 | xargs -r rm
-          cd /tmp/d && git init -q && git checkout -q -b data && git add .
-          git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "prices $(date +%F)"
-          git push -fq "$U" data
-      # keep price history: download yesterday's history from the live site (fine if missing)
-      - run: curl -sfL https://habibideal.com/history.json -o site/history.json || echo "no previous history"
       - run: python match.py
+      # save tonight on the "data" branch, also if a step above failed. Raw prices: last 60 days, for the market reports
+      - if: ${{ !cancelled() && hashFiles('data/prices-*.csv') != '' }}
+        run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir -p /tmp/last && cd /tmp/last && rm -rf .git && cd - >/dev/null
+          cp data/prices-*.csv data/health-*.txt data/alert.txt data/*.json.gz data/good.json /tmp/last/
+          gzip -9c site/history.json > /tmp/last/history.json.gz
+          cd /tmp/last && gzip -9f prices-*.csv
+          ls prices-*.csv.gz | sort | head -n -60 | xargs -r rm; ls health-*.txt | sort | head -n -60 | xargs -r rm
+          rm -f matched.csv.gz
+          git init -q && git checkout -q -b data && git add .
+          git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "prices $(date +%F)"
+          for i in 1 2 3; do git push -fq "$U" data && exit 0; sleep 20; done; exit 1
       - run: cat data/health-*.txt data/alert.txt
       - uses: actions/upload-pages-artifact@v3
         with:
