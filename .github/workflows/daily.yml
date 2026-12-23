@@ -4,7 +4,7 @@ on:
     - cron: "0 0 * * *"   # 03:00 Amman
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -22,6 +22,11 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
       - run: python run.py
+      # save today's raw prices on a separate "data" branch so they can be analysed later
+      - run: |
+          mkdir -p /tmp/d && cp data/*.csv data/*.txt /tmp/d/ && cd /tmp/d && git init -q && git checkout -q -b data
+          git add . && git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "prices $(date +%F)"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
       # keep price history: download yesterday's history from the live site (fine if missing)
       - run: curl -sf https://g4nywrm85k-blip.github.io/ARKHAS/history.json -o site/history.json || echo "no previous history"
       - run: python match.py
