@@ -1,51 +1,51 @@
 import re, json, requests, urllib.robotparser as rp
 from concurrent.futures import ThreadPoolExecutor
+from bs4 import BeautifulSoup
 from bots import HEADERS, _ld_products
-D="""www.strapsjo.com www.dna.jo www.cellbay.jo estorejo.com citycenter.jo gts.jo jotechwave.com iservicejo.com officejo.com yellowstore.jo
-homeplug.jo newtonstores.com abutawileh.com www.dadagroup.jo ayyadpc.com os-jo.com pccircle.com maysaloon-jo.com midteks.com eagleco.net
-www.theprofpc.com wetechjo.com www.youcamjor.com action.jo www.catchyjo.net www.wardmobile.net ammanzone.com garmin.jo www.ammanhardware.com
-newvision.jo markat.io albarakasooq.com umniat.com""".split()
 def get(u,**k):
-    try: return requests.get(u,headers=HEADERS,timeout=25,**k)
-    except Exception as e: return type("R",(),{"status_code":e.__class__.__name__,"text":"","url":u,"headers":{},"json":lambda s:None})()
-def one(d):
+    try: return requests.get(u,headers=HEADERS,timeout=40,**k)
+    except Exception as e: return type("R",(),{"status_code":e.__class__.__name__,"text":"","url":u,"headers":{},"content":b""})()
+def ld(u):
+    r=get(u); f=_ld_products(r.text)
+    return f"  PAGE {r.status_code} {u[:110]} len={len(r.text)} ld={json.dumps(f[0],ensure_ascii=False)[:500] if f else None}"
+def listing(u,sel):
+    r=get(u); s=BeautifulSoup(r.text,"html.parser"); c=s.select(sel)
+    return f"  LIST {r.status_code} {u} n={len(c)} first={re.sub(r'\s+',' ',str(c[0]))[:1300] if c else re.sub(r'\s+',' ',r.text[:300])}"
+def sm(u,pat,k=3):
+    r=get(u); L=re.findall(r"<loc>\s*(?:<!\[CDATA\[)?([^<\]\s]+)",r.text); m=[x.replace('&amp;','&') for x in L if re.search(pat,x)]
+    return m
+def oc(d):
     b="https://"+d; o=[f"\n=== {d}"]
-    h=get(b); t=h.text
-    o.append(f"home {h.status_code} {h.url} len={len(t)}")
-    r=get(b+"/robots.txt"); p=rp.RobotFileParser(); p.parse(r.text.splitlines() if r.status_code==200 else [])
-    ok=lambda path: p.can_fetch(HEADERS["User-Agent"],b+path)
-    o.append(f"robots {r.status_code} home={ok('/')} products.json={ok('/products.json')} wcapi={ok('/wp-json/wc/store/v1/products')}")
-    if ok('/products.json'):
-        s=get(b+"/products.json?limit=250")
-        try:
-            ps=s.json()["products"]; m=get(b+"/meta.json")
-            cur=m.json().get("currency") if m.status_code==200 else "?"
-            n=len(ps); pg=1
-            while len(ps)==250 and pg<40:
-                pg+=1; ps=get(b+f"/products.json?limit=250&page={pg}").json().get("products",[]); n+=len(ps)
-            o.append(f"SHOPIFY products={n} currency={cur}")
-            for x in s.json()["products"][:4]: o.append(f"   {x['variants'][0]['price']} | {x['title'][:80]} | {x.get('product_type')} | avail={x['variants'][0].get('available')}")
-            types={}
-            for x in s.json()["products"]: types[x.get('product_type')]=types.get(x.get('product_type'),0)+1
-            o.append("   types "+str(sorted(types.items(),key=lambda z:-z[1])[:10]))
-        except Exception as e: o.append(f"shopify no ({s.status_code})")
-    if ok('/wp-json/wc/store/v1/products'):
-        s=get(b+"/wp-json/wc/store/v1/products?per_page=20")
-        try:
-            ps=s.json(); assert isinstance(ps,list) and ps
-            o.append(f"WOO total={s.headers.get('X-WP-Total')} cur={ps[0]['prices']['currency_code']}/{ps[0]['prices']['currency_minor_unit']}")
-            for x in ps[:4]: o.append(f"   {x['prices']['price']} | {x['name'][:80]} | {[c['name'] for c in x['categories']][:3]} | stock={x['is_in_stock']}")
-        except Exception as e: o.append(f"woo no ({s.status_code})")
-    s=get(b+"/sitemap.xml"); locs=re.findall(r"<loc>\s*(?:<!\[CDATA\[)?([^<\]]+)",s.text)
-    sm=re.findall(r"(?im)^sitemap:\s*(\S+)",r.text) if r.status_code==200 else []
-    o.append(f"sitemap {s.status_code} n={len(locs)} first={locs[:3]} last={locs[-2:]} robots-sitemaps={sm[:3]}")
-    g=re.search(r'name="generator" content="([^"]+)"',t); o.append("generator "+(g.group(1) if g else "-")+" hints="+",".join(k for k in ["route=product","woocommerce","cdn.shopify","Magento","nopCommerce","__NEXT_DATA__","_next/","odoo","prestashop","JOD","Cloudflare","cf-chl"] if k.lower() in t.lower()))
-    tx=re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>"," ",t))
-    o.append("phones "+str(sorted(set(re.findall(r"(?:\+?962|\b0)[\s\-()]*7[789][\d\s\-]{7,10}|(?:\+?962|\b0)[\s\-(]*\(?0?6\)?[\s\-]?\d[\d\s\-]{6,8}",t)))[:5]))
-    a=[m.group(0).strip()[:130] for m in re.finditer(r"[^.\n]{0,60}(?:Street|St\.|Mall|Circle|Complex|شارع|مجمع|الدوار|دوار)[^.\n]{0,60}",tx)]
-    o.append("addr "+str([re.sub(r"\s+"," ",x) for x in a[:4]]))
-    links=[l for l in re.findall(r'href="([^"#]+)"',t) if re.search(r"product|/p/|item|shop/|collection|categor",l,re.I)]
-    o.append("links "+str(sorted(set(links))[:5]))
-    return "\n".join(map(str,o))
-with ThreadPoolExecutor(12) as e:
-    for x in e.map(one,D): print(x)
+    r=get(b+"/robots.txt"); o.append("robots: "+re.sub(r"\s+"," ",r.text)[:900])
+    L=sm(b+"/sitemap.xml","."); o.append(f"n={len(L)}")
+    for u in L[5:7]+L[-300:-299]: o.append(ld(u))
+    for path in ["/product/special?limit=100","/index.php?route=product/search&search=laptop&limit=100"]: o.append(listing(b+path,".product-layout, .product-thumb, .product-item, .product"))
+    return "\n".join(o)
+def smst(a):
+    d,sitemaps,pat=a; o=[f"\n=== {d}"]
+    r=get("https://"+d+"/robots.txt"); o.append("robots: "+re.sub(r"\s+"," ",r.text)[:500])
+    for s in sitemaps:
+        L=sm(s,pat); o.append(f"{s} matches={len(L)}")
+        for u in L[1:3]: o.append(ld(u))
+    return "\n".join(o)
+def pages(a):
+    d,us,sel=a; return "\n".join([f"\n=== {d}"]+[listing(u,sel) for u in us])
+def ikea(_):
+    o=["\n=== ikea"]
+    r=get("https://www.ikea.com/robots.txt"); o.append("robots: "+re.sub(r"\s+"," ",r.text)[:1500])
+    L=sm("https://www.ikea.com/sitemaps/sitemap.xml","JO|jo"); o.append(str(L[:12]))
+    for s in [x for x in L if "prod" in x][:1]:
+        P=sm(s,"/p/"); o.append(f"{s} n={len(P)}"); [o.append(ld(u)) for u in P[1:3]]
+    r=get("https://www.ikea.com/jo/en/cat/lighting-li001/"); o.append(f"cat {r.status_code} {len(r.text)}"); i=r.text.find("data-price"); o.append(re.sub(r"\s+"," ",r.text[max(0,i-700):i+500]))
+    g=re.findall(r"https://[a-z.\-]*(?:sik|search)[a-z.\-]*[^\"' ]{0,80}",r.text); o.append(str(set(g)))
+    o.append("page2 "+str(get("https://www.ikea.com/jo/en/cat/lighting-li001/?page=2").status_code))
+    return "\n".join(o)
+J=[(oc,d) for d in ["citycenter.jo","gts.jo","midteks.com","os-jo.com"]]
+J+=[(smst,a) for a in [("eagleco.net",["https://eagleco.net/sitemap.xml"],r"product"),("newtonstores.com",["https://newtonstores.com/sitemap.xml"],r"/shop/(?!categ|cart)"),
+ ("abutawileh.com",["https://abutawileh.com/sitemap.xml"],r"\.com/p/"),("www.dadagroup.jo",["https://www.dadagroup.jo/sitemap-0.xml"],r"product|/en/"),
+ ("ayyadpc.com",["https://ayyadpc.com/api/v1/sitemap.xml"],r"/product/"),("www.theprofpc.com",["https://www.theprofpc.com/sitemap-2-ecommerce-p1.xml"],r"."),
+ ("action.jo",["https://action.jo/sitemap/en/product-sitemap-5.xml"],r"."),("newvision.jo",["https://newvision.jo/product-sitemap.xml"],r"."),("markat.io",["https://markat.io/sitemap.xml"],r".")]]
+J+=[(pages,("homeplug.jo",["https://homeplug.jo/en/shop-by-category.html"],".product-item"))]
+J+=[(ikea,0)]
+with ThreadPoolExecutor(8) as e:
+    for x in e.map(lambda j:(lambda:j[0](j[1]))() if True else 0,J): print(x)
