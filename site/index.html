@@ -245,7 +245,7 @@ const jd=v=>{v=+v;return (Number.isInteger(v)?v:v.toFixed(2))+T(" JOD"," د.أ")
 // Every link to a store says it came from us, so the store sees it in its own visitor statistics too.
 const out=u=>{u=safe(u);if(!u)return "";try{const x=new URL(u);x.searchParams.set("utm_source","habibideal");x.searchParams.set("utm_medium","price_comparison");return x.href}catch(e){return u}};
 // Visits and store clicks are counted without cookies or personal data (GoatCounter). Empty = counter off.
-const COUNTER="";
+const COUNTER="habibideal";
 const hit=(path,title,event)=>{if(!COUNTER||!/habibideal\.com$/.test(location.hostname))return;
   const q=new URLSearchParams({p:path,t:title||"",e:event?"true":"false",r:event?"":document.referrer,s:screen.width,rnd:Math.random().toString(36).slice(2)});
   const u=`https://${COUNTER}.goatcounter.com/count?${q}`;if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u};
