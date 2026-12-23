@@ -499,6 +499,9 @@ def hi_lo(a, b):
     return hi / lo if lo > 0 else 99
 
 
+BARE = re.compile(r"tool only|bare ?tool|bare unit|without (?:a )?batter|no batter|solo\b|بدون بطاري|بلا بطاري", re.I)
+
+
 def mah(t):
     t = t.lower().translate(DIGITS).replace(",", "")
     return {int(n) for n in re.findall(r"(\d{4,6})\s*(?:mah|مللي|ملي)", t)} | {int(n) * 1000 for n in re.findall(r"\b(\d{1,2})k\b", t)}
@@ -531,6 +534,11 @@ def can_merge(a, b):
         # TAGLI211156 comes without a battery, TAGLI2111561 with one: a digit more is another product
         near = lambda p, q: p == q or (same_code(p, q) and not max(p, q, key=len)[min(len(p), len(q)):].isdigit())
         if fa["title_codes"] and fb["title_codes"] and not any(near(p, q) for p in fa["title_codes"] for q in fb["title_codes"]):
+            return False
+        # the same check with the shop's own codes: TIWLI2045 has two batteries, TIWLI20455 has one
+        if not fa["codes"] & fb["codes"] and any(p != q and same_code(p, q) and not near(p, q) for p in fa["codes"] for q in fb["codes"]):
+            return False
+        if CATEGORY[fa["kind"]] == "Tools & hardware" and hi / lo > 1.12 and bool(BARE.search(a["title"])) != bool(BARE.search(b["title"])):
             return False
         if one_two(a) != one_two(b):
             return False
