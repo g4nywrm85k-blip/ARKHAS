@@ -1,4 +1,4 @@
-"""Store list for the Arkhas price bots.
+"""Store list for the Habibi Deals price bots.
 
 status:
   "ready" = the data format was checked on the live site
@@ -22,8 +22,10 @@ STORES = [
 
     # Browser bot: opens the page like Chrome and reads every product card that shows a price.
     # No store-specific selectors needed; only the page addresses.
-    {"name": "Samsung", "bot": "browser", "base": "https://shop.samsung.com/jo",
-     "pages": ["/smartphones/all-smartphones/"], "status": "test"},
+    # Samsung moved its Jordan shop pages to samsung.com/levant (old address is an empty page, checked 2026-12-23)
+    {"name": "Samsung", "bot": "samsung", "base": "https://www.samsung.com/levant",
+     "pages": ["/smartphones/all-smartphones/", "/tablets/all-tablets/", "/tvs/all-tvs/",
+               "/refrigerators/all-refrigerators/", "/washers-and-dryers/all-washers-and-dryers/"], "status": "test"},
     # Carrefour: carrefourjordan.com no longer resolves (checked 2026-12-23). Off until a new address is found.
     {"name": "Carrefour", "bot": "browser", "base": "https://www.carrefourjordan.com",
      "pages": ["/mafjor/en/c/NFJOR4000000"], "status": "off"},

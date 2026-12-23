@@ -6,7 +6,7 @@ import time
 import requests
 from bs4 import BeautifulSoup
 
-HEADERS = {"User-Agent": "ArkhasPriceBot/0.1 (+contact: add-your-email)"}
+HEADERS = {"User-Agent": "HabibiDealsPriceBot/0.2 (+contact: habibi.deals11@gmail.com)"}
 PAUSE = 1.5  # seconds between requests, to be polite to the stores
 
 
@@ -40,6 +40,7 @@ def shopify(store):
         if not products:
             break
         for p in products:
+            many = len(p.get("variants", [])) > 1
             for v in p.get("variants", []):
                 rows.append({
                     "store": store["name"],
@@ -49,7 +50,8 @@ def shopify(store):
                     "price_jod": _num(v.get("price")),
                     "old_price_jod": _num(v.get("compare_at_price")),
                     "in_stock": bool(v.get("available", True)),
-                    "url": f"{store['base']}/products/{p.get('handle')}",
+                    # open the page on this exact size/colour, so the shopper sees this price
+                    "url": f"{store['base']}/products/{p.get('handle')}" + (f"?variant={v['id']}" if many and v.get("id") else ""),
                     "category": p.get("product_type", ""),
                     "image": (p.get("images") or [{}])[0].get("src", ""),
                 })
@@ -204,4 +206,66 @@ def browser(store):
     return rows
 
 
-BOTS = {"shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
+# ---------- Samsung Jordan (samsung.com/levant) ----------
+# Each product card has a link named "Galaxy S26 Ultra. SM-S948BZVIMEA", the chosen storage, and "999.00 JD".
+SAMSUNG_JS = r"""
+() => {
+  const out = [], seen = new Set();
+  for (const a of document.querySelectorAll('a')) {
+    const label = (a.getAttribute('aria-label') || a.title || a.innerText || '').trim();
+    const m = label.match(/^(.{4,120}?)[.\s]+([A-Z]{2}[A-Z0-9\-\/]{7,})$/);
+    if (!m || seen.has(m[2])) continue;
+    let el = a, p = null;
+    for (let i = 0; i < 9 && el; i++) {
+      p = (el.innerText || '').match(/([\d,]+(?:\.\d+)?)\s*(?:JD|JOD)(?!\s*\/)/);
+      if (p) break;
+      el = el.parentElement;
+    }
+    if (!el || !p || (el.innerText || '').length > 2500) continue;
+    seen.add(m[2]);
+    const size = (el.innerText.match(/(\d+\s*(?:GB|TB))\s*\n?\s*selected/i) || [])[1] || '';
+    const im = el.querySelector('img');
+    out.push({title: m[1].trim(), sku: m[2], price: p[1], size, href: a.href,
+              img: im ? (im.currentSrc || im.src || '') : '', oos: /out of stock|notify me/i.test(el.innerText)});
+  }
+  return out;
+}
+"""
+
+
+def samsung(store):
+    from playwright.sync_api import sync_playwright
+    rows, seen = [], set()
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(user_agent=HEADERS["User-Agent"], locale="en-US")
+        for path in store["pages"]:
+            try:
+                pg.goto(store["base"] + path, wait_until="domcontentloaded", timeout=60000)
+            except Exception:
+                continue
+            pg.wait_for_timeout(7000)
+            for _ in range(6):
+                pg.mouse.wheel(0, 3000)
+                pg.wait_for_timeout(800)
+                more = pg.get_by_role("button", name="View more").first
+                try:
+                    if more.is_visible():
+                        more.click(timeout=2000)
+                        pg.wait_for_timeout(2500)
+                except Exception:
+                    pass
+            for c in pg.evaluate(SAMSUNG_JS):
+                if c["sku"] in seen or not _num(c["price"]):
+                    continue
+                seen.add(c["sku"])
+                rows.append({"store": store["name"], "title": f"Samsung {c['title']}", "variant": c["size"], "sku": c["sku"],
+                             "price_jod": _num(c["price"]), "old_price_jod": None, "in_stock": not c["oos"], "url": c["href"],
+                             "category": path.strip("/").split("/")[-1],
+                             "image": c["img"] if c["img"].startswith("http") else ""})
+            time.sleep(PAUSE)
+        b.close()
+    return rows
+
+
+BOTS = {"samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}

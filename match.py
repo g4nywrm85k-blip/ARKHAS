@@ -1,126 +1,440 @@
-"""Step 2: group the same product across stores, and write the website's data file.
+"""Step 2: keep electronics, group the same product across stores, write the website's data files.
 
-  python match.py data/prices-2026-12-21.csv     -> site/products.json
+  python match.py data/prices-2026-12-21.csv     -> site/list.json, offers-*.json, history-*.json
 
-How matching works (rules, no AI needed to start):
-  1. Clean each title: lowercase, drop colours and filler words ("5G", "smartphone", "official"...).
-  2. Find the brand ("iPhone" -> Apple, "Galaxy" -> Samsung, "Redmi" -> Xiaomi...).
-  3. Two titles are the same product only if ALL of these are equal:
-       brand, storage (128GB...), RAM, model numbers (16, S25, 65T6D...),
-       model words (Pro, Max, Ultra, Plus, FE...) and accessory words (case, charger...).
-     So "iPhone 16" never matches "iPhone 16 Pro", and a phone never matches its case.
-  4. The remaining words must overlap at least 60%.
-Anything uncertain stays as its own product, so a wrong merge is unlikely; a missed merge
-just means the product shows once per store until the rules (or AI matching) improve.
+How it works (rules, no AI):
+  1. KIND: every listing gets a kind ("tv", "phone", "case"...) from its title, else its store category.
+     No kind = not electronics or a home appliance, so it is left out (perfume, tools, bedding...).
+  2. One store's colour variants at the same price become one listing.
+  3. SAME PRODUCT across stores, only within the same kind, if either
+       a) the maker's model number is the same (UA65M70HAUXTW, WH-1000XM6, XP444C10...), or
+       b) phones: same brand, same model name, same storage (and same RAM if both stores say it).
+     Different screen size, storage, or a price more than 1.9x apart = never merged.
+If unsure, products stay separate. A missed match is better than a false saving.
 """
+import collections
 import csv
+import datetime
+import hashlib
 import json
+import pathlib
 import re
 import sys
-import datetime
-import pathlib
 
-COLOURS = set("""black white blue silver gray grey gold green pink purple red yellow orange
-midnight starlight graphite cream violet lavender mint navy titanium natural desert
-ultramarine teal beige bronze copper rose jet""".split())
-FILLER = set("""5g 4g lte smartphone smart phone mobile new official warranty dual sim with and
-the for - | / + inch in edition version global international original genuine agent ksa""".split())
-MODEL_WORDS = {"pro", "max", "ultra", "plus", "mini", "lite", "fe", "slim", "air", "edge", "neo", "note", "fold", "flip", "se"}
-ACCESSORY = {"case", "cover", "protector", "glass", "screen", "charger", "cable", "adapter", "strap",
-             "band", "holder", "stand", "skin", "pen", "pencil", "keyboard", "mouse", "earbuds",
-             "headphones", "powerbank", "bank"}
+MAX_RATIO = 1.9  # same product, but one store almost double: more likely a wrong match
+
+# ---------------------------------------------------------------- 1. kinds
+# (kind, site category, pattern). First match wins, so accessories come before devices.
+NOT_ELECTRONICS = re.compile(
+    r"perfume|eau de|parfum|cologne|lipstick|lip gloss|mascara|foundation|concealer|shampoo|hair conditioner|blush|serum|sunscreen|toothpaste|lotion|duvet|bed ?sheet|fitted sheet|quilt|comforter|towel|bath ?mat|\brug\b|carpet|candle|jigsaw|puzzle|\bdoll|lego|die-?cast|\btoy|building set|\bvinyl\b|frying pan|casserole|cookware|cutlery|dinner set|plate set|glass set|\bmug\b|tumbler|thermos|water bottle|lunch box|teapot|serving tray|suitcase|sunglasses|wallet|bracelet|wrench|screwdriver|plier|hammer\b|drill|grinder disc|cutting disc|\bsaw\b|\bsaws\b|nailer|welding|chisel|sandpaper|spanner|gift card|stationery|\bshirt|\bshoes|\bboots|gloves|robe\b|diaper|baby bottle|padel|hedge|lawn ?mower|chainsaw|jadever|workpro|air compressor|multimeter|casio|daniel ?klein|bigotti| عطر|عطور|بارفان|بارفيوم|تواليت|أحمر شفاه|ماسكارا|كريم|شامبو|بلسم|كونسيلر|سيروم|سيرم|لحاف|منشفة|مناشف|سجاد|شمع|مفك|كماشة|مطرقة|مفتاح ربط|منشار|صنفرة|طقم سكاكين|مقلاة|قدر |قدور|صحن|أطباق|كاسات|حذاء|قفاز|لعبة|ألعاب أطفال|\bhape\b|vtech|minnie|mickey|barbie|disney|paw patrol|blood pressure|thermometer|glucose|soap dish|changing mat|memory foam|emtop|\bwadfow|\bsocket set|hedge|jigsaw|لقمة|لقم |جلاخ|درل|شنيور|مثقاب|أزميل|ملزمة|كشاف رأس|ضغط الدم|car wash", re.I)
+TOOLS = re.compile(r"^\s*(?:TOTAL|JADEVER|INGCO|WORKPRO|EMTOP)\b")
+K = [
+ ("part", "Accessories", r"replacement|spare|filter\b|\brefill|dust ?bag|\bdescal|cleaning (?:kit|solution|tablet)|فلتر|قطع غيار|بديل"),
+ ("security", "Accessories", r"access control|face recognition"),
+ ("case", "Accessories", r"\buniq\b(?!.*(?:power ?bank|cable|charger\b))|nillkin|spigen|dux ducis"),
+ ("protector", "Accessories", r"screen protect|tempered glass|lens (?:protect|guard)|camera (?:protect|lens)|screen guard|glass protector|privacy (?:glass|filter|screen)|panzerglass|واقي|لزق|حماية شاش|حماية عدس|حامي شاش|زجاج مقوى"),
+ ("case", "Accessories", r"\bcases?\b(?! fan)|\bcovers?\b(?! screen)|protective shell|\bsleeve\b|\bfolio\b|\bpouch|\bbackpack|\bbags?\b(?!ged|less)|كفر|حافظة|غطاء حماية|جراب|شنط|حقيبة"),
+ ("strap", "Accessories", r"\bstraps?\b|watch ?bands?\b|\bloop band|سوار ساعة|حزام ساعة"),
+ ("powerbank", "Accessories", r"power ?bank|باور ?بانك|بنك طاقة"),
+ ("charger", "Accessories", r"\bchargers?\b|charging (?:station|stand|dock|pad|base)|power adapter|wall adapter|شاحن|شواحن|قاعدة شحن|رأس شحن"),
+ ("cable", "Accessories", r"\bcables?\b|\bcord\b|كابل|كيبل|وصلة شحن"),
+ ("mount", "Accessories", r"\bholders?\b|(?<!dual )\bmounts?\b|wall bracket|\bbracket|\btripod|selfie stick|\bgimbal|osmo mobile|phone stand|laptop stand|tv stand|monitor (?:arm|stand)|حامل|حوامل|ستاند|تريبود|ترايبود|سيلفي|مثبت"),
+ ("adapter", "Accessories", r"\badapters?\b|\badaptors?\b|\bhubs?\b|docking|dongle|card reader|converter|محول|موزع يو|موزعات منافذ"),
+ ("tracker", "Accessories", r"airtag|smart ?tag|\btracker\b|tracking tag|جهاز تتبع|أجهزة تتبع"),
+ ("storage", "Accessories", r"(?!.*(?:core|ryzen|intel|laptop|macbook|\bram\b|recorder|\bnvr|\bdvr|playstation|ps5|xbox|win ?11))(?:.*\bssd\b|.*\bhdd\b)|hard (?:disk|drive)|flash (?:drive|memory)|memory card|micro ?sd|usb drive|\bnvme\b(?!.*laptop)|(?<!\w)sd card|فلاش|هارد|كرت ذاكرة|بطاقة ذاكرة"),
+ ("pen", "Accessories", r"\bstylus|smart ?pen|apple pencil|\bs ?pen\b|قلم لمس|أقلام لمس"),
+ ("soundbar", "TV & audio", r"sound ?bar|ساوند ?بار|مكبر صوت بار"),
+ ("mic", "TV & audio", r"microphone|wireless mic|\bmic\b(?! )|\bdji mic|ميكروفون|مايك"),
+ ("earbuds", "TV & audio", r"ear ?buds|airpods|\bbuds\b|earphone|in-ear|\btws\b|neckband|سماعات أذن|سماعة أذن|إيربودز|ايربودز|tune (?:flex|beam|buds)|wf-\d"),
+ ("headphones", "TV & audio", r"headphones?|head phones?|headsets?|over-ear|on-ear|سماعات رأس|سماعة رأس|wh-\d"),
+ ("speaker", "TV & audio", r"speakers?\b|party ?box|boom ?box|\bstereo\b|karaoke|sound ?tower|مكبر صوت|مكبرات صوت|سماعة بلوتوث|سماعات بلوتوث|سبيكر|سماعة محمولة"),
+ ("headphones", "TV & audio", r"سماعات|سماعة"),
+ ("projector", "TV & audio", r"projector|بروجكتر|بروجيكتور|جهاز عرض"),
+ ("monitor", "Laptops", r"\bmonitors?\b(?!ing)(?!.*(?:baby|blood))|شاشة كمبيوتر|شاشة ألعاب"),
+ ("tv", "TV & audio", r"\btvs?\b|televisions?|\bqled\b|\boled tv|mini ?led|google tv|تلفزيون|شاشة سمارت"),
+ ("streamer", "TV & audio", r"tv (?:box|stick)|fire tv|chromecast|\breceiver\b|echo (?:show|dot)|رسيفر"),
+ ("watch", "Tablets & watches", r"smart ?watch|apple watch|galaxy (?:watch|fit)|watch (?:gt|fit|ultra|series|se|s\d|d\d|\d)|smart ?band|\bband \d|fitness (?:band|tracker)|ساعة ذكية|ساعة .{0,14}الذكية|ساعات ذكية"),
+ ("tablet", "Tablets & watches", r"\bipad\b|\btablets?\b(?!s)|galaxy tab|matepad|redmi pad|xiaomi pad|honor pad|\btab [a-z]?\d|تابلت|آيباد|جهاز لوحي"),
+ ("printer", "Laptops", r"\bprinters?\b|\bscanner\b|\btoner|ink cartridge|\binks?\b|طابعة|حبر|تونر"),
+ ("laptop", "Laptops", r"laptop|notebook|macbook|chromebook|ideapad|thinkpad|vivobook|zenbook|omnibook|matebook|لابتوب|حاسوب محمول"),
+ ("pc", "Laptops", r"desktop|all-in-one pc|gaming pc|mac ?mini|\bimac\b|mini pc|\bcpu\b|graphics card|geforce|motherboard|حاسوب|كمبيوتر مكتبي"),
+ ("console", "Gaming", r"playstation (?:5|4)(?: slim| pro)? ?(?:console|digital|disc)?|\bps5\b|\bps4\b|xbox series|nintendo switch|بلايستيشن"),
+ ("controller", "Gaming", r"controller|dualsense|joystick|gamepad|يد تحكم"),
+ ("mouse", "Accessories", r"\bmouse\b|\bmice\b|ماوس"),
+ ("keyboard", "Accessories", r"keyboards?|كيبورد|لوحة مفاتيح"),
+ ("network", "Accessories", r"router|\bmodem\b|wi-?fi extender|range extender|access point|mesh wi-?fi|\bmi-?fi\b|network switch|راوتر|مقوي شبكة|مودم"),
+ ("security", "Accessories", r"(?:security|surveillance|ip|wi-?fi|outdoor|indoor|dome|bullet|baby) camera|\bcctv\b|\bnvr\b|\bdvr\b|network video recorder|doorbell|smart lock|كاميرا مراقبة|كاميرات مراقبة|كاميرا أمان|مسجل فيديو|جرس باب"),
+ ("camera", "Accessories", r"action camera|\bgopro|osmo (?:pocket|action)|\bcamera\b|\bdrone\b|\bdji\b|instax|درون|كاميرا"),
+ ("robotvac", "Home appliances", r"robot(?:ic)? ?vacuum|vacuum robot|\bdeebot|roborock|cleaning robot|مكنسة روبوت|روبوت المكنسة|مكنسة ذكية|robot"),
+ ("vacuum", "Home appliances", r"vacuum|\bhoover\b|spot cleaner|steam mop|مكنسة|مكانس"),
+ ("washdry", "Home appliances", r"washer[ -/&]*(?:and )?dryer|wash(?:er)? ?/? ?dry|غسالة ونشافة"),
+ ("dishwasher", "Home appliances", r"dish ?washer|dish washer|جلاية|جلايات|غسالة صحون"),
+ ("pwasher", "", r"pressure washer|car wash|ماكينة غسيل ضغط|غسيل ضغط"),
+ ("washer", "Home appliances", r"washing machine|\bwasher\b|front load|top load|غسالة"),
+ ("hairdryer", "Home appliances", r"hair ?dryer|hair (?:styler|straightener|curler|clipper|trimmer)|straightener|curling|air ?wrap|air glam|سشوار|مجفف شعر|مصفف|مكواة شعر|فرد الشعر"),
+ ("dryer", "Home appliances", r"clothes dryer|tumble|condenser dryer|heat pump dryer|dryer\b|نشافة|مجفف ملابس"),
+ ("shaver", "Home appliances", r"\bshavers?\b|trimmer|epilator|hair clipper|\bipl\b|toothbrush|ماكينة حلاقة|تشذيب|إزالة الشعر|فرشاة أسنان كهربائية"),
+ ("fridge", "Home appliances", r"refrigerators?|\bfridge|freezers?|mini ?bar\b|side[ -]by[ -]side|bottom mount|top mount|ثلاجة|فريزر|براد"),
+ ("microwave", "Home appliances", r"microwave|ميكروويف|مايكرويف"),
+ ("airfryer", "Home appliances", r"air ?fry(?:er|ing)?s?|\bfryers?\b|قلاية"),
+ ("hood", "Home appliances", r"\bhoods?\b|شفاط"),
+ ("hob", "Home appliances", r"\bhobs?\b|hot plate|induction|مسطح|عين كهرباء"),
+ ("cooker", "Home appliances", r"gas (?:cooker|oven|stove)|cooker 90|cooking range|burner|free ?standing (?:gas|cooker)|فرن غاز|طباخ|gas \d+ ?cm"),
+ ("oven", "Home appliances", r"\bovens?\b|فرن"),
+ ("multicooker", "Home appliances", r"rice cooker|pressure cooker|multi ?cooker|slow cooker|طنجرة كهربائية|طباخة أرز"),
+ ("coffee", "Home appliances", r"espresso|coffee (?:maker|machine|grinder)|nespresso|cappuccino|إسبريسو|اسبريسو|ماكينة قهوة|صانعة قهوة|مطحنة قهوة"),
+ ("kettle", "Home appliances", r"kettle|غلاية|كاتيل"),
+ ("blender", "Home appliances", r"blenders?|smoothie|خلاط"),
+ ("mixer", "Home appliances", r"stand mixer|hand mixer|dough mixer|kitchen machine|\bmixer\b|عجانة|عجان"),
+ ("foodproc", "Home appliances", r"food pro(?:c|cc)essor|\bchopper|meat (?:grinder|mincer)|محضرة طعام|فرامة|مفرمة"),
+ ("juicer", "Home appliances", r"juicer|citrus press|عصارة"),
+ ("toaster", "Home appliances", r"toaster|sandwich ?maker|\bgrill\b|waffle|panini|محمصة|شواية|صانعة ساندويش"),
+ ("iron", "Home appliances", r"steam iron|\birons?\b(?! man)|garment steamer|\bsteamer\b|steam generator|مكوى|مكواة|كواية|بخار للملابس"),
+ ("heater", "Home appliances", r"\bheaters?\b(?!.*water)|oil radiator|\bradiator|صوبة|دفاية"),
+ ("ac", "Home appliances", r"air[ -]condition|\bsplit unit|\b\d(?:\.\d)?[ -]?ton\b|مكيف"),
+ ("fan", "Home appliances", r"stand fan|tower fan|wall fan|ceiling fan|\bfan\b|مروحة"),
+ ("air", "Home appliances", r"purifier|humidifier|dehumidifier|منقي هواء|مرطب"),
+ ("water", "Home appliances", r"water (?:dispenser|cooler|heater|purifier)|موزع مياه|برادة مياه|كولر"),
+ ("power", "Accessories", r"power station|power strip|surge protect|extension (?:lead|socket)|\bups\b|محطة طاقة|smart (?:plug|switch|bulb)|وصلة توزيع"),
+ ("phone", "Phones", r"\biphone|galaxy (?:s|a|m|z|note)|\bredmi\b|\bpoco\b|google pixel|\bhonor (?:x|magic|\d|play|choice)|\boppo\b|\bvivo\b|\brealme\b|\btecno\b|\binfinix\b|\bnokia\b|motorola|\bmoto g|\brazr\b|\bnubia\b|\bhuawei (?:nova|pura|mate)|smart ?phone|mobile phone|هاتف|موبايل"),
+]
+KINDS = [(k, c, re.compile(p, re.I)) for k, c, p in K]
+CATEGORY = {k: c for k, c, _ in K}
+# store categories used only when the title says nothing clear
+STORE_CAT_SKIP = re.compile(r"cookware|toy|perfume|watches$|watches\b(?<!smart watches)|textile|عطور|شنط|أدوات|عدد|car care|بودرة|كريم|skin care|hardware & tools|construction", re.I)
+
+
+def kind_of(title, cat):
+    """Kind of product, or '' if it is not electronics / a home appliance."""
+    if NOT_ELECTRONICS.search(title) or TOOLS.search(title):
+        return ""
+    # "TV + free wall bracket", "Laptop with bag": judge by the part before the extra
+    main = re.split(r"\s\+\s?(?:free|هدية)|\bwith\b(?! ?out)|\s?\+\s?free| مع | مزود", title, maxsplit=1, flags=re.I)[0]
+    if len(main) < 12:
+        main = title
+    # "Case for iPhone", "كفر لجهاز": what comes before "for" is the product
+    head = re.split(r"\bfor\b|\bcompatible\b| لجهاز | لهاتف | لـ ", main, maxsplit=1, flags=re.I)[0]
+    for text in (head if len(head) > 7 else main, main, title):
+        for k, c, rx in KINDS:
+            if rx.search(text):
+                # an accessory word anywhere before "for" already matched above; a device named only after "for" is not a device
+                if text is not head and k in ("phone", "tablet", "laptop", "watch", "console", "tv") and head != main:
+                    return kind_from_cat(cat)
+                return k if c else ""
+    return kind_from_cat(cat)
+
+
+# accessories count only when they belong to a device ("soap holder", "cushion cover" do not)
+GADGET = re.compile(r"phone|mobile|\bgalaxy|\bipad|tablet|laptop|macbook|\bwatch|airpods|ear ?buds|usb|hdmi|type-?c|lightning|magsafe|magnetic|wireless|charg|camera|gopro|\bdji|playstation|\bps[45]\b|xbox|nintendo|\btvs?\b|monitor|printer|ethernet|cat ?[5678]|audio|bluetooth|vacuum|coffee|espresso|purifier|selfie|\bmic|car (?:holder|mount)|هاتف|هواتف|موبايل|جوال|آيفون|ايفون|جالاكسي|آيباد|تابلت|لابتوب|ماك ?بوك|ساعة ذكية|ساعة آبل|كاميرا|شاحن|لاسلكي|مغناطيسي|بلوتوث|شاشة|تلفزيون|مكنسة|قهوة", re.I)
+NEEDS_GADGET = {"part", "protector", "case", "strap", "cable", "mount", "adapter", "pen"}
+# a "phone" for 12 JOD is really something for a phone
+FLOOR = {"phone": 45, "tablet": 45, "laptop": 110, "tv": 60, "monitor": 30, "fridge": 45, "washer": 60, "ac": 100, "console": 90, "watch": 10}
+
+
+def refine(kind, title, cat, price):
+    if kind in NEEDS_GADGET and not GADGET.search(title) and not GADGET.search(cat):
+        return ""
+    if price < FLOOR.get(kind, 0):
+        return "case" if GADGET.search(title) and kind in ("phone", "tablet", "laptop") and not re.search("notebook", title, re.I) else ""
+    return kind
+
+
+def kind_from_cat(cat):
+    if not cat or STORE_CAT_SKIP.search(cat):
+        return ""
+    for k, c, rx in KINDS:
+        if rx.search(cat.replace("&amp;", "&")):
+            return k if c else ""
+    return ""
+
+
+# ---------------------------------------------------------------- 2. facts in a title
 BRANDS = {
     "apple": "Apple", "iphone": "Apple", "ipad": "Apple", "macbook": "Apple", "airpods": "Apple", "imac": "Apple",
-    "samsung": "Samsung", "galaxy": "Samsung", "xiaomi": "Xiaomi", "redmi": "Xiaomi", "poco": "Xiaomi",
-    "honor": "Honor", "huawei": "Huawei", "oppo": "Oppo", "vivo": "Vivo", "realme": "Realme",
-    "tecno": "Tecno", "infinix": "Infinix", "nokia": "Nokia", "motorola": "Motorola", "moto": "Motorola",
-    "google": "Google", "pixel": "Google", "oneplus": "OnePlus", "hp": "HP", "dell": "Dell",
-    "lenovo": "Lenovo", "asus": "Asus", "acer": "Acer", "msi": "MSI", "lg": "LG", "sony": "Sony",
-    "playstation": "Sony", "ps5": "Sony", "xbox": "Microsoft", "nintendo": "Nintendo", "tcl": "TCL",
-    "hisense": "Hisense", "jbl": "JBL", "anker": "Anker", "soundcore": "Anker", "kingston": "Kingston",
-    "sandisk": "SanDisk", "logitech": "Logitech", "canon": "Canon", "nikon": "Nikon", "dji": "DJI",
+    "samsung": "Samsung", "galaxy": "Samsung", "سامسونج": "Samsung", "xiaomi": "Xiaomi", "redmi": "Xiaomi", "poco": "Xiaomi", "شاومي": "Xiaomi",
+    "honor": "Honor", "huawei": "Huawei", "هواوي": "Huawei", "oppo": "Oppo", "vivo": "Vivo", "realme": "Realme", "tecno": "Tecno",
+    "infinix": "Infinix", "nokia": "Nokia", "motorola": "Motorola", "moto": "Motorola", "google": "Google", "pixel": "Google",
+    "oneplus": "OnePlus", "hp": "HP", "dell": "Dell", "lenovo": "Lenovo", "asus": "Asus", "acer": "Acer", "msi": "MSI", "lg": "LG",
+    "sony": "Sony", "سوني": "Sony", "playstation": "Sony", "ps5": "Sony", "xbox": "Microsoft", "nintendo": "Nintendo", "tcl": "TCL",
+    "hisense": "Hisense", "jbl": "JBL", "anker": "Anker", "soundcore": "Anker", "kingston": "Kingston", "sandisk": "SanDisk",
+    "logitech": "Logitech", "canon": "Canon", "nikon": "Nikon", "dji": "DJI", "philips": "Philips", "braun": "Braun", "krups": "Krups",
+    "tefal": "Tefal", "ninja": "Ninja", "dyson": "Dyson", "bosch": "Bosch", "whirlpool": "Whirlpool", "ariston": "Ariston",
+    "beko": "Beko", "vestel": "Vestel", "conti": "Conti", "magic": "Magic", "ecovacs": "Ecovacs", "delonghi": "De'Longhi",
+    "de'longhi": "De'Longhi", "kenwood": "Kenwood", "moulinex": "Moulinex", "cecotec": "Cecotec", "ufesa": "Ufesa", "tapo": "Tapo",
+    "tp-link": "TP-Link", "dahua": "Dahua", "steamone": "SteamOne", "skyworth": "Skyworth", "candy": "Candy", "electrolux": "Electrolux",
 }
-SPEC = r"\d+(?:\.\d+)?(hz|in|w|mah|mp|mm|cm|l|kg|rpm|fps|k|v|m|ms)"
-DROP_FROM_TOKENS ={"apple", "samsung", "xiaomi"}  # brand names themselves add nothing to matching
+DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+# things that look like a model number but are a spec or a chip
+SPEC = re.compile(r"^(?:\d+(?:WATTS?|LITS?|LTRS?|GMIN|GRAMS?|BTUS?|HOURS?|HROURS|FUNCTIONS?|BURNERS?|MINS?|SEC|PERSONS?|GB|TB|MB|MAH|WH?|KW|HZ|KHZ|IN|INCH|L|LTR|LITER|LITRE|KG|G|MM|CM|M|PA|KPA|BTU|K|MP|V|A|AH|RPM|ML|FPS|PCS?|DPI|MBPS|GBPS|H|HR|HRS|HOURS|NM|BAR|SETS?|TON|CORE|TH|ND|RD|IN1|WAY|PORT|PORTS|CH|CHANNELS?|PROGRAMS?|D|P|X|DB|NITS|YEARS?|MONTHS?|POE|HDDS?|LED|GEN|SPEED|CUPS?|STAGE|LAYERS?)"
+                  r"|\d+X\d+\w*|I[3579]\d*\w*|\d{4,5}(?:H|HX|U|P|HS|HK|KF|F|HQ|G\d)|RTX\w+|GTX\w+|RX\d+\w*|DDR\d\w*|LPDDR\w*|HDR\w*|WIFI\w*|BT\d+|USB\w*|HDMI\w*|IP[X\dX]\w*|IPX?\d+|TYPE\w|WIN\d+|ANDROID\d+|4K\w*|8K\w*|FHD\w*|QHD\w*|UHD\w*|1080P|2160P|R\d{1,3}|GPT\d?|PD\d+W?|QC\d\w*|S?\d{2,3}V\w*|IOS\d+|INCH\d+|M\d|A\d{2}(?:PRO)?|5G\w*|4G\w*|MP3|AAA?\d*|CLASS\d+|CORE\w*|ULTRA\d*|GALAXY\w+|IPHONE\w+|IPAD\w*|IP\d+\w*|SERIES\d+|XBOX\w*)$")
+STORE_SKU = re.compile(r"^[A-Z]{3}\d{4}ST\d+$|^\d+[A-Z]?$")  # the stores' own numbers
 
 
-def parse(title):
-    t = title.lower()
-    t = re.sub(r"(\d+)\s*(gb|tb)\b", r"\1\2", t)            # "128 GB" -> "128gb"
-    t = re.sub(r"(\d+(?:\.\d+)?)\s*(?:\"|”|''|-?inch)", r"\1in", t)  # 55" -> 55in
-    if re.search(r"\d+gb\s*(?:of\s*)?ram", t):        # "12GB RAM"
-        ram = set(re.findall(r"(\d+gb)\s*(?:of\s*)?ram", t))
-        t = re.sub(r"\d+gb\s*(?:of\s*)?ram", " ", t)
-    else:                                              # "RAM 12GB"
-        ram = set(re.findall(r"ram\s*(\d+gb)", t))
-        t = re.sub(r"ram\s*\d+gb", " ", t)
-    words = re.findall(r"[a-z0-9]+(?:\.[0-9]+)?", t)
-    brand =next((BRANDS[w] for w in words if w in BRANDS), "")
-    storage = {w for w in words if re.fullmatch(r"\d+(gb|tb)", w)}
-    keep = [w for w in words if w not in COLOURS and w not in FILLER and w not in DROP_FROM_TOKENS
-            and w not in storage]
-    # model numbers (16, s25, 55p8l); specs like 144hz, 55in, 20w count as words, not model numbers
-    nums = {w for w in keep if re.search(r"\d", w) and not re.fullmatch(SPEC, w)}
-    model = {w for w in keep if w in MODEL_WORDS}
-    acc = {w for w in keep if w in ACCESSORY}
-    return {"brand": brand, "storage": storage, "ram": ram, "nums": nums,
-            "model": model, "acc": acc, "words": set(keep)}
+def codes(text):
+    """Maker model numbers in a text, without spaces or dashes."""
+    out = set()
+    for t in re.findall(r"[A-Z0-9][A-Z0-9\-/.]{3,}", (text or "").upper().translate(DIGITS)):
+        raw = re.sub(r"[^A-Z0-9]", "", t)
+        if STORE_SKU.match(raw) or SPEC.match(raw):
+            continue
+        if len(raw) >= 5 and re.search("[A-Z]", raw) and len(re.findall(r"\d", raw)) >= 2:
+            if "/" in t and all(SPEC.match(re.sub(r"[^A-Z0-9]", "", x)) or len(x) < 3 for x in t.split("/")):
+                continue
+            out.add(raw)
+    return out
 
 
-def same(a, b):
-    for k in ("brand", "storage", "nums", "model", "acc"):
-        if a[k] != b[k]:
-            return False
-    if a["ram"] and b["ram"] and a["ram"] != b["ram"]:
+REGION = re.compile(r"^(?:JO|JOR|LV|UK|EU|ME|MEA|LEV|BK|WH|BLK|WHT|N|GY|SL|\d{2}|\d|AE|A|B|APZPELF|XTW|TW)$")
+
+
+def same_code(a, b):
+    if a == b:
+        return True
+    s, l = sorted((a, b), key=len)
+    if not l.startswith(s) or len(s) < 6:
         return False
-    if not a["nums"]:  # no model number at all: too risky to merge
-        return False
-    inter, union = len(a["words"] & b["words"]), len(a["words"] | b["words"])
-    return union and inter / union >= 0.6
+    return bool(REGION.match(l[len(s):]))
 
 
-def group(rows):
-    groups = []
-    for r in rows:
-        p = parse(r["title"] + " " + r.get("variant", ""))
-        for g in groups:
-            if same(g["key"], p) and r["store"] not in {o["store"] for o in g["offers"]}:
-                g["offers"].append(r)
-                break
-        else:
-            groups.append({"key": p, "offers": [r]})
-    return groups
+def gb(text):
+    t = (text or "").lower().translate(DIGITS).replace("جيجابايت", "gb").replace("تيرابايت", "tb")
+    v = [int(n) * (1024 if u == "tb" else 1) for n, u in re.findall(r"(\d+)\s*(gb|tb)\b", t)]
+    v += [int(b) for b in re.findall(r"\b\d{1,2}\s*/\s*(\d{2,4})\s*gb", t)]
+    return v
 
 
-CATS = [  # first match wins; checked against the cleaned title
-    ("Home appliances", {"fridge", "refrigerator", "freezer", "washer", "washing", "dryer", "dishwasher",
-                         "oven", "microwave", "cooker", "stove", "hob", "blender", "kettle", "mixer", "fryer",
-                         "toaster", "juicer", "grinder", "coffee", "espresso", "vacuum", "iron", "steamer",
-                         "heater", "conditioner", "dehumidifier", "purifier", "straightener", "shaver",
-                         "trimmer", "epilator", "dispenser", "chopper", "sandwich", "grill"}),
-    ("Accessories", ACCESSORY | {"case", "earphones", "airtag", "tracker", "ssd", "hdd", "memory", "microsd", "usb", "hub", "router", "extender", "switch"}),
-    ("Tablets & watches", {"ipad", "tab", "tablet", "watch", "band"}),
-    ("Phones", {"iphone", "galaxy", "redmi", "poco", "pixel", "honor", "tecno", "infinix", "oppo", "vivo", "realme", "nokia", "moto"}),
-    ("Laptops", {"macbook", "laptop", "notebook", "ideapad", "thinkpad", "vivobook", "zenbook", "pavilion", "inspiron", "monitor", "imac"}),
-    ("Gaming", {"playstation", "ps5", "ps4", "xbox", "nintendo", "controller", "gaming", "dualsense"}),
-    ("TV & audio", {"tv", "qled", "oled", "speaker", "soundbar", "airpods", "headphones", "earbuds", "buds", "flip", "jbl"}),
+def storage(title, variant):
+    for src in (variant, title):
+        v = [n for n in gb(src) if n >= 32]
+        if v:
+            return v[0] if len(set(v)) == 1 else (None if src == title else max(v))
+    return 0
+
+
+def rams(title, variant):
+    t = f"{title} {variant}".lower().translate(DIGITS)
+    v = {n for n in gb(t) if 1 < n < 32}
+    v |= {int(a) for a in re.findall(r"\b(\d{1,2})\s*/\s*\d{2,4}\s*gb", t)}
+    v |= {int(a) for a in re.findall(r"\bram\s*(\d{1,2})\b", t)}
+    for a, b in re.findall(r"(\d{1,2})\s*(?:gb)?\s*\+\s*(\d{1,2})\s*(?:gb)", t):
+        if int(b) < 32:
+            v |= {int(a), int(a) + int(b)}
+    return v
+
+
+def inches(title, variant):
+    for src in (variant, title):
+        t = (src or "").lower().translate(DIGITS)
+        v = re.findall(r"(\d{2,3}(?:\.\d+)?)\s*(?:\"|”|″|''|-?\s?inch|‑inch|in\b|بوصة|إنش|انش)", t)
+        v = {round(float(x)) for x in v if 20 <= float(x) <= 120}
+        if v:
+            return v
+    return set()
+
+
+USED = re.compile(r"\bused\b|refurb|open ?box|renewed|pre-?owned|مستعمل|مجدد", re.I)
+PHONE_NOISE = re.compile(r"\b(?:apple|samsung|xiaomi|mobile|phone|smartphone|smart phone|dual|sim|card|open|market|ver|version|with|new|5g|4g|lte|official|warranty|esim|ram|rom|edition|international|global|middle east)\b", re.I)
+PHONE_RX = [
+    re.compile(r"(iphone)\s*(\d{2}e?|air|se|duo)\s*(pro ?max|pro|plus|mini)?", re.I),
+    re.compile(r"(galaxy)\s*(s\d{2}e?|a\d{2}s?|m\d{2}|z ?fold ?\d|z ?flip ?\d|note ?\d{2})\s*(ultra|plus|\+|fe|edge)?", re.I),
+    re.compile(r"(redmi note|note)\s*(\d{2}[a-z]?)\s*(pro ?max|pro ?plus|pro ?\+|pro|s\b)?(?=.*(?:xiaomi|redmi|\d))", re.I),
+    re.compile(r"(redmi)\s*(a?\d{1,2}[a-z]?)\s*(pro|plus|\+)?", re.I),
+    re.compile(r"(poco)\s*([a-z]\d{1,2}[a-z]?)\s*(pro|ultra|plus)?", re.I),
+    re.compile(r"(honor)\s*(?:choice\s*|mobile\s*)?(magic ?v?\d+|play ?\d+\w?|x\d+\w?|t\d+|\d{3})\s*(lite|pro|plus|\+|smart)?", re.I),
+    re.compile(r"(infinix)\s*(?:mobile\s*)?((?:hot|smart|note|gt)\s*\d+i?)\s*(pro ?plus|pro ?\+|pro|plus|\+)?", re.I),
+    re.compile(r"(tecno)\s*((?:spark|camon|pova|pop)\s*(?:go\s*)?\d+c?)\s*(pro ?plus|pro|premier|ultra)?", re.I),
+    re.compile(r"(oppo)\)?\s*(?:موديل\s*)?(?:رينو\s*)?\(?(reno ?\d+|a\d+\w?|find ?\w\d+)\s*(f\b|pro|x\b)?", re.I),
+    re.compile(r"(pixel)\s*(\d+a?)\s*(pro ?xl|pro ?fold|pro)?", re.I),
+    re.compile(r"(razr|edge|moto g)\s*(\d+)\s*(ultra|pro|fusion|neo|plus)?", re.I),
+    re.compile(r"(nova|pura)\s*(\d+\w?)\s*(max|pro|ultra|plus|se|i\b)?", re.I),
 ]
 
 
-def category(words):
-    for name, keys in CATS:
-        if words & keys or (name == "Tablets & watches" and any(w.startswith(("watch", "ipad")) for w in words)):
-            return name
-    return "Other"
+def phone_name(title):
+    t = title.translate(DIGITS)
+    for rx in PHONE_RX:
+        m = rx.search(t)
+        if m:
+            fam, num, tail = (re.sub(r"\s+", "", (x or "").lower()) for x in m.groups())
+            fam = {"note": "redminote"}.get(fam, fam)
+            tail = tail.replace("+", "plus")
+            five = "5g" if re.search(r"\b5g\b", t, re.I) and fam not in ("iphone",) else ""
+            return f"{fam} {num} {tail}".strip(), five
+    return "", ""
+
+
+def brand_of(title):
+    for w in re.findall(r"[a-z][a-z'\-]*\d?|[\u0600-\u06ff]+", title.lower()):
+        if w in BRANDS:
+            return BRANDS[w]
+    return ""
+
+
+# ---------------------------------------------------------------- 3. grouping
+def facts(r):
+    t, v = r["title"], r.get("variant", "")
+    f = {"kind": r["kind"], "brand": brand_of(t)}
+    # accessories: the size/model they fit is not their own model number
+    f["title_codes"] = codes(t) | codes(v)
+    f["codes"] = f["title_codes"] | codes(r.get("sku", ""))
+    f["gb"], f["ram"], f["inch"] = storage(t, v), rams(t, v), inches(t, v)
+    f["used"] = bool(USED.search(t + " " + v))
+    f["phone"], f["five"] = phone_name(t) if r["kind"] == "phone" else ("", "")
+    return f
+
+
+def can_merge(a, b):
+    """Hard stops. a and b are listings (dicts with 'f')."""
+    fa, fb = a["f"], b["f"]
+    if fa["kind"] != fb["kind"] or fa["used"] != fb["used"]:
+        return False
+    if fa["brand"] and fb["brand"] and fa["brand"] != fb["brand"]:
+        return False
+    lo, hi = sorted((a["price_jod"], b["price_jod"]))
+    if lo <= 0 or hi / lo > MAX_RATIO:
+        return False
+    if fa["gb"] and fb["gb"] and fa["gb"] != fb["gb"]:
+        return False
+    if fa["inch"] and fb["inch"] and min(abs(x - y) for x in fa["inch"] for y in fb["inch"]) > 1:
+        return False
+    # both titles name a model number and none agree -> different models
+    if fa["title_codes"] and fb["title_codes"] and not any(same_code(x, y) for x in fa["title_codes"] for y in fb["title_codes"]):
+        return False
+    return True
+
+
+MODEL_WORDS = {"pro", "max", "ultra", "plus", "mini", "lite", "fe", "slim", "se", "active", "neo", "fold", "flip"}
+STRICT = {"phone", "watch", "tablet", "earbuds", "headphones", "speaker", "console", "camera", "powerbank", "robotvac"}
+
+
+def model_words(t):
+    t = t.lower().split("|")[0]
+    t = re.sub(r"\bfor\b.*", "", t).replace("+", " plus ")
+    return {w for w in re.findall(r"[a-z]+", t) if w in MODEL_WORDS}
+
+
+def words_ok(a, b):
+    """'Watch 5' and 'Watch 5 Lite' differ even if a store reused the model number."""
+    return a["f"]["kind"] not in STRICT or model_words(a["title"]) == model_words(b["title"])
+
+
+def ram_ok(a, b):
+    return not a["f"]["ram"] or not b["f"]["ram"] or bool(a["f"]["ram"] & b["f"]["ram"])
+
+
+def collapse(rows):
+    """One store: same page + same price + same storage/size (or same model number and price) = one listing."""
+    out = {}
+    for r in rows:
+        f = r["f"]
+        key = (r["store"], r["url"].split("?")[0], r["price_jod"], f["gb"], tuple(sorted(f["inch"])), tuple(sorted(f["codes"])) if f["kind"] in ("tv", "fridge") else "")
+        o = out.get(key)
+        if o is None:
+            out[key] = r
+        else:
+            o["f"]["codes"] |= f["codes"]
+            if r["in_stock"] and not o["in_stock"]:
+                r["f"]["codes"] = o["f"]["codes"]
+                out[key] = r
+    return list(out.values())
+
+
+def group(rows):
+    rows = collapse(rows)
+    # a code used by many different listings in one store (chips, series names) identifies nothing
+    seen = collections.defaultdict(lambda: collections.defaultdict(set))
+    for r in rows:
+        for c in r["f"]["codes"]:
+            seen[c][r["store"]].add((re.sub(r"\W+", "", r["title"].lower())[:40], r["price_jod"]))
+    weak = {c for c, s in seen.items() if any(len({p for _, p in v}) > 3 for v in s.values())}
+    parent = list(range(len(rows)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    members = {i: [i] for i in range(len(rows))}
+
+    def union(i, j):
+        a, b = find(i), find(j)
+        if a == b:
+            return
+        if all(can_merge(rows[x], rows[y]) for x in members[a] for y in members[b]):
+            parent[b] = a
+            members[a] += members.pop(b)
+
+    # a) same model number
+    by = collections.defaultdict(list)
+    for i, r in enumerate(rows):
+        for c in r["f"]["codes"] - weak:
+            by[c].append(i)
+    keys = sorted(by)
+    for n, c in enumerate(keys):
+        idx = list(by[c])
+        for d in keys[n + 1:n + 8]:       # regional suffixes sort right after the short code
+            if not d.startswith(c):
+                break
+            if same_code(c, d):
+                idx += by[d]
+        for x in range(len(idx)):
+            for y in range(x + 1, len(idx)):
+                if ram_ok(rows[idx[x]], rows[idx[y]]) and words_ok(rows[idx[x]], rows[idx[y]]):
+                    union(idx[x], idx[y])
+    # b) phones: brand + model name + storage
+    ph = collections.defaultdict(list)
+    for i, r in enumerate(rows):
+        f = r["f"]
+        if f["phone"] and f["gb"]:
+            ph[(f["brand"], f["phone"], f["gb"], f["used"])].append(i)
+    for idx in ph.values():
+        for x in range(len(idx)):
+            for y in range(x + 1, len(idx)):
+                a, b = rows[idx[x]], rows[idx[y]]
+                # 4G and 5G versions exist side by side; merge only when both say the same
+                if a["f"]["five"] == b["f"]["five"] and ram_ok(a, b):
+                    pa, pb = parent_codes(a), parent_codes(b)
+                    if not (pa and pb and not (pa & pb)):
+                        union(idx[x], idx[y])
+    groups = collections.defaultdict(list)
+    for i in range(len(rows)):
+        groups[find(i)].append(rows[i])
+    return list(groups.values())
+
+
+def parent_codes(r):
+    """Phone series codes like SM-A276B -> A276; different ones are different phones."""
+    return {m.group(1) for c in r["f"]["codes"] for m in [re.match(r"SM([A-Z]\d{3})", c)] if m}
+
+
+# ---------------------------------------------------------------- 4. website files
+def show_name(offers):
+    """Shortest title that still names the product, English first; adds the variant when it matters."""
+    def rank(o):
+        t = o["title"]
+        arabic = len(re.findall(r"[\u0600-\u06ff]", t)) > len(t) * .3
+        return (arabic, len(t) < 18, abs(len(t) - 55))
+    o = min(offers, key=rank)
+    v, t = o.get("variant", ""), re.sub(r"\s+", " ", o["title"]).strip()
+    if v and (gb(v) or re.search(r"\d+\s*(?:\"|in|inch)", v)) and v.lower() not in t.lower():
+        t = f"{t} ({v})"
+    return t
 
 
 def main(csv_path, out="site/list.json"):
     with open(csv_path, encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["price_jod"]]
+    total, keep = len(rows), []
     for r in rows:
         r["price_jod"] = float(r["price_jod"])
         r["old_price_jod"] = float(r["old_price_jod"]) if r.get("old_price_jod") else None
         r["in_stock"] = str(r.get("in_stock")).lower() in ("true", "1", "yes")
+        r["kind"] = kind_of(r["title"], r.get("category", ""))
+        r["kind"] = refine(r["kind"], r["title"], r.get("category", ""), r["price_jod"])
+        if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
+            r["f"] = facts(r)
+            keep.append(r)
 
     from stores import STORES
     today = datetime.date.today()
@@ -132,56 +446,73 @@ def main(csv_path, out="site/list.json"):
     except Exception:
         history = {}
 
-    items, offers_by_id = [], {}
-    for g in group(rows):
-        offers = sorted(g["offers"], key=lambda o: (not o["in_stock"], o["price_jod"]))
+    items, offers_by_id, new_hist = [], {}, {}
+    for g in group(keep):
+        # one line per store: its cheapest in-stock listing
+        per = {}
+        for o in sorted(g, key=lambda o: (not o["in_stock"], o["price_jod"])):
+            per.setdefault(o["store"], o)
+        offers = sorted(per.values(), key=lambda o: (not o["in_stock"], o["price_jod"]))
         live = [o for o in offers if o["in_stock"]]
         best = (live or offers)[0]
-        pid = stable_id(g["key"])
-        name = min((o["title"] for o in offers), key=len)
+        pid = stable_id(g)
+        while pid in offers_by_id:  # never two products on one page
+            pid = hashlib.sha1((pid + best["url"] + str(best["price_jod"])).encode()).hexdigest()[:10]
+        name = show_name(offers)
         img = small_image(next((o.get("image") for o in offers if o.get("image")), ""))
         old = best["old_price_jod"] if best["old_price_jod"] and best["old_price_jod"] > best["price_jod"] else None
         prices = [o["price_jod"] for o in live]
         gap = round(max(prices) - min(prices), 2) if len(prices) > 1 else 0
         own = round(old - best["price_jod"], 2) if old else 0
-        items.append({"i": pid, "n": name, "b": g["key"]["brand"],
-                      "c": category(g["key"]["words"] | g["key"]["acc"]),
-                      "p": best["price_jod"], "s": best["store"], "o": old, "g": img,
-                      "k": len(offers), "x": bool(live), "d": max(gap, own)})
+        found = sorted({c for o in g for c in o["f"]["codes"]}, key=len)
+        items.append({"i": pid, "n": name, "b": next((o["f"]["brand"] for o in offers if o["f"]["brand"]), ""),
+                      "c": CATEGORY[best["kind"]], "p": best["price_jod"], "s": best["store"], "o": old, "g": img,
+                      "k": len(live) or len(offers), "x": bool(live), "d": max(gap, own), "m": " ".join(found[:4])})
         offers_by_id[pid] = [[o["store"], o["price_jod"], o["old_price_jod"], o["in_stock"], o["url"], o.get("note", "")]
                              for o in offers]
         # price history: store the lowest in-stock price only when it changes
+        h = history.get(pid, [])
         if live:
-            h = history.setdefault(pid, [])
             day = today.strftime("%Y%m%d")
             if not h or h[-1][1] != best["price_jod"]:
                 if h and h[-1][0] == day:
                     h[-1][1] = best["price_jod"]
                 else:
                     h.append([day, best["price_jod"]])
-            history[pid] = h[-120:]
+        if h:
+            new_hist[pid] = h[-120:]
+    for pid, h in history.items():  # keep history of products missing today for 60 days
+        if pid not in new_hist and h and (today - datetime.datetime.strptime(h[-1][0], "%Y%m%d").date()).days < 60:
+            new_hist[pid] = h
 
     items.sort(key=lambda p: (-p["k"], -p["d"]))
+    working = {r["store"] for r in keep}  # only stores that really gave prices today
     meta = {"updated": today.isoformat(),
-            "stores": [{"name": s["name"], "note": s.get("note", "")} for s in STORES if s.get("status") != "off"]}
+            "stores": [{"name": s["name"], "note": s.get("note", "")} for s in STORES if s["name"] in working]}
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     (site / "list.json").write_text(dump({**meta, "items": items}), encoding="utf-8")
     # split offers and history into 16 small files (by first letter of id) so phones load fast
     for ch in "0123456789abcdef":
         (site / f"offers-{ch}.json").write_text(dump({k: v for k, v in offers_by_id.items() if k[0] == ch}), encoding="utf-8")
-        (site / f"history-{ch}.json").write_text(dump({k: v for k, v in history.items() if k[0] == ch}), encoding="utf-8")
-    hist_path.write_text(dump(history), encoding="utf-8")
-    multi = sum(1 for p in items if p["k"] > 1)
-    print(f"{len(rows)} prices -> {len(items)} products ({multi} found in 2+ stores) -> {site}/list.json")
+        (site / f"history-{ch}.json").write_text(dump({k: v for k, v in new_hist.items() if k[0] == ch}), encoding="utf-8")
+    hist_path.write_text(dump(new_hist), encoding="utf-8")
+    multi = sum(1 for v in offers_by_id.values() if len(v) > 1)
+    print(f"{total} prices, {len(keep)} electronics -> {len(items)} products ({multi} found in 2+ stores), "
+          f"{len(working)} stores -> {site}/list.json")
 
 
-def stable_id(key):
-    """Same product -> same id every day, so price history lines up."""
-    import hashlib
-    parts = [key["brand"], " ".join(sorted(key["storage"])), " ".join(sorted(key["ram"])),
-             " ".join(sorted(key["nums"])), " ".join(sorted(key["model"])), " ".join(sorted(key["acc"])),
-             " ".join(sorted(key["words"]))]
-    return hashlib.sha1("|".join(parts).encode()).hexdigest()[:10]
+def stable_id(g):
+    """Same product -> same id every day, so price history and shared links keep working."""
+    cs = sorted({c for o in g for c in o["f"]["title_codes"] or o["f"]["codes"]}, key=lambda c: (len(c), c))
+    f = g[0]["f"]
+    if f["phone"] and f["gb"]:
+        key = ["phone", f["phone"], str(f["gb"]), f["five"], str(min((min(o["f"]["ram"]) for o in g if o["f"]["ram"]), default=0))]
+    elif cs:
+        key = [f["kind"], cs[0], str(f["gb"])]
+    else:
+        o = min(g, key=lambda o: (o["store"], o["url"], o.get("variant", "")))
+        key = [o["store"], o["url"].split("?")[0], str(f["gb"]), str(sorted(f["inch"]))]
+    return hashlib.sha1("|".join(key).encode()).hexdigest()[:10]
 
 
 def small_image(url):
