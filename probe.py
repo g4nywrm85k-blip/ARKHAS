@@ -1,10 +1,17 @@
-import os,sys,csv,glob,collections,run,match,sections
-os.environ["MINUTES"]="24"
-sys.argv=["run.py","PRINTie 3D","MikroElectron"]
-try: run.main()
-except SystemExit as e: print("ZZ exit",e)
-for f in glob.glob("data/prices-*.csv"):
-    R=list(csv.DictReader(open(f)))
-    for s in ("PRINTie 3D","MikroElectron"):
-        v=[r for r in R if r["store"]==s]; print("ZZ ST",s,len(v),"stock",sum(str(r["in_stock"]).lower() in("true","1") for r in v),"img",sum(bool(r["image"]) for r in v))
-        for r in v: print("ZZ  ",sections.three_d(r["title"],r["category"],float(r["price_jod"]),True),"|",r["title"][:75],"|",r["price_jod"],r["in_stock"],r["category"][:30])
+import re,requests,bots,json
+def g(u):
+    try: return requests.get(u,headers=bots.HEADERS,timeout=25)
+    except Exception as e:
+        class X: status_code=0; text=type(e).__name__; headers={}; url=u
+        return X()
+for B in ("https://amman3d.com","https://www.amman3d.com","https://3dio.jo","https://3d-io.com","https://3dio-jo.com","https://www.3dio.store","https://3diojo.com"):
+    r=g(B); t=re.search(r"<title[^>]*>(.*?)</title>",r.text,re.S); print("ZZ=====",B,r.status_code,r.url,t and t[1].strip()[:90])
+    if r.status_code in(0,404): continue
+    x=g(B+"/robots.txt"); print("ZZ robots",x.status_code,x.text[:600].replace("\n"," ; "))
+    if r.status_code!=200: continue
+    print("ZZ text",re.sub(r"\s+"," ",re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>"," ",r.text,flags=re.S))[:500])
+    for p in ("/wp-json/wc/store/v1/products?per_page=5","/products.json?limit=3","/sitemap.xml","/wp-sitemap.xml"):
+        y=g(B+p); print("ZZ",p,y.status_code,y.headers.get("content-type"),y.headers.get("x-wp-total"),y.text.count("<loc>"),y.text[:300].replace("\n"," "))
+        if "json" in p and y.status_code==200 and y.text[:1] in "[{":
+            d=json.loads(y.text); d=d if isinstance(d,list) else d.get("products",[])
+            for q in d[:5]: print("ZZ   ",q.get("name") or q.get("title"),(q.get("prices") or {}).get("price"),(q.get("prices") or {}).get("currency_code"),[v.get("price") for v in q.get("variants",[])[:3]] if isinstance(q.get("variants"),list) and q.get("variants") and "price" in q["variants"][0] else "")
