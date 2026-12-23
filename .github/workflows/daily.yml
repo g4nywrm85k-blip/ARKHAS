@@ -32,7 +32,7 @@ jobs:
           git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "prices $(date +%F)"
           git push -fq "$U" data
       # keep price history: download yesterday's history from the live site (fine if missing)
-      - run: curl -sfL https://g4nywrm85k-blip.github.io/ARKHAS/history.json -o site/history.json || echo "no previous history"
+      - run: curl -sfL https://habibideal.com/history.json -o site/history.json || echo "no previous history"
       - run: python match.py
       - run: cat data/health-*.txt
       - uses: actions/upload-pages-artifact@v3

@@ -18,7 +18,7 @@ import pathlib
 import sys
 
 BRAND = "Habibi Deals"
-SITE = "https://g4nywrm85k-blip.github.io/ARKHAS/"
+SITE = "https://habibideal.com/"
 Y, O, K, BG, MUT = "#ffd23f", "#ff5a1f", "#141109", "#fffbea", "#6b6350"
 
 

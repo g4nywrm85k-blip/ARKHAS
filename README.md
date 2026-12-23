@@ -24,7 +24,7 @@ Send the `--test` output back for any store marked LOW or FAIL.
 2. Settings > Pages > Source: **GitHub Actions**.
 3. Actions tab > "Daily prices" > **Run workflow** (first run by hand).
 It then runs every night at 3:00 Amman time and the site updates itself.
-The site address will be `https://YOUR-NAME.github.io/REPO-NAME/` until you connect your own domain.
+The site address is https://habibideal.com/ (domain at Porkbun).
 
 ## Store status
 | Store | Bot | Checked on live site |
