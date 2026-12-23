@@ -736,7 +736,7 @@ def show_name(offers):
 
 SLUGS = {"Phones": "phones", "Laptops": "laptops", "TV & audio": "tv-audio", "Home appliances": "appliances", "Power stations": "power-stations", "Gaming": "gaming",
          "Tablets & watches": "tablets-watches", "Accessories": "accessories", "Tools & hardware": "tools", "Stationery & school": "stationery", "Toys & games": "toys",
-         "Baby": "baby", "Perfume & beauty": "beauty", "Kitchen & dining": "kitchen", "Sports & outdoors": "sports", "Bags & luggage": "bags", "Car accessories": "car"}
+         "Baby": "baby", "Perfume & beauty": "beauty", "Kitchen & dining": "kitchen", "Sports & outdoors": "sports", "Bags & luggage": "bags", "Car accessories": "car", "3D printing": "3d-printing"}
 AR_NORM = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": "ي", "ـ": None, **{chr(c): None for c in range(0x64B, 0x653)}})
 
 
@@ -796,7 +796,7 @@ def write_site(d, meta, items, offers, hist, dump):
 
 
 PHONE_FIRST = re.compile(r"^[^A-Za-z]*(?:(?:new|apple|samsung|xiaomi|google|smartphone|mobile|phone|the)\W+)*(iphone(?: ?(?:\d|se\b|air|duo|x))|galaxy[ -](?:s\d|a\d|m\d|z\b|note)|redmi (?:note )?[a-z]?\d|poco [a-z]\d|pixel \d)", re.I)
-NOT_PHONE = re.compile(r"(?<!with )\b(?:cases?|covers?|protect\w*|cables?|charg(?:er|ers)|chargers? |straps?|holders?|mounts?|lens(?:es)?|film|glass|replacement|spare|lcd|flex|housing|skins?|stickers?|buds|earbuds|watch|tab|tablet|pad|adapter|power ?bank|headphones?|airpods|compatible|fits|magsafe wallet|gimbal|kit|toy)\b|كفر|لاصق|حماية|شاحن|كيبل|جراب", re.I)
+NOT_PHONE = re.compile(r"(?<!with )\b(?:cases?|covers?|protect\w*|cables?|charg(?:er|ers)|chargers? |straps?|holders?|mounts?|lens(?:es)?|film|glass|replacement|spare|lcd|flex|housing|skins?|stickers?|buds|earbuds|watch|tab|tablet|pad|adapter|power ?bank|headphones?|airpods|compatible|fits|magsafe wallet|gimbal|kit|toy|sound ?bar|speaker|s ?pen|stylus|projector)\b|كفر|لاصق|حماية|شاحن|كيبل|جراب", re.I)
 PC_FAN = re.compile(r"\b(?:120|140|360|240) ?mm\b.*\b(?:fans?|argb|rgb|pwm)\b|\bcase fans?\b|\b(?:argb|pwm)\b.*\bfans?\b|\bfans?\b.*\b(?:argb|pwm)\b|\bcooling pad\b|\buni fan\b|\bmasterfan\b|\bsickleflow\b", re.I)
 CLOTHES_IRON = re.compile(r"steam|garment|clothes|ironing|travel iron|dry iron|\d ?w(?:att)?s?\b|soleplate|philips|braun|tefal|kenwood|بخار|مكوا|كوي|كواية|واط", re.I)
 
@@ -806,7 +806,7 @@ def correct(kind, title, cat, price):
     t = title.lower()
     if kind not in ("phone", "case", "protector") and price >= 60:
         m = PHONE_FIRST.search(title)
-        if m and price >= (190 if "iphone" in m[0].lower() else 60) and not NOT_PHONE.search(re.split(r"\bwith\b|\+|\|| – | - ", title, maxsplit=1)[0]):
+        if m and price >= (190 if "iphone" in m[0].lower() else 60 if re.search(r"\d ?gb", t) else 150) and not NOT_PHONE.search(re.split(r"\bwith\b|\+|\|| – | - ", title, maxsplit=1)[0]):
             return "phone"
     if kind == "phone":
         if re.search(r"vivo ?book|laptop", t): return "laptop"
@@ -815,7 +815,9 @@ def correct(kind, title, cat, price):
         if re.search(r"\bchoice\b.*\bwatch\b", t): return "watch"
     if kind == "iron":
         if re.search(r"solder|لحام", t): return "welding"
-        if re.search(r"padlock|\block\b|قفل", t): return "lock"
+        if re.search(r"padlock|\block\b|قفل", t) and "steam" not in t: return "lock"
+        if re.search(r"cup brush", t): return "bits"
+        if re.search(r"burners?\b|gas (?:cooker|oven|hob)|شعلات", t): return "cooker"
         if not CLOTHES_IRON.search(title) or re.search(r"\bchain\b|scraper|shears|\bwire\b|\bcast iron\b|\bnails?\b|\bsaw\b|\bdrill", t):
             x = sections.kind_ext(title, "", "tools")
             return x if x != "iron" else "hardware"
@@ -823,12 +825,12 @@ def correct(kind, title, cat, price):
         return "pc"
     if kind == "controller" and re.search(r"led (?:light )?strip|light strip|fog machine|gaming lamp", t):
         return "electrical"
-    if kind == "hood" and re.search(r"suction|زجاجة", t):
+    if kind == "hood" and re.search(r"suction cup|زجاجة", t):
         return "bottle" if "زجاجة" in t else "handtool"
     if kind == "shaver" and re.search(r"toothbrush (?:cup|holder)", t): return "plumbing"
     if kind == "coffee" and re.search(r"cup set|cups? (?:&|and) saucer|\bmugs?\b", t) and not re.search(r"machine|maker", t): return "tableware"
     if kind == "monitor":
-        if re.search(r"tommee|chicco|movement|motorola.*baby|baby", t): return "babygear"
+        if re.search(r"tommee|chicco|movement|motorola.*baby|baby", t) and not re.search(r"security|ezviz", t): return "babygear"
         if re.search(r"studio monitor|powered monitor", t): return "speaker"
         if re.search(r"on-camera|field monitor|multi camera|selfie screen|\bimou\b", t): return "camera"
     if kind in sections.SECTION and sections.SECTION[kind] in sections.SOFT and not re.search(r"\btoys?\b|play|pretend|funko|lego|doll|kids|baby|\by\+|\d-\dy", t):
@@ -851,7 +853,8 @@ def main(csv_path, out="site/list.json"):
         r["in_stock"] = str(r.get("in_stock")).lower() in ("true", "1", "yes")
         e = kind_of(r["title"], r.get("category", ""))
         e = refine(e, r["title"], r.get("category", ""), r["price_jod"])
-        r["kind"] = sections.decide(r["title"], r.get("category", ""), SHOP.get(r["store"], ""), e)
+        shop = SHOP.get(r["store"], "")
+        r["kind"] = sections.three_d(r["title"], r.get("category", ""), r["price_jod"], shop == "3d") or sections.decide(r["title"], r.get("category", ""), shop, e)
         if r.get("category", "").startswith("IKEA:"):
             what = r["category"][5:].strip()
             fitted = re.search(r"\bfronts?\b|\bcab(?:inet)?\b|\bf b-in\b|\bcover|^(?!air purifier).*filter$|handle|rack|shade|pedestal|frame w |shel(?:f|ves)|bracket|\bkit for\b|separator|pipe|plinth|\blid$|^table", what, re.I)
@@ -859,7 +862,7 @@ def main(csv_path, out="site/list.json"):
         r["used_cat"] = r.get("category", "")
     agree(rows)
     for r in rows:
-        if r["kind"] and not r["used_cat"].startswith("IKEA:"):
+        if r["kind"] and not r["used_cat"].startswith("IKEA:") and not r["kind"].endswith("3d"):
             r["kind"] = correct(r["kind"], r["title"], r["used_cat"], r["price_jod"])
         if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
             r["f"] = facts(r)

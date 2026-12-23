@@ -92,6 +92,25 @@ X = [  # (type, section, pattern) the first match wins; the category is read bef
 ]
 X = [(k, s, re.compile(p, re.I)) for k, s, p in X]
 SECTION = {k: s for k, s, _ in X}
+# 3D printing has shops of its own; elsewhere the title must clearly say so ("LED filament bulb" and "filament tape" do not)
+SECTION.update({"printer3d": "3D printing", "filament3d": "3D printing", "part3d": "3D printing"})
+D3 = re.compile(r"\b3d[ -]?print(?:er|ing (?:filament|material|resin))\b|\b(?:fdm|sla|resin) 3d\b|\b(?:pla|petg|abs|tpu)\+?\b.{0,25}filament|filament.{0,25}\b(?:pla|petg|abs|tpu)\b|ankermake|bambu ?lab|creality|anycubic|طابعة ثلاثية|طابعات ثلاثية|فيلامنت", re.I)
+NOT_D3 = re.compile(r"bulb|\blamp|toothbrush|bottle|dispenser|\bbook\b|design thinking|strapping|stand for|printed\b|puzzle", re.I)
+MATERIAL = re.compile(r"filament|\bresin\b(?!.*printer)|\bpla\b|\bpetg\b|\babs\b|\btpu\b|\basa\b|\bpa6|nylon|materials?\b|فيلامنت", re.I)
+PRINTER = re.compile(r"printer|scanner|combo|طابعة|طابعات", re.I)
+
+
+def three_d(title, cat, price, shop):
+    """Type inside the 3D printing section, or "" if it is something else. shop = the store sells only this."""
+    if not shop and (NOT_D3.search(title) or not D3.search(title)):
+        return ""
+    if MATERIAL.search(title) and price < 150 or shop and re.search(r"material|filament|resin", cat, re.I) and "printer" not in cat.lower():
+        return "filament3d"
+    if price >= 90 and (PRINTER.search(title) or re.search(r"printer|scanner", cat, re.I)):
+        return "printer3d"
+    return "part3d"
+
+
 OTHER = {"tools": ("hardware", "Tools & hardware"), "stationery": ("stationery", "Stationery & school"), "toys": ("toy", "Toys & games"),
          "beauty": ("beautycare", "Perfume & beauty"), "sports": ("sport", "Sports & outdoors"), "kitchen": ("kitchentool", "Kitchen & dining")}
 SECTION.update({k: s for k, s in OTHER.values()})
