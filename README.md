@@ -7,7 +7,8 @@ groups the same product and updates the site by itself.
 stores.py       the list of stores (switch one off with "status": "off")
 bots.py         how each kind of store website is read
 run.py          collects prices       -> data/prices-DATE.csv, health-DATE.txt, alert.txt (what broke)
-match.py        groups products       -> site/list.json, home.json, offers-*.json, history-*.json
+match.py        groups products       -> site/list.json, offers-*.json, history-*.json
+seo.py          pages for Google     -> site/ar/, site/en/, site/sitemap.xml
 site/index.html the website itself (Arabic and English)
 archive.py, report.py   long-term archive and market reports (not connected yet: need a private place)
 weekly_email.py builds the weekly deals email

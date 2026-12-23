@@ -106,12 +106,13 @@ K = [
 ]
 KINDS = [(k, c, re.compile(p, re.I)) for k, c, p in K]
 CATEGORY = {k: c for k, c, _ in K}
-CATEGORY["home"] = "Furniture & home"
-# IKEA: only its real appliances go with the other appliances, the rest is furniture and home
+CATEGORY["smarthome"] = "Accessories"
+# IKEA: only its electronics and appliances. Furniture, lamps, kitchenware and everything else stay out.
 IKEA_KIND = [(k, re.compile(p, re.I)) for k, p in [
+    ("powerbank", r"^power bank$"), ("smarthome", r"^hub for smart|(?:motion|window|quality|leakage|humidity) sensor$|^remote control$|^plug(?: with remote control)?$"),
     ("fridge", r"^(?:integrated |freestanding |built-in )?(?:fridge|freezer|refrigerator)"), ("dishwasher", r"dishwasher(?!.*(?:front|rack|basket))"), ("washdry", r"washer-?/?dryer|washing machine.*dryer"),
-    ("washer", r"washing machine(?!.*(?:cabinet|front))"), ("microwave", r"^microwave"), ("oven", r"^(?:forced air |combi |.*pyrolytic |built-in )?oven(?!.*(?:dish|glove|mitt|cabinet|serving|-safe))"),
-    ("hob", r"(?:induction|gas|ceramic|glass) .*hob$|^hob\b"), ("hood", r"extractor hood|cooker hood"), ("air", r"air purifier$"), ("speaker", r"speaker$|speaker lamp"), ("charger", r"wireless charger$|^usb charger|battery charger"), ("power", r"smart plug|power strip")]]
+    ("washer", r"washing machine(?!.*(?:cabinet|front))"), ("microwave", r"^microwave"), ("oven", r"^(?:forced air |fan |combi |.*pyrolytic |built-in )?oven(?!.*(?:dish|glove|mitt|cabinet|serving|-safe))"),
+    ("hob", r"(?:induction|gas|ceramic|glass) .*hob$|^hob\b"), ("hood", r"extractor hood|cooker hood"), ("air", r"^air purifier"), ("speaker", r"speaker$|speaker lamp"), ("charger", r"wireless charger$|usb charger$|^battery charger"), ("power", r"smart plug|power strip")]]
 # store categories used only when the title says nothing clear
 STORE_CAT_SKIP = re.compile(r"cookware|toy|perfume|watches$|watches\b(?<!smart watches)|textile|عطور|شنط|أدوات|عدد|car care|بودرة|كريم|skin care|hardware & tools|construction", re.I)
 
@@ -611,8 +612,8 @@ def main(csv_path, out="site/list.json"):
         r["kind"] = refine(r["kind"], r["title"], r.get("category", ""), r["price_jod"])
         if r.get("category", "").startswith("IKEA:"):
             what = r["category"][5:].strip()
-            fitted = re.search(r"\bfronts?\b|cabinet|\bf b-in\b|\bcover|\bfilter|handle|rack", what, re.I)
-            r["kind"] = "home" if fitted else next((k for k, rx in IKEA_KIND if rx.search(what)), "home")
+            fitted = re.search(r"\bfronts?\b|\bcab(?:inet)?\b|\bf b-in\b|\bcover|^(?!air purifier).*filter$|handle|rack|shade|pedestal|frame w |shel(?:f|ves)|bracket|\bkit for\b|separator|pipe|plinth|\blid$|^table", what, re.I)
+            r["kind"] = "" if fitted else next((k for k, rx in IKEA_KIND if rx.search(what)), "")
         r["used_cat"] = r.get("category", "")
     agree(rows)
     for r in rows:
@@ -700,22 +701,17 @@ def main(csv_path, out="site/list.json"):
                             int(o["in_stock"]), title, o["sku"], o["url"]])
 
     items.sort(key=lambda p: (-p["k"], -p["d"]))
-    furniture = [p for p in items if p["t"] == "home"]
-    items = [p for p in items if p["t"] != "home"]
     meta = {"updated": today.isoformat(),
             "stores": [{"name": s["name"], "note": s.get("note", "")} for s in shops]}
-    if furniture:
-        meta["more"] = "home.json"
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     (site / "list.json").write_text(dump({**meta, "items": items}), encoding="utf-8")
-    (site / "home.json").write_text(dump(furniture), encoding="utf-8")
     # split offers and history into 16 small files (by first letter of id) so phones load fast
     for ch in "0123456789abcdef":
         (site / f"offers-{ch}.json").write_text(dump({k: v for k, v in offers_by_id.items() if k[0] == ch}), encoding="utf-8")
         (site / f"history-{ch}.json").write_text(dump({k: v for k, v in new_hist.items() if k[0] == ch}), encoding="utf-8")
     hist_path.write_text(dump(new_hist), encoding="utf-8")
     multi = sum(1 for v in offers_by_id.values() if len(v) > 1)
-    print(f"{total} prices, {len(keep)} electronics -> {len(items)} products + {len(furniture)} furniture ({multi} found in 2+ stores), "
+    print(f"{total} prices, {len(keep)} electronics -> {len(items)} products ({multi} found in 2+ stores), "
           f"{len(working)} stores -> {site}/list.json")
 
 

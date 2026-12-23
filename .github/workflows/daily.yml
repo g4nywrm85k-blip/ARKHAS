@@ -39,6 +39,9 @@ jobs:
         env:
           MINUTES: ${{ inputs.minutes || '150' }}
       - run: python match.py
+      # one page per product and per category in Arabic and English, so Google can find them. The site still goes out if this fails
+      - run: python seo.py
+        continue-on-error: true
       # save tonight on the "data" branch, also if a step above failed. Raw prices: last 60 days, for the market reports
       - if: ${{ !cancelled() && hashFiles('data/prices-*.csv') != '' }}
         run: |
