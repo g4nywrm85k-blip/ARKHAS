@@ -252,7 +252,7 @@ function route(){
   show("vHome");
 }
 
-$("cats").innerHTML=CATS.map(([n,s,ic])=>`<a href="#c-${s}"><i>${ic}</i>${esc(n)}</a>`).join("");
+$("cats").innerHTML=CATS.filter(c=>c[0]!=="Other").map(([n,s,ic])=>`<a href="#c-${s}"><i>${ic}</i>${esc(n)}</a>`).join("");
 $("sf").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();if(!q)return;if(location.hash)history.pushState(null,"",location.pathname);search(q);scrollTo(0,0)});
 $("q").addEventListener("input",()=>{const q=$("q").value.trim();if(q.length>=2&&D){search(q)}else if(!q){route()}});
 $("sort").addEventListener("change",()=>{$("grid").innerHTML="";shown=0;sortList();more()});

@@ -210,13 +210,18 @@ def browser(store):
 # Each product card has a link named "Galaxy S26 Ultra. SM-S948BZVIMEA", the chosen storage, and "999.00 JD".
 SAMSUNG_JS = r"""
 () => {
+  const nameOf = a => (a.getAttribute('aria-label') || a.title || a.innerText || '').trim();
+  const RX = /^(.{4,160}?)[.\s]+([A-Z]{2}[A-Z0-9\-\/]{7,})$/;
+  const skuOf = a => (nameOf(a).match(RX) || [])[2];
   const out = [], seen = new Set();
   for (const a of document.querySelectorAll('a')) {
-    const label = (a.getAttribute('aria-label') || a.title || a.innerText || '').trim();
-    const m = label.match(/^(.{4,120}?)[.\s]+([A-Z]{2}[A-Z0-9\-\/]{7,})$/);
+    const m = nameOf(a).match(RX);
     if (!m || seen.has(m[2])) continue;
     let el = a, p = null;
     for (let i = 0; i < 9 && el; i++) {
+      // never leave this product's own card: a box naming a second model would give us its neighbour's price
+      const skus = new Set([...el.querySelectorAll('a')].map(x => skuOf(x)).filter(Boolean));
+      if (skus.size > 1) { p = null; break; }
       p = (el.innerText || '').match(/([\d,]+(?:\.\d+)?)\s*(?:JD|JOD)(?!\s*\/)/);
       if (p) break;
       el = el.parentElement;
@@ -259,7 +264,7 @@ def samsung(store):
                 if c["sku"] in seen or not _num(c["price"]):
                     continue
                 seen.add(c["sku"])
-                rows.append({"store": store["name"], "title": f"Samsung {c['title']}", "variant": c["size"], "sku": c["sku"],
+                rows.append({"store": store["name"], "title": "Samsung " + c["title"].replace('\\"', '"'), "variant": c["size"], "sku": c["sku"],
                              "price_jod": _num(c["price"]), "old_price_jod": None, "in_stock": not c["oos"], "url": c["href"],
                              "category": path.strip("/").split("/")[-1],
                              "image": c["img"] if c["img"].startswith("http") else ""})

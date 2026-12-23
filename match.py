@@ -55,7 +55,7 @@ K = [
  ("streamer", "TV & audio", r"tv (?:box|stick)|fire tv|chromecast|\breceiver\b|echo (?:show|dot)|رسيفر"),
  ("watch", "Tablets & watches", r"smart ?watch|apple watch|galaxy (?:watch|fit)|watch (?:gt|fit|ultra|series|se|s\d|d\d|\d)|smart ?band|\bband \d|fitness (?:band|tracker)|ساعة ذكية|ساعة .{0,14}الذكية|ساعات ذكية"),
  ("tablet", "Tablets & watches", r"\bipad\b|\btablets?\b(?!s)|galaxy tab|matepad|redmi pad|xiaomi pad|honor pad|\btab [a-z]?\d|تابلت|آيباد|جهاز لوحي"),
- ("printer", "Laptops", r"\bprinters?\b|\bscanner\b|\btoner|ink cartridge|\binks?\b|طابعة|حبر|تونر"),
+ ("printer", "Accessories", r"\bprinters?\b|\bscanner\b|\btoner|ink cartridge|\binks?\b|طابعة|حبر|تونر"),
  ("laptop", "Laptops", r"laptop|notebook|macbook|chromebook|ideapad|thinkpad|vivobook|zenbook|omnibook|matebook|لابتوب|حاسوب محمول"),
  ("pc", "Laptops", r"desktop|all-in-one pc|gaming pc|mac ?mini|\bimac\b|mini pc|\bcpu\b|graphics card|geforce|motherboard|حاسوب|كمبيوتر مكتبي"),
  ("console", "Gaming", r"playstation (?:5|4)(?: slim| pro)? ?(?:console|digital|disc)?|\bps5\b|\bps4\b|xbox series|nintendo switch|بلايستيشن"),
