@@ -31,7 +31,9 @@ jobs:
             for i in 1 2 3; do git clone -q --depth 1 -b data https://github.com/${{ github.repository }}.git /tmp/last && break || sleep 20; done
             test -d /tmp/last/.git   # stop here rather than start again from nothing
           else mkdir -p /tmp/last; fi
-          for f in pages.json.gz ids.json.gz good.json; do cp "/tmp/last/$f" data/ 2>/dev/null || echo "no $f yet"; done
+          for f in pages.json.gz ids.json.gz seen.json.gz good.json; do cp "/tmp/last/$f" data/ 2>/dev/null || echo "no $f yet"; done
+          # the first night of "price drops": start from yesterday's raw prices
+          if [ ! -f data/seen.json.gz ]; then P=$(ls /tmp/last/prices-*.csv.gz 2>/dev/null | sort | tail -1); [ -n "$P" ] && cp "$P" "data/prev-$(basename "$P" | sed 's/^prices-//')"; fi
           if [ -f /tmp/last/history.json.gz ]; then gunzip -c /tmp/last/history.json.gz > site/history.json
           else echo '{}' > site/history.json; fi
           python -c "import json;print('history of', len(json.load(open('site/history.json'))), 'products')"

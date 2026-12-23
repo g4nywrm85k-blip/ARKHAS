@@ -42,7 +42,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .lp button{display:block;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--k);font-weight:800;font-size:19px;cursor:pointer;margin-top:10px;background:var(--y);color:var(--k)}
 .lp button+button{background:#fff}
 .lang{flex:none;min-height:40px;min-width:48px;padding:0 12px;border-radius:999px;border:2px solid #5a4f30;background:transparent;color:#fff;font-weight:700;cursor:pointer}
-@media(max-width:760px){.lang{margin-inline-start:auto}.top nav{flex-basis:100%;justify-content:space-between}.top form{order:2!important}.top nav{order:3}}
+@media(max-width:760px){.lang{margin-inline-start:auto}.top nav{flex-basis:100%;width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}.top nav a{white-space:nowrap;flex:none}.top form{order:2!important}.top nav{order:3}}
 </style>
 <div class="lp" id="lp" role="dialog" aria-modal="true" aria-labelledby="lph" hidden><div><img src="logo.svg" alt="Habibi Deals">
 <h2 id="lph"><span lang="ar" dir="rtl">اختر لغتك</span><span lang="en" dir="ltr">Choose your language</span></h2>
@@ -64,7 +64,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 <header class="top"><div class="wrap">
 <a class="logo" href="#" onclick="document.getElementById('q').value='';if(!location.hash)route()"><b><svg aria-hidden="true" viewBox="150 150 780 780" width="30" height="30"><path d="M728 252 L352 828" stroke="#141109" stroke-width="104" stroke-linecap="round"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(352 392) rotate(-8) scale(3.1)" fill="#ff5a1f"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(732 708) rotate(-8) scale(3.1)" fill="#ff5a1f"></path></svg></b>Habibi Deals</a><button class="lang" id="lang" type="button"></button>
 <form id="sf" role="search"><input id="q" type="search" placeholder="Search phones, tools, toys, perfume…" aria-label="Search products" autocomplete="off"><button data-t>Search</button></form>
-<nav><a href="#deals" data-t>Best offers</a><a href="#weekly" data-t>Weekly deals</a><a href="#contact" data-t>Contact us</a></nav>
+<nav><a href="#deals" data-t>Best offers</a><a href="#drops" data-t>Price drops</a><a href="#stores" data-t>Stores</a><a href="#weekly" data-t>Weekly deals</a><a href="#contact" data-t>Contact us</a></nav>
 </div></header>
 
 <style>
@@ -113,7 +113,29 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 </style>
 <main class="band"><div class="wrap">
 <div id="vHome"></div>
-<div id="vGrid" hidden><div class="vh"><h2 id="gTitle"></h2><div class="fbar"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fp" data-t>Filters</button><label><span data-t>Sort</span> <select id="sort"><option value="deal" data-t>Biggest saving</option><option value="low" data-t>Lowest price</option><option value="high" data-t>Highest price</option><option value="stores" data-t>Most stores</option></select></label></div></div><form class="fp" id="fp" hidden></form><p id="fcount" aria-live="polite"></p><div class="grid" id="grid"></div><button class="more" id="wide" type="button" hidden></button><button class="more" id="more" data-t>Show more</button></div>
+<style>
+.sh{background:var(--card);border:2px solid var(--k);border-radius:18px;box-shadow:6px 6px 0 var(--k);padding:18px;margin-bottom:24px;display:grid;gap:12px}
+.sh h2{font-size:clamp(26px,4.5vw,40px);font-weight:900;unicode-bidi:plaintext;text-align:start}[dir=rtl] .sh h2{text-align:right}
+.sh .fx{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sh .fx a{min-height:46px;display:inline-grid;place-items:center;padding:0 18px;border-radius:12px;border:2px solid var(--ink);font-weight:800;text-decoration:none}
+.sh .fx a:first-child{background:var(--o);border-color:var(--o);color:#fff}
+.sh .win{font-weight:800;background:light-dark(#fff3c4,#2c2513);border-radius:999px;padding:6px 14px;justify-self:start}
+.stars{color:#d97a00;letter-spacing:2px;direction:ltr;unicode-bidi:isolate}
+.rv{border-top:1px solid var(--line);padding-top:10px}
+.rv p{margin:4px 0 0;unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
+.sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.sell{grid-template-columns:1fr}}
+.sell h2{font-size:clamp(28px,4.5vw,44px);font-weight:900;letter-spacing:-.01em}
+.sell>div>p{font-size:17px;margin:10px 0 0}
+.sell ol{margin:18px 0 0;padding-inline-start:24px;display:grid;gap:10px;font-size:17px}
+.sell ol::marker,.sell li::marker{font-weight:900;color:var(--o)}
+.sell iframe{width:100%;height:900px;border:2px solid var(--k);border-radius:16px;background:#fff7d6}
+.st .ch{color:var(--o);font-weight:700}
+.of b a{all:unset;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.of b a:focus-visible{outline:3px solid var(--o)}
+</style>
+<div id="vSell" hidden></div>
+<div id="vGrid" hidden><div id="shead"></div><div class="vh"><h2 id="gTitle"></h2><div class="fbar"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fp" data-t>Filters</button><label><span data-t>Sort</span> <select id="sort"><option value="deal" data-t>Biggest saving</option><option value="low" data-t>Lowest price</option><option value="high" data-t>Highest price</option><option value="stores" data-t>Most stores</option></select></label></div></div><form class="fp" id="fp" hidden></form><p id="fcount" aria-live="polite"></p><div class="grid" id="grid"></div><button class="more" id="wide" type="button" hidden></button><button class="more" id="more" data-t>Show more</button></div>
 <div id="vProd" hidden></div>
 </div></main>
 
@@ -182,15 +204,19 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .stores h2{font-size:clamp(24px,3.5vw,34px);font-weight:900;margin-bottom:6px}
 .stores p{color:#d9cfa8;margin:0 0 16px}
 #stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
-#stores div{background:#221d10;border:2px solid #3a321c;border-radius:14px;padding:12px}
+#stores a{display:block;text-decoration:none;color:inherit;background:#221d10;border:2px solid #3a321c;border-radius:14px;padding:12px}
+#stores a:hover{border-color:var(--y)}
+.sellb{display:inline-grid;place-items:center;margin-top:18px;min-height:50px;padding:0 22px;border-radius:12px;background:var(--y);color:var(--k);font-weight:800;text-decoration:none}
+#shops{scroll-margin-top:170px}@media(min-width:761px){#shops{scroll-margin-top:90px}}
 #stores b{display:block;color:var(--y);font-size:17px}
 #stores span{font-size:14px;color:#d9cfa8}
 footer{background:var(--k);color:#a99f80;font-size:14px;border-top:1px solid #2a2414}
 </style>
-<section class="stores band"><div class="wrap">
+<section class="stores band" id="shops"><div class="wrap">
 <h2 data-t>Stores we compare.</h2>
 <p data-t>Known Jordanian stores with their own websites. Check the warranty with the store before you buy.</p>
 <div id="stores"></div>
+<a class="sellb" href="#sell" data-t>Own a store? Add it here</a>
 </div></section>
 <style>
 .ct{background:var(--y)}
@@ -207,12 +233,12 @@ footer{background:var(--k);color:#a99f80;font-size:14px;border-top:1px solid #2a
 <div><h2 data-t>Contact us</h2><p data-t>Fill in the form and we will reach out.</p></div>
 <div><iframe src="https://tally.so/embed/kbZRAd?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Contact form" loading="lazy"></iframe><a class="alt" href="https://tally.so/r/kbZRAd" target="_blank" rel="noopener" data-t>Form not showing? Open it here</a></div>
 </div></section>
-<footer class="band"><div class="wrap" data-t>Prices come from store websites and update every morning. Always check the final price at the store before you buy. We count visits and store clicks without cookies.</div><div class="wrap" style="margin-top:12px"><a href="/ar/" hreflang="ar" lang="ar">كل الأقسام والأسعار</a> · <a href="/en/" hreflang="en">All categories and prices</a></div></footer>
+<footer class="band"><div class="wrap" data-t>Prices come from store websites and update every morning. Always check the final price at the store before you buy. We count visits and store clicks without cookies.</div><div class="wrap" style="margin-top:12px"><a href="#sell" data-t>Add your store</a> · <a href="/ar/" hreflang="ar" lang="ar">كل الأقسام والأسعار</a> · <a href="/en/" hreflang="en">All categories and prices</a></div></footer>
 
 <script>
 {
-const AR={"Best offers":"أفضل العروض","Weekly deals":"عروض الأسبوع","Contact us":"تواصل معنا","Search":"بحث","Search phones, tools, toys, perfume…":"ابحث عن موبايل، عدة، لعبة، عطر…","Search products":"ابحث عن منتج",
-"Find the cheapest price in Jordan.":"لاقي أرخص سعر بالأردن.","Comparing Jordanian stores, updated every morning.":"منقارن المتاجر الأردنية، والأسعار بتتحدث كل صباح.","Filters":"تصفية","Sort":"الترتيب","Biggest saving":"أكبر توفير","Lowest price":"الأقل سعراً","Highest price":"الأعلى سعراً","Most stores":"أكثر المتاجر","Show more":"عرض المزيد",
+const AR={"Best offers":"أفضل العروض","Weekly deals":"عروض الأسبوع","Contact us":"تواصل معنا","Price drops":"أسعار نزلت","Stores":"المتاجر","Price drops this week":"أسعار نزلت هالأسبوع","Own a store? Add it here":"عندك متجر؟ أضفه هون","Add your store":"أضف متجرك","Cheapest":"الأرخص","Visit store":"زيارة المتجر","Write a review":"اكتب تقييم","No reviews yet. Bought from this store? Be the first.":"ما في تقييمات لسا. اشتريت من هالمتجر؟ كن أول واحد.","This store is not on the site today.":"هالمتجر مش موجود على الموقع اليوم.","We compare each store's price with its own price a week ago. No big drops right now, so check back tomorrow morning.":"منقارن سعر كل متجر مع سعره قبل أسبوع. ما في نزول كبير حالياً، ارجع بكرا الصبح.","Put your store on Habibi Deals.":"خلّي متجرك على حبيبي ديلز.","Shoppers compare prices here, then go to your website to buy. Being listed is free right now.":"الناس بتقارن الأسعار هون، وبعدها بتروح على موقعك تشتري. الإضافة مجانية حالياً.","Send us your store with this form.":"ابعثلنا معلومات متجرك بهالنموذج.","We check that it is a real store in Jordan with clear prices in JOD.":"منتأكد إنه متجر حقيقي بالأردن وأسعاره واضحة بالدينار.","Your prices appear on the site and update every morning.":"أسعارك بتظهر على الموقع وبتتحدث كل صباح.","The cheapest price always comes first.":"السعر الأرخص دايماً بطلع بالأول.","Search":"بحث","Search phones, tools, toys, perfume…":"ابحث عن موبايل، عدة، لعبة، عطر…","Search products":"ابحث عن منتج",
+"Find the cheapest price in Jordan.":"لاقي أرخص سعر بالأردن.","Comparing Jordanian stores, updated every morning.":"منقارن المتاجر الأردنية، والأسعار بتتحدث كل صباح.","Filters":"تصفية","Sort":"الترتيب","Biggest saving":"أكبر توفير","Where it is cheapest":"وين هو الأرخص","Lowest price":"الأقل سعراً","Highest price":"الأعلى سعراً","Most stores":"أكثر المتاجر","Show more":"عرض المزيد",
 "Get the week's best deals in your inbox.":"أقوى عروض الأسبوع على إيميلك.","Once a week, the biggest price drops on phones, TVs, laptops and home appliances from Jordanian stores. Free, unsubscribe any time.":"مرة بالأسبوع، أكبر تنزيلات الموبايلات والشاشات واللابتوبات والأجهزة المنزلية من المتاجر الأردنية. مجاناً، وبتقدر تلغي الاشتراك بأي وقت.",
 "Form not showing? Sign up here":"النموذج مش ظاهر؟ اشترك من هنا","Stores we compare.":"المتاجر اللي منقارنها.","Known Jordanian stores with their own websites. Check the warranty with the store before you buy.":"متاجر أردنية معروفة وإلها مواقعها الخاصة. تأكد من الكفالة مع المتجر قبل ما تشتري.",
 "Fill in the form and we will reach out.":"عبّي النموذج ورح نتواصل معك.","Form not showing? Open it here":"النموذج مش ظاهر؟ افتحه من هنا","Prices come from store websites and update every morning. Always check the final price at the store before you buy. We count visits and store clicks without cookies.":"الأسعار من مواقع المتاجر وبتتحدث كل صباح. تأكد دايماً من السعر النهائي عند المتجر قبل ما تشتري. منعدّ الزيارات والكبسات على المتاجر بدون كوكيز.",
@@ -283,15 +309,16 @@ const SEC={};  // sections already here: slug -> products
 const section=async s=>{if(!SEC[s]&&D.cats[s]){const m=await get(`d/c-${s}.json`);if(m&&!SEC[s]){SEC[s]=m.map(prep);I=Object.values(SEC).flat()}}return SEC[s]};
 
 const pic=p=>{const u=safe(p.g);return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.f" data-f="${esc(ICON[p.c]||ICON.Other)}">`:(ICON[p.c]||ICON.Other)};
-const badge=p=>p.o&&p.x?`<span class="bd" dir="ltr">-${Math.round((p.o-p.p)/p.o*100)}%</span>`:p.d>0?`<span class="bd">${T("Save","وفّر")} ${jd(p.d)}</span>`:"";
+const badge=p=>p.q?`<span class="bd" dir="ltr">↓ ${Math.round((p.q-p.p)/p.q*100)}%</span>`:p.win?`<span class="bd">${t("Cheapest")}</span>`:p.o&&p.x?`<span class="bd" dir="ltr">-${Math.round((p.o-p.p)/p.o*100)}%</span>`:p.d>0&&!p.at?`<span class="bd">${T("Save","وفّر")} ${jd(p.d)}</span>`:"";
 const card=p=>`<a class="c" href="#p-${esc(p.i)}">${badge(p)}<div class="im">${pic(p)}</div><h3>${esc(p.n)}</h3>
-<div class="pr"><strong>${jd(p.p)}</strong>${p.o?`<s>${jd(p.o)}</s>`:""}</div>
-<div class="st">${p.x?`${T("at","عند")} <b><bdi>${esc(p.s)}</bdi></b>${RTL?"\u200f":""}`:`<span class="oos">${t("Out of stock")}</span>`}${p.k>1?` · ${nStores(p.k)}`:""}</div></a>`;
+<div class="pr"><strong>${jd(p.p)}</strong>${p.q||p.o?`<s>${jd(p.q||p.o)}</s>`:""}</div>
+<div class="st">${p.at?`<span class="ch">${T("Cheaper at","أرخص عند")} <bdi>${esc(p.at[0])}</bdi>${RTL?"\u200f":""}: ${jd(p.at[1])}</span>`:p.x?`${T("at","عند")} <b><bdi>${esc(p.s)}</bdi></b>${RTL?"\u200f":""}`:`<span class="oos">${t("Out of stock")}</span>`}${p.k>1?` · ${nStores(p.k)}`:""}</div></a>`;
 
 const score=p=>(p.x?1:0)*1e6+(p.g?5e5:0)+p.k*1e4+p.d;
 function home(){
   const live=D.items.map(prep),deals=D.deals.map(i=>byId[i]).filter(Boolean);
   let h=`<section class="row"><div class="rh"><h2>${t("Top deals today")}</h2><a href="#deals">${t("See all")}</a></div><div class="strip">${deals.map(card).join("")}</div></section>`;
+  if((D.cut||[]).length>3)h+=`<section class="row"><div class="rh"><h2>${t("Price drops this week")}</h2><a href="#drops">${t("See all")}</a></div><div class="strip">${D.cut.map(card).join("")}</div></section>`;
   for(const [name,slug] of CATS){
     if(name==="Other")continue;
     const r=live.filter(p=>p.c===name).sort((a,b)=>score(b)-score(a)).slice(0,16);
@@ -309,7 +336,8 @@ const FT={t:(p,v)=>p.t===v,b:(p,v)=>p.b===v,w:(p,v)=>p.w&&p.w.includes(+v),gb:(p
   lo:(p,v)=>p.p>=+v,hi:(p,v)=>p.p<=+v,x:p=>p.x,o:p=>p.x&&p.o,k:p=>p.k>1};
 const pass=(p,skip)=>{for(const k in F)if(k!==skip&&F[k]!==""&&F[k]!==false&&!FT[k](p,F[k]))return false;return true};
 const nF=()=>Object.values(F).filter(v=>v!==""&&v!==false).length;
-function grid(items,name,key){
+function grid(items,name,key,head){
+  $("shead").innerHTML=head||"";$("sort").options[0].text=t(head?"Where it is cheapest":"Biggest saving");
   key=key||name;if(key!==FK){FK=key;F={}}  // keep the filters when coming back from a product
   base=items;title=name;$("gTitle").textContent=name;apply();
 }
@@ -339,6 +367,7 @@ function panel(){
 }
 function sortList(){
   const s=$("sort").value,q=FK.startsWith("q:"),ac=p=>p.c==="Accessories"?1:0;  // searching "iphone 17": the phones before their cases
+  if(s==="deal"&&(FK.startsWith("s:")||FK==="drops")){list.sort((a,b)=>b.x-a.x);return}  // already in the right order
   list.sort(s==="low"?(a,b)=>(b.x-a.x)||a.p-b.p:s==="high"?(a,b)=>(b.x-a.x)||b.p-a.p:s==="stores"?(a,b)=>b.k-a.k||b.d-a.d:(a,b)=>(b.x-a.x)||(q?ac(a)-ac(b):0)||(b.k>1)-(a.k>1)||b.d-a.d||b.k-a.k);
 }
 function more(){
@@ -394,7 +423,7 @@ async function product(id){
   const O=full?full[1]:[];
   const best=O.find(o=>o[3])||O[0];
   if(best&&safe(best[4]))$("buy").innerHTML=`<a class="buy" data-go="${esc(best[0])}" data-id="${esc(id)}" href="${esc(out(best[4]))}" target="_blank" rel="noopener">${T("Buy at","اشترِ من")} ${esc(best[0])}</a>`;
-  $("offers").innerHTML=O.map(o=>`<div class="of"><div><b>${esc(o[0])}</b><small>${t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(t(o[5]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
+  $("offers").innerHTML=O.map(o=>`<div class="of"><div><b>${shopOf(o[0])?`<a href="#s-${shopOf(o[0]).slug}">${esc(o[0])}</a>`:esc(o[0])}</b><small>${t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(t(o[5]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
   drawHist(full?full[2]:[]);
 }
 let HR="all",HO=null;
@@ -451,8 +480,28 @@ const day=k=>new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8));
 const fmtDay=k=>day(k).toLocaleDateString(LOC,{day:"numeric",month:"short"});
 const todayKey=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
 
-function show(v){for(const x of ["vHome","vGrid","vProd"])$(x).hidden=x!==v;$("home").hidden=v!=="vHome"}
-const wait=name=>{SQ++;$("wide").hidden=true;$("gTitle").textContent=name;$("grid").innerHTML=`<p class="empty">${t("Loading…")}</p>`;$("more").hidden=true;$("fbtn").hidden=true;$("fcount").textContent="";show("vGrid");scrollTo(0,0)};
+function show(v){for(const x of ["vHome","vGrid","vProd","vSell"])$(x).hidden=x!==v;$("home").hidden=v!=="vHome"}
+const wait=name=>{SQ++;$("shead").innerHTML="";$("wide").hidden=true;$("gTitle").textContent=name;$("grid").innerHTML=`<p class="empty">${t("Loading…")}</p>`;$("more").hidden=true;$("fbtn").hidden=true;$("fcount").textContent="";show("vGrid");scrollTo(0,0)};
+// a store's own page: its prices, where it is the cheapest, and what buyers said
+const own=p=>{p._h=nrm(p.n+" "+p.b+" "+p.c+" "+(p.m||""));p._c=p.n.toLowerCase().replace(/\s+/g,"");return p};
+const shopOf=n=>D&&D.stores.find(s=>s.name===n&&s.slug);
+const stars=r=>`<span class="stars" role="img" aria-label="${r}/5">${"★".repeat(Math.round(r))}${"☆".repeat(5-Math.round(r))}</span>`;
+async function store(slug){
+  const s=D.stores.find(x=>x.slug===slug);wait(s?s.name:"");
+  const [m,rv]=s?await Promise.all([get(`d/s/${slug}.json`),get("reviews.json")]):[];
+  if(location.hash!=="#s-"+slug)return;
+  if(!m){$("grid").innerHTML=`<p class="empty">${t("This store is not on the site today.")}</p>`;return}
+  const R=(rv&&rv[slug])||[],avg=R.length?R.reduce((a,x)=>a+x.r,0)/R.length:0,N=m.n.toLocaleString("en"),W=m.wins.toLocaleString("en");
+  const rl=`https://tally.so/r/BEBAbQ?store=${encodeURIComponent(s.name)}`;
+  const head=`<section class="sh"><div><a class="back" href="#stores" style="margin-bottom:6px">${T("← All stores","→ كل المتاجر")}</a><h2>${esc(s.name)}</h2><div class="st">${T(`${N} products in stock`,`${N} منتج متوفر`)}${s.note?` · ${esc(t(s.note))}`:""}</div></div>
+${m.wins?`<span class="win">${T(`Cheapest store for ${W} products we compare`,`أرخص متجر على ${W} منتج من اللي منقارنهم`)}</span>`:""}
+<div class="fx">${safe(m.url)?`<a data-go="${esc(s.name)}" data-id="store" href="${esc(out(m.url))}" target="_blank" rel="noopener">${t("Visit store")}</a>`:""}<a href="${esc(rl)}" target="_blank" rel="noopener">${t("Write a review")}</a></div>
+${R.length?`<div><b>${stars(avg)} ${avg.toFixed(1)}</b> <span class="st">(${R.length})</span></div>${R.slice(0,20).map(x=>`<div class="rv">${stars(x.r)} <b><bdi>${esc(x.n)}</bdi></b> <span class="st">${fmtDay(x.d.replace(/-/g,""))}</span><p>${esc(x.t)}</p></div>`).join("")}`:`<div class="st">${t("No reviews yet. Bought from this store? Be the first.")}</div>`}</section>`;
+  if(FK!=="s:"+slug)$("sort").value="deal";
+  grid(m.items.map(own),T(`${s.name} prices`,`أسعار ${s.name}`),"s:"+slug,head);
+  if(m.n>m.items.length)$("fcount").textContent=T(`Showing ${m.items.length} of ${N}. Use the search to find more.`,`عم نعرض ${m.items.length} من ${N}. استخدم البحث لتلاقي أكثر.`);
+  show("vGrid");
+}
 let lastHit="";
 function route(){
   if(!D)return;
@@ -464,6 +513,12 @@ function route(){
     if(SEC[s]){go();return scrollTo(0,0)}
     wait(t(c));return section(s).then(()=>{if(location.hash.slice(1)===h)go()})}
   if(h==="deals"){wait(t("Best offers in Jordan today"));return get("d/deals.json").then(m=>{if(location.hash!=="#deals")return;$("sort").value="deal";grid((m||[]).map(prep),t("Best offers in Jordan today"));show("vGrid")})}
+  if(h==="drops"){const n=t("Price drops this week");wait(n);return get("d/drops.json").then(m=>{if(location.hash!=="#drops")return;$("sort").value="deal";grid((m||[]).map(own),n,"drops");
+    if(!(m||[]).length)$("grid").innerHTML=`<p class="empty">${t("We compare each store's price with its own price a week ago. No big drops right now, so check back tomorrow morning.")}</p>`;show("vGrid")})}
+  if(h.startsWith("s-"))return store(h.slice(2));
+  if(h==="sell"){$("vSell").innerHTML=`<div class="sell"><div><h2>${t("Put your store on Habibi Deals.")}</h2><p>${t("Shoppers compare prices here, then go to your website to buy. Being listed is free right now.")}</p><ol>${["Send us your store with this form.","We check that it is a real store in Jordan with clear prices in JOD.","Your prices appear on the site and update every morning."].map(x=>`<li>${t(x)}</li>`).join("")}</ol><p><b>${t("The cheapest price always comes first.")}</b></p></div>
+<div><iframe src="https://tally.so/embed/Ar8AbD?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="${t("Add your store")}"></iframe><p><a href="https://tally.so/r/Ar8AbD" target="_blank" rel="noopener">${t("Form not showing? Open it here")}</a></p></div></div>`;show("vSell");return scrollTo(0,0)}
+  if(h==="stores"){show("vHome");return $("shops").scrollIntoView()}
   if(h==="weekly"||h==="contact"){show("vHome");return $(h).scrollIntoView()}
   const q=$("q").value.trim();
   if(!h&&q.length>=2)return search(q);  // back from a product to the search results
@@ -486,7 +541,7 @@ fetch("d/top.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   D=d;const n=d.total.toLocaleString("en");
 const s0=d.stores.length,day0=new Date(d.updated+"T12:00").toLocaleDateString(LOC,{day:"numeric",month:"short"});
   $("sub").textContent=T(`Comparing ${n} products from ${s0} stores. Updated ${day0}.`,`منقارن ${n} منتج من ${s0} متجر. آخر تحديث ${day0}.`);
-  $("stores").innerHTML=d.stores.map(s=>`<div><b>${esc(s.name)}</b>${s.note?`<span>${esc(t(s.note))}</span>`:""}</div>`).join("");
+  $("stores").innerHTML=d.stores.map(s=>`<a href="#s-${esc(s.slug)}"><b>${esc(s.name)}</b><span>${T(`${s.n.toLocaleString("en")} products`,`${s.n.toLocaleString("en")} منتج`)}${s.note?`<br>${esc(t(s.note))}`:""}</span></a>`).join("");
   const q0=new URLSearchParams(location.search).get("q");if(q0){$("q").value=q0;history.replaceState(null,"",location.pathname+location.hash)}
   home();route();
 }).catch(()=>{$("vHome").innerHTML=`<p class="empty">${t("Prices could not load. Please try again in a minute.")}</p>`});

@@ -740,7 +740,7 @@ SLUGS = {"Phones": "phones", "Laptops": "laptops", "TV & audio": "tv-audio", "Ho
 AR_NORM = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": "ي", "ـ": None, **{chr(c): None for c in range(0x64B, 0x653)}})
 
 
-def write_site(d, meta, items, offers, hist, dump):
+def write_site(d, meta, items, offers, hist, dump, drops, shops, full):
     """Many small files, so a phone loads only what the visitor opens:
       top.json       front page     c-<section>.json  one section     deals.json  best offers
       p/ab.json      products whose id starts with "ab": store prices and price history
@@ -768,6 +768,15 @@ def write_site(d, meta, items, offers, hist, dump):
             front.append(p)
         if len(front) == 20:
             break
+    (d / "drops.json").write_text(dump(drops[:1000]), encoding="utf-8")
+    meta["stores"] = write_stores(d, shops, items, full, dump)
+    few, per = [], collections.Counter()  # some of this week's price drops on the front page, not all from one section
+    for p in drops:
+        if p["g"] and per[p["t"]] < 3:
+            per[p["t"]] += 1
+            few.append(p)
+        if len(few) == 16:
+            break
     top = {p["i"]: p for p in front}
     for s, v in by.items():
         best = sorted((p for p in v if p["x"]), key=lambda p: (not p["g"], -p["k"], -p["d"]))
@@ -782,7 +791,7 @@ def write_site(d, meta, items, offers, hist, dump):
         (d / f"c-{s}.json").write_text(dump(v), encoding="utf-8")
     (d / "deals.json").write_text(dump(deals[:1500]), encoding="utf-8")
     (d / "top.json").write_text(dump({**meta, "total": len(items), "cats": {s: len(by[s]) for s in order if by[s]}, "order": order, "kinds": kinds,
-                                      "deals": [p["i"] for p in front], "items": list(top.values())}), encoding="utf-8")
+                                      "deals": [p["i"] for p in front], "cut": few, "items": list(top.values())}), encoding="utf-8")
     files = collections.defaultdict(dict)
     for p in items:
         files[p["i"][:2]][p["i"]] = [p, offers[p["i"]], hist.get(p["i"], [])]
@@ -956,11 +965,111 @@ def main(csv_path, out="site/list.json"):
     work = pathlib.Path(csv_path).parent
     (work / "list.json").write_text(dump({**meta, "items": items}), encoding="utf-8")
     (work / "offers.json").write_text(dump({"offers": offers_by_id, "history": {p["i"]: new_hist.get(p["i"], []) for p in items}}), encoding="utf-8")
-    write_site(site / "d", meta, items, offers_by_id, new_hist, dump)
+    drops = price_drops(items, full, remember(full, work, today), new_hist, today)
+    (work / "drops.json").write_text(dump(drops), encoding="utf-8")
+    meta["drops"] = len(drops)
+    write_site(site / "d", meta, items, offers_by_id, new_hist, dump, drops, shops, full)
     hist_path.write_text(dump(new_hist), encoding="utf-8")
     multi = sum(1 for v in offers_by_id.values() if len(v) > 1)
     print(f"{total} prices, {len(keep)} kept -> {len(items)} products ({multi} found in 2+ stores), "
           f"{len(working)} stores")
+
+
+def store_slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def shift(day, n):
+    return (datetime.datetime.strptime(day, "%Y%m%d") + datetime.timedelta(days=n)).strftime("%Y%m%d")
+
+
+def remember(full, work, today):
+    """What every store page asked in the last 8 days: {page: [[day, price], ...]}, only changes.
+    The first time it starts from yesterday's raw prices, if the workflow put them in data/prev-DATE.csv.gz."""
+    path, day = work / "seen.json.gz", today.strftime("%Y%m%d")
+    try:
+        seen = json.loads(gzip.decompress(path.read_bytes()))
+    except (OSError, ValueError):
+        seen = {}
+        for f in sorted(work.glob("prev-*.csv.gz"))[-1:]:
+            was = re.sub(r"\D", "", f.name)[:8]
+            with gzip.open(f, "rt", encoding="utf-8", newline="") as i:
+                for r in csv.DictReader(i):
+                    if was < day and r.get("url") and r["price_jod"] and str(r.get("in_stock")).lower() in ("true", "1", "yes"):
+                        seen[r["url"]] = [[was, float(r["price_jod"])]]
+    new, start = {}, shift(day, -7)
+    for offers in full.values():
+        for o in offers:
+            u = o["url"]
+            h = [x for x in seen.get(u, []) if x[0] < day]
+            if o["in_stock"] and (not h or h[-1][1] != o["price_jod"]):
+                h = h + [[day, o["price_jod"]]]
+            if h:  # keep the price that was in force when the week started, and every change since
+                old = [x for x in h if x[0] <= start]
+                new[u] = old[-1:] + [x for x in h if x[0] > start]
+    for u, h in seen.items():  # a page we could not read tonight keeps its memory
+        if u not in new and h and h[-1][0] >= shift(day, -30):
+            new[u] = h
+    path.write_bytes(gzip.compress(json.dumps(new, separators=(",", ":")).encode(), 6))
+    return new
+
+
+def price_drops(items, full, seen, hist, today):
+    """Real price cuts of the last 7 days. The cheapest price in Jordan must be lower than at any time in that week, and the
+    same page of the same store must have cut its own price: a new cheap store or a new match is not a price drop."""
+    day = today.strftime("%Y%m%d")
+    start, out = shift(day, -7), []
+
+    def before(h):  # the price when the week started, if today's price is lower than every earlier one
+        h = [x for x in h if x[0] <= start][-1:] + [x for x in h if x[0] > start]
+        return (h[0][1], h[-1][0]) if len(h) > 1 and h[-1][1] < min(x[1] for x in h[:-1]) else None
+
+    for p in items:
+        if not p["x"]:
+            continue
+        best = next(o for o in full[p["i"]] if o["in_stock"])
+        a, b = before(seen.get(best["url"], [])), before(hist.get(p["i"], []))
+        if not a or not b:
+            continue
+        was, now = min(a[0], b[0]), p["p"]
+        if was - now >= max(1, was * .03) and now >= was * .35:  # more than 65% off is nearly always a typing mistake
+            out.append({**p, "q": was, "d": round(was - now, 2), "o": None})
+    out.sort(key=lambda p: (-p["d"], p["i"]))
+    return out
+
+
+def write_stores(d, shops, items, full, dump):
+    """One small file per store: its own prices, first where it is the cheapest in Jordan."""
+    (d / "s").mkdir(exist_ok=True)
+    by = collections.defaultdict(list)
+    for p in items:
+        for o in full[p["i"]]:
+            if o["in_stock"]:
+                by[o["store"]].append((p, o))
+    info = []
+    for s in shops:
+        rows, wins, cats = by[s["name"]], 0, collections.Counter()
+        out = []
+        for p, o in rows:
+            cats[p["c"]] += 1
+            win = p["k"] > 1 and o["price_jod"] <= p["p"]
+            wins += win
+            old = o["old_price_jod"] if o["old_price_jod"] and o["old_price_jod"] > o["price_jod"] else None
+            q = {**p, "p": o["price_jod"], "o": old, "s": s["name"]}
+            if win:
+                q["win"] = 1
+            elif p["k"] > 1:
+                q["at"] = [p["s"], p["p"]]  # cheaper somewhere else, and we say so
+            out.append(q)
+        out.sort(key=lambda q: (-q.get("win", 0), not q["g"], -q["d"] if q.get("win") else 0, -q["k"], -(q["o"] or q["p"]) + q["p"], q["i"]))
+        slug = store_slug(s["name"])
+        u = re.match(r"https?://[^/]+", s["base"])
+        if "talabat" in s["base"] or "ikea" in s["base"]:
+            u = [s["base"]]
+        (d / "s" / f"{slug}.json").write_text(dump({"n": len(rows), "wins": wins, "cats": cats.most_common(6), "url": u[0] if u else "", "items": out[:600]}), encoding="utf-8")
+        info.append({"name": s["name"], "note": s.get("note", ""), "slug": slug, "n": len(rows)})
+    assert len({x["slug"] for x in info}) == len(info)
+    return info
 
 
 def assign_ids(groups, path, today):
