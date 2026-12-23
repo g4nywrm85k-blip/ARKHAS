@@ -1,2 +1,7 @@
 out/
 __pycache__/
+data/
+site/list.json
+site/home.json
+site/history*.json
+site/offers-*.json

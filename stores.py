@@ -25,6 +25,39 @@ STORES = [
      "pages": ["/en/all-products-0.html"], "status": "off"},
     # JoCell is now called Cart (same store, already above)
 
+    # ---- added 2026-12-23. Each one was checked: real shop in Jordan (address, showroom or brand agency), prices in JOD,
+    # and its robots.txt allows reading product pages.
+    {"name": "IKEA", "bot": "ikea", "base": "https://www.ikea.com/jo", "status": "ready"},
+    {"name": "Straps JO", "bot": "shopify", "base": "https://www.strapsjo.com", "status": "ready", "small": True,
+     "note": "Independent store, pre-order"},
+    {"name": "DNA", "bot": "shopify", "base": "https://dna.jo", "status": "ready"},              # Apple reseller, City Mall
+    {"name": "Cellbay", "bot": "shopify", "base": "https://www.cellbay.jo", "status": "ready"},   # Apple reseller
+    {"name": "eStore", "bot": "shopify", "base": "https://estorejo.com", "status": "ready"},      # Apple reseller, Mecca St
+    {"name": "Ward Mobile", "bot": "shopify", "base": "https://www.wardmobile.net", "status": "ready"},  # Swefieh
+    {"name": "iService", "bot": "woocommerce", "base": "https://iservicejo.com", "status": "ready"},     # Gardens; also used phones
+    {"name": "PC Circle", "bot": "woocommerce", "base": "https://pccircle.com", "pause": 8, "status": "ready"},
+    {"name": "WeTechJo", "bot": "woocommerce", "base": "https://wetechjo.com", "status": "ready"},
+    {"name": "YouCam", "bot": "woocommerce", "base": "https://www.youcamjor.com", "status": "ready"},    # Irbid, cameras
+    {"name": "New Vision", "bot": "woocommerce", "base": "https://newvision.jo", "status": "ready"},     # LG agent
+    {"name": "Homeplug", "bot": "magento", "base": "https://homeplug.jo", "status": "ready",
+     "pages": ["/en/shop-by-category/built-in.html", "/en/shop-by-category/freestanding.html", "/en/shop-by-category.html"]},
+    {"name": "Garmin Jordan", "bot": "sitemap", "base": "https://garmin.jo", "product": r"garmin\.jo/p/", "plain": True,
+     "category": "Smart watches", "status": "ready"},  # authorised distributor, 7th Circle
+    {"name": "City Center", "bot": "sitemap", "base": "https://citycenter.jo", "product": r"citycenter\.jo/[^/?]{12,}$", "status": "ready"},
+    {"name": "GTS", "bot": "sitemap", "base": "https://gts.jo", "product": r"gts\.jo/[^/?]{12,}$", "status": "ready"},
+    {"name": "MIDTeks", "bot": "sitemap", "base": "https://midteks.com", "product": r"midteks\.com/[^/?]{12,}$", "status": "ready"},
+    {"name": "Oriental Store", "bot": "sitemap", "base": "https://os-jo.com", "product": r"os-jo\.com/[^/?]{12,}$", "status": "ready"},
+    {"name": "Eagle Computer", "bot": "sitemap", "base": "https://eagleco.net", "product": r"eagleco\.net/[^/?]{12,}$", "status": "ready"},
+    {"name": "Ayyad PC", "bot": "sitemap", "base": "https://ayyadpc.com", "sitemaps": ["https://ayyadpc.com/api/v1/sitemap.xml"],
+     "product": r"ayyadpc\.com/product/", "status": "ready"},
+    {"name": "The Professional", "bot": "sitemap", "base": "https://www.theprofpc.com", "child": "ecommerce", "product": r"/shop/", "status": "ready"},
+    {"name": "Abu Tawileh", "bot": "sitemap", "base": "https://abutawileh.com", "product": r"abutawileh\.com/p/", "status": "ready"},  # Hisense, Conti agent
+    {"name": "Newton", "bot": "sitemap", "base": "https://newtonstores.com", "product": r"newtonstores\.com/shop/(?!category|cart)", "status": "ready"},
+    {"name": "Action Market", "bot": "sitemap", "base": "https://action.jo", "child": r"/en/product",
+     "product": r"/en/product/", "status": "ready"},
+    # Not added: OfficeJo, Maysaloon, Umniat, Al Baraka Sooq (block our reader), Markat (robots.txt says no),
+    # Catchy and Amman Hardware (no shop address on their site), TechWave and AmmanZone (site down on 2026-12-23).
+
     # WooCommerce: store API (checked; lang=en gives English names)
     {"name": "Leaders Center", "bot": "woocommerce", "base": "https://leaders.jo", "status": "ready"},
 

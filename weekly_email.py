@@ -85,7 +85,7 @@ def build(data):
 <tr><td style="background:{K};padding:14px 20px;color:{Y};font-size:22px;font-weight:bold">{BRAND}</td></tr>
 <tr><td style="background:{Y};padding:20px">
 <div style="font-size:26px;font-weight:bold;line-height:1.15">This week's best deals in Jordan</div>
-<div style="font-size:14px;margin-top:6px">{week} · official stores only</div></td></tr>
+<div style="font-size:14px;margin-top:6px">{week} · Jordanian stores</div></td></tr>
 
 <tr><td style="padding:20px 20px 6px">
 <div style="font-size:13px;font-weight:bold;color:{O};letter-spacing:.3px">DEAL OF THE WEEK</div>
@@ -106,7 +106,7 @@ def build(data):
 
 <tr><td align="center" style="padding:22px 20px 26px"><a href="{SITE}#deals" style="background:{O};color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 28px;border-radius:12px;display:inline-block">See all deals</a></td></tr>
 <tr><td style="padding:14px 20px;background:#f5efd6;font-size:12px;color:{MUT};line-height:1.5">
-You're getting this because you signed up for {BRAND}'s weekly deals. Prices come from official store websites on {today.strftime('%-d %b %Y')} and can change; always check the final price at the store.<br>
+You're getting this because you signed up for {BRAND}'s weekly deals. Prices come from store websites on {today.strftime('%-d %b %Y')} and can change; always check the final price at the store.<br>
 To unsubscribe, reply with "unsubscribe".</td></tr>
 </table></div>'''
 

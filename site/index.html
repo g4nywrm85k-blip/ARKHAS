@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{window.LANG=localStorage.getItem("hd-lang")}catch(e){}if(window.LANG==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}</script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="logo.png">
 <title>Habibi Deals: compare prices in Jordan</title>
-<meta name="claude:search" content="Price comparison website for electronics and home appliances in Jordan. Shoppers search a product, browse deal rows by category and open a product page with every official store's price, cheapest first, plus price history. Bright yellow, black and orange deal-finder look like PriceRunner or idealo.">
+<meta name="claude:search" content="Price comparison website for electronics and home appliances in Jordan, in Arabic and English. Shoppers search a product, browse deal rows by category and open a product page with every store's price, cheapest first, plus price history. Bright yellow, black and orange deal-finder look like PriceRunner or idealo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -26,6 +27,20 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 </style>
 </head>
 <body>
+<style>
+.lp{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(20,17,9,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lp>div{width:min(100%,400px);background:var(--bg);border:3px solid var(--k);border-radius:22px;box-shadow:7px 7px 0 var(--y);padding:28px 22px 24px;text-align:center}
+.lp img{width:76px;height:76px;display:block;margin:0 auto 14px}
+.lp h2{font-size:25px;font-weight:900;line-height:1.3;margin-bottom:18px}
+.lp h2 span{display:block}
+.lp button{display:block;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--k);font-weight:800;font-size:19px;cursor:pointer;margin-top:10px;background:var(--y);color:var(--k)}
+.lp button+button{background:#fff}
+.lang{flex:none;min-height:40px;min-width:48px;padding:0 12px;border-radius:999px;border:2px solid #5a4f30;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:760px){.lang{margin-inline-start:auto}.top nav{flex-basis:100%;justify-content:space-between}.top form{order:2!important}.top nav{order:3}}
+</style>
+<div class="lp" id="lp" role="dialog" aria-modal="true" aria-labelledby="lph" hidden><div><img src="logo.svg" alt="Habibi Deals">
+<h2 id="lph"><span lang="ar" dir="rtl">اختر لغتك</span><span lang="en" dir="ltr">Choose your language</span></h2>
+<button type="button" data-lang="ar" lang="ar">العربية</button><button type="button" data-lang="en" lang="en">English</button></div></div>
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--k);color:#fff}
@@ -41,9 +56,9 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 @media(max-width:760px){.top .wrap{flex-wrap:wrap}.top form{order:3;flex-basis:100%}.top nav a{padding:8px 10px;font-size:15px}}
 </style>
 <header class="top"><div class="wrap">
-<a class="logo" href="#" onclick="document.getElementById('q').value='';if(!location.hash)route()"><b><svg aria-hidden="true" viewBox="150 150 780 780" width="30" height="30"><path d="M728 252 L352 828" stroke="#141109" stroke-width="104" stroke-linecap="round"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(352 392) rotate(-8) scale(3.1)" fill="#ff5a1f"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(732 708) rotate(-8) scale(3.1)" fill="#ff5a1f"></path></svg></b>Habibi Deals</a>
-<form id="sf" role="search"><input id="q" type="search" placeholder="Search phones, TVs, fridges…" aria-label="Search products" autocomplete="off"><button>Search</button></form>
-<nav><a href="#deals">Best offers</a><a href="#weekly">Weekly deals</a><a href="#contact">Contact us</a></nav>
+<a class="logo" href="#" onclick="document.getElementById('q').value='';if(!location.hash)route()"><b><svg aria-hidden="true" viewBox="150 150 780 780" width="30" height="30"><path d="M728 252 L352 828" stroke="#141109" stroke-width="104" stroke-linecap="round"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(352 392) rotate(-8) scale(3.1)" fill="#ff5a1f"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(732 708) rotate(-8) scale(3.1)" fill="#ff5a1f"></path></svg></b>Habibi Deals</a><button class="lang" id="lang" type="button"></button>
+<form id="sf" role="search"><input id="q" type="search" placeholder="Search phones, TVs, fridges…" aria-label="Search products" autocomplete="off"><button data-t>Search</button></form>
+<nav><a href="#deals" data-t>Best offers</a><a href="#weekly" data-t>Weekly deals</a><a href="#contact" data-t>Contact us</a></nav>
 </div></header>
 
 <style>
@@ -56,8 +71,8 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .cats svg{width:34px;height:34px}
 </style>
 <section class="hero band" id="home"><div class="wrap">
-<h1>Find the cheapest price in Jordan.</h1>
-<p id="sub">Comparing official stores, updated every morning.</p>
+<h1 data-t>Find the cheapest price in Jordan.</h1>
+<p id="sub" data-t>Comparing Jordanian stores, updated every morning.</p>
 <div class="cats" id="cats"></div>
 </div></section>
 
@@ -66,7 +81,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .rh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .rh h2{font-size:clamp(22px,3vw,28px);font-weight:900}
 .rh a{font-weight:700;color:var(--o);text-decoration:none;white-space:nowrap}
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,210px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,210px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 10px}
 .strip>*{scroll-snap-align:start}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
 .c{position:relative;background:var(--card);border:2px solid var(--k);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;text-decoration:none;box-shadow:4px 4px 0 var(--k)}
@@ -74,7 +89,9 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .im{aspect-ratio:1;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
 .im img{width:100%;height:100%;object-fit:contain;padding:8px}
 .im svg{width:46%;height:46%;opacity:.55}
-.bd{position:absolute;top:-10px;left:10px;background:var(--o);color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;transform:rotate(-3deg)}
+.bd{position:absolute;top:-10px;inset-inline-start:10px;background:var(--o);color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;transform:rotate(-3deg)}
+.c h3,.pp h2{unicode-bidi:plaintext;text-align:start}[dir=rtl] .c h3,[dir=rtl] .pp h2{text-align:right}
+.pr strong,.pr s,.of em{unicode-bidi:isolate}
 .c h3{font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .pr strong{font-size:22px;font-weight:900}
@@ -90,7 +107,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 </style>
 <main class="band"><div class="wrap">
 <div id="vHome"></div>
-<div id="vGrid" hidden><div class="vh"><h2 id="gTitle"></h2><div class="fbar"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fp">Filters</button><label>Sort <select id="sort"><option value="deal">Biggest saving</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="stores">Most stores</option></select></label></div></div><form class="fp" id="fp" hidden></form><p id="fcount" aria-live="polite"></p><div class="grid" id="grid"></div><button class="more" id="more">Show more</button></div>
+<div id="vGrid" hidden><div class="vh"><h2 id="gTitle"></h2><div class="fbar"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fp" data-t>Filters</button><label><span data-t>Sort</span> <select id="sort"><option value="deal" data-t>Biggest saving</option><option value="low" data-t>Lowest price</option><option value="high" data-t>Highest price</option><option value="stores" data-t>Most stores</option></select></label></div></div><form class="fp" id="fp" hidden></form><p id="fcount" aria-live="polite"></p><div class="grid" id="grid"></div><button class="more" id="more" data-t>Show more</button></div>
 <div id="vProd" hidden></div>
 </div></main>
 
@@ -119,11 +136,11 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .rg{display:flex;gap:4px}
 .rg button{border:2px solid var(--line);background:transparent;border-radius:999px;min-height:40px;padding:0 13px;font-weight:700;font-size:14px;cursor:pointer}
 .rg button[aria-pressed=true]{background:var(--k);color:var(--y);border-color:var(--k)}
-.pl{position:relative;touch-action:pan-y;cursor:crosshair}
+.pl{direction:ltr;position:relative;touch-action:pan-y;cursor:crosshair}
 .pl svg{display:block;width:100%;overflow:visible}
 .pl text{font-size:12px;fill:var(--mut);font-family:inherit}
 .tip{position:absolute;top:0;pointer-events:none;background:var(--k);color:#fff;border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.3;white-space:nowrap;transform:translateX(-50%)}
-.tip b{display:block;font-size:17px;color:var(--y)}
+.tip b{unicode-bidi:plaintext;display:block;font-size:17px;color:var(--y)}
 .sts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .sts div{border-top:2px solid var(--line);padding-top:8px}
 .sts small{display:block;color:var(--mut);font-size:13px}
@@ -150,8 +167,8 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .wk .alt{display:block;margin-top:10px;color:#fff;font-weight:700}
 </style>
 <section class="wk band" id="weekly"><div class="wrap">
-<div><h2>Get the week's best deals in your inbox.</h2><p>Once a week, the biggest price drops on phones, TVs, laptops and home appliances from official Jordanian stores. Free, unsubscribe any time.</p></div>
-<div><iframe src="https://tally.so/embed/jex75x?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Weekly deals signup" loading="lazy"></iframe><a class="alt" href="https://tally.so/r/jex75x" target="_blank" rel="noopener">Form not showing? Sign up here</a></div>
+<div><h2 data-t>Get the week's best deals in your inbox.</h2><p data-t>Once a week, the biggest price drops on phones, TVs, laptops and home appliances from Jordanian stores. Free, unsubscribe any time.</p></div>
+<div><iframe src="https://tally.so/embed/jex75x?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Weekly deals signup" loading="lazy"></iframe><a class="alt" href="https://tally.so/r/jex75x" target="_blank" rel="noopener" data-t>Form not showing? Sign up here</a></div>
 </div></section>
 
 <style>
@@ -165,8 +182,8 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 footer{background:var(--k);color:#a99f80;font-size:14px;border-top:1px solid #2a2414}
 </style>
 <section class="stores band"><div class="wrap">
-<h2>Stores we compare.</h2>
-<p>Known Jordanian stores with their own websites. Check the warranty with the store before you buy.</p>
+<h2 data-t>Stores we compare.</h2>
+<p data-t>Known Jordanian stores with their own websites. Check the warranty with the store before you buy.</p>
 <div id="stores"></div>
 </div></section>
 <style>
@@ -181,16 +198,52 @@ footer{background:var(--k);color:#a99f80;font-size:14px;border-top:1px solid #2a
 .ct .alt{display:block;margin-top:10px;color:var(--k);font-weight:700}
 </style>
 <section class="ct band" id="contact"><div class="wrap">
-<div><h2>Contact us</h2><p>Fill in the form and we will reach out.</p><p dir="rtl" lang="ar">عبّي النموذج ورح نتواصل معك.</p></div>
-<div><iframe src="https://tally.so/embed/kbZRAd?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Contact form" loading="lazy"></iframe><a class="alt" href="https://tally.so/r/kbZRAd" target="_blank" rel="noopener">Form not showing? Open it here</a></div>
+<div><h2 data-t>Contact us</h2><p data-t>Fill in the form and we will reach out.</p></div>
+<div><iframe src="https://tally.so/embed/kbZRAd?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Contact form" loading="lazy"></iframe><a class="alt" href="https://tally.so/r/kbZRAd" target="_blank" rel="noopener" data-t>Form not showing? Open it here</a></div>
 </div></section>
-<footer class="band"><div class="wrap">Prices come from store websites and update every morning. Always check the final price at the store before you buy.</div></footer>
+<footer class="band"><div class="wrap" data-t>Prices come from store websites and update every morning. Always check the final price at the store before you buy. We count visits and store clicks without cookies.</div></footer>
 
 <script>
 {
+const AR={"Best offers":"أفضل العروض","Weekly deals":"عروض الأسبوع","Contact us":"تواصل معنا","Search":"بحث","Search phones, TVs, fridges…":"ابحث عن موبايل، شاشة، ثلاجة…","Search products":"ابحث عن منتج",
+"Find the cheapest price in Jordan.":"لاقي أرخص سعر بالأردن.","Comparing Jordanian stores, updated every morning.":"منقارن المتاجر الأردنية، والأسعار بتتحدث كل صباح.","Filters":"تصفية","Sort":"الترتيب","Biggest saving":"أكبر توفير","Lowest price":"الأقل سعراً","Highest price":"الأعلى سعراً","Most stores":"أكثر المتاجر","Show more":"عرض المزيد",
+"Get the week's best deals in your inbox.":"أقوى عروض الأسبوع على إيميلك.","Once a week, the biggest price drops on phones, TVs, laptops and home appliances from Jordanian stores. Free, unsubscribe any time.":"مرة بالأسبوع، أكبر تنزيلات الموبايلات والشاشات واللابتوبات والأجهزة المنزلية من المتاجر الأردنية. مجاناً، وبتقدر تلغي الاشتراك بأي وقت.",
+"Form not showing? Sign up here":"النموذج مش ظاهر؟ اشترك من هنا","Stores we compare.":"المتاجر اللي منقارنها.","Known Jordanian stores with their own websites. Check the warranty with the store before you buy.":"متاجر أردنية معروفة وإلها مواقعها الخاصة. تأكد من الكفالة مع المتجر قبل ما تشتري.",
+"Fill in the form and we will reach out.":"عبّي النموذج ورح نتواصل معك.","Form not showing? Open it here":"النموذج مش ظاهر؟ افتحه من هنا","Prices come from store websites and update every morning. Always check the final price at the store before you buy. We count visits and store clicks without cookies.":"الأسعار من مواقع المتاجر وبتتحدث كل صباح. تأكد دايماً من السعر النهائي عند المتجر قبل ما تشتري. منعدّ الزيارات والكبسات على المتاجر بدون كوكيز.",
+"Phones":"موبايلات","Laptops":"لابتوبات وكمبيوتر","TV & audio":"شاشات وصوتيات","Home appliances":"أجهزة منزلية","Power stations":"محطات طاقة","Gaming":"ألعاب","Tablets & watches":"تابلت وساعات","Accessories":"إكسسوارات","Furniture & home":"أثاث ومنزل",
+"Top deals today":"أقوى عروض اليوم","See all":"عرض الكل","Best offers in Jordan today":"أفضل العروض بالأردن اليوم","Out of stock":"غير متوفر","In stock":"متوفر","On sale":"عليه خصم","In 2+ stores":"بأكثر من متجر","All":"الكل","Type":"النوع","Brand":"الماركة","Store":"المتجر","Storage":"السعة","Screen size":"حجم الشاشة","Price from (JOD)":"السعر من (دينار)","Price to (JOD)":"السعر إلى (دينار)","Clear all":"مسح الكل",
+"No prices yet. Check back tomorrow morning.":"لا يوجد أسعار حالياً. ارجع بكرا الصبح.","No products match these filters. Clear one and try again.":"ما في منتجات بهاي التصفية. شيل وحدة وجرّب مرة ثانية.","Nothing found. Try another word, like \"iphone 16\" or \"washing machine\".":"ما لقينا إشي. جرّب كلمة ثانية، مثل \"iphone 16\" أو \"غسالة\".","Prices could not load. Please try again in a minute.":"ما قدرنا نحمّل الأسعار. جرّب بعد دقيقة.",
+"← Back":"→ رجوع","This product isn't in today's prices.":"هذا المنتج مش موجود بأسعار اليوم.","Out of stock everywhere right now":"غير متوفر حالياً بأي متجر","Price alerts coming soon":"تنبيهات الأسعار قريباً","Loading store prices…":"جاري تحميل أسعار المتاجر…","Loading…":"جاري التحميل…","Price history":"تاريخ السعر","Go to store":"للمتجر","No store details.":"لا يوجد تفاصيل.",
+"No in-stock price recorded yet. We check every morning.":"ما في سعر مسجل لسا. منفحص كل صباح.","Tracking started today":"بدأنا نتابع السعر اليوم","↓ Lowest price so far":"↓ أقل سعر لحد الآن","↓ Below the average price":"↓ أقل من المعدل","↑ Above the average price":"↑ أعلى من المعدل","1M":"شهر","3M":"3 أشهر","1Y":"سنة","Today":"اليوم","Lowest":"الأقل","Average":"المعدل","Highest":"الأعلى",
+"The cheapest in-stock price in Jordan. We check every morning, so this chart grows day by day.":"أرخص سعر متوفر بالأردن. منفحص كل صباح، فالرسم بيكبر يوم بعد يوم.","The cheapest in-stock price in Jordan, checked every morning.":"أرخص سعر متوفر بالأردن، منفحصه كل صباح.","Independent store, pre-order":"متجر مستقل، طلب مسبق","1-year warranty, not the official agent's":"كفالة سنة، مش كفالة الوكيل",
+"Monitors":"شاشات كمبيوتر","PCs & parts":"كمبيوترات وقطع","TVs":"شاشات تلفزيون","Soundbars":"ساوند بار","Speakers":"سماعات خارجية","Headphones":"سماعات رأس","Earbuds":"سماعات أذن","Microphones":"مايكروفونات","Projectors":"بروجكترات","TV boxes":"أجهزة ستريمنغ","Tablets":"تابلت","Smart watches":"ساعات ذكية","Smart rings":"خواتم ذكية","Consoles":"أجهزة ألعاب","Controllers":"أيادي تحكم",
+"Spare parts":"قطع غيار","Security cameras & locks":"كاميرات مراقبة وأقفال","Cases & covers":"كفرات","Screen protectors":"حماية شاشة","Watch straps":"أحزمة ساعات","Power banks":"باور بانك","Chargers":"شواحن","Cables":"كوابل","Holders & stands":"حوامل","Adapters & hubs":"محولات","Trackers":"أجهزة تتبع","Pens":"أقلام","Printers & ink":"طابعات وأحبار","Mice":"ماوس","Keyboards":"كيبوردات","Routers & network":"راوترات وشبكات","Cameras":"كاميرات","Power strips & plugs":"وصلات كهرباء",
+"Robot vacuums":"مكانس روبوت","Vacuums":"مكانس","Washer dryers":"غسالة ونشافة","Dishwashers":"جلايات","Washing machines":"غسالات","Hair dryers & stylers":"سشوار وتصفيف","Clothes dryers":"نشافات","Shavers & trimmers":"ماكينات حلاقة","Fridges & freezers":"ثلاجات وفريزرات","Microwaves":"مايكرويف","Air fryers":"قلايات هوائية","Hoods":"شفاطات","Hobs":"مسطحات غاز وكهرباء","Gas cookers":"أفران غاز","Ovens":"أفران بلت إن","Rice & pressure cookers":"طناجر كهربائية","Coffee machines":"ماكينات قهوة","Kettles":"غلايات","Blenders":"خلاطات","Mixers":"عجانات","Food processors":"محضرات طعام","Juicers":"عصارات","Toasters & grills":"محامص وشوايات","Irons & steamers":"مكاوي","Heaters":"صوبات ودفايات","Air conditioners":"مكيفات","Fans":"مراوح","Air purifiers":"منقيات هواء","Water coolers":"كولرات مي"};
+const RTL=window.LANG==="ar",t=s=>RTL&&AR[s]||s,LOC=RTL?"ar-JO-u-nu-latn":"en-GB";
+// "{n}" style sentences: English and Arabic side by side
+const T=(en,ar)=>RTL?ar:en;
+const nStores=k=>T(`${k} store${k>1?"s":""}`,k===1?"متجر واحد":k===2?"متجرين":k<=10?`${k} متاجر`:`${k} متجر`);
 const $=i=>document.getElementById(i);
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.textContent.trim()));
+if(RTL){document.title="حبيبي ديلز: قارن الأسعار بالأردن";$("q").placeholder=t("Search phones, TVs, fridges…");$("q").setAttribute("aria-label",t("Search products"))}
+const setLang=l=>{try{localStorage.setItem("hd-lang",l)}catch(e){}const now=window.LANG||"en";window.LANG=l;$("lp").hidden=true;
+  if(l!==now){let ok=false;try{ok=localStorage.getItem("hd-lang")===l}catch(e){}if(ok)location.reload()}};
+$("lang").textContent=RTL?"EN":"عربي";$("lang").setAttribute("aria-label",RTL?"Switch to English":"التبديل إلى العربية");
+$("lang").addEventListener("click",()=>setLang(RTL?"en":"ar"));
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+if(!window.LANG){$("lp").hidden=false;document.querySelector("[data-lang]").focus()}
+$("lp").addEventListener("keydown",e=>{if(e.key==="Escape")setLang("en");
+  if(e.key==="Tab"){const b=[...$("lp").querySelectorAll("button")],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}});
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const jd=v=>{v=+v;return (Number.isInteger(v)?v:v.toFixed(2))+" JOD"};
+const jd=v=>{v=+v;return (Number.isInteger(v)?v:v.toFixed(2))+T(" JOD"," د.أ")};
+// Every link to a store says it came from us, so the store sees it in its own visitor statistics too.
+const out=u=>{u=safe(u);if(!u)return "";try{const x=new URL(u);x.searchParams.set("utm_source","habibideal");x.searchParams.set("utm_medium","price_comparison");return x.href}catch(e){return u}};
+// Visits and store clicks are counted without cookies or personal data (GoatCounter). Empty = counter off.
+const COUNTER="";
+const hit=(path,title,event)=>{if(!COUNTER||!/habibideal\.com$/.test(location.hostname))return;
+  const q=new URLSearchParams({p:path,t:title||"",e:event?"true":"false",r:event?"":document.referrer,s:screen.width,rnd:Math.random().toString(36).slice(2)});
+  const u=`https://${COUNTER}.goatcounter.com/count?${q}`;if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-go]");if(a)hit(`go/${a.dataset.go}/${a.dataset.id}`,byId[a.dataset.id]?byId[a.dataset.id].n:"",true)});
 const safe=u=>/^https:\/\//.test(u||"")?u:"";
 const S='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
 const CATS=[
@@ -202,6 +255,7 @@ const CATS=[
 ["Gaming","gaming",`<svg viewBox="0 0 24 24" ${S}><path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.5 1.7L15 13H9l-1.5 1.7A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/></svg>`],
 ["Tablets & watches","tablets-watches",`<svg viewBox="0 0 24 24" ${S}><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V2h6v4M9 18v4h6v-4"/></svg>`],
 ["Accessories","accessories",`<svg viewBox="0 0 24 24" ${S}><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg>`],
+["Furniture & home","furniture-home",`<svg viewBox="0 0 24 24" ${S}><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 12a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v6H3zM6 18v2M18 18v2"/></svg>`],
 ["Other","other",`<svg viewBox="0 0 24 24" ${S}><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg>`]];
 const ICON=Object.fromEntries(CATS.map(c=>[c[0],c[2]]));
 const SLUG=Object.fromEntries(CATS.map(c=>[c[1],c[0]]));
@@ -211,24 +265,24 @@ const cache={};
 const shard=(kind,id)=>{const k=kind+id[0];return cache[k]||(cache[k]=fetch(`${kind}-${id[0]}.json`).then(r=>r.json()).catch(()=>({})))};
 
 const pic=p=>{const u=safe(p.g);return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.f" data-f="${esc(ICON[p.c]||ICON.Other)}">`:(ICON[p.c]||ICON.Other)};
-const badge=p=>p.o&&p.x?`<span class="bd">-${Math.round((p.o-p.p)/p.o*100)}%</span>`:p.d>0?`<span class="bd">Save ${jd(p.d)}</span>`:"";
+const badge=p=>p.o&&p.x?`<span class="bd" dir="ltr">-${Math.round((p.o-p.p)/p.o*100)}%</span>`:p.d>0?`<span class="bd">${T("Save","وفّر")} ${jd(p.d)}</span>`:"";
 const card=p=>`<a class="c" href="#p-${esc(p.i)}">${badge(p)}<div class="im">${pic(p)}</div><h3>${esc(p.n)}</h3>
 <div class="pr"><strong>${jd(p.p)}</strong>${p.o?`<s>${jd(p.o)}</s>`:""}</div>
-<div class="st">${p.x?`at <b>${esc(p.s)}</b>`:`<span class="oos">Out of stock</span>`}${p.k>1?` · ${p.k} stores`:""}</div></a>`;
+<div class="st">${p.x?`${T("at","عند")} <b><bdi>${esc(p.s)}</bdi></b>${RTL?"\u200f":""}`:`<span class="oos">${t("Out of stock")}</span>`}${p.k>1?` · ${nStores(p.k)}`:""}</div></a>`;
 
 const score=p=>(p.x?1:0)*1e6+(p.g?5e5:0)+p.k*1e4+p.d;
 function home(){
   const live=I.filter(p=>p.x);
   const deals=live.filter(p=>p.d>0).sort((a,b)=>(b.k>1)-(a.k>1)||b.d-a.d).slice(0,20);
-  let h=`<section class="row"><div class="rh"><h2>Top deals today</h2><a href="#deals">See all</a></div><div class="strip">${deals.map(card).join("")}</div></section>`;
+  let h=`<section class="row"><div class="rh"><h2>${t("Top deals today")}</h2><a href="#deals">${t("See all")}</a></div><div class="strip">${deals.map(card).join("")}</div></section>`;
   for(const [name,slug] of CATS){
     if(name==="Other")continue;
     const r=live.filter(p=>p.c===name).sort((a,b)=>score(b)-score(a)).slice(0,16);
-    if(r.length)h+=`<section class="row"><div class="rh"><h2>${esc(name)}</h2><a href="#c-${slug}">See all</a></div><div class="strip">${r.map(card).join("")}</div></section>`;
+    if(r.length)h+=`<section class="row"><div class="rh"><h2>${esc(t(name))}</h2><a href="#c-${slug}">${t("See all")}</a></div><div class="strip">${r.map(card).join("")}</div></section>`;
   }
-  $("vHome").innerHTML=h||`<p class="empty">No prices yet. Check back tomorrow morning.</p>`;
+  $("vHome").innerHTML=h||`<p class="empty">${t("No prices yet. Check back tomorrow morning.")}</p>`;
 }
-const KN={phone:"Phones",laptop:"Laptops",monitor:"Monitors",pc:"PCs & parts",tv:"TVs",soundbar:"Soundbars",speaker:"Speakers",headphones:"Headphones",earbuds:"Earbuds",mic:"Microphones",projector:"Projectors",streamer:"TV boxes",tablet:"Tablets",watch:"Smart watches",powerstation:"Power stations",console:"Consoles",controller:"Controllers",
+const KN={phone:"Phones",laptop:"Laptops",monitor:"Monitors",pc:"PCs & parts",tv:"TVs",soundbar:"Soundbars",speaker:"Speakers",headphones:"Headphones",earbuds:"Earbuds",mic:"Microphones",projector:"Projectors",streamer:"TV boxes",tablet:"Tablets",watch:"Smart watches",powerstation:"Power stations",ring:"Smart rings",console:"Consoles",controller:"Controllers",
 part:"Spare parts",security:"Security cameras & locks",case:"Cases & covers",protector:"Screen protectors",strap:"Watch straps",powerbank:"Power banks",charger:"Chargers",cable:"Cables",mount:"Holders & stands",adapter:"Adapters & hubs",tracker:"Trackers",storage:"Storage",pen:"Pens",printer:"Printers & ink",mouse:"Mice",keyboard:"Keyboards",network:"Routers & network",camera:"Cameras",power:"Power strips & plugs",
 robotvac:"Robot vacuums",vacuum:"Vacuums",washdry:"Washer dryers",dishwasher:"Dishwashers",washer:"Washing machines",hairdryer:"Hair dryers & stylers",dryer:"Clothes dryers",shaver:"Shavers & trimmers",fridge:"Fridges & freezers",microwave:"Microwaves",airfryer:"Air fryers",hood:"Hoods",hob:"Hobs",cooker:"Gas cookers",oven:"Ovens",multicooker:"Rice & pressure cookers",coffee:"Coffee machines",kettle:"Kettles",blender:"Blenders",mixer:"Mixers",foodproc:"Food processors",juicer:"Juicers",toaster:"Toasters & grills",iron:"Irons & steamers",heater:"Heaters",ac:"Air conditioners",fan:"Fans",air:"Air purifiers",water:"Water coolers"};
 const gbName=g=>g>=1024?g/1024+" TB":g+" GB";
@@ -237,14 +291,14 @@ const FT={t:(p,v)=>p.t===v,b:(p,v)=>p.b===v,w:(p,v)=>p.w&&p.w.includes(+v),gb:(p
   lo:(p,v)=>p.p>=+v,hi:(p,v)=>p.p<=+v,x:p=>p.x,o:p=>p.x&&p.o,k:p=>p.k>1};
 const pass=(p,skip)=>{for(const k in F)if(k!==skip&&F[k]!==""&&F[k]!==false&&!FT[k](p,F[k]))return false;return true};
 const nF=()=>Object.values(F).filter(v=>v!==""&&v!==false).length;
-function grid(items,t,key){
-  key=key||t;if(key!==FK){FK=key;F={}}  // keep the filters when coming back from a product
-  base=items;title=t;$("gTitle").textContent=t;apply();
+function grid(items,name,key){
+  key=key||name;if(key!==FK){FK=key;F={}}  // keep the filters when coming back from a product
+  base=items;title=name;$("gTitle").textContent=name;apply();
 }
 function apply(){
   list=base.filter(p=>pass(p));shown=0;$("grid").innerHTML="";
-  const n=nF();$("fbtn").textContent=n?`Filters (${n})`:"Filters";
-  $("fcount").textContent=n?`${list.length.toLocaleString("en")} of ${base.length.toLocaleString("en")} products`:"";
+  const n=nF();$("fbtn").textContent=t("Filters")+(n?` (${n})`:"");
+  $("fcount").textContent=n?T(`${list.length.toLocaleString("en")} of ${base.length.toLocaleString("en")} products`,`${list.length.toLocaleString("en")} من ${base.length.toLocaleString("en")} منتج`):"";
   $("fbtn").hidden=!base.length;
   if(!$("fp").hidden)panel();
   sortList();more();
@@ -254,56 +308,60 @@ function panel(){
   const count=(k,get)=>{const m=new Map();for(const p of base)if(pass(p,k))for(const v of [].concat(get(p)))if(v!==undefined&&v!=="")m.set(v,(m.get(v)||0)+1);return m};
   const sel=(k,name,m,label,cmp)=>{const cur=F[k]??"";const ks=[...m.keys()];if(cur!==""&&!ks.some(v=>String(v)===String(cur)))ks.push(cur);
     if(ks.length<2&&cur==="")return "";ks.sort(cmp);
-    return `<label>${name}<select name="${k}"><option value="">All</option>${ks.map(v=>`<option value="${esc(v)}"${String(v)===String(cur)?" selected":""}>${esc(label(v))} (${m.get(v)||0})</option>`).join("")}</select></label>`};
+    return `<label>${t(name)}<select name="${k}"><option value="">${t("All")}</option>${ks.map(v=>`<option value="${esc(v)}"${String(v)===String(cur)?" selected":""}>${esc(label(v))} (${m.get(v)||0})</option>`).join("")}</select></label>`};
   const num=(a,b)=>a-b,az=(a,b)=>String(a).localeCompare(String(b));
-  const st=v=>D.stores[+v].name,ty=v=>KN[v]||v;
-  const ck=(k,l)=>`<label class="ck"><input type="checkbox" name="${k}"${F[k]?" checked":""}>${l}</label>`;
+  const st=v=>D.stores[+v].name,ty=v=>t(KN[v]||v);
+  const ck=(k,l)=>`<label class="ck"><input type="checkbox" name="${k}"${F[k]?" checked":""}>${t(l)}</label>`;
   const f=document.activeElement&&$("fp").contains(document.activeElement)?document.activeElement.name:"";
   $("fp").innerHTML=sel("t","Type",count("t",p=>p.t),ty,(a,b)=>az(ty(a),ty(b)))+sel("b","Brand",count("b",p=>p.b),v=>v,az)+sel("w","Store",count("w",p=>p.w||[]),st,(a,b)=>az(st(a),st(b)))+
     sel("gb","Storage",count("gb",p=>p.gb),gbName,num)+sel("z","Screen size",count("z",p=>p.z),v=>v+'"',num)+
-    `<label>Price from (JOD)<input type="number" name="lo" min="0" inputmode="decimal" value="${esc(F.lo??"")}"></label><label>Price to (JOD)<input type="number" name="hi" min="0" inputmode="decimal" value="${esc(F.hi??"")}"></label>`+
-    ck("x","In stock")+ck("o","On sale")+ck("k","In 2+ stores")+(nF()?`<button class="clr" type="button" id="clr">Clear all</button>`:"");
+    `<label>${t("Price from (JOD)")}<input type="number" name="lo" min="0" inputmode="decimal" value="${esc(F.lo??"")}"></label><label>${t("Price to (JOD)")}<input type="number" name="hi" min="0" inputmode="decimal" value="${esc(F.hi??"")}"></label>`+
+    ck("x","In stock")+ck("o","On sale")+ck("k","In 2+ stores")+(nF()?`<button class="clr" type="button" id="clr">${t("Clear all")}</button>`:"");
   if(f){const e=$("fp").elements[f];e&&e.focus()}
 }
 function sortList(){
-  const s=$("sort").value;
-  list.sort(s==="low"?(a,b)=>(b.x-a.x)||a.p-b.p:s==="high"?(a,b)=>(b.x-a.x)||b.p-a.p:s==="stores"?(a,b)=>b.k-a.k||b.d-a.d:(a,b)=>(b.x-a.x)||b.d-a.d||b.k-a.k);
+  const s=$("sort").value,q=FK.startsWith("q:"),ac=p=>p.c==="Accessories"?1:0;  // searching "iphone 17": the phones before their cases
+  list.sort(s==="low"?(a,b)=>(b.x-a.x)||a.p-b.p:s==="high"?(a,b)=>(b.x-a.x)||b.p-a.p:s==="stores"?(a,b)=>b.k-a.k||b.d-a.d:(a,b)=>(b.x-a.x)||(q?ac(a)-ac(b):0)||b.d-a.d||b.k-a.k);
 }
 function more(){
   const next=list.slice(shown,shown+48);shown+=next.length;
   $("grid").insertAdjacentHTML("beforeend",next.map(card).join(""));
-  if(!list.length)$("grid").innerHTML=nF()?`<p class="empty">No products match these filters. Clear one and try again.</p>`:`<p class="empty">Nothing found. Try another word, like "iphone 16" or "washing machine".</p>`;
+  if(!list.length)$("grid").innerHTML=nF()?`<p class="empty">${t("No products match these filters. Clear one and try again.")}</p>`:`<p class="empty">${t('Nothing found. Try another word, like "iphone 16" or "washing machine".')}</p>`;
   $("more").hidden=shown>=list.length;
 }
+// Arabic words people type -> what the store titles say. Each word may match any of its options.
+const nrm=x=>x.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064b-\u0652ـ]/g,"");
+const SY={};for(const [k,v] of Object.entries({"ايفون":"iphone","سامسونج سامسونغ":"samsung","جالاكسي جلاكسي":"galaxy","شاومي":"xiaomi","هواوي":"huawei","هونر اونر":"honor","ابل":"apple","سوني":"sony","دايسون":"dyson","انكر":"anker","بوش":"bosch","بيكو":"beko","هايسنس":"hisense","شارب":"sharp","لينوفو":"lenovo","اسوس":"asus","ديل":"dell","ايكيا":"ikea","نينجا":"ninja","فيليبس":"philips","جارمن جارمين":"garmin","اورا":"oura","برو":"pro","ماكس":"max","بلس":"plus","الترا":"ultra","ميني":"mini","بود بودز ايربودز":"buds|airpods",
+"موبايل موبايلات تلفون هاتف هواتف خلوي":"k:phone","شاشه شاشات تلفزيون تلفاز":"k:tv|k:monitor","ثلاجه ثلاجات براد فريزر":"k:fridge","غساله غسالات":"k:washer|k:washdry|k:dishwasher","نشافه":"k:dryer|k:washdry","جلايه جلايات":"k:dishwasher","مكيف مكيفات":"k:ac","لابتوب لابتوبات":"k:laptop","تابلت ايباد":"k:tablet","ساعه ساعات":"k:watch","خاتم":"k:ring","سماعه سماعات":"k:earbuds|k:headphones|k:speaker","شاحن شواحن":"k:charger","كفر كفرات":"k:case","كيبل كابل":"k:cable","مكنسه مكانس":"k:vacuum|k:robotvac","فرن افران":"k:oven|k:cooker","غاز":"k:cooker|k:hob","مايكرويف ميكروويف":"k:microwave","قلايه":"k:airfryer","قهوه":"k:coffee","خلاط":"k:blender","غلايه":"k:kettle","سشوار":"k:hairdryer","صوبه صوبات دفايه":"k:heater","مروحه":"k:fan","طابعه":"k:printer","كاميرا كاميرات":"k:camera|k:security","راوتر":"k:network","بلايستيشن بليستيشن":"playstation|ps5","اكسبوكس":"xbox","كنبه كنبايه صوفا":"sofa","تخت":"bed","طاوله":"table|desk","كرسي":"chair","خزانه":"wardrobe|cabinet","لمبه اضاءه":"lamp|light"}))for(const w of k.split(" "))SY[w]=v.split("|");
 function search(q){
-  const w=q.toLowerCase().split(/\s+/).filter(Boolean).map(x=>AL[x]||x);
-  const r=I.filter(p=>w.every(x=>p._h.includes(x)));
-  grid(r,`${r.length} results for “${q}”`,"q:"+q);show("vGrid");
+  const w=nrm(q).split(/\s+/).filter(Boolean).map(x=>[AL[x]||x,...(SY[x]||SY[x.replace(/^ال/,"")]||[])]);
+  const r=I.filter(p=>w.every(o=>o.some(x=>x.startsWith("k:")?p.t===x.slice(2):p._h.includes(x)||(/\d/.test(x)&&p._c.includes(x)))));
+  grid(r,T(`${r.length} results for “${q}”`,`${r.length} نتيجة لـ “${q}”`),"q:"+q);show("vGrid");
 }
 async function product(id){
   const p=byId[id];show("vProd");
-  if(!p){$("vProd").innerHTML=`<a class="back" href="#">← Back</a><p class="empty">This product isn't in today's prices.</p>`;return}
-  $("vProd").innerHTML=`<a class="back" href="#" onclick="history.length>1&&(event.preventDefault(),history.back())">← Back</a>
+  if(!p){$("vProd").innerHTML=`<a class="back" href="#">${t("← Back")}</a><p class="empty">${t("This product isn't in today's prices.")}</p>`;return}
+  $("vProd").innerHTML=`<a class="back" href="#" onclick="history.length>1&&(event.preventDefault(),history.back())">${t("← Back")}</a>
 <div class="pp"><div class="im">${pic(p)}</div><div>
-<div class="st">${esc(p.c)}${p.b?` · ${esc(p.b)}`:""}</div><h2>${esc(p.n)}</h2>
+<div class="st">${esc(t(p.c))}${p.b?` · ${esc(p.b)}`:""}</div><h2>${esc(p.n)}</h2>
 <div class="pr"><strong>${jd(p.p)}</strong>${p.o?`<s>${jd(p.o)}</s>`:""}</div>
-<div class="st">${p.x?`Cheapest at <b>${esc(p.s)}</b> · ${p.k} store${p.k>1?"s":""}`:`<span class="oos">Out of stock everywhere right now</span>`}</div>
-<div id="buy"></div><span class="soon">Price alerts coming soon</span>
-<div class="offers" id="offers"><div class="of"><span>Loading store prices…</span></div></div>
-<div class="hist"><h3>Price history</h3><div id="hist"><p class="st">Loading…</p></div></div>
+<div class="st">${p.x?`${T("Cheapest at","الأرخص عند")} <b><bdi>${esc(p.s)}</bdi></b>${RTL?"\u200f":""} · ${nStores(p.k)}`:`<span class="oos">${t("Out of stock everywhere right now")}</span>`}</div>
+<div id="buy"></div><span class="soon">${t("Price alerts coming soon")}</span>
+<div class="offers" id="offers"><div class="of"><span>${t("Loading store prices…")}</span></div></div>
+<div class="hist"><h3>${t("Price history")}</h3><div id="hist"><p class="st">${t("Loading…")}</p></div></div>
 </div></div>`;
   scrollTo(0,0);HO=null;HR="all";
   const [of,hi]=await Promise.all([shard("offers",id),shard("history",id)]);
   const O=of[id]||[];
   const best=O.find(o=>o[3])||O[0];
-  if(best&&safe(best[4]))$("buy").innerHTML=`<a class="buy" href="${esc(safe(best[4]))}" target="_blank" rel="noopener">Buy at ${esc(best[0])}</a>`;
-  $("offers").innerHTML=O.map(o=>`<div class="of"><div><b>${esc(o[0])}</b><small>${o[3]?"In stock":"Out of stock"}${o[2]&&o[2]>o[1]?` · was ${jd(o[2])}`:""}${o[5]?` · ${esc(o[5])}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a href="${esc(safe(o[4]))}" target="_blank" rel="noopener">Go to store</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>No store details.</span></div>`;
+  if(best&&safe(best[4]))$("buy").innerHTML=`<a class="buy" data-go="${esc(best[0])}" data-id="${esc(id)}" href="${esc(out(best[4]))}" target="_blank" rel="noopener">${T("Buy at","اشترِ من")} ${esc(best[0])}</a>`;
+  $("offers").innerHTML=O.map(o=>`<div class="of"><div><b>${esc(o[0])}</b><small>${t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(t(o[5]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
   drawHist(hi[id]||[]);
 }
 let HR="all",HO=null;
 function drawHist(h){
   const el=$("hist");
-  if(!h.length){el.innerHTML=`<p class="st">No in-stock price recorded yet. We check every morning.</p>`;return}
+  if(!h.length){el.innerHTML=`<p class="st">${t("No in-stock price recorded yet. We check every morning.")}</p>`;return}
   const DAY=864e5,now=day(todayKey()).getTime();
   const P=h.map(p=>({t:day(p[0]).getTime(),v:p[1]}));
   const start=P[0].t,span=Math.round((now-start)/DAY),cur=P[P.length-1].v;
@@ -322,28 +380,28 @@ function drawHist(h){
   for(const p of S.slice(1))d+=`H${X(p.t).toFixed(1)}V${Y(p.v).toFixed(1)}`;
   d+=`H${X(end).toFixed(1)}`;
   const low=S.find(p=>p.v===lo),flat=lo===hi;
-  const verdict=span<7||flat?(span<1?"Tracking started today":`Same price for ${span} day${span>1?"s":""}`):cur===lo?"↓ Lowest price so far":cur<=avg?"↓ Below the average price":"↑ Above the average price";
+  const verdict=span<7||flat?(span<1?t("Tracking started today"):T(`Same price for ${span} day${span>1?"s":""}`,`نفس السعر من ${span===1?"يوم":span===2?"يومين":span<=10?span+" أيام":span+" يوم"}`)):t(cur===lo?"↓ Lowest price so far":cur<=avg?"↓ Below the average price":"↑ Above the average price");
   const rb=[[30,"1M"],[90,"3M"],[365,"1Y"]].filter(r=>span>r[0]);
   const lx=X(low.t),anc=lx<50?"start":lx>W-50?"end":"middle";
-  el.innerHTML=`<div class="hc"><div class="hh"><span class="vd">${verdict}</span>${rb.length?`<div class="rg" role="group" aria-label="Period">${[...rb,["all","All"]].map(r=>`<button type="button" data-r="${r[0]}" aria-pressed="${String(HR)===String(r[0])}">${r[1]}</button>`).join("")}</div>`:""}</div>
+  el.innerHTML=`<div class="hc"><div class="hh"><span class="vd">${verdict}</span>${rb.length?`<div class="rg" role="group" aria-label="Period">${[...rb,["all","All"]].map(r=>`<button type="button" data-r="${r[0]}" aria-pressed="${String(HR)===String(r[0])}">${t(r[1])}</button>`).join("")}</div>`:""}</div>
 <div class="pl" id="pl"><svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Lowest price in Jordan over time. Now ${jd(cur)}, lowest ${jd(lo)}, highest ${jd(hi)}.">
 <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".34"/><stop offset="1" stop-color="#ff5a1f" stop-opacity=".03"/></linearGradient></defs>
 <path d="M${L} ${H-B}H${W-R}" stroke="var(--line)" stroke-width="1"/>
 <path d="${d}V${H-B}H${L}Z" fill="url(#hg)"/><path d="${d}" fill="none" stroke="#ff5a1f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-${flat?"":`<circle cx="${lx.toFixed(1)}" cy="${Y(lo).toFixed(1)}" r="5" fill="var(--card)" stroke="#ff5a1f" stroke-width="2.5"/><text x="${lx.toFixed(1)}" y="${(Y(lo)+19).toFixed(1)}" text-anchor="${anc}" style="fill:var(--ink);font-weight:700">Lowest ${jd(lo)}</text>`}
+${flat?"":`<circle cx="${lx.toFixed(1)}" cy="${Y(lo).toFixed(1)}" r="5" fill="var(--card)" stroke="#ff5a1f" stroke-width="2.5"/><text x="${lx.toFixed(1)}" y="${(Y(lo)+19).toFixed(1)}" text-anchor="${anc}" style="fill:var(--ink);font-weight:700">${t("Lowest")} ${jd(lo)}</text>`}
 <circle id="now" cx="${X(end).toFixed(1)}" cy="${Y(cur).toFixed(1)}" r="6" fill="#ff5a1f" stroke="var(--card)" stroke-width="2"/>
 <g id="xh" hidden style="display:none"><path id="xl" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><circle id="xc" r="6" fill="#ff5a1f" stroke="var(--card)" stroke-width="2"/></g>
-<text x="${L}" y="${H-6}">${span<1?"":fmtDay(tk(S[0].t))}</text><text x="${W-R}" y="${H-6}" text-anchor="end">Today</text></svg><div class="tip" id="tip"></div></div>
-<div class="sts"><div><small>Lowest</small><b>${jd(lo)}</b></div><div><small>Average</small><b>${jd(avg>=20?Math.round(avg):Math.round(avg*100)/100)}</b></div><div><small>Highest</small><b>${jd(hi)}</b></div></div></div>
-<p class="st" style="margin-top:12px">${span<7?"The cheapest in-stock price in Jordan. We check every morning, so this chart grows day by day.":"The cheapest in-stock price in Jordan, checked every morning."}</p>`;
+<text x="${L}" y="${H-6}">${span<1?"":fmtDay(tk(S[0].t))}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${t("Today")}</text></svg><div class="tip" id="tip"></div></div>
+<div class="sts"><div><small>${t("Lowest")}</small><b>${jd(lo)}</b></div><div><small>${t("Average")}</small><b>${jd(avg>=20?Math.round(avg):Math.round(avg*100)/100)}</b></div><div><small>${t("Highest")}</small><b>${jd(hi)}</b></div></div></div>
+<p class="st" style="margin-top:12px">${t(span<7?"The cheapest in-stock price in Jordan. We check every morning, so this chart grows day by day.":"The cheapest in-stock price in Jordan, checked every morning.")}</p>`;
   const tip=$("tip"),pl=$("pl"),xh=$("xh");
-  const put=(x,v,t,on)=>{tip.innerHTML=`<b>${jd(v)}</b>${t>=now?"Today":fmtDay(tk(t))}`;
+  const put=(x,v,tt,on)=>{tip.innerHTML=`<b>${jd(v)}</b>${tt>=now?t("Today"):fmtDay(tk(tt))}`;
     const half=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(x,half),W-half)+"px";xh.style.display=on?"":"none";
     if(on){$("xl").setAttribute("d",`M${x} ${T-4}V${H-B}`);$("xc").setAttribute("cx",x);$("xc").setAttribute("cy",Y(v))}};
   const rest=()=>put(X(end),cur,end,false);rest();
   const move=e=>{const r=pl.getBoundingClientRect(),x=Math.min(Math.max((e.clientX-r.left)*W/r.width,L),W-R);
-    const t=Math.min(now,S[0].t+Math.round((x-L)/(W-L-R)*(end-S[0].t)/DAY)*DAY),p=S.filter(p=>p.t<=t).pop()||S[0];
-    put(span<1?X(end):X(t),p.v,t,true)};
+    const at=Math.min(now,S[0].t+Math.round((x-L)/(W-L-R)*(end-S[0].t)/DAY)*DAY),p=S.filter(p=>p.t<=at).pop()||S[0];
+    put(span<1?X(end):X(at),p.v,at,true)};
   pl.addEventListener("pointermove",move);pl.addEventListener("pointerdown",move);pl.addEventListener("pointerleave",rest);
   el.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>{HR=b.dataset.r==="all"?"all":+b.dataset.r;drawHist(h)}));
   HO=h;
@@ -351,42 +409,51 @@ ${flat?"":`<circle cx="${lx.toFixed(1)}" cy="${Y(lo).toFixed(1)}" r="5" fill="va
 addEventListener("resize",()=>{if(HO&&!$("vProd").hidden)drawHist(HO)});
 const tk=t=>{const d=new Date(t);return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
 const day=k=>new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8));
-const fmtDay=k=>day(k).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const fmtDay=k=>day(k).toLocaleDateString(LOC,{day:"numeric",month:"short"});
 const todayKey=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
 
 function show(v){for(const x of ["vHome","vGrid","vProd"])$(x).hidden=x!==v;$("home").hidden=v!=="vHome"}
+let lastHit="";
 function route(){
   if(!D)return;
-  const h=location.hash.slice(1);
+  const h=location.hash.slice(1),pg=h.startsWith("p-")?"/product":h?"/"+h:"/";
+  if(h!==lastHit||!route.n){route.n=1;lastHit=h;hit(pg,"")}
   if(h.startsWith("p-"))return product(h.slice(2));
-  if(h.startsWith("c-")&&SLUG[h.slice(2)]){const c=SLUG[h.slice(2)];grid(I.filter(p=>p.c===c),c);show("vGrid");return scrollTo(0,0)}
-  if(h==="deals"){grid(I.filter(p=>p.x&&p.d>0),"Best offers in Jordan today");$("sort").value="deal";show("vGrid");return scrollTo(0,0)}
+  if(h.startsWith("c-")&&SLUG[h.slice(2)]){const c=SLUG[h.slice(2)];grid(I.filter(p=>p.c===c),t(c));show("vGrid");return scrollTo(0,0)}
+  if(h==="deals"){grid(I.filter(p=>p.x&&p.d>0&&p.t!=="home"),t("Best offers in Jordan today"));$("sort").value="deal";show("vGrid");return scrollTo(0,0)}
   if(h==="weekly"||h==="contact"){show("vHome");return $(h).scrollIntoView()}
   const q=$("q").value.trim();
   if(!h&&q.length>=2)return search(q);  // back from a product to the search results
   show("vHome");
 }
 
-$("cats").innerHTML=CATS.filter(c=>c[0]!=="Other").map(([n,s,ic])=>`<a href="#c-${s}"><i>${ic}</i>${esc(n)}</a>`).join("");
+$("cats").innerHTML=CATS.filter(c=>c[0]!=="Other").map(([n,s,ic])=>`<a href="#c-${s}"><i>${ic}</i>${esc(t(n))}</a>`).join("");
 $("sf").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();if(!q)return;if(location.hash)history.pushState(null,"",location.pathname);search(q);scrollTo(0,0)});
 $("q").addEventListener("input",()=>{const q=$("q").value.trim();if(q.length>=2&&D){search(q)}else if(!q){route()}});
 $("sort").addEventListener("change",()=>{$("grid").innerHTML="";shown=0;sortList();more()});
 $("more").addEventListener("click",more);
 $("fbtn").addEventListener("click",()=>{const o=$("fp").hidden;$("fp").hidden=!o;$("fbtn").setAttribute("aria-expanded",o);if(o)panel()});
-$("fp").addEventListener("change",e=>{const t=e.target;if(!t.name)return;F[t.name]=t.type==="checkbox"?t.checked:t.value;apply()});
+$("fp").addEventListener("change",e=>{const x=e.target;if(!x.name)return;F[x.name]=x.type==="checkbox"?x.checked:x.value;apply()});
 $("fp").addEventListener("submit",e=>e.preventDefault());
 $("fp").addEventListener("click",e=>{if(e.target.id==="clr"){F={};apply()}});
 addEventListener("hashchange",route);
 addEventListener("claude:export",e=>e.detail.setRows("#grid",list.map(p=>({Product:p.n,Category:p.c,Cheapest:jd(p.p)+" at "+p.s,Stores:p.k}))));
 
-fetch("list.json").then(r=>r.json()).then(d=>{
-  D=d;I=d.items;for(const p of I){byId[p.i]=p;p._h=(p.n+" "+p.b+" "+p.c+" "+(p.m||"")).toLowerCase()+" "+p.n.toLowerCase().replace(/\s+/g,"")}
-  const n=I.length.toLocaleString("en"),s=d.stores.length;
-  $("sub").textContent=`Comparing ${n} products from ${s} official stores. Updated ${new Date(d.updated+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})}.`;
+fetch("list.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+  D=d;I=d.items;for(const p of I){byId[p.i]=p;p._h=nrm(p.n+" "+p.b+" "+p.c+" "+(p.m||""));p._c=p.n.toLowerCase().replace(/\s+/g,"")}
+  const n=I.length.toLocaleString("en");
+const s0=d.stores.length,day0=new Date(d.updated+"T12:00").toLocaleDateString(LOC,{day:"numeric",month:"short"});
+  $("sub").textContent=T(`Comparing ${n} products from ${s0} stores. Updated ${day0}.`,`منقارن ${n} منتج من ${s0} متجر. آخر تحديث ${day0}.`);
   const cnt={};for(const p of I)cnt[p.s]=(cnt[p.s]||0)+1;
-  $("stores").innerHTML=d.stores.map(s=>`<div><b>${esc(s.name)}</b><span>${s.note?esc(s.note):"Official store"}</span></div>`).join("");
+  $("stores").innerHTML=d.stores.map(s=>`<div><b>${esc(s.name)}</b>${s.note?`<span>${esc(t(s.note))}</span>`:""}</div>`).join("");
   home();route();
-}).catch(()=>{$("vHome").innerHTML=`<p class="empty">Prices could not load. Please try again in a minute.</p>`});
+  // IKEA's furniture is a second file, loaded once the page is already usable
+  if(d.more)fetch(d.more).then(r=>r.json()).then(m=>{for(const p of m){byId[p.i]=p;p._h=nrm(p.n+" "+p.c);p._c=""}
+    I.push(...m);const h=location.hash;
+    // redraw only what the new products belong to, so nobody loses their place
+    if(h==="#c-furniture-home"||(h.startsWith("#p-")&&m.some(p=>p.i===h.slice(3)))||(!$("vGrid").hidden&&!h&&shown<=48&&scrollY<200))route();
+    if(!$("vHome").hidden)home()}).catch(()=>{});
+}).catch(()=>{$("vHome").innerHTML=`<p class="empty">${t("Prices could not load. Please try again in a minute.")}</p>`});
 }
 </script>
 </body>
