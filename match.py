@@ -527,7 +527,7 @@ def can_merge(a, b):
         if fa["ean"] & fb["ean"]:  # a shop sometimes types the barcode of another product: then the names have nothing in common
             wa, wb = latin(a), latin(b)
             return hi / lo <= 2.5 and not makers and (not wa or not wb or bool(wa & wb))
-        if hi / lo > (2 if fa["kind"] == "printer3d" else 1.8):
+        if hi / lo > ((1.35 if "bambu" in a["title"].lower() else 2) if fa["kind"] == "printer3d" else 1.8):
             return False
         x, y = dict(fa["size"]), dict(fb["size"])
         if any(not set(x[k]) & set(y[k]) for k in x.keys() & y.keys()):

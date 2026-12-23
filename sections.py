@@ -107,7 +107,7 @@ SPARE = re.compile(r"\bfor\b|\blcd\b|\bvat\b|platform|board\b|\bfilm\b|plates?\b
 def tidy_3d(t):
     """The shops write the same printer differently: "Bambu A1mini", "Bambulab P2S", "Orange Storm", "Mono M7 Pro"."""
     t = re.sub(r"\s+", " ", t).strip()
-    t = re.sub(r"\bbambu ?(?:lab)?\b", "Bambu Lab", t, flags=re.I)
+    t = re.sub(r"\bbambu ?lab(?=h?\d|\b)|\bbambu\b", "Bambu Lab", t, flags=re.I)
     t = re.sub(r"\bA1mini\b", "A1 mini", t, flags=re.I)
     t = re.sub(r"\borange ?storm\b", "OrangeStorm", t, flags=re.I)
     t = re.sub(r"^(?:anycubic )?(?:photon )?mono(?= m?\d)", "Anycubic Photon Mono", t, flags=re.I)
@@ -118,15 +118,17 @@ def three_d(title, cat, price, shop):
     """Type inside the 3D printing section, or "" if it is something else. shop = the store sells only this."""
     if not shop and (NOT_D3.search(title) or not D3.search(title)):
         return ""
-    if re.search(r"hot ?end|extruder|wheel|nozzle|throat|\bgear|bearing|pulley|heat ?bed", title, re.I):
+    if re.search(r"hot ?end|extruder|wheel|nozzle|throat|\bvat\b|\bgear|bearing|pulley|heat ?bed", title, re.I):
         return "part3d"
+    if shop and re.search(r"\bresin\b|filament", title, re.I) and not re.search(r"printer(?! (?:resin|filament))|\bfor\b", title, re.I):
+        return "filament3d"
     if MATERIAL.search(title) and price < 150 or shop and re.search(r"material|filament|resin", cat, re.I) and "printer" not in cat.lower():
         return "filament3d"
     if shop and re.search(r"cubroid", title, re.I):
         return "toy"
     if shop and price >= 150 and MODEL.search(title) and not SPARE.search(title):
         return "printer3d"
-    if price >= 90 and (PRINTER.search(title) and not re.search(r"\bfor\b", title) or re.search(r"printer|scanner", cat, re.I)):
+    if price >= 90 and (PRINTER.search(title) and not re.search(r"\bfor\b", title, re.I) or re.search(r"printer|scanner", cat, re.I)):
         return "printer3d"
     return "part3d"
 
