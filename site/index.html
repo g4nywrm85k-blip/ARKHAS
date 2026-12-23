@@ -41,7 +41,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 @media(max-width:760px){.top .wrap{flex-wrap:wrap}.top form{order:3;flex-basis:100%}.top nav a{padding:8px 10px;font-size:15px}}
 </style>
 <header class="top"><div class="wrap">
-<a class="logo" href="#"><b><svg aria-hidden="true" viewBox="150 150 780 780" width="30" height="30"><path d="M728 252 L352 828" stroke="#141109" stroke-width="104" stroke-linecap="round"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(352 392) rotate(-8) scale(3.1)" fill="#ff5a1f"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(732 708) rotate(-8) scale(3.1)" fill="#ff5a1f"></path></svg></b>Habibi Deals</a>
+<a class="logo" href="#" onclick="document.getElementById('q').value='';if(!location.hash)route()"><b><svg aria-hidden="true" viewBox="150 150 780 780" width="30" height="30"><path d="M728 252 L352 828" stroke="#141109" stroke-width="104" stroke-linecap="round"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(352 392) rotate(-8) scale(3.1)" fill="#ff5a1f"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(732 708) rotate(-8) scale(3.1)" fill="#ff5a1f"></path></svg></b>Habibi Deals</a>
 <form id="sf" role="search"><input id="q" type="search" placeholder="Search phones, TVs, fridges…" aria-label="Search products" autocomplete="off"><button>Search</button></form>
 <nav><a href="#deals">Best offers</a><a href="#weekly">Weekly deals</a><a href="#contact">Contact us</a></nav>
 </div></header>
@@ -90,7 +90,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 </style>
 <main class="band"><div class="wrap">
 <div id="vHome"></div>
-<div id="vGrid" hidden><div class="vh"><h2 id="gTitle"></h2><label>Sort <select id="sort"><option value="deal">Biggest saving</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="stores">Most stores</option></select></label></div><div class="grid" id="grid"></div><button class="more" id="more">Show more</button></div>
+<div id="vGrid" hidden><div class="vh"><h2 id="gTitle"></h2><div class="fbar"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fp">Filters</button><label>Sort <select id="sort"><option value="deal">Biggest saving</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="stores">Most stores</option></select></label></div></div><form class="fp" id="fp" hidden></form><p id="fcount" aria-live="polite"></p><div class="grid" id="grid"></div><button class="more" id="more">Show more</button></div>
 <div id="vProd" hidden></div>
 </div></main>
 
@@ -113,7 +113,31 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .of:first-child a{background:var(--o);border-color:var(--o);color:#fff}
 .hist{margin-top:24px}
 .hist h3{font-size:20px;font-weight:800;margin-bottom:8px}
-.hist svg{width:100%;height:180px;display:block;background:var(--card);border:2px solid var(--k);border-radius:14px}
+.hc{background:var(--card);border:2px solid var(--k);border-radius:18px;box-shadow:6px 6px 0 var(--k);padding:14px}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.vd{font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;background:light-dark(#fff3c4,#2c2513)}
+.rg{display:flex;gap:4px}
+.rg button{border:2px solid var(--line);background:transparent;border-radius:999px;min-height:40px;padding:0 13px;font-weight:700;font-size:14px;cursor:pointer}
+.rg button[aria-pressed=true]{background:var(--k);color:var(--y);border-color:var(--k)}
+.pl{position:relative;touch-action:pan-y;cursor:crosshair}
+.pl svg{display:block;width:100%;overflow:visible}
+.pl text{font-size:12px;fill:var(--mut);font-family:inherit}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--k);color:#fff;border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.3;white-space:nowrap;transform:translateX(-50%)}
+.tip b{display:block;font-size:17px;color:var(--y)}
+.sts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.sts div{border-top:2px solid var(--line);padding-top:8px}
+.sts small{display:block;color:var(--mut);font-size:13px}
+.sts b{font-size:clamp(16px,4.6vw,20px);font-weight:900}
+.fbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fbtn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);font-weight:700;cursor:pointer}
+.fbtn[aria-expanded=true]{background:var(--k);color:var(--y)}
+.fp{background:var(--card);border:2px solid var(--k);border-radius:16px;box-shadow:4px 4px 0 var(--k);padding:14px;margin-bottom:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;align-items:end}
+.fp label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.fp select,.fp input[type=number]{width:100%;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:0 10px;font-weight:500}
+.fp label.ck{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.fp .ck input{width:20px;height:20px;accent-color:var(--o)}
+.clr{min-height:44px;border:0;background:transparent;color:var(--o);font-weight:800;cursor:pointer;text-align:start;padding:0}
+#fcount{color:var(--mut);margin:-6px 0 14px;font-size:15px}
 </style>
 
 <style>
@@ -204,8 +228,42 @@ function home(){
   }
   $("vHome").innerHTML=h||`<p class="empty">No prices yet. Check back tomorrow morning.</p>`;
 }
-function grid(items,t){
-  list=items;title=t;shown=0;$("gTitle").textContent=t;$("grid").innerHTML="";sortList();more();
+const KN={phone:"Phones",laptop:"Laptops",monitor:"Monitors",pc:"PCs & parts",tv:"TVs",soundbar:"Soundbars",speaker:"Speakers",headphones:"Headphones",earbuds:"Earbuds",mic:"Microphones",projector:"Projectors",streamer:"TV boxes",tablet:"Tablets",watch:"Smart watches",powerstation:"Power stations",console:"Consoles",controller:"Controllers",
+part:"Spare parts",security:"Security cameras & locks",case:"Cases & covers",protector:"Screen protectors",strap:"Watch straps",powerbank:"Power banks",charger:"Chargers",cable:"Cables",mount:"Holders & stands",adapter:"Adapters & hubs",tracker:"Trackers",storage:"Storage",pen:"Pens",printer:"Printers & ink",mouse:"Mice",keyboard:"Keyboards",network:"Routers & network",camera:"Cameras",power:"Power strips & plugs",
+robotvac:"Robot vacuums",vacuum:"Vacuums",washdry:"Washer dryers",dishwasher:"Dishwashers",washer:"Washing machines",hairdryer:"Hair dryers & stylers",dryer:"Clothes dryers",shaver:"Shavers & trimmers",fridge:"Fridges & freezers",microwave:"Microwaves",airfryer:"Air fryers",hood:"Hoods",hob:"Hobs",cooker:"Gas cookers",oven:"Ovens",multicooker:"Rice & pressure cookers",coffee:"Coffee machines",kettle:"Kettles",blender:"Blenders",mixer:"Mixers",foodproc:"Food processors",juicer:"Juicers",toaster:"Toasters & grills",iron:"Irons & steamers",heater:"Heaters",ac:"Air conditioners",fan:"Fans",air:"Air purifiers",water:"Water coolers"};
+const gbName=g=>g>=1024?g/1024+" TB":g+" GB";
+let base=[],F={},FK="";
+const FT={t:(p,v)=>p.t===v,b:(p,v)=>p.b===v,w:(p,v)=>p.w&&p.w.includes(+v),gb:(p,v)=>p.gb===+v,z:(p,v)=>p.z===+v,
+  lo:(p,v)=>p.p>=+v,hi:(p,v)=>p.p<=+v,x:p=>p.x,o:p=>p.x&&p.o,k:p=>p.k>1};
+const pass=(p,skip)=>{for(const k in F)if(k!==skip&&F[k]!==""&&F[k]!==false&&!FT[k](p,F[k]))return false;return true};
+const nF=()=>Object.values(F).filter(v=>v!==""&&v!==false).length;
+function grid(items,t,key){
+  key=key||t;if(key!==FK){FK=key;F={}}  // keep the filters when coming back from a product
+  base=items;title=t;$("gTitle").textContent=t;apply();
+}
+function apply(){
+  list=base.filter(p=>pass(p));shown=0;$("grid").innerHTML="";
+  const n=nF();$("fbtn").textContent=n?`Filters (${n})`:"Filters";
+  $("fcount").textContent=n?`${list.length.toLocaleString("en")} of ${base.length.toLocaleString("en")} products`:"";
+  $("fbtn").hidden=!base.length;
+  if(!$("fp").hidden)panel();
+  sortList();more();
+}
+function panel(){
+  // each list counts what is left with the other filters on, so no choice leads to an empty page
+  const count=(k,get)=>{const m=new Map();for(const p of base)if(pass(p,k))for(const v of [].concat(get(p)))if(v!==undefined&&v!=="")m.set(v,(m.get(v)||0)+1);return m};
+  const sel=(k,name,m,label,cmp)=>{const cur=F[k]??"";const ks=[...m.keys()];if(cur!==""&&!ks.some(v=>String(v)===String(cur)))ks.push(cur);
+    if(ks.length<2&&cur==="")return "";ks.sort(cmp);
+    return `<label>${name}<select name="${k}"><option value="">All</option>${ks.map(v=>`<option value="${esc(v)}"${String(v)===String(cur)?" selected":""}>${esc(label(v))} (${m.get(v)||0})</option>`).join("")}</select></label>`};
+  const num=(a,b)=>a-b,az=(a,b)=>String(a).localeCompare(String(b));
+  const st=v=>D.stores[+v].name,ty=v=>KN[v]||v;
+  const ck=(k,l)=>`<label class="ck"><input type="checkbox" name="${k}"${F[k]?" checked":""}>${l}</label>`;
+  const f=document.activeElement&&$("fp").contains(document.activeElement)?document.activeElement.name:"";
+  $("fp").innerHTML=sel("t","Type",count("t",p=>p.t),ty,(a,b)=>az(ty(a),ty(b)))+sel("b","Brand",count("b",p=>p.b),v=>v,az)+sel("w","Store",count("w",p=>p.w||[]),st,(a,b)=>az(st(a),st(b)))+
+    sel("gb","Storage",count("gb",p=>p.gb),gbName,num)+sel("z","Screen size",count("z",p=>p.z),v=>v+'"',num)+
+    `<label>Price from (JOD)<input type="number" name="lo" min="0" inputmode="decimal" value="${esc(F.lo??"")}"></label><label>Price to (JOD)<input type="number" name="hi" min="0" inputmode="decimal" value="${esc(F.hi??"")}"></label>`+
+    ck("x","In stock")+ck("o","On sale")+ck("k","In 2+ stores")+(nF()?`<button class="clr" type="button" id="clr">Clear all</button>`:"");
+  if(f){const e=$("fp").elements[f];e&&e.focus()}
 }
 function sortList(){
   const s=$("sort").value;
@@ -214,13 +272,13 @@ function sortList(){
 function more(){
   const next=list.slice(shown,shown+48);shown+=next.length;
   $("grid").insertAdjacentHTML("beforeend",next.map(card).join(""));
-  if(!list.length)$("grid").innerHTML=`<p class="empty">Nothing found. Try another word, like "iphone 16" or "washing machine".</p>`;
+  if(!list.length)$("grid").innerHTML=nF()?`<p class="empty">No products match these filters. Clear one and try again.</p>`:`<p class="empty">Nothing found. Try another word, like "iphone 16" or "washing machine".</p>`;
   $("more").hidden=shown>=list.length;
 }
 function search(q){
   const w=q.toLowerCase().split(/\s+/).filter(Boolean).map(x=>AL[x]||x);
   const r=I.filter(p=>w.every(x=>p._h.includes(x)));
-  grid(r,`${r.length} results for “${q}”`);show("vGrid");
+  grid(r,`${r.length} results for “${q}”`,"q:"+q);show("vGrid");
 }
 async function product(id){
   const p=byId[id];show("vProd");
@@ -234,7 +292,7 @@ async function product(id){
 <div class="offers" id="offers"><div class="of"><span>Loading store prices…</span></div></div>
 <div class="hist"><h3>Price history</h3><div id="hist"><p class="st">Loading…</p></div></div>
 </div></div>`;
-  scrollTo(0,0);
+  scrollTo(0,0);HO=null;HR="all";
   const [of,hi]=await Promise.all([shard("offers",id),shard("history",id)]);
   const O=of[id]||[];
   const best=O.find(o=>o[3])||O[0];
@@ -242,19 +300,56 @@ async function product(id){
   $("offers").innerHTML=O.map(o=>`<div class="of"><div><b>${esc(o[0])}</b><small>${o[3]?"In stock":"Out of stock"}${o[2]&&o[2]>o[1]?` · was ${jd(o[2])}`:""}${o[5]?` · ${esc(o[5])}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a href="${esc(safe(o[4]))}" target="_blank" rel="noopener">Go to store</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>No store details.</span></div>`;
   drawHist(hi[id]||[]);
 }
+let HR="all",HO=null;
 function drawHist(h){
-  if(h.length<2){$("hist").innerHTML=`<p class="st">${h.length?`Lowest price on ${fmtDay(h[0][0])}: <b>${jd(h[0][1])}</b>. `:""}The chart fills in as prices change. We check every morning.</p>`;return}
-  const pts=[...h,[todayKey(),h[h.length-1][1]]];
-  const t=pts.map(p=>day(p[0]).getTime()),v=pts.map(p=>p[1]);
-  const t0=Math.min(...t),t1=Math.max(...t)||t0+1,v0=Math.min(...v)*.97,v1=Math.max(...v)*1.03;
-  const W=600,H=180,X=x=>40+(x-t0)/(t1-t0||1)*(W-60),Y=y=>H-24-(y-v0)/(v1-v0||1)*(H-44);
-  let d="";pts.forEach((p,i)=>{const x=X(t[i]),y=Y(v[i]);d+=i?`H${x.toFixed(1)}V${y.toFixed(1)}`:`M${x.toFixed(1)} ${y.toFixed(1)}`});
-  const lo=Math.min(...v),hiV=Math.max(...v);
-  $("hist").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lowest price over time"><path d="${d}" fill="none" stroke="#ff5a1f" stroke-width="3"/>
-<text x="8" y="${Y(hiV)+4}" font-size="12" fill="currentColor">${Math.round(hiV)}</text><text x="8" y="${Y(lo)+4}" font-size="12" fill="currentColor">${Math.round(lo)}</text>
-<text x="40" y="${H-6}" font-size="12" fill="currentColor">${fmtDay(pts[0][0])}</text><text x="${W-20}" y="${H-6}" font-size="12" fill="currentColor" text-anchor="end">Today</text></svg>
-<p class="st">Lowest seen: <b>${jd(lo)}</b> · Highest: <b>${jd(hiV)}</b></p>`;
+  const el=$("hist");
+  if(!h.length){el.innerHTML=`<p class="st">No in-stock price recorded yet. We check every morning.</p>`;return}
+  const DAY=864e5,now=day(todayKey()).getTime();
+  const P=h.map(p=>({t:day(p[0]).getTime(),v:p[1]}));
+  const start=P[0].t,span=Math.round((now-start)/DAY),cur=P[P.length-1].v;
+  if(HR!=="all"&&span<=HR)HR="all";
+  const from=HR==="all"?start:Math.max(start,now-HR*DAY);
+  // the price that was already in force when the chosen range starts, then every change
+  const before=P.filter(p=>p.t<=from).pop();
+  let S=[...(before?[{t:from,v:before.v}]:[]),...P.filter(p=>p.t>from)];
+  const end=Math.max(now,from+DAY),vs=S.map(p=>p.v),lo=Math.min(...vs),hi=Math.max(...vs);
+  // average weighted by how many days each price lasted
+  const avg=S.reduce((a,p,i)=>a+p.v*((S[i+1]?S[i+1].t:end)-p.t),0)/(end-S[0].t);
+  const W=Math.max(280,el.clientWidth-32),H=210,L=8,R=8,T=46,B=26;
+  const pad=(hi-lo)*.25||hi*.1||1,y0=Math.max(0,lo-pad),y1=hi+pad*.4;
+  const X=t=>L+(t-S[0].t)/(end-S[0].t)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);
+  let d=`M${X(S[0].t).toFixed(1)} ${Y(S[0].v).toFixed(1)}`;
+  for(const p of S.slice(1))d+=`H${X(p.t).toFixed(1)}V${Y(p.v).toFixed(1)}`;
+  d+=`H${X(end).toFixed(1)}`;
+  const low=S.find(p=>p.v===lo),flat=lo===hi;
+  const verdict=span<7||flat?(span<1?"Tracking started today":`Same price for ${span} day${span>1?"s":""}`):cur===lo?"↓ Lowest price so far":cur<=avg?"↓ Below the average price":"↑ Above the average price";
+  const rb=[[30,"1M"],[90,"3M"],[365,"1Y"]].filter(r=>span>r[0]);
+  const lx=X(low.t),anc=lx<50?"start":lx>W-50?"end":"middle";
+  el.innerHTML=`<div class="hc"><div class="hh"><span class="vd">${verdict}</span>${rb.length?`<div class="rg" role="group" aria-label="Period">${[...rb,["all","All"]].map(r=>`<button type="button" data-r="${r[0]}" aria-pressed="${String(HR)===String(r[0])}">${r[1]}</button>`).join("")}</div>`:""}</div>
+<div class="pl" id="pl"><svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Lowest price in Jordan over time. Now ${jd(cur)}, lowest ${jd(lo)}, highest ${jd(hi)}.">
+<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".34"/><stop offset="1" stop-color="#ff5a1f" stop-opacity=".03"/></linearGradient></defs>
+<path d="M${L} ${H-B}H${W-R}" stroke="var(--line)" stroke-width="1"/>
+<path d="${d}V${H-B}H${L}Z" fill="url(#hg)"/><path d="${d}" fill="none" stroke="#ff5a1f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+${flat?"":`<circle cx="${lx.toFixed(1)}" cy="${Y(lo).toFixed(1)}" r="5" fill="var(--card)" stroke="#ff5a1f" stroke-width="2.5"/><text x="${lx.toFixed(1)}" y="${(Y(lo)+19).toFixed(1)}" text-anchor="${anc}" style="fill:var(--ink);font-weight:700">Lowest ${jd(lo)}</text>`}
+<circle id="now" cx="${X(end).toFixed(1)}" cy="${Y(cur).toFixed(1)}" r="6" fill="#ff5a1f" stroke="var(--card)" stroke-width="2"/>
+<g id="xh" hidden style="display:none"><path id="xl" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><circle id="xc" r="6" fill="#ff5a1f" stroke="var(--card)" stroke-width="2"/></g>
+<text x="${L}" y="${H-6}">${span<1?"":fmtDay(tk(S[0].t))}</text><text x="${W-R}" y="${H-6}" text-anchor="end">Today</text></svg><div class="tip" id="tip"></div></div>
+<div class="sts"><div><small>Lowest</small><b>${jd(lo)}</b></div><div><small>Average</small><b>${jd(avg>=20?Math.round(avg):Math.round(avg*100)/100)}</b></div><div><small>Highest</small><b>${jd(hi)}</b></div></div></div>
+<p class="st" style="margin-top:12px">${span<7?"The cheapest in-stock price in Jordan. We check every morning, so this chart grows day by day.":"The cheapest in-stock price in Jordan, checked every morning."}</p>`;
+  const tip=$("tip"),pl=$("pl"),xh=$("xh");
+  const put=(x,v,t,on)=>{tip.innerHTML=`<b>${jd(v)}</b>${t>=now?"Today":fmtDay(tk(t))}`;
+    const half=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(x,half),W-half)+"px";xh.style.display=on?"":"none";
+    if(on){$("xl").setAttribute("d",`M${x} ${T-4}V${H-B}`);$("xc").setAttribute("cx",x);$("xc").setAttribute("cy",Y(v))}};
+  const rest=()=>put(X(end),cur,end,false);rest();
+  const move=e=>{const r=pl.getBoundingClientRect(),x=Math.min(Math.max((e.clientX-r.left)*W/r.width,L),W-R);
+    const t=Math.min(now,S[0].t+Math.round((x-L)/(W-L-R)*(end-S[0].t)/DAY)*DAY),p=S.filter(p=>p.t<=t).pop()||S[0];
+    put(span<1?X(end):X(t),p.v,t,true)};
+  pl.addEventListener("pointermove",move);pl.addEventListener("pointerdown",move);pl.addEventListener("pointerleave",rest);
+  el.querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",()=>{HR=b.dataset.r==="all"?"all":+b.dataset.r;drawHist(h)}));
+  HO=h;
 }
+addEventListener("resize",()=>{if(HO&&!$("vProd").hidden)drawHist(HO)});
+const tk=t=>{const d=new Date(t);return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
 const day=k=>new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8));
 const fmtDay=k=>day(k).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 const todayKey=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
@@ -267,6 +362,8 @@ function route(){
   if(h.startsWith("c-")&&SLUG[h.slice(2)]){const c=SLUG[h.slice(2)];grid(I.filter(p=>p.c===c),c);show("vGrid");return scrollTo(0,0)}
   if(h==="deals"){grid(I.filter(p=>p.x&&p.d>0),"Best offers in Jordan today");$("sort").value="deal";show("vGrid");return scrollTo(0,0)}
   if(h==="weekly"||h==="contact"){show("vHome");return $(h).scrollIntoView()}
+  const q=$("q").value.trim();
+  if(!h&&q.length>=2)return search(q);  // back from a product to the search results
   show("vHome");
 }
 
@@ -275,6 +372,10 @@ $("sf").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.tr
 $("q").addEventListener("input",()=>{const q=$("q").value.trim();if(q.length>=2&&D){search(q)}else if(!q){route()}});
 $("sort").addEventListener("change",()=>{$("grid").innerHTML="";shown=0;sortList();more()});
 $("more").addEventListener("click",more);
+$("fbtn").addEventListener("click",()=>{const o=$("fp").hidden;$("fp").hidden=!o;$("fbtn").setAttribute("aria-expanded",o);if(o)panel()});
+$("fp").addEventListener("change",e=>{const t=e.target;if(!t.name)return;F[t.name]=t.type==="checkbox"?t.checked:t.value;apply()});
+$("fp").addEventListener("submit",e=>e.preventDefault());
+$("fp").addEventListener("click",e=>{if(e.target.id==="clr"){F={};apply()}});
 addEventListener("hashchange",route);
 addEventListener("claude:export",e=>e.detail.setRows("#grid",list.map(p=>({Product:p.n,Category:p.c,Cheapest:jd(p.p)+" at "+p.s,Stores:p.k}))));
 

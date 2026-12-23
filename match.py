@@ -26,7 +26,7 @@ MAX_RATIO = 1.9  # same product, but one store almost double: more likely a wron
 # ---------------------------------------------------------------- 1. kinds
 # (kind, site category, pattern). First match wins, so accessories come before devices.
 NOT_ELECTRONICS = re.compile(
-    r"perfume|eau de|parfum|cologne|lipstick|lip gloss|mascara|foundation|concealer|shampoo|hair conditioner|blush|serum|sunscreen|toothpaste|lotion|duvet|bed ?sheet|fitted sheet|quilt|comforter|towel|bath ?mat|\brug\b|carpet|candle|jigsaw|puzzle|\bdoll|lego|die-?cast|\btoy|building set|\bvinyl\b|frying pan|casserole|cookware|cutlery|dinner set|plate set|glass set|\bmug\b|tumbler|thermos|water bottle|lunch box|teapot|serving tray|suitcase|sunglasses|wallet|bracelet|wrench|screwdriver|plier|hammer\b|drill|grinder disc|cutting disc|\bsaw\b|\bsaws\b|nailer|welding|chisel|sandpaper|spanner|gift card|stationery|\bshirt|\bshoes|\bboots|gloves|robe\b|diaper|baby bottle|padel|hedge|lawn ?mower|chainsaw|jadever|workpro|air compressor|multimeter|casio|daniel ?klein|bigotti| عطر|عطور|بارفان|بارفيوم|تواليت|أحمر شفاه|ماسكارا|كريم|شامبو|بلسم|كونسيلر|سيروم|سيرم|لحاف|منشفة|مناشف|سجاد|شمع|مفك|كماشة|مطرقة|مفتاح ربط|منشار|صنفرة|طقم سكاكين|مقلاة|قدر |قدور|صحن|أطباق|كاسات|حذاء|قفاز|لعبة|ألعاب أطفال|\bhape\b|vtech|minnie|mickey|barbie|disney|paw patrol|blood pressure|thermometer|glucose|soap dish|changing mat|memory foam|emtop|\bwadfow|\bsocket set|hedge|jigsaw|لقمة|لقم |جلاخ|درل|شنيور|مثقاب|أزميل|ملزمة|كشاف رأس|ضغط الدم|car wash", re.I)
+    r"perfume|eau de|parfum|cologne|lipstick|lip gloss|mascara|foundation|concealer|shampoo|hair conditioner|blush|serum|sunscreen|toothpaste|lotion|duvet|bed ?sheet|fitted sheet|quilt|comforter|towel|bath ?mat|\brug\b|carpet|candle|jigsaw|puzzle|\bdoll|lego|die-?cast|\btoy|building set|\bvinyl\b|frying pan|casserole|cookware|cutlery|dinner set|plate set|glass set|\bmug\b|tumbler|thermos|water bottle|lunch box|teapot|serving tray|suitcase|sunglasses|wallet|bracelet|wrench|screwdriver|plier|hammer\b|drill|grinder disc|cutting disc|\bsaw\b|\bsaws\b|nailer|welding|chisel|sandpaper|spanner|gift card|stationery|\bshirt|\bshoes|\bboots|gloves|robe\b|diaper|baby bottle|padel|hedge|lawn ?mower|chainsaw|jadever|workpro|air compressor|multimeter|casio|daniel ?klein|bigotti| عطر|عطور|بارفان|بارفيوم|تواليت|أحمر شفاه|ماسكارا|كريم|شامبو|بلسم|كونسيلر|سيروم|سيرم|لحاف|منشفة|مناشف|سجاد|شمع|مفك|كماشة|مطرقة|مفتاح ربط|منشار|صنفرة|طقم سكاكين|مقلاة|قدر |قدور|صحن|أطباق|كاسات|حذاء|قفاز|لعبة|ألعاب أطفال|\bhape\b|vtech|minnie|mickey|barbie|disney|paw patrol|blood pressure|thermometer|glucose|soap dish|changing mat|memory foam|emtop|\bwadfow|\bsocket set|hedge|jigsaw|لقمة|لقم |جلاخ|درل|شنيور|مثقاب|أزميل|ملزمة|كشاف رأس|ضغط الدم|car wash|مونستر جام|سيارات مصبوبة|قلادات|شاحنة|شاحنات|رافعة شوكية", re.I)
 TOOLS = re.compile(r"^\s*(?:TOTAL|JADEVER|INGCO|WORKPRO|EMTOP)\b")
 K = [
  ("powerstation", "Power stations", r"(?!\s*(?:لوح|solar panel|foldable))(?!.*(?:power ?bank|باور ?بانك|ever ?frost|بطارية إضافية|extra battery|desktop power|powercombo|لتشغيل المولد))(?:.*(?:portable power station|(?<!charging )power ?station|power ?house \d|محطة طاقة|محطات طاقة|محطة كهرباء|مولد طاقة محمول|dji power \d))"),
@@ -37,7 +37,7 @@ K = [
  ("case", "Accessories", r"\bcases?\b(?! fan)|\bcovers?\b(?! screen)|protective shell|\bsleeve\b|\bfolio\b|\bpouch|\bbackpack|\bbags?\b(?!ged|less)|كفر|حافظة|غطاء حماية|جراب|شنط|حقيبة"),
  ("strap", "Accessories", r"\bstraps?\b|watch ?bands?\b|\bloop band|سوار ساعة|حزام ساعة"),
  ("powerbank", "Accessories", r"power ?bank|باور ?بانك|بنك طاقة"),
- ("charger", "Accessories", r"\bchargers?\b|charging (?:station|stand|dock|pad|base)|power adapter|wall adapter|شاحن|شواحن|قاعدة شحن|رأس شحن"),
+ ("charger", "Accessories", r"\bchargers?\b|charging (?:station|stand|dock|pad|base)|power adapter|wall adapter|شاحن(?!ة|ات)|شواحن|قاعدة شحن|رأس شحن"),
  ("cable", "Accessories", r"\bcables?\b|\bcord\b|كابل|كيبل|وصلة شحن"),
  ("mount", "Accessories", r"\bholders?\b|(?<!dual )\bmounts?\b|wall bracket|\bbracket|\btripod|selfie stick|\bgimbal|osmo mobile|phone stand|laptop stand|tv stand|monitor (?:arm|stand)|حامل|حوامل|ستاند|تريبود|ترايبود|سيلفي|مثبت"),
  ("adapter", "Accessories", r"\badapters?\b|\badaptors?\b|\bhubs?\b|docking|dongle|card reader|converter|محول|موزع يو|موزعات منافذ"),
@@ -302,6 +302,58 @@ def brand_of(title):
     return ""
 
 
+# ---------------------------------------------------------------- brand shown on the site (for the brand filter)
+# Only for display: matching uses brand_of() above.
+MAKERS = """Apple Samsung Xiaomi Honor Huawei Oppo Vivo Realme Tecno Infinix Nokia Motorola OnePlus HP Dell Lenovo Asus Acer MSI LG Sony Microsoft
+Nintendo TCL Hisense JBL Anker Kingston SanDisk Logitech Canon Nikon DJI Philips Braun Krups Tefal Ninja Dyson Bosch Whirlpool Ariston Beko Vestel Conti
+Ecovacs De'Longhi Kenwood Moulinex Cecotec Ufesa Tapo TP-Link Dahua SteamOne Skyworth Candy Electrolux EcoFlow Kodak Yesido Ugreen Mcdodo Lenyes WiWU Belkin
+Promate Joyroom Acefast Haing Sona Redragon Fantech Panasonic Sharp Havit Baseus Meetion Ariete Remax Shark Powerology Geepas Princess Gorenje Makita Samix
+Ingco Hoover Frigidaire Haier Toshiba Hitachi Daewoo Midea Gree Arzum Ferre Simfer Lexical Sonifer Tornado Hyundai Castro Sayona Toyohama AUX G-Guard CHiQ
+CEMOR Ignis Bissell Olsenmark BaByliss Remington Rowenta Severin Sencor Nutricook Cosori Bose Marshall Sennheiser Beats Harman Razer HyperX Corsair Gigabyte
+GameMax ADATA Crucial Seagate Hikvision Ezviz Imou Garmin Fitbit Amazfit Haylou QCY Soundpeats Edifier Creative Epson Brother Pantum Nespresso Smeg KitchenAid
+Russell-Hobbs Black+Decker Bompani Glemgas Siemens Miele AEG Zanussi Indesit Hotpoint Kumtel Fakir Karcher Roborock Dreame iRobot Eufy Insta360 GoPro Fujifilm
+Oral-B Gillette Rozia VGR Kemei Trust Rapoo Genius A4Tech Spigen Nillkin Uniq PanzerGlass ESR Mophie Energizer Duracell Varta Porodo Dobe Hoco Usams Borofone
+Orico Vention Mercusys D-Link Tenda Netgear Ubiquiti Zotac Intel AMD Sapphire NZXT DeepCool Lexar PNY Transcend Verbatim Aula Berlinger-Haus Home-Electric
+Super-Crest National-Sonic Perfect-House Green-Lion General-Viva Blaupunkt Grundig Black-Shark Ulefone Blackview Nothing itel ZTE Nubia Alcatel Meta Oculus
+Prestigio ViewSonic BenQ AOC Philco Wansa Magefesa Taurus Solac Jura Gaggia Saeco Sage Breville Nutribullet Vitamix Cuisinart Oster Hamilton-Beach Izola
+Rush-Brush Toby's Kospet Mibro Noise Boya Hollyland Saramonic Rode Maono Fifine Audio-Technica Jabra Plantronics Poly Yealink Grandstream Al-Baik ALBAIK Arshia
+Vidvie Awei Celebrat LDNIO Budi Nitecore Momax Mcdodo Eltech WaterPlus Bestway Trista Tekmaz Spark Jmary Skinarma XO Elba KDK Divoom Samax Sades Proove Flipper Petra Bluetti Home-Master Olympia Frying""".replace(" Frying", "").split()
+MAKER = {b.replace("-", " ").lower() if b in ("Russell-Hobbs", "Berlinger-Haus", "Home-Electric", "Super-Crest", "National-Sonic", "Perfect-House", "Green-Lion",
+         "General-Viva", "Black-Shark", "Hamilton-Beach", "Rush-Brush", "Home-Master", "Al-Baik") else b.lower(): b.replace("-", " ") if "-" in b and b not in
+         ("TP-Link", "D-Link", "G-Guard", "Oral-B", "Audio-Technica") else b for b in MAKERS}
+MAKER.update({"al baik": "Albaik", "albaik": "Albaik", "soundcore": "Anker", "solix": "Anker", "redmi": "Xiaomi", "poco": "Xiaomi", "delonghi": "De'Longhi", "steelseries": "SteelSeries",
+              "western digital": "Western Digital", "cooler master": "Cooler Master", "homeelectric": "Home Electric", "g guard": "G-Guard", "tp link": "TP-Link",
+              "سامسونج": "Samsung", "سامسونغ": "Samsung", "شاومي": "Xiaomi", "هواوي": "Huawei", "سوني": "Sony", "أنكر": "Anker", "انكر": "Anker", "سوليكس": "Anker", "آبل": "Apple", "ابل": "Apple",
+              "ال جي": "LG", "إل جي": "LG", "تي سي إيل": "TCL", "تي سي ال": "TCL", "هايسنس": "Hisense", "فيليبس": "Philips", "براون": "Braun", "كرابس": "Krups", "تيفال": "Tefal", "تفال": "Tefal", "نينجا": "Ninja",
+              "دايسون": "Dyson", "بوش": "Bosch", "كونتي": "Conti", "ديلونجي": "De'Longhi", "كينوود": "Kenwood", "مولينكس": "Moulinex", "سيكوتك": "Cecotec", "يوفيسا": "Ufesa", "إيكوفلو": "EcoFlow",
+              "إيكوفاكس": "Ecovacs", "كوداك": "Kodak", "يسيدو": "Yesido", "يوجرين": "Ugreen", "مك دودو": "Mcdodo", "لينييس": "Lenyes", "بيلكن": "Belkin", "بلكن": "Belkin", "بروميت": "Promate", "جوي روم": "Joyroom",
+              "باسوس": "Baseus", "باناسونيك": "Panasonic", "شارب": "Sharp", "هافيت": "Havit", "أرييتي": "Ariete", "ريماكس": "Remax", "شارك": "Shark", "باورولوجي": "Powerology", "جيباس": "Geepas", "غورينجي": "Gorenje",
+              "جورينجي": "Gorenje", "ماكيتا": "Makita", "هوفر": "Hoover", "فريجيدير": "Frigidaire", "هاير": "Haier", "توشيبا": "Toshiba", "هيتاشي": "Hitachi", "ميديا": "Midea", "أرزوم": "Arzum", "كاندي": "Candy",
+              "ويرلبول": "Whirlpool", "بيكو": "Beko", "إلكترولوكس": "Electrolux", "هوم إلكتريك": "Home Electric", "هوم إليكتريك": "Home Electric", "أولسن مارك": "Olsenmark", "بيبي ليس": "BaByliss", "لوجيتك": "Logitech",
+              "لوجيتيك": "Logitech", "لينوفو": "Lenovo", "أسوس": "Asus", "ديل": "Dell", "دي جي آي": "DJI", "ووتر بلس": "WaterPlus", "روبوروك": "Roborock", "دريمي": "Dreame", "أمازفيت": "Amazfit", "سكاي وورث": "Skyworth", "la germania": "La Germania", "magic chef": "Magic Chef", "insta": "Insta360", "كارشر": "Karcher", "سيكوتيك": "Cecotec", "ريمكس": "Remax", "جيماري": "Jmary", "أيس فاست": "Acefast", "ايس فاست": "Acefast", "تي سي إل": "TCL", "vivo mobile": "Vivo"})
+# names of devices: they tell the maker only when the product is that device, not a case or cable for it
+DEVICE = {"iphone": "Apple", "ipad": "Apple", "macbook": "Apple", "imac": "Apple", "airpods": "Apple", "airtag": "Apple", "apple watch": "Apple", "magsafe": "Apple", "galaxy": "Samsung", "pixel": "Google",
+          "chromecast": "Google", "playstation": "Sony", "ps5": "Sony", "ps4": "Sony", "dualsense": "Sony", "xbox": "Microsoft", "surface": "Microsoft", "deebot": "Ecovacs", "آيفون": "Apple", "ايفون": "Apple", "آيباد": "Apple", "جالاكسي": "Samsung", "بلايستيشن": "Sony"}
+_rx = lambda d: re.compile(r"(?<![\w'])(?:" + "|".join(sorted(map(re.escape, d), key=len, reverse=True)) + r")(?![\w])", re.I)
+MAKER_RX, DEVICE_RX = _rx(MAKER), _rx(DEVICE)
+FOR = re.compile(r"\bfor\b|\bcompatible\b|\bfits\b| لجهاز | لهاتف | لهواتف | لساعة | لسماعات | متوافق| لـ ?| لآيفون| لايفون", re.I)
+
+
+def shown_brand(title, category):
+    head = FOR.split(title, maxsplit=1)[0]
+    m = MAKER_RX.search(head)
+    if m:
+        return MAKER[m[0].lower()]
+    if category != "Accessories":
+        m = DEVICE_RX.search(head)
+        if m:
+            return DEVICE[m[0].lower()]
+    # "… from Anker" at the end of a title
+    m = re.search(r"(?:\bby|\bfrom|من)\s+([^|,،]{2,20})$", title)
+    m = m and MAKER_RX.search(m[1])
+    return MAKER[m[0].lower()] if m else ""
+
+
 # ---------------------------------------------------------------- 3. grouping
 def facts(r):
     t, v = r["title"], r.get("variant", "")
@@ -502,6 +554,9 @@ def main(csv_path, out="site/list.json"):
     except Exception:
         history = {}
 
+    working = {r["store"] for r in keep}  # only stores that really gave prices today
+    shops = [s for s in STORES if s["name"] in working]
+    order = {s["name"]: n for n, s in enumerate(shops)}
     items, offers_by_id, new_hist, full = [], {}, {}, {}
     for g in group(keep):
         # one line per store: its cheapest in-stock listing
@@ -521,9 +576,19 @@ def main(csv_path, out="site/list.json"):
         gap = round(max(prices) - min(prices), 2) if len(prices) > 1 else 0
         own = round(old - best["price_jod"], 2) if old else 0
         found = sorted({c for o in g for c in o["f"]["codes"]}, key=len)
-        items.append({"i": pid, "n": name, "b": next((o["f"]["brand"] for o in offers if o["f"]["brand"]), ""),
+        cat = CATEGORY[best["kind"]]
+        votes = collections.Counter(b for b in (shown_brand(o["title"], cat) for o in offers) if b)
+        items.append({"i": pid, "n": name, "b": votes.most_common(1)[0][0] if votes else "",
                       "c": CATEGORY[best["kind"]], "p": best["price_jod"], "s": best["store"], "o": old, "g": img,
-                      "k": len(live) or len(offers), "x": bool(live), "d": max(gap, own), "m": " ".join(found[:4])})
+                      "k": len(live) or len(offers), "x": bool(live), "d": max(gap, own), "m": " ".join(found[:4]),
+                      # for the filters: type, storage in GB, screen inches, stores
+                      "t": best["kind"], "w": sorted({order[o["store"]] for o in (live or offers)})})
+        size = next((o["f"]["gb"] for o in offers if o["f"]["gb"]), 0)
+        inch = next((min(o["f"]["inch"]) for o in offers if o["f"]["inch"]), 0)
+        if size and best["kind"] in ("phone", "tablet", "laptop", "storage", "console"):
+            items[-1]["gb"] = size
+        if inch and best["kind"] in ("tv", "monitor"):
+            items[-1]["z"] = inch
         offers_by_id[pid] = [[o["store"], o["price_jod"], o["old_price_jod"], o["in_stock"], o["url"], o.get("note", "")]
                              for o in offers]
         full[pid] = offers
@@ -555,9 +620,8 @@ def main(csv_path, out="site/list.json"):
                             int(o["in_stock"]), title, o["sku"], o["url"]])
 
     items.sort(key=lambda p: (-p["k"], -p["d"]))
-    working = {r["store"] for r in keep}  # only stores that really gave prices today
     meta = {"updated": today.isoformat(),
-            "stores": [{"name": s["name"], "note": s.get("note", "")} for s in STORES if s["name"] in working]}
+            "stores": [{"name": s["name"], "note": s.get("note", "")} for s in shops]}
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     (site / "list.json").write_text(dump({**meta, "items": items}), encoding="utf-8")
     # split offers and history into 16 small files (by first letter of id) so phones load fast
