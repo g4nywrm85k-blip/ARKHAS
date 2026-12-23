@@ -27,7 +27,7 @@ MAX_RATIO = 1.9  # same product, but one store almost double: more likely a wron
 # ---------------------------------------------------------------- 1. kinds
 # (kind, site category, pattern). First match wins, so accessories come before devices.
 NOT_ELECTRONICS = re.compile(
-    r"perfume|eau de|parfum|cologne|lipstick|lip gloss|mascara|foundation|concealer|shampoo|hair conditioner|blush|serum|sunscreen|toothpaste|lotion|duvet|bed ?sheet|fitted sheet|quilt|comforter|towel|bath ?mat|\brug\b|carpet|candle|jigsaw|puzzle|\bdoll|lego|die-?cast|\btoy|building set|\bvinyl\b|frying pan|casserole|cookware|cutlery|dinner set|plate set|glass set|\bmug\b|tumbler|thermos|water bottle|lunch box|teapot|serving tray|suitcase|sunglasses|wallet|bracelet|wrench|screwdriver|plier|hammer\b|drill|grinder disc|cutting disc|\bsaw\b|\bsaws\b|nailer|welding|chisel|sandpaper|spanner|gift card|stationery|\bshirt|\bshoes|\bboots|gloves|robe\b|diaper|baby bottle|padel|hedge|lawn ?mower|chainsaw|jadever|workpro|air compressor|multimeter|casio|daniel ?klein|bigotti| عطر|عطور|بارفان|بارفيوم|تواليت|أحمر شفاه|ماسكارا|كريم|شامبو|بلسم|كونسيلر|سيروم|سيرم|لحاف|منشفة|مناشف|سجاد|شمع|مفك|كماشة|مطرقة|مفتاح ربط|منشار|صنفرة|طقم سكاكين|مقلاة|قدر |قدور|صحن|أطباق|كاسات|حذاء|قفاز|لعبة|ألعاب أطفال|\bhape\b|vtech|minnie|mickey|barbie|disney|paw patrol|blood pressure|thermometer|glucose|soap dish|changing mat|memory foam|emtop|\bwadfow|\bsocket set|hedge|jigsaw|لقمة|لقم |جلاخ|درل|شنيور|مثقاب|أزميل|ملزمة|كشاف رأس|ضغط الدم|car wash|مونستر جام|سيارات مصبوبة|قلادات|شاحنة|شاحنات|رافعة شوكية", re.I)
+    r"perfume|eau de|parfum|cologne|lipstick|lip gloss|mascara|foundation|concealer|shampoo|hair conditioner|blush|serum|sunscreen|toothpaste|lotion|duvet|bed ?sheet|fitted sheet|quilt|comforter|towel|bath ?mat|\brug\b|carpet|candle|jigsaw|puzzle|\bdoll|lego|die-?cast|\btoys?\b|sluban|brick|building (?:set|toy)|\bvinyl\b|frying pan|casserole|cookware|cutlery|dinner set|plate set|glass set|\bmug\b|tumbler|thermos\b|water bottle|lunch box|teapot|serving tray|suitcase|sunglasses|wallet|bracelet|wrench|screwdriver|plier|hammer\b|drill|grinder disc|cutting disc|\bsaw\b|\bsaws\b|nailer|welding|chisel|sandpaper|spanner|gift card|stationery|\bshirt|\bshoes|\bboots|gloves|robe\b|diaper|baby bottle|padel|hedge|lawn ?mower|chainsaw|jadever|workpro|air compressor|multimeter|casio|daniel ?klein|bigotti| عطر|عطور|بارفان|بارفيوم|تواليت|أحمر شفاه|ماسكارا|كريم|شامبو|بلسم|كونسيلر|سيروم|سيرم|لحاف|منشفة|مناشف|سجاد|شمع|مفك|كماشة|مطرقة|مفتاح ربط|منشار|صنفرة|طقم سكاكين|مقلاة|قدر |قدور|صحن|أطباق|كاسات|حذاء|قفاز|لعبة|ألعاب أطفال|\bhape\b|vtech|minnie|mickey|barbie|disney|paw patrol|blood pressure|thermometer|glucose|soap dish|changing mat|memory foam|emtop|\bwadfow|\bsocket set|hedge|jigsaw|لقمة|لقم |جلاخ|درل|شنيور|مثقاب|أزميل|ملزمة|كشاف رأس|ضغط الدم|car wash|مونستر جام|سيارات مصبوبة|قلادات|شاحنة|شاحنات|رافعة شوكية", re.I)
 TOOLS = re.compile(r"^\s*(?:TOTAL|JADEVER|INGCO|WORKPRO|EMTOP)\b")
 K = [
  ("powerstation", "Power stations", r"(?!\s*(?:لوح|solar panel|foldable))(?!.*(?:power ?bank|باور ?بانك|ever ?frost|بطارية إضافية|extra battery|desktop power|powercombo|لتشغيل المولد))(?:.*(?:portable power station|(?<!charging )power ?station|power ?house \d|محطة طاقة|محطات طاقة|محطة كهرباء|مولد طاقة محمول|dji power \d))"),
@@ -37,20 +37,21 @@ K = [
  ("security", "Accessories", r"access control|face recognition"),
  ("case", "Accessories", r"\buniq\b(?!.*(?:power ?bank|cable|charger\b))|nillkin|spigen|dux ducis"),
  ("protector", "Accessories", r"screen protect|tempered glass|lens (?:protect|guard)|camera (?:protect|lens)|screen guard|glass protector|privacy (?:glass|filter|screen)|panzerglass|واقي|لزق|حماية شاش|حماية عدس|حامي شاش|زجاج مقوى"),
- ("case", "Accessories", r"\bcases?\b(?! fan)|\bcovers?\b(?! screen)|protective shell|\bsleeve\b|\bfolio\b|\bpouch|\bbackpack|\bbags?\b(?!ged|less)|كفر|حافظة|غطاء حماية|جراب|شنط|حقيبة"),
+ ("case", "Accessories", r"(?<!charging )(?<!charge )\bcases?\b(?! fan)|\bcovers?\b(?! screen)|protective shell|\bsleeve\b|\bfolio\b|\bpouch|\bbackpack|\bbags?\b(?!ged|less)|كفر|حافظة|غطاء حماية|جراب|شنط|حقيبة"),
  ("strap", "Accessories", r"\bstraps?\b|watch ?bands?\b|\bloop band|سوار ساعة|حزام ساعة"),
- ("powerbank", "Accessories", r"power ?bank|باور ?بانك|بنك طاقة"),
+ ("powerbank", "Accessories", r"power ?bank|باور ?بان?ك|بنك طاقة"),
  ("charger", "Accessories", r"\bchargers?\b|charging (?:station|stand|dock|pad|base)|power adapter|wall adapter|شاحن(?!ة|ات)|شواحن|قاعدة شحن|رأس شحن"),
  ("cable", "Accessories", r"\bcables?\b|\bcord\b|كابل|كيبل|وصلة شحن"),
- ("mount", "Accessories", r"\bholders?\b|(?<!dual )\bmounts?\b|wall bracket|\bbracket|\btripod|selfie stick|\bgimbal|osmo mobile|phone stand|laptop stand|tv stand|monitor (?:arm|stand)|حامل|حوامل|ستاند|تريبود|ترايبود|سيلفي|مثبت"),
+ ("mount", "Accessories", r"\bholders?\b|(?<!dual )(?<!top )(?<!bottom )\bmounts?\b|wall bracket|\bbracket|\btripod|selfie stick|\bgimbal|osmo mobile|phone stand|laptop stand|tv stand|monitor (?:arm|stand)|حامل|حوامل|ستاند|تريبود|ترايبود|سيلفي|مثبت"),
  ("adapter", "Accessories", r"\badapters?\b|\badaptors?\b|\bhubs?\b|docking|dongle|card reader|converter|محول|موزع يو|موزعات منافذ"),
  ("tracker", "Accessories", r"airtag|smart ?tag|\btracker\b|tracking tag|جهاز تتبع|أجهزة تتبع"),
- ("storage", "Accessories", r"(?!.*(?:core|ryzen|intel|laptop|macbook|\bram\b|recorder|\bnvr|\bdvr|playstation|ps5|xbox|win ?11))(?:.*\bssd\b|.*\bhdd\b)|hard (?:disk|drive)|flash (?:drive|memory)|memory card|micro ?sd|usb drive|\bnvme\b(?!.*laptop)|(?<!\w)sd card|فلاش|هارد|كرت ذاكرة|بطاقة ذاكرة"),
+ ("storage", "Accessories", r"(?!.*(?:core|ryzen|intel|laptop|macbook|\brtx|\bi[3579]-\d|ideapad|vivobook|zenbook|thinkpad|thinkbook|\bram\b|recorder|\bnvr|\bdvr|playstation|ps5|xbox|win ?11))(?:.*\bssd\b|.*\bhdd\b)|hard (?:disk|drive)|flash (?:drive|memory)|memory card|micro ?sd|usb drive|\bnvme\b(?!.*laptop)|(?<!\w)sd card|فلاش|هارد|كرت ذاكرة|بطاقة ذاكرة"),
  ("pen", "Accessories", r"\bstylus|smart ?pen|apple pencil|\bs ?pen\b|قلم لمس|أقلام لمس"),
  ("soundbar", "TV & audio", r"sound ?bar|ساوند ?بار|مكبر صوت بار"),
- ("mic", "TV & audio", r"microphone|wireless mic|\bmic\b(?! )|\bdji mic|ميكروفون|مايك(?!رو)"),
+ ("mic", "TV & audio", r"^(?!.*(?:head ?phone|headset|ear ?bud|earphone|over-ear|on-ear|in-ear|\bspeakers?\b|web ?cam|smart ?watch|soundbar|سماع|مكبر صوت))(?:.*(?:microphone|wireless mic|\bmic\b(?! )|\bdji mic|ميكروفون|مايك(?!رو)))"),
  ("earbuds", "TV & audio", r"ear ?buds|airpods|\bbuds\b|earphone|in-ear|\btws\b|neckband|سماعات أذن|سماعة أذن|إيربودز|ايربودز|tune (?:flex|beam|buds)|wf-\d"),
  ("headphones", "TV & audio", r"headphones?|head phones?|headsets?|over-ear|on-ear|سماعات رأس|سماعة رأس|wh-\d"),
+ ("monitor", "Laptops", r"^(?!.*(?:\btv\b|laptop|notebook|core|ryzen|\brtx|\bssd|\bram\b|graphics|cable|projector|adapter|\bhub\b))(?=.*\b\d{2,3} ?hz\b)(?=.*(?:\bips\b|\bva\b|\boled\b|curved))(?=.*(?:\bfhd\b|\bqhd\b|\bwqhd\b|\bwuxga\b|full hd|displayport|gaming|\buhd\b)).*\b(?:2[1-9]|3[0-9]|4[59])(?:\.\d)? ?(?:\"|”|″|inch)"),
  ("speaker", "TV & audio", r"speakers?\b|party ?box|boom ?box|\bstereo\b|karaoke|sound ?tower|مكبر صوت|مكبرات صوت|سماعة بلوتوث|سماعات بلوتوث|سبيكر|سماعة محمولة"),
  ("headphones", "TV & audio", r"سماعات|سماعة"),
  ("projector", "TV & audio", r"projector|بروجكتر|بروجيكتور|جهاز عرض"),
@@ -62,23 +63,23 @@ K = [
  ("tablet", "Tablets & watches", r"\bipad\b|\btablets?\b(?!s)|galaxy tab|matepad|redmi pad|xiaomi pad|honor pad|\btab [a-z]?\d|تابلت|آيباد|جهاز لوحي"),
  ("printer", "Accessories", r"\bprinters?\b|\bscanner\b|\btoner|ink cartridge|\binks?\b|طابعة|حبر|تونر"),
  ("laptop", "Laptops", r"laptop|notebook|macbook|chromebook|ideapad|thinkpad|vivobook|zenbook|omnibook|matebook|لابتوب|حاسوب محمول"),
- ("pc", "Laptops", r"desktop|all-in-one pc|gaming pc|mac ?mini|\bimac\b|mini pc|\bcpu\b|graphics card|geforce|motherboard|حاسوب|كمبيوتر مكتبي"),
+ ("pc", "Laptops", r"\bpsu\b|80 ?plus|(?:modular|atx).*power supply|desktop|all-in-one pc|gaming pc|mac ?mini|\bimac\b|mini pc|\bcpu\b|graphics card|geforce|motherboard|حاسوب|كمبيوتر مكتبي"),
  ("console", "Gaming", r"playstation (?:5|4)(?: slim| pro)? ?(?:console|digital|disc)?|\bps5\b|\bps4\b|xbox series|nintendo switch|بلايستيشن"),
  ("controller", "Gaming", r"controller|dualsense|joystick|gamepad|يد تحكم"),
  ("mouse", "Accessories", r"\bmouse\b|\bmice\b|ماوس"),
  ("keyboard", "Accessories", r"keyboards?|كيبورد|لوحة مفاتيح"),
- ("network", "Accessories", r"router|\bmodem\b|wi-?fi extender|range extender|access point|mesh wi-?fi|\bmi-?fi\b|network switch|راوتر|مقوي شبكة|مودم"),
- ("security", "Accessories", r"(?:security|surveillance|ip|wi-?fi|outdoor|indoor|dome|bullet|baby) camera|\bcctv\b|\bnvr\b|\bdvr\b|network video recorder|doorbell|smart lock|كاميرا مراقبة|كاميرات مراقبة|كاميرا أمان|مسجل فيديو|جرس باب"),
- ("camera", "Accessories", r"action camera|\bgopro|osmo (?:pocket|action)|\bcamera\b|\bdrone\b|\bdji\b|instax|درون|كاميرا"),
+ ("network", "Accessories", r"router|\bmodem\b|wi-?fi extender|range extender|access point|أكسس بوينت|مقو[ّ]?ي واي|mesh wi-?fi|\bmi-?fi\b|network switch|راوتر|مقوي شبكة|مودم"),
+ ("security", "Accessories", r"(?:security|surveillance|ip|wi-?fi|outdoor|indoor|dome|bullet|baby) camera|\bcctv\b|\bnvr\b|\bdvr\b|network video recorder|doorbell|smart lock|قفل ذكي|كاميرا مراقبة|كاميرات مراقبة|كاميرا أمان|مسجل فيديو|جرس باب"),
+ ("camera", "Accessories", r"action camera|web ?cam|\bgopro|osmo (?:pocket|action)|\bcamera\b|\bdrone\b|\bdji\b|instax|درون|كاميرا"),
  ("robotvac", "Home appliances", r"robot(?:ic)? ?vacuum|vacuum robot|\bdeebot|roborock|cleaning robot|مكنسة روبوت|روبوت المكنسة|مكنسة ذكية|robot"),
  ("vacuum", "Home appliances", r"vacuum|\bhoover\b|spot cleaner|steam mop|مكنسة|مكانس"),
  ("washdry", "Home appliances", r"washer[ -/&]*(?:and )?dryer|wash(?:er)? ?/? ?dry|غسالة ونشافة"),
  ("dishwasher", "Home appliances", r"dish ?washer|dish washer|جلاية|جلايات|غسالة صحون"),
  ("pwasher", "", r"pressure washer|car wash|ماكينة غسيل ضغط|غسيل ضغط"),
  ("washer", "Home appliances", r"washing machine|\bwasher\b|front load|top load|غسالة"),
- ("hairdryer", "Home appliances", r"hair ?dryer|hair (?:styler|straightener|curler|clipper|trimmer)|straightener|curling|air ?wrap|air glam|سشوار|مجفف شعر|مصفف|مكواة شعر|فرد الشعر"),
+ ("hairdryer", "Home appliances", r"hair ?dryer|hair (?:styler|curl(?:er|ing)|straightener|curler|clipper|trimmer)|straightener|curling|air ?wrap|air glam|سشوار|مجفف شعر|مصفف|مكواة شعر|تجعيد الشعر|مجعد|فرد الشعر"),
  ("dryer", "Home appliances", r"clothes dryer|tumble|condenser dryer|heat pump dryer|dryer\b|نشافة|مجفف ملابس"),
- ("shaver", "Home appliances", r"\bshavers?\b|trimmer|epilator|hair clipper|\bipl\b|toothbrush|ماكينة حلاقة|تشذيب|إزالة الشعر|فرشاة أسنان كهربائية"),
+ ("shaver", "Home appliances", r"\bshavers?\b|trimmer|epilator|hair clipper|\bipl\b|toothbrush|multi ?grooming|ماكينة حلاقة|تشذيب|إزالة الشعر|فرشاة أسنان كهربائية"),
  ("fridge", "Home appliances", r"refrigerators?|\bfridge|freezers?|mini ?bar\b|side[ -]by[ -]side|bottom mount|top mount|ثلاجة|فريزر|براد"),
  ("microwave", "Home appliances", r"microwave|ميكروويف|مايكرويف"),
  ("airfryer", "Home appliances", r"air ?fry(?:er|ing)?s?|\bfryers?\b|قلاية"),
@@ -93,7 +94,7 @@ K = [
  ("mixer", "Home appliances", r"stand mixer|hand mixer|dough mixer|kitchen machine|\bmixer\b|عجانة|عجان"),
  ("foodproc", "Home appliances", r"food pro(?:c|cc)essor|\bchopper|meat (?:grinder|mincer)|محضرة طعام|فرامة|مفرمة"),
  ("juicer", "Home appliances", r"juicer|citrus press|عصارة"),
- ("toaster", "Home appliances", r"toaster|sandwich ?maker|\bgrill\b|waffle|panini|محمصة|شواية|صانعة ساندويش"),
+ ("toaster", "Home appliances", r"toaster|sandwich ?maker|\bgrill\b|waffle|panini|محمصة|حماصة|توستر|شواية|صانعة ساندويش"),
  ("iron", "Home appliances", r"steam iron|\birons?\b(?! man)|garment steamer|\bsteamer\b|steam generator|مكوى|مكواة|كواية|بخار للملابس"),
  ("heater", "Home appliances", r"\bheaters?\b(?!.*water)|oil radiator|\bradiator|صوبة|دفاية"),
  ("ac", "Home appliances", r"air[ -]condition|\bsplit unit|\b\d(?:\.\d)?[ -]?ton\b|مكيف"),
@@ -140,6 +141,35 @@ GADGET = re.compile(r"phone|mobile|\bgalaxy|\bipad|tablet|laptop|macbook|\bwatch
 NEEDS_GADGET = {"part", "protector", "case", "strap", "cable", "mount", "adapter", "pen"}
 # a "phone" for 12 JOD is really something for a phone
 FLOOR = {"powerstation": 120, "phone": 45, "tablet": 45, "laptop": 110, "tv": 60, "monitor": 30, "fridge": 45, "washer": 60, "ac": 100, "console": 90, "watch": 10}
+
+
+def agree(rows):
+    """Stores describe the same model differently ("12 Microphones" in a headphone title). When the exact model number
+    is sold by several stores at a similar price, the type most of them say wins."""
+    by = collections.defaultdict(list)
+    for r in rows:
+        if not r["used_cat"].startswith("IKEA:"):
+            for c in codes(r["title"]):
+                if len(c) >= 6 and re.search("[A-Z]", c) and not SPEC.search(c):
+                    by[c].append(r)
+    for c, g in sorted(by.items()):
+        if len(g) > 30 or len({r["store"] for r in g}) < 2 or len({r["kind"] for r in g}) < 2:
+            continue
+        votes = {}
+        for r in g:
+            if r["kind"]:
+                votes.setdefault(r["kind"], set()).add(r["store"])
+        # a tie: the real device wins over words that are often only a feature of it
+        best = max(sorted(votes), key=lambda k: (len(votes[k]), k not in FEATURE))
+        ref = sorted(r["price_jod"] for r in g if r["kind"] == best)
+        mid = ref[len(ref) // 2]
+        for r in g:
+            if r["kind"] != best and mid / 1.6 <= r["price_jod"] <= mid * 1.6 and not NOT_ELECTRONICS.search(r["title"]) and not TOOLS.search(r["title"]):
+                r["kind"] = best
+
+
+SPEC = re.compile(r"^I[3579]\d{4}|^\d{4,5}(?:F|K|KF|HX|H|U|X|X3D)$|INCH|PORT$|MBPS|GBPS|MTS$|MAH|^(?:BE|AX|AC)\d+$|DDR|HDMI|^RTX|^CR\d+$|LUMEN|WATT|HZ$")
+FEATURE = {"part", "storage", "speaker", "mic", "case", "cable", "charger", "adapter", "mount", "network", "fan", "power", "protector"}
 
 
 def refine(kind, title, cat, price):
@@ -583,6 +613,9 @@ def main(csv_path, out="site/list.json"):
             what = r["category"][5:].strip()
             fitted = re.search(r"\bfronts?\b|cabinet|\bf b-in\b|\bcover|\bfilter|handle|rack", what, re.I)
             r["kind"] = "home" if fitted else next((k for k, rx in IKEA_KIND if rx.search(what)), "home")
+        r["used_cat"] = r.get("category", "")
+    agree(rows)
+    for r in rows:
         if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
             r["f"] = facts(r)
             keep.append(r)
