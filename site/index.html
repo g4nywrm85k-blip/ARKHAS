@@ -64,7 +64,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 <header class="top"><div class="wrap">
 <a class="logo" href="#" onclick="document.getElementById('q').value='';if(!location.hash)route()"><b><svg aria-hidden="true" viewBox="150 150 780 780" width="30" height="30"><path d="M728 252 L352 828" stroke="#141109" stroke-width="104" stroke-linecap="round"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(352 392) rotate(-8) scale(3.1)" fill="#ff5a1f"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(732 708) rotate(-8) scale(3.1)" fill="#ff5a1f"></path></svg></b>Habibi Deals</a><button class="lang" id="lang" type="button"></button>
 <form id="sf" role="search"><input id="q" type="search" placeholder="Search phones, tools, toys, perfume…" aria-label="Search products" autocomplete="off"><button data-t>Search</button></form>
-<nav><a href="#deals" data-t>Best offers</a><a href="#drops" data-t>Price drops</a><a href="#stores" data-t>Stores</a><a href="#weekly" data-t>Weekly deals</a><a href="#contact" data-t>Contact us</a></nav>
+<nav><a href="#deals" data-t>Best offers</a><a href="#drops" data-t>Price drops</a><a href="#newlyweds" data-t>Newlyweds</a><a href="#stores" data-t>Stores</a><a href="#weekly" data-t>Weekly deals</a><a href="#contact" data-t>Contact us</a></nav>
 </div></header>
 
 <style>
@@ -157,6 +157,32 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .of a{min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:10px;border:2px solid var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
 .of:first-child a{background:var(--o);border-color:var(--o);color:#fff}
 .hist{margin-top:24px}
+@media(min-width:761px) and (max-width:1300px){.top .wrap{flex-wrap:wrap}.top nav{flex-basis:100%;order:3;justify-content:center}#shops{scroll-margin-top:140px}}
+.wed h2{font-size:clamp(30px,5vw,48px);font-weight:900;letter-spacing:-.01em;line-height:1.1}
+.wed>p{font-size:17px;max-width:62ch;margin:10px 0 18px}
+.wt{background:var(--y);color:var(--k);border:2px solid var(--k);border-radius:20px;box-shadow:6px 6px 0 var(--k);padding:18px;display:flex;flex-wrap:wrap;gap:14px 34px;align-items:end;position:sticky;top:10px;z-index:3}
+.wt small{display:block;font-size:14px;font-weight:600}
+.wt b{font-size:clamp(20px,5vw,28px);font-weight:900;line-height:1.1}
+.wt .m b{font-size:clamp(32px,9vw,52px)}
+.wt .sv{background:var(--o);color:#fff;border-radius:14px;padding:8px 14px}
+@media(max-width:760px){.wt{position:static}}
+.wed h3{font-size:22px;font-weight:900;margin:30px 0 10px}
+.wr{display:grid;grid-template-columns:auto 58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.wr:first-child{border-top:0}
+.wl{border:2px solid var(--k);border-radius:16px;background:var(--card);overflow:hidden}
+.wr input{width:26px;height:26px;accent-color:var(--o);margin:9px 0;cursor:pointer}
+.wr .ph{width:58px;height:58px;background:#fff;border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.wr .ph img{max-width:100%;max-height:100%;object-fit:contain}
+.wr a{text-decoration:none;color:inherit;display:block;min-height:44px}
+.wr a b{font-size:18px;font-weight:800;display:block}
+.wr a small{display:block;color:var(--mut);font-size:13px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.wr a span{font-size:13px;font-weight:700;color:var(--o);text-decoration:underline;text-underline-offset:3px}
+.wr em{font-style:normal;font-weight:900;font-size:19px;text-align:end;white-space:nowrap}
+.wr em small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.wr.off em,.wr.off a,.wr.off .ph{opacity:.4}
+.wb{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--k);color:#fff;border-radius:20px;padding:20px;text-decoration:none;margin:8px 0 26px}
+.wb b{display:block;font-size:clamp(22px,5vw,32px);font-weight:900;color:var(--y);line-height:1.2}
+.wb i{font-style:normal;background:var(--y);color:var(--k);font-weight:800;border-radius:12px;min-height:46px;display:inline-grid;place-items:center;padding:0 18px}
 .hist h3{font-size:20px;font-weight:800;margin-bottom:8px}
 .hc{background:var(--card);border:2px solid var(--k);border-radius:18px;box-shadow:6px 6px 0 var(--k);padding:14px}
 .hh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -237,7 +263,7 @@ footer{background:var(--k);color:#a99f80;font-size:14px;border-top:1px solid #2a
 
 <script>
 {
-const AR={"Best offers":"أفضل العروض","Weekly deals":"عروض الأسبوع","Contact us":"تواصل معنا","Price drops":"أسعار نزلت","Stores":"المتاجر","Price drops this week":"أسعار نزلت هالأسبوع","Own a store? Add it here":"عندك متجر؟ أضفه هون","Add your store":"أضف متجرك","Cheapest":"الأرخص","Visit store":"زيارة المتجر","Write a review":"اكتب تقييم","No reviews yet. Bought from this store? Be the first.":"ما في تقييمات لسا. اشتريت من هالمتجر؟ كن أول واحد.","This store is not on the site today.":"هالمتجر مش موجود على الموقع اليوم.","We compare each store's price with its own price a week ago. No big drops right now, so check back tomorrow morning.":"منقارن سعر كل متجر مع سعره قبل أسبوع. ما في نزول كبير حالياً، ارجع بكرا الصبح.","Put your store on Habibi Deals.":"خلّي متجرك على حبيبي ديلز.","Shoppers compare prices here, then go to your website to buy. Being listed is free right now.":"الناس بتقارن الأسعار هون، وبعدها بتروح على موقعك تشتري. الإضافة مجانية حالياً.","Send us your store with this form.":"ابعثلنا معلومات متجرك بهالنموذج.","We check that it is a real store in Jordan with clear prices in JOD.":"منتأكد إنه متجر حقيقي بالأردن وأسعاره واضحة بالدينار.","Your prices appear on the site and update every morning.":"أسعارك بتظهر على الموقع وبتتحدث كل صباح.","The cheapest price always comes first.":"السعر الأرخص دايماً بطلع بالأول.","Search":"بحث","Search phones, tools, toys, perfume…":"ابحث عن موبايل، عدة، لعبة، عطر…","Search products":"ابحث عن منتج",
+const AR={"Best offers":"أفضل العروض","Weekly deals":"عروض الأسبوع","Contact us":"تواصل معنا","Price drops":"أسعار نزلت","Newlyweds":"للعرسان","Getting married?":"عرسك قرّب؟","See the list":"شوف القائمة","The newlywed home list":"قائمة العرسان","Everything a new home needs, with the cheapest price in Jordan for one real model of each. Untick what you don't need and the total changes.":"كل إشي بيحتاجه البيت الجديد، مع أرخص سعر بالأردن لموديل حقيقي من كل نوع. شيل اللي ما بدك إياه، والمجموع بيتغيّر.","At the cheapest stores":"من أرخص المتاجر","At the most expensive":"من أغلى المتاجر","You save":"بتوفّر","Price history of the whole list":"تاريخ سعر القائمة كاملة","The total of the items you ticked, at the cheapest store for each. An item we started tracking later counts at its first price.":"مجموع الأغراض اللي اخترتها، من أرخص متجر لكل غرض. الغرض اللي بدأنا نتابعه بعدين محسوب بأول سعر إله.","Tick at least one item.":"اختار غرض واحد على الأقل.","Stores":"المتاجر","Price drops this week":"أسعار نزلت هالأسبوع","Own a store? Add it here":"عندك متجر؟ أضفه هون","Add your store":"أضف متجرك","Cheapest":"الأرخص","Visit store":"زيارة المتجر","Write a review":"اكتب تقييم","No reviews yet. Bought from this store? Be the first.":"ما في تقييمات لسا. اشتريت من هالمتجر؟ كن أول واحد.","This store is not on the site today.":"هالمتجر مش موجود على الموقع اليوم.","We compare each store's price with its own price a week ago. No big drops right now, so check back tomorrow morning.":"منقارن سعر كل متجر مع سعره قبل أسبوع. ما في نزول كبير حالياً، ارجع بكرا الصبح.","Put your store on Habibi Deals.":"خلّي متجرك على حبيبي ديلز.","Shoppers compare prices here, then go to your website to buy. Being listed is free right now.":"الناس بتقارن الأسعار هون، وبعدها بتروح على موقعك تشتري. الإضافة مجانية حالياً.","Send us your store with this form.":"ابعثلنا معلومات متجرك بهالنموذج.","We check that it is a real store in Jordan with clear prices in JOD.":"منتأكد إنه متجر حقيقي بالأردن وأسعاره واضحة بالدينار.","Your prices appear on the site and update every morning.":"أسعارك بتظهر على الموقع وبتتحدث كل صباح.","The cheapest price always comes first.":"السعر الأرخص دايماً بطلع بالأول.","Search":"بحث","Search phones, tools, toys, perfume…":"ابحث عن موبايل، عدة، لعبة، عطر…","Search products":"ابحث عن منتج",
 "Find the cheapest price in Jordan.":"لاقي أرخص سعر بالأردن.","Comparing Jordanian stores, updated every morning.":"منقارن المتاجر الأردنية، والأسعار بتتحدث كل صباح.","Filters":"تصفية","Sort":"الترتيب","Biggest saving":"أكبر توفير","Where it is cheapest":"وين هو الأرخص","Lowest price":"الأقل سعراً","Highest price":"الأعلى سعراً","Most stores":"أكثر المتاجر","Show more":"عرض المزيد",
 "Get the week's best deals in your inbox.":"أقوى عروض الأسبوع على إيميلك.","Once a week, the biggest price drops on phones, TVs, laptops and home appliances from Jordanian stores. Free, unsubscribe any time.":"مرة بالأسبوع، أكبر تنزيلات الموبايلات والشاشات واللابتوبات والأجهزة المنزلية من المتاجر الأردنية. مجاناً، وبتقدر تلغي الاشتراك بأي وقت.",
 "Form not showing? Sign up here":"النموذج مش ظاهر؟ اشترك من هنا","Stores we compare.":"المتاجر اللي منقارنها.","Known Jordanian stores with their own websites. Check the warranty with the store before you buy.":"متاجر أردنية معروفة وإلها مواقعها الخاصة. تأكد من الكفالة مع المتجر قبل ما تشتري.",
@@ -318,6 +344,7 @@ const score=p=>(p.x?1:0)*1e6+(p.g?5e5:0)+p.k*1e4+p.d;
 function home(){
   const live=D.items.map(prep),deals=D.deals.map(i=>byId[i]).filter(Boolean);
   let h=`<section class="row"><div class="rh"><h2>${t("Top deals today")}</h2><a href="#deals">${t("See all")}</a></div><div class="strip">${deals.map(card).join("")}</div></section>`;
+  if(D.wed&&D.wed[0]>9)h+=`<a class="wb" href="#newlyweds"><span><b>${t("Getting married?")}</b>${T(`${D.wed[0]} things for the new home, ${Math.round(D.wed[1]).toLocaleString("en")} JOD instead of ${Math.round(D.wed[2]).toLocaleString("en")}`,`${D.wed[0]} غرض للبيت الجديد، بـ ${Math.round(D.wed[1]).toLocaleString("en")} دينار بدل ${Math.round(D.wed[2]).toLocaleString("en")}`)}</span><i>${t("See the list")}</i></a>`;
   if((D.cut||[]).length>3)h+=`<section class="row"><div class="rh"><h2>${t("Price drops this week")}</h2><a href="#drops">${t("See all")}</a></div><div class="strip">${D.cut.map(card).join("")}</div></section>`;
   for(const [name,slug] of CATS){
     if(name==="Other")continue;
@@ -419,14 +446,34 @@ async function product(id){
 <div class="offers" id="offers"><div class="of"><span>${t("Loading store prices…")}</span></div></div>
 <div class="hist"><h3>${t("Price history")}</h3><div id="hist"><p class="st">${t("Loading…")}</p></div></div>
 </div></div>`;
-  scrollTo(0,0);HO=null;HR="all";
+  scrollTo(0,0);HO=null;HR="all";HT="";
   const O=full?full[1]:[];
   const best=O.find(o=>o[3])||O[0];
   if(best&&safe(best[4]))$("buy").innerHTML=`<a class="buy" data-go="${esc(best[0])}" data-id="${esc(id)}" href="${esc(out(best[4]))}" target="_blank" rel="noopener">${T("Buy at","اشترِ من")} ${esc(best[0])}</a>`;
   $("offers").innerHTML=O.map(o=>`<div class="of"><div><b>${shopOf(o[0])?`<a href="#s-${shopOf(o[0]).slug}">${esc(o[0])}</a>`:esc(o[0])}</b><small>${t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(t(o[5]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
   drawHist(full?full[2]:[]);
 }
-let HR="all",HO=null;
+let HR="all",HO=null,HT="";
+// the newlywed list: tick what you need, see the total and how it moved
+async function wed(){
+  wait(t("The newlywed home list"));const G=await get("d/newlyweds.json");if(location.hash!=="#newlyweds")return;
+  if(!G||!G.length){$("grid").innerHTML=`<p class="empty">${t("No prices yet. Check back tomorrow morning.")}</p>`;return}
+  let off=[];try{off=JSON.parse(localStorage.getItem("wed-off")||"[]")}catch{}
+  const all=G.flatMap(g=>g.items);
+  $("vProd").innerHTML=`<div class="wed"><a class="back" href="#">${t("← Back")}</a><h2>${t("The newlywed home list")}</h2><p>${t("Everything a new home needs, with the cheapest price in Jordan for one real model of each. Untick what you don't need and the total changes.")}</p>
+<div class="wt" id="wt" aria-live="polite"></div><div class="hist"><h3>${t("Price history of the whole list")}</h3><div id="hist"></div></div>
+${G.map(g=>`<h3>${esc(T(g.en,g.ar))}</h3><div class="wl">${g.items.map(r=>`<div class="wr${off.includes(r.en)?" off":""}"><input type="checkbox" data-w="${esc(r.en)}" aria-label="${esc(T(r.en,r.ar))}"${off.includes(r.en)?"":" checked"}><span class="ph">${pic(r.p)}</span><a href="#p-${esc(r.p.i)}"><b>${esc(T(r.en,r.ar))}</b><small>${esc(r.p.n)}</small><span>${t("Price history")}</span></a><em>${jd(r.p.p)}${r.hi>r.p.p?`<small>${T("up to","لحد")} ${jd(r.hi)}</small>`:""}</em></div>`).join("")}</div>`).join("")}</div>`;
+  const sum=()=>{const on=all.filter(r=>!off.includes(r.en)),lo=on.reduce((a,r)=>a+r.p.p,0),hi=on.reduce((a,r)=>a+r.hi,0),J=v=>Math.round(v).toLocaleString("en")+T(" JOD"," د.أ");
+    $("wt").innerHTML=on.length?`<div class="m"><small>${t("At the cheapest stores")} (${on.length})</small><b>${J(lo)}</b></div><div><small>${t("At the most expensive")}</small><b>${J(hi)}</b></div><div class="sv"><small>${t("You save")}</small><b>${J(hi-lo)}</b></div>`:`<b>${t("Tick at least one item.")}</b>`;
+    HR="all";HO=null;HT=t("The total of the items you ticked, at the cheapest store for each. An item we started tracking later counts at its first price.");
+    const H=on.filter(r=>r.h.length);if(!H.length){$("hist").innerHTML="";return}
+    const f=H.map(r=>r.h[0][0]).sort(),start=f[Math.max(0,Math.ceil(f.length*.8)-1)],days=[...new Set([start,...H.flatMap(r=>r.h.map(x=>x[0])).filter(k=>k>start)])].sort();
+    const S=days.map(k=>[k,Math.round(H.reduce((a,r)=>a+(r.h.filter(x=>x[0]<=k).pop()||r.h[0])[1],0)*100)/100]).filter((x,i,A)=>!i||x[1]!==A[i-1][1]);
+    drawHist(S)};
+  show("vProd");scrollTo(0,0);sum();
+  $("vProd").querySelectorAll("[data-w]").forEach(c=>c.addEventListener("change",()=>{off=off.filter(x=>x!==c.dataset.w);if(!c.checked)off.push(c.dataset.w);
+    c.closest(".wr").classList.toggle("off",!c.checked);try{localStorage.setItem("wed-off",JSON.stringify(off))}catch{}sum()}));
+}
 function drawHist(h){
   const el=$("hist");
   if(!h.length){el.innerHTML=`<p class="st">${t("No in-stock price recorded yet. We check every morning.")}</p>`;return}
@@ -441,14 +488,14 @@ function drawHist(h){
   const end=Math.max(now,from+DAY),vs=S.map(p=>p.v),lo=Math.min(...vs),hi=Math.max(...vs);
   // average weighted by how many days each price lasted
   const avg=S.reduce((a,p,i)=>a+p.v*((S[i+1]?S[i+1].t:end)-p.t),0)/(end-S[0].t);
-  const W=Math.max(280,el.clientWidth-32),H=210,L=8,R=8,T=46,B=26;
+  const W=Math.max(280,el.clientWidth-32),H=210,L=8,R=8,TP=46,B=26;
   const pad=(hi-lo)*.25||hi*.1||1,y0=Math.max(0,lo-pad),y1=hi+pad*.4;
-  const X=t=>L+(t-S[0].t)/(end-S[0].t)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);
+  const X=t=>L+(t-S[0].t)/(end-S[0].t)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-TP-B);
   let d=`M${X(S[0].t).toFixed(1)} ${Y(S[0].v).toFixed(1)}`;
   for(const p of S.slice(1))d+=`H${X(p.t).toFixed(1)}V${Y(p.v).toFixed(1)}`;
   d+=`H${X(end).toFixed(1)}`;
   const low=S.find(p=>p.v===lo),flat=lo===hi;
-  const verdict=span<7||flat?(span<1?t("Tracking started today"):T(`Same price for ${span} day${span>1?"s":""}`,`نفس السعر من ${span===1?"يوم":span===2?"يومين":span<=10?span+" أيام":span+" يوم"}`)):t(cur===lo?"↓ Lowest price so far":cur<=avg?"↓ Below the average price":"↑ Above the average price");
+  const verdict=span<1||flat?(span<1?t("Tracking started today"):T(`Same price for ${span} day${span>1?"s":""}`,`نفس السعر من ${span===1?"يوم":span===2?"يومين":span<=10?span+" أيام":span+" يوم"}`)):t(cur===lo?"↓ Lowest price so far":cur<=avg?"↓ Below the average price":"↑ Above the average price");
   const rb=[[30,"1M"],[90,"3M"],[365,"1Y"]].filter(r=>span>r[0]);
   const lx=X(low.t),anc=lx<50?"start":lx>W-50?"end":"middle";
   el.innerHTML=`<div class="hc"><div class="hh"><span class="vd">${verdict}</span>${rb.length?`<div class="rg" role="group" aria-label="Period">${[...rb,["all","All"]].map(r=>`<button type="button" data-r="${r[0]}" aria-pressed="${String(HR)===String(r[0])}">${t(r[1])}</button>`).join("")}</div>`:""}</div>
@@ -461,11 +508,11 @@ ${flat?"":`<circle cx="${lx.toFixed(1)}" cy="${Y(lo).toFixed(1)}" r="5" fill="va
 <g id="xh" hidden style="display:none"><path id="xl" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><circle id="xc" r="6" fill="#ff5a1f" stroke="var(--card)" stroke-width="2"/></g>
 <text x="${L}" y="${H-6}">${span<1?"":fmtDay(tk(S[0].t))}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${t("Today")}</text></svg><div class="tip" id="tip"></div></div>
 <div class="sts"><div><small>${t("Lowest")}</small><b>${jd(lo)}</b></div><div><small>${t("Average")}</small><b>${jd(avg>=20?Math.round(avg):Math.round(avg*100)/100)}</b></div><div><small>${t("Highest")}</small><b>${jd(hi)}</b></div></div></div>
-<p class="st" style="margin-top:12px">${t(span<7?"The cheapest in-stock price in Jordan. We check every morning, so this chart grows day by day.":"The cheapest in-stock price in Jordan, checked every morning.")}</p>`;
+<p class="st" style="margin-top:12px">${HT||t(span<7?"The cheapest in-stock price in Jordan. We check every morning, so this chart grows day by day.":"The cheapest in-stock price in Jordan, checked every morning.")}</p>`;
   const tip=$("tip"),pl=$("pl"),xh=$("xh");
   const put=(x,v,tt,on)=>{tip.innerHTML=`<b>${jd(v)}</b>${tt>=now?t("Today"):fmtDay(tk(tt))}`;
     const half=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(x,half),W-half)+"px";xh.style.display=on?"":"none";
-    if(on){$("xl").setAttribute("d",`M${x} ${T-4}V${H-B}`);$("xc").setAttribute("cx",x);$("xc").setAttribute("cy",Y(v))}};
+    if(on){$("xl").setAttribute("d",`M${x} ${TP-4}V${H-B}`);$("xc").setAttribute("cx",x);$("xc").setAttribute("cy",Y(v))}};
   const rest=()=>put(X(end),cur,end,false);rest();
   const move=e=>{const r=pl.getBoundingClientRect(),x=Math.min(Math.max((e.clientX-r.left)*W/r.width,L),W-R);
     const at=Math.min(now,S[0].t+Math.round((x-L)/(W-L-R)*(end-S[0].t)/DAY)*DAY),p=S.filter(p=>p.t<=at).pop()||S[0];
@@ -516,6 +563,7 @@ function route(){
   if(h==="drops"){const n=t("Price drops this week");wait(n);return get("d/drops.json").then(m=>{if(location.hash!=="#drops")return;$("sort").value="deal";grid((m||[]).map(own),n,"drops");
     if(!(m||[]).length)$("grid").innerHTML=`<p class="empty">${t("We compare each store's price with its own price a week ago. No big drops right now, so check back tomorrow morning.")}</p>`;show("vGrid")})}
   if(h.startsWith("s-"))return store(h.slice(2));
+  if(h==="newlyweds")return wed();
   if(h==="sell"){$("vSell").innerHTML=`<div class="sell"><div><h2>${t("Put your store on Habibi Deals.")}</h2><p>${t("Shoppers compare prices here, then go to your website to buy. Being listed is free right now.")}</p><ol>${["Send us your store with this form.","We check that it is a real store in Jordan with clear prices in JOD.","Your prices appear on the site and update every morning."].map(x=>`<li>${t(x)}</li>`).join("")}</ol><p><b>${t("The cheapest price always comes first.")}</b></p></div>
 <div><iframe src="https://tally.so/embed/Ar8AbD?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="${t("Add your store")}"></iframe><p><a href="https://tally.so/r/Ar8AbD" target="_blank" rel="noopener">${t("Form not showing? Open it here")}</a></p></div></div>`;show("vSell");return scrollTo(0,0)}
   if(h==="stores"){show("vHome");return $("shops").scrollIntoView()}

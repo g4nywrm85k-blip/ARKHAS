@@ -229,7 +229,18 @@ def main():
         rows = "".join(f'<li><a href="/#p-{p["i"]}">' + (f'<img src="{E(p["g"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if (p["g"] or "").startswith("https://") else "") + f'<span><b>{E(short(p["n"], 90))}</b><strong>{jd(p["p"], ar)}</strong> <s class="m">{jd(p["q"], ar)}</s> <span class="m">{"عند" if ar else "at"} <bdi>{E(p["s"])}</bdi></span></span></a></li>' for p in drops[:120])
         body = f"{bc}<h1>{h1}</h1><p>{intro}</p>" + (f'<ul class="g">{rows}</ul>' if rows else f"<p>{'ما في نزول كبير حالياً. ارجع بكرا.' if ar else 'No big drops right now. Check back tomorrow.'}</p>")
         page("price-drops/", ar, f"{h1} | " + ("حبيبي ديلز" if ar else "Habibi Deals"), f"{h1}. {intro}", body, {"@context": "https://schema.org", "@graph": [ld]})
-    urls += [("stores/", updated), ("price-drops/", updated)]
+        wed = json.loads((SITE / "d" / "newlyweds.json").read_text(encoding="utf-8"))
+        rows = [r for g in wed for r in g["items"]]
+        if rows:
+            lo, hi = (round(sum(x)) for x in (((r["p"]["p"]) for r in rows), ((r["hi"]) for r in rows)))
+            h1 = "قائمة العرسان: أجهزة البيت الجديد بأرخص سعر في الأردن" if ar else "Newlywed home list: every appliance at the cheapest price in Jordan"
+            intro = f"{len(rows)} غرض للبيت الجديد. من أرخص المتاجر {lo:,} دينار، ومن أغلاها {hi:,} دينار. الأسعار بتتحدث كل يوم." if ar else f"{len(rows)} things for the new home: {lo:,} JOD at the cheapest stores, {hi:,} JOD at the most expensive. Prices are updated every day."
+            bc, ld = crumbs(ar, [("قائمة العرسان" if ar else "Newlywed list", "newlyweds/")])
+            body = f'{bc}<h1>{h1}</h1><p>{intro}</p><p><a class="btn" href="/#newlyweds">{"افتح القائمة واختار اللي بدك إياه" if ar else "Open the list and pick what you need"}</a></p>'
+            for g in wed:
+                body += f'<h2>{E(g["ar"] if ar else g["en"])}</h2><ul class="g">' + "".join(card(r["p"], ar) for r in g["items"]) + "</ul>"
+            page("newlyweds/", ar, f"{h1} | " + ("حبيبي ديلز" if ar else "Habibi Deals"), intro, body, {"@context": "https://schema.org", "@graph": [ld]})
+    urls += [("stores/", updated), ("price-drops/", updated), ("newlyweds/", updated)]
 
     for ar in (True, False):
         lang = "ar" if ar else "en"

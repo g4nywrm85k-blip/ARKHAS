@@ -23,6 +23,7 @@ import re
 import shutil
 import sys
 
+import wedding
 import sections
 from stores import STORES as ALL_STORES
 
@@ -769,6 +770,10 @@ def write_site(d, meta, items, offers, hist, dump, drops, shops, full):
         if len(front) == 20:
             break
     (d / "drops.json").write_text(dump(drops[:1000]), encoding="utf-8")
+    wed = wedding.build(items, offers, hist)
+    (d / "newlyweds.json").write_text(dump(wed), encoding="utf-8")
+    rows = [r for g in wed for r in g["items"]]
+    meta["wed"] = [len(rows), round(sum(r["p"]["p"] for r in rows), 2), round(sum(r["hi"] for r in rows), 2)]
     meta["stores"] = write_stores(d, shops, items, full, dump)
     few, per = [], collections.Counter()  # some of this week's price drops on the front page, not all from one section
     for p in drops:
