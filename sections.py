@@ -108,6 +108,7 @@ def tidy_3d(t):
     """The shops write the same printer differently: "Bambu A1mini", "Bambulab P2S", "Orange Storm", "Mono M7 Pro"."""
     t = re.sub(r"\s+", " ", t).strip()
     t = re.sub(r"\bbambu ?lab(?=h?\d|\b)|\bbambu\b", "Bambu Lab", t, flags=re.I)
+    t = re.sub(r"Bambu Lab(?=\w)", "Bambu Lab ", t)
     t = re.sub(r"\bA1mini\b", "A1 mini", t, flags=re.I)
     t = re.sub(r"\borange ?storm\b", "OrangeStorm", t, flags=re.I)
     t = re.sub(r"^(?:anycubic )?(?:photon )?mono(?= m?\d)", "Anycubic Photon Mono", t, flags=re.I)
