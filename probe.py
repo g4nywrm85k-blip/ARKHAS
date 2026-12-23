@@ -1,16 +1,10 @@
-import re,requests,bots,json
-def g(u):
-    try: return requests.get(u,headers=bots.HEADERS,timeout=25)
-    except Exception as e:
-        class X: status_code=0; text=type(e).__name__; headers={}
-        return X()
-for B in ("https://printie3d.com","https://store.jordan-automation.com","https://mikroelectron.com","https://www.mikroelectron.com"):
-    print("ZZ=====",B)
-    r=g(B+"/robots.txt"); print("ZZ robots",r.status_code,r.text[:900].replace("\n"," ; "))
-    for p in ("/wp-json/wc/store/v1/products?per_page=2","/products.json?limit=2","/sitemap.xml","/wp-sitemap.xml","/sitemap_index.xml"):
-        x=g(B+p); t=x.text; print("ZZ",p,x.status_code,x.headers.get("content-type"),x.headers.get("x-wp-total"),t.count("<loc>"),t[:350].replace("\n"," "))
-x=g("https://printie3d.com/sitemap.xml").text; L=re.findall(r"<loc>(.*?)</loc>",x); S=[u for u in L if "/store/" in u]; print("ZZ store urls",len(S),S[:6])
-for u in S[:3]:
-    h=g(u).text
-    for j in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>',h,re.S)[:4]: print("ZZ LD",u[-50:],j[:900])
-    print("ZZ parse",[str(p)[:500] for p in bots._ld_products(h)][:2])
+import re,requests,bots,json,collections
+g=lambda u:requests.get(u,headers=bots.HEADERS,timeout=40).text
+A=[]
+for n in (0,1):
+    L=re.findall(r"<loc>(.*?)</loc>",g(f"https://mikroelectron.com/sitemap-{n}.xml")); A+=L; print("ZZ",n,len(L),L[:3],L[len(L)//2:len(L)//2+3])
+print("ZZ shapes",collections.Counter(re.sub(r"https://[^/]+","",u).split("/")[1] if u.count("/")>2 else "" for u in A).most_common(12))
+K=[u for u in A if re.search(r"3d-?print|filament|-pla|petg|creality|bambu|ender|resin",u,re.I)]; print("ZZ 3d",len(K),K[:25])
+P=[u for u in K if "product" in u] or K
+for u in P[:4]:
+    h=g(u); d=bots._ld_products(h); print("ZZ P",u,len(h),[json.dumps({k:p.get(k) for k in("name","sku","brand","category","offers")},ensure_ascii=False)[:500] for p in d][:1], re.findall(r"[^<>]{0,30}(?:JOD|JD|د\.أ)[^<>]{0,20}",h)[:4])
