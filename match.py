@@ -45,7 +45,7 @@ K = [
  ("storage", "Accessories", r"(?!.*(?:core|ryzen|intel|laptop|macbook|\bram\b|recorder|\bnvr|\bdvr|playstation|ps5|xbox|win ?11))(?:.*\bssd\b|.*\bhdd\b)|hard (?:disk|drive)|flash (?:drive|memory)|memory card|micro ?sd|usb drive|\bnvme\b(?!.*laptop)|(?<!\w)sd card|فلاش|هارد|كرت ذاكرة|بطاقة ذاكرة"),
  ("pen", "Accessories", r"\bstylus|smart ?pen|apple pencil|\bs ?pen\b|قلم لمس|أقلام لمس"),
  ("soundbar", "TV & audio", r"sound ?bar|ساوند ?بار|مكبر صوت بار"),
- ("mic", "TV & audio", r"microphone|wireless mic|\bmic\b(?! )|\bdji mic|ميكروفون|مايك"),
+ ("mic", "TV & audio", r"microphone|wireless mic|\bmic\b(?! )|\bdji mic|ميكروفون|مايك(?!رو)"),
  ("earbuds", "TV & audio", r"ear ?buds|airpods|\bbuds\b|earphone|in-ear|\btws\b|neckband|سماعات أذن|سماعة أذن|إيربودز|ايربودز|tune (?:flex|beam|buds)|wf-\d"),
  ("headphones", "TV & audio", r"headphones?|head phones?|headsets?|over-ear|on-ear|سماعات رأس|سماعة رأس|wh-\d"),
  ("speaker", "TV & audio", r"speakers?\b|party ?box|boom ?box|\bstereo\b|karaoke|sound ?tower|مكبر صوت|مكبرات صوت|سماعة بلوتوث|سماعات بلوتوث|سبيكر|سماعة محمولة"),
