@@ -32,7 +32,7 @@ X = [  # (type, section, pattern) the first match wins; the category is read bef
  ("toycar", "Toys & games", r"hot ?wheels|die-?cast|\br/?c\b(?=.*(?:car|truck|1:|drift|buggy|drone|boat))|remote control(?:led)? (?:car|vehicle|toy)|toy (?:car|vehicle|truck)s?|\brastar\b|vehicles? (?:cars|remote|die)|vehicles >|race ?track|train set|matchbox"),
  ("blocks", "Toys & games", r"building (?:block|brick|set|toy)s?|\bblocks\b|magnetic tiles|construction toys?|sluban|\bmagna-?tiles|meccano|مكعبات(?! (?:ال)?ثلج)"),
  ("plush", "Toys & games", r"\bplush|soft toys?|stuffed (?:animal|toy)|squishmallow|teddy"),
- ("craft", "Toys & games", r"play-?doh|\bslime\b|kinetic sand|craft kits?|sticker (?:book|activity)|\bdough\b|diamond painting|fuse beads|sand art|art & craft toys|loom band|صلصال|معجون أطفال"),
+ ("craft", "Toys & games", r"play-?doh|\bslime\b|kinetic sand|craft kits?|sticker (?:book|activity)|\bdough\b(?!.{0,3}(?:mixer|maker|knead))|diamond painting|fuse beads|sand art|art & craft toys|loom band|صلصال|معجون أطفال"),
  ("outdoortoy", "Toys & games", r"nerf|foam dart|water gun|\bx-?shot\b|bubble (?:gun|machine|wand)|ride-?on|tricycle|\btrikes?\b|balance bike|trampoline|\bslide\b.*kids|sand toys|\bkites?\b|inflatable|kids.? pool|\bintex\b|\bbestway\b"),
  ("toy", "Toys & games", r"\btoys?\b|action figures?|play ?sets?|pretend play|role play|\bfigurines?\b|collectibles?|funko|playmobil|beyblade|hot ?item toy|sensory|montessori|learning toys?|fidget|squishy|musical toy|ألعاب أطفال|لعبة|العاب"),
  ("calculator", "Stationery & school", r"calculators?\b|آلة حاسبة|حاسبة"),
@@ -126,7 +126,7 @@ HOME_KINDS = {"robotvac", "vacuum", "washdry", "dishwasher", "washer", "dryer", 
               "blender", "mixer", "foodproc", "juicer", "toaster", "iron", "heater", "ac", "fan", "air", "water"}
 SMALL = {"powerstation", "powerbank", "charger", "cable", "adapter", "speaker", "headphones", "earbuds", "security", "camera", "network", "printer", "keyboard", "mouse", "smarthome"}
 # electronics that a specialist shop may really sell; anything else there is a wrong guess ("pen", "case", "phone" in a toy shop)
-ALSO = {"tools": HOME_KINDS | SMALL, "kitchen": HOME_KINDS, "beauty": {"hairdryer", "shaver", "iron", "air"}, "stationery": SMALL, "toys": set(), "sports": set()}
+ALSO = {"tools": HOME_KINDS | SMALL | {"hairdryer", "shaver"}, "kitchen": HOME_KINDS, "beauty": {"hairdryer", "shaver", "iron", "air"}, "stationery": SMALL, "toys": set(), "sports": set()}
 TOOL_BRAND = re.compile(r"\b(?:total|jadever|ingco|workpro|crown|emtop|makita|de ?walt|milwaukee|stanley|decakila|wadfow|ronix|einhell|tolsen|yato|\d{2} ?v)\b", re.I)
 SOFT = {"Toys & games", "Baby"}
 CARE = {"perfume", "nails", "makeup", "sun", "oral", "haircare", "supplement", "skincare", "bodycare"}
@@ -136,7 +136,7 @@ def decide(title, cat, section, electronics):
     """electronics = what match.py's own rules say ("" if nothing). Returns the final type."""
     x = kind_ext(title, cat, section)
     if section:
-        if electronics in ALSO[section] and not (section == "tools" and TOOL_BRAND.search(title) and electronics not in HOME_KINDS) and not (section == "stationery" and not re.search("electronic", cat or "", re.I)):
+        if electronics in ALSO[section] and not (section == "tools" and TOOL_BRAND.search(title) and electronics not in HOME_KINDS | {"hairdryer", "shaver"}) and not (section == "stationery" and not re.search("electronic", cat or "", re.I)):
             return electronics
         return x
     if not electronics:

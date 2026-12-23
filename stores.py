@@ -79,6 +79,9 @@ STORES = [
     {"name": "HUNA", "bot": "shopify", "base": "https://shophuna.com", "tags": True, "status": "ready"},                                 # marketplace
     {"name": "Zananiri", "bot": "shopify", "base": "https://www.zananirijo.com", "lang": "/en", "section": "kitchen", "status": "ready"},  # Tefal agent
     # Perfume and beauty. Shops selling "Dior" or "Chanel" for 12-60 JOD without saying they are inspired copies are left out on purpose.
+    # asked for by Majeed 23 Dec 2026; both checked: Amman address and phone, prices in JOD, robots.txt allows reading
+    {"name": "Brandat", "bot": "shopify", "base": "https://brandatjordan.com", "status": "ready"},                                        # SharkNinja distributor
+    {"name": "Brand VIP", "bot": "shopify", "base": "https://www.brandvip.me", "section": "beauty", "status": "ready"},                    # Dabouq
     {"name": "Beauty Box", "bot": "shopify", "base": "https://beautyboxjo.com", "section": "beauty", "status": "ready"},
     {"name": "Taj Class", "bot": "shopify", "base": "https://tajclass.com", "section": "beauty", "status": "ready"},
     {"name": "Skinior", "bot": "sitemap", "base": "https://skinior.com", "product": r"skinior\.com/shop/(?!category|brand)", "section": "beauty", "status": "ready"},

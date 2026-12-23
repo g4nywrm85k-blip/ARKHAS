@@ -230,8 +230,8 @@ BRANDS = {
 }
 DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 # things that look like a model number but are a spec or a chip
-SPEC = re.compile(r"^(?:\d+(?:WATTS?|LITS?|LTRS?|GMIN|GRAMS?|BTUS?|HOURS?|HROURS|FUNCTIONS?|BURNERS?|MINS?|SEC|PERSONS?|GB|TB|MB|MAH|WH?|KW|HZ|KHZ|IN|INCH|L|LTR|LITER|LITRE|KG|G|MM|CM|M|PA|KPA|BTU|K|MP|V|A|AH|RPM|ML|FPS|PCS?|DPI|MBPS|GBPS|H|HR|HRS|HOURS|NM|BAR|SETS?|TON|CORE|TH|ND|RD|IN1|WAY|PORT|PORTS|CH|CHANNELS?|PROGRAMS?|D|P|X|DB|NITS|YEARS?|MONTHS?|POE|HDDS?|LED|GEN|SPEED|CUPS?|STAGE|LAYERS?)"
-                  r"|\d+X\d+\w*|I[3579]\d*\w*|\d{4,5}(?:H|HX|U|P|HS|HK|KF|F|HQ|G\d)|RTX\w+|GTX\w+|RX\d+\w*|DDR\d\w*|LPDDR\w*|HDR\w*|WIFI\w*|BT\d+|USB\w*|HDMI\w*|IP[X\dX]\w*|IPX?\d+|TYPE\w|WIN\d+|ANDROID\d+|4K\w*|8K\w*|FHD\w*|QHD\w*|UHD\w*|1080P|2160P|R\d{1,3}|GPT\d?|PD\d+W?|QC\d\w*|S?\d{2,3}V\w*|IOS\d+|INCH\d+|M\d|A\d{2}(?:PRO)?|5G\w*|4G\w*|MP3|AAA?\d*|CLASS\d+|CORE\w*|ULTRA\d*|GALAXY\w+|IPHONE\w+|IPAD\w*|IP\d+\w*|SERIES\d+|XBOX\w*)$")
+SPEC = re.compile(r"^(?:\d+(?:WATTS?|LITS?|LTRS?|GMIN|GRAMS?|BTUS?|HOURS?|HROURS|FUNCTIONS?|BURNERS?|MINS?|SEC|PERSONS?|GB|TB|MB|MAH|WH?|KW|HZ|KHZ|IN|INCH|L|LTR|LITER|LITRE|KG|G|MM|CM|M|PA|KPA|BTU|K|MP|V|A|AH|RPM|ML|FPS|PCS?|DPI|MBPS|GBPS|H|HR|HRS|HOURS|NM|BAR|SETS?|TON|CORE|TH|ND|RD|IN1|WAY|PORT|PORTS|CH|CHANNELS?|PROGRAMS?|D|P|X|DB|NITS|YEARS?|MONTHS?|POE|HDDS?|LED|GEN|SPEED|CUPS?|STAGE|LAYERS?|GHZ\w*|MHZ|PIECES?|CORES|MS|MTS|DEGREES?|BIT|MG|CC|PACKS?|COUNT|GBE|VA|PSI|MET(?:ER|RE)S?|AWG|PINS?|INH|KMH|DIGITS?|STEPS?|KEYS?|POCKETS?|GM|LINES?|TOOTH|TEETH|OUTLETS?|CTFCT|HP|CMS?|MMX|INCHES)"
+                  r"|80PLUS\w*|(?:AX|AC|BE)\d{3,5}|80211\w*|\d+X\d+\w*|I[3579]\d*\w*|\d{4,5}(?:H|HX|U|P|HS|HK|KF|F|HQ|G\d)|RTX\w+|GTX\w+|RX\d+\w*|DDR\d\w*|LPDDR\w*|HDR\w*|WIFI\w*|BT\d+|USB\w*|HDMI\w*|IP[X\dX]\w*|IPX?\d+|TYPE\w|WIN\d+|ANDROID\d+|4K\w*|8K\w*|FHD\w*|QHD\w*|UHD\w*|1080P|2160P|R\d{1,3}|GPT\d?|PD\d+W?|QC\d\w*|S?\d{2,3}V\w*|IOS\d+|INCH\d+|M\d|A\d{2}(?:PRO)?|5G\w*|4G\w*|MP3|AAA?\d*|CLASS\d+|CORE\w*|ULTRA\d*|GALAXY\w+|IPHONE\w+|IPAD\w*|IP\d+\w*|SERIES\d+|XBOX\w*)$")
 STORE_SKU = re.compile(r"^[A-Z]{3}\d{4}ST\d+$|^\d+[A-Z]?$")  # the stores' own numbers
 
 
@@ -438,7 +438,7 @@ def esim_only(t):
 # names of one company that stores use for the same product
 FAMILY = {"Eufy": "Anker", "Tapo": "TP-Link", "Mercusys": "TP-Link", "Harman": "JBL", "Beats": "Apple", "Black Shark": "Xiaomi", "HyperX": "HP", "Kingston": "HP", "Shark": "Ninja",
           "Hoover": "Candy", "Haier": "Candy", "Meta": "Meta", "Oculus": "Meta", "Nubia": "ZTE", "Sapphire": "AMD", "Moulinex": "Tefal", "Rowenta": "Tefal", "Krups": "Tefal", "Dreame": "Xiaomi", "Roborock": "Xiaomi"}
-SERIES = re.compile(r"(?<![a-z])(tune|live|quantum|endurance|wave|vibe)(?=[\s\d])", re.I)  # JBL Tune 780NC is not JBL Live 780NC
+SERIES = re.compile(r"(?<![a-z])(tune|live|quantum|endurance|wave|vibe|jr)(?=[\s\d])", re.I)  # JBL Tune 780NC is not JBL Live 780NC
 
 
 UNIT = {"ml": 1, "l": 1000, "cl": 10, "g": 1, "gr": 1, "gm": 1, "kg": 1000, "mm": 1, "cm": 10, "m": 1000, "pcs": 1, "pc": 1, "piece": 1, "pieces": 1, "sheets": 1, "oz": 1, "inch": 1, "v": 1, "w": 1, "ah": 1, "nm": 1}
@@ -499,6 +499,7 @@ def hi_lo(a, b):
     return hi / lo if lo > 0 else 99
 
 
+MSI = re.compile(r"\b(\d{3}[A-Z]{1,5}) ([EX]\d{2}[A-Z]*)\b", re.I)
 BARE = re.compile(r"tool only|bare ?tool|bare unit|without (?:a )?batter|no batter|solo\b|بدون بطاري|بلا بطاري", re.I)
 
 
@@ -566,6 +567,12 @@ def can_merge(a, b):
         return False
     # both titles name a model number and none agree -> different models
     if fa["title_codes"] and fb["title_codes"] and not any(same_code(x, y) for x in fa["title_codes"] for y in fb["title_codes"]):
+        return False
+    # MSI monitors: "MAG 274QPF E20" and "MAG 274QPF X30MV" are different screens
+    ga, gb_ = MSI.search(a["title"]), MSI.search(b["title"])
+    if ga and gb_ and ga[1].upper() == gb_[1].upper() and ga[2].upper() != gb_[2].upper():
+        return False
+    if bool(re.search(r"\bapex\b", a["title"], re.I)) != bool(re.search(r"\bapex\b", b["title"], re.I)) and hi / lo > 1.2:
         return False
     if fa["station"] and fb["station"] and fa["station"] != fb["station"]:
         return False
@@ -788,6 +795,54 @@ def write_site(d, meta, items, offers, hist, dump):
         (d / "w" / f"{k}.json").write_text(dump(v), encoding="utf-8")
 
 
+PHONE_FIRST = re.compile(r"^[^A-Za-z]*(?:(?:new|apple|samsung|xiaomi|google|smartphone|mobile|phone|the)\W+)*(iphone(?: ?(?:\d|se\b|air|duo|x))|galaxy[ -](?:s\d|a\d|m\d|z\b|note)|redmi (?:note )?[a-z]?\d|poco [a-z]\d|pixel \d)", re.I)
+NOT_PHONE = re.compile(r"(?<!with )\b(?:cases?|covers?|protect\w*|cables?|charg(?:er|ers)|chargers? |straps?|holders?|mounts?|lens(?:es)?|film|glass|replacement|spare|lcd|flex|housing|skins?|stickers?|buds|earbuds|watch|tab|tablet|pad|adapter|power ?bank|headphones?|airpods|compatible|fits|magsafe wallet|gimbal|kit|toy|sound ?bar|speaker|s ?pen|stylus|projector)\b|كفر|لاصق|حماية|شاحن|كيبل|جراب", re.I)
+PC_FAN = re.compile(r"\b(?:120|140|360|240) ?mm\b.*\b(?:fans?|argb|rgb|pwm)\b|\bcase fans?\b|\b(?:argb|pwm)\b.*\bfans?\b|\bfans?\b.*\b(?:argb|pwm)\b|\bcooling pad\b|\buni fan\b|\bmasterfan\b|\bsickleflow\b", re.I)
+CLOTHES_IRON = re.compile(r"steam|garment|clothes|ironing|travel iron|dry iron|\d ?w(?:att)?s?\b|soleplate|philips|braun|tefal|kenwood|بخار|مكوا|كوي|كواية|واط", re.I)
+
+
+def correct(kind, title, cat, price):
+    """Last check of the section, for the mistakes seen in the audit of 23 Dec 2026."""
+    t = title.lower()
+    if kind not in ("phone", "case", "protector") and price >= 60:
+        m = PHONE_FIRST.search(title)
+        if m and price >= (190 if "iphone" in m[0].lower() else 60 if re.search(r"\d ?gb", t) else 150) and not NOT_PHONE.search(re.split(r"\bwith\b|\+|\|| – | - ", title, maxsplit=1)[0]):
+            return "phone"
+    if kind == "phone":
+        if re.search(r"vivo ?book|laptop", t): return "laptop"
+        if re.search(r"intercom|انتركوم", t): return "security"
+        if re.search(r"ear ?buds?\b|open clip", t): return "earbuds"
+        if re.search(r"\bchoice\b.*\bwatch\b", t): return "watch"
+    if kind == "iron":
+        if re.search(r"solder|لحام", t): return "welding"
+        if re.search(r"padlock|\block\b|قفل", t) and "steam" not in t: return "lock"
+        if re.search(r"cup brush", t): return "bits"
+        if re.search(r"burners?\b|gas (?:cooker|oven|hob)|شعلات", t): return "cooker"
+        if not CLOTHES_IRON.search(title) or re.search(r"\bchain\b|scraper|shears|\bwire\b|\bcast iron\b|\bnails?\b|\bsaw\b|\bdrill", t):
+            x = sections.kind_ext(title, "", "tools")
+            return x if x != "iron" else "hardware"
+    if kind in ("fan", "controller", "monitor") and PC_FAN.search(title):
+        return "pc"
+    if kind == "controller" and re.search(r"led (?:light )?strip|light strip|fog machine|gaming lamp", t):
+        return "electrical"
+    if kind == "hood" and re.search(r"suction cup|زجاجة", t):
+        return "bottle" if "زجاجة" in t else "handtool"
+    if kind == "shaver" and re.search(r"toothbrush (?:cup|holder)", t): return "plumbing"
+    if kind == "coffee" and re.search(r"cup set|cups? (?:&|and) saucer|\bmugs?\b", t) and not re.search(r"machine|maker", t): return "tableware"
+    if kind == "monitor":
+        if re.search(r"tommee|chicco|movement|motorola.*baby|baby", t) and not re.search(r"security|ezviz", t): return "babygear"
+        if re.search(r"studio monitor|powered monitor", t): return "speaker"
+        if re.search(r"on-camera|field monitor|multi camera|selfie screen|\bimou\b", t): return "camera"
+    if kind in sections.SECTION and sections.SECTION[kind] in sections.SOFT and not re.search(r"\btoys?\b|play|pretend|funko|lego|doll|kids|baby|\by\+|\d-\dy", t):
+        if sections.TOOL_BRAND.search(title) and re.search(r"drill|grinder|\bsaw\b|wrench|screwdriver|pliers", t):
+            return sections.kind_ext(title, "", "tools") or kind
+        e = kind_of(title, "")  # a mixer, vacuum or cable sold in a toy shop
+        if e in sections.HOME_KINDS and re.search(r"\d{3,4} ?w(?:att)?s?\b|cordless|bissell|cuisinart|daewoo", t) or e in ("cable", "charger") and re.search(r"xiaomi|anker|ugreen|usb-c", t):
+            return e
+        if re.search(r"\bkipling\b.*\b(?:tote|bag|backpack)", t): return "bag"
+    return kind
+
+
 def main(csv_path, out="site/list.json"):
     with open(csv_path, encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["price_jod"]]
@@ -806,6 +861,8 @@ def main(csv_path, out="site/list.json"):
         r["used_cat"] = r.get("category", "")
     agree(rows)
     for r in rows:
+        if r["kind"] and not r["used_cat"].startswith("IKEA:"):
+            r["kind"] = correct(r["kind"], r["title"], r["used_cat"], r["price_jod"])
         if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
             r["f"] = facts(r)
             keep.append(r)
