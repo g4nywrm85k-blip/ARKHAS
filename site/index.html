@@ -189,6 +189,7 @@ const ICON={
 "TV & audio":`<svg viewBox="0 0 24 24" ${S}><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
 "Gaming":`<svg viewBox="0 0 24 24" ${S}><path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.5 1.7L15 13H9l-1.5 1.7A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/></svg>`,
 "Accessories":`<svg viewBox="0 0 24 24" ${S}><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg>`,
+"Home appliances":`<svg viewBox="0 0 24 24" ${S}><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14M8 5.5h1M8 12v3"/></svg>`,
 "Other":`<svg viewBox="0 0 24 24" ${S}><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg>`};
 const pic=p=>p.image&&/^https:\/\//.test(p.image)?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(ICON_HTML['${esc(p.category)}']||ICON_HTML.Other))">`:(ICON[p.category]||ICON.Other);
 window.ICON_HTML=ICON;
@@ -242,7 +243,7 @@ P=d.products;$("demo").hidden=!d.demo;$("demo2").hidden=!d.demo;
 $("upd").textContent="Updated "+new Date(d.updated+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · "+P.length+" products";
 const best=Math.max(0,...P.map(p=>deal(p).v));
 $("sProds").textContent=P.length;$("sSave").textContent=f(best);
-const cats=["All",...["Phones","Laptops","Tablets & watches","TV & audio","Gaming","Accessories","Other"].filter(c=>P.some(p=>p.category===c))];
+const cats=["All",...["Phones","Laptops","Tablets & watches","TV & audio","Gaming","Home appliances","Accessories","Other"].filter(c=>P.some(p=>p.category===c))];
 $("cats").innerHTML=cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
 const counts={};P.forEach(p=>p.offers.forEach(o=>counts[o.store]=(counts[o.store]||0)+1));
 const list=d.stores||Object.keys(counts).map(name=>({name}));

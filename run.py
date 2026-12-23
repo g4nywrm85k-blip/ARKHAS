@@ -26,7 +26,7 @@ FIELDS = ["store", "title", "variant", "sku", "price_jod", "old_price_jod",
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     test = "--test" in sys.argv
-    stores = [s for s in STORES if not args or s["name"] in args]
+    stores = [s for s in STORES if s.get("status") != "off" and (not args or s["name"] in args)]
 
     today = datetime.date.today().isoformat()
     now = datetime.datetime.now().isoformat(timespec="seconds")

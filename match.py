@@ -93,6 +93,11 @@ def group(rows):
 
 
 CATS = [  # first match wins; checked against the cleaned title
+    ("Home appliances", {"fridge", "refrigerator", "freezer", "washer", "washing", "dryer", "dishwasher",
+                         "oven", "microwave", "cooker", "stove", "hob", "blender", "kettle", "mixer", "fryer",
+                         "toaster", "juicer", "grinder", "coffee", "espresso", "vacuum", "iron", "steamer",
+                         "heater", "conditioner", "dehumidifier", "purifier", "straightener", "shaver",
+                         "trimmer", "epilator", "dispenser", "chopper", "sandwich", "grill"}),
     ("Accessories", ACCESSORY | {"case", "earphones", "airtag", "tracker", "ssd", "hdd", "memory", "microsd", "usb", "hub", "router", "extender", "switch"}),
     ("Tablets & watches", {"ipad", "tab", "tablet", "watch", "band"}),
     ("Phones", {"iphone", "galaxy", "redmi", "poco", "pixel", "honor", "tecno", "infinix", "oppo", "vivo", "realme", "nokia", "moto"}),

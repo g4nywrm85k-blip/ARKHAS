@@ -33,6 +33,8 @@ def shopify(store):
     while True:
         r = requests.get(f"{store['base']}/products.json",
                          params={"limit": 250, "page": page}, headers=HEADERS, timeout=30)
+        if r.status_code == 400:  # Shopify stops at page 100; keep what we have
+            break
         r.raise_for_status()
         products = r.json().get("products", [])
         if not products:
@@ -180,7 +182,8 @@ def browser(store):
         b = pw.chromium.launch()
         pg = b.new_page(user_agent=HEADERS["User-Agent"], locale="en-US")
         for path in store["pages"]:
-            pg.goto(store["base"] + path, wait_until="networkidle", timeout=90000)
+            pg.goto(store["base"] + path, wait_until="domcontentloaded", timeout=90000)
+            pg.wait_for_timeout(6000)  # let prices load
             for _ in range(10):  # scroll to load more cards
                 pg.mouse.wheel(0, 4000)
                 pg.wait_for_timeout(900)
