@@ -114,7 +114,7 @@ def category(words):
     return "Other"
 
 
-def main(csv_path, out="site/products.json"):
+def main(csv_path, out="site/list.json"):
     with open(csv_path, encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["price_jod"]]
     for r in rows:
@@ -122,29 +122,73 @@ def main(csv_path, out="site/products.json"):
         r["old_price_jod"] = float(r["old_price_jod"]) if r.get("old_price_jod") else None
         r["in_stock"] = str(r.get("in_stock")).lower() in ("true", "1", "yes")
 
-    products = []
-    for i, g in enumerate(group(rows)):
-        offers = sorted(g["offers"], key=lambda o: (not o["in_stock"], o["price_jod"]))
-        live = [o for o in offers if o["in_stock"]] or offers
-        name = min((o["title"] for o in offers), key=len)
-        products.append({
-            "id": i, "name": name, "brand": g["key"]["brand"],
-            "category": category(g["key"]["words"] | g["key"]["acc"]),
-            "image": next((o.get("image") for o in offers if o.get("image")), ""),
-            "lowest": live[0]["price_jod"], "lowest_store": live[0]["store"],
-            "offers": [{"store": o["store"], "price": o["price_jod"], "old": o["old_price_jod"],
-                        "in_stock": o["in_stock"], "url": o["url"], "note": o.get("note", "")}
-                       for o in offers],
-        })
-    products.sort(key=lambda p: -len(p["offers"]))
-    pathlib.Path(out).parent.mkdir(parents=True, exist_ok=True)
     from stores import STORES
-    data = {"updated": datetime.date.today().isoformat(),
-            "stores": [{"name": s["name"], "note": s.get("note", "")} for s in STORES],
-            "products": products}
-    pathlib.Path(out).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    multi = sum(1 for p in products if len(p["offers"]) > 1)
-    print(f"{len(rows)} prices -> {len(products)} products ({multi} found in 2+ stores) -> {out}")
+    today = datetime.date.today()
+    site = pathlib.Path(out).parent
+    site.mkdir(parents=True, exist_ok=True)
+    hist_path = site / "history.json"
+    try:
+        history = json.loads(hist_path.read_text(encoding="utf-8"))
+    except Exception:
+        history = {}
+
+    items, offers_by_id = [], {}
+    for g in group(rows):
+        offers = sorted(g["offers"], key=lambda o: (not o["in_stock"], o["price_jod"]))
+        live = [o for o in offers if o["in_stock"]]
+        best = (live or offers)[0]
+        pid = stable_id(g["key"])
+        name = min((o["title"] for o in offers), key=len)
+        img = small_image(next((o.get("image") for o in offers if o.get("image")), ""))
+        old = best["old_price_jod"] if best["old_price_jod"] and best["old_price_jod"] > best["price_jod"] else None
+        prices = [o["price_jod"] for o in live]
+        gap = round(max(prices) - min(prices), 2) if len(prices) > 1 else 0
+        own = round(old - best["price_jod"], 2) if old else 0
+        items.append({"i": pid, "n": name, "b": g["key"]["brand"],
+                      "c": category(g["key"]["words"] | g["key"]["acc"]),
+                      "p": best["price_jod"], "s": best["store"], "o": old, "g": img,
+                      "k": len(offers), "x": bool(live), "d": max(gap, own)})
+        offers_by_id[pid] = [[o["store"], o["price_jod"], o["old_price_jod"], o["in_stock"], o["url"], o.get("note", "")]
+                             for o in offers]
+        # price history: store the lowest in-stock price only when it changes
+        if live:
+            h = history.setdefault(pid, [])
+            day = today.strftime("%Y%m%d")
+            if not h or h[-1][1] != best["price_jod"]:
+                if h and h[-1][0] == day:
+                    h[-1][1] = best["price_jod"]
+                else:
+                    h.append([day, best["price_jod"]])
+            history[pid] = h[-120:]
+
+    items.sort(key=lambda p: (-p["k"], -p["d"]))
+    meta = {"updated": today.isoformat(),
+            "stores": [{"name": s["name"], "note": s.get("note", "")} for s in STORES if s.get("status") != "off"]}
+    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    (site / "list.json").write_text(dump({**meta, "items": items}), encoding="utf-8")
+    # split offers and history into 16 small files (by first letter of id) so phones load fast
+    for ch in "0123456789abcdef":
+        (site / f"offers-{ch}.json").write_text(dump({k: v for k, v in offers_by_id.items() if k[0] == ch}), encoding="utf-8")
+        (site / f"history-{ch}.json").write_text(dump({k: v for k, v in history.items() if k[0] == ch}), encoding="utf-8")
+    hist_path.write_text(dump(history), encoding="utf-8")
+    multi = sum(1 for p in items if p["k"] > 1)
+    print(f"{len(rows)} prices -> {len(items)} products ({multi} found in 2+ stores) -> {site}/list.json")
+
+
+def stable_id(key):
+    """Same product -> same id every day, so price history lines up."""
+    import hashlib
+    parts = [key["brand"], " ".join(sorted(key["storage"])), " ".join(sorted(key["ram"])),
+             " ".join(sorted(key["nums"])), " ".join(sorted(key["model"])), " ".join(sorted(key["acc"])),
+             " ".join(sorted(key["words"]))]
+    return hashlib.sha1("|".join(parts).encode()).hexdigest()[:10]
+
+
+def small_image(url):
+    """Ask Shopify's image server for a 400px version (much lighter on phones)."""
+    if "cdn.shopify.com" in url or "/cdn/shop/" in url:
+        return url + ("&" if "?" in url else "?") + "width=400"
+    return url
 
 
 if __name__ == "__main__":

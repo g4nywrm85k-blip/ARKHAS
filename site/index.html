@@ -4,261 +4,270 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arkhas prices</title>
-<meta name="claude:search" content="Price comparison website for electronics in Jordan. Shoppers search a phone, TV, laptop or console and see every official store's price side by side, cheapest first, with big savings badges. Bright yellow and black deals-site look with orange accents, like a bargain hunting or deal finder site.">
+<meta name="claude:search" content="Price comparison website for electronics and home appliances in Jordan. Shoppers search a product, browse deal rows by category and open a product page with every official store's price, cheapest first, plus price history. Bright yellow, black and orange deal-finder look like PriceRunner or idealo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--y:#ffd23f;--o:#ff5a1f;--k:#141109;--bg:light-dark(#fff7d6,#16130a);--card:light-dark(#fff,#221d10);--ink:light-dark(#141109,#fbf3d5);--mut:light-dark(#6b6350,#b8ad8c);--line:light-dark(#efe3b5,#3a321c)}
+:root{color-scheme:light dark;--y:#ffd23f;--o:#ff5a1f;--k:#141109;--bg:light-dark(#fffbea,#16130a);--card:light-dark(#fff,#221d10);--ink:light-dark(#141109,#fbf3d5);--mut:light-dark(#6b6350,#b8ad8c);--line:light-dark(#eadfb8,#3a321c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-inline:max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{line-height:1.05;margin:0}
+h1,h2,h3{line-height:1.08;margin:0}
+a{color:inherit}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--o);outline-offset:2px}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-nav{background:var(--k);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px}
-.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--y);color:var(--k);font-size:20px;transform:rotate(-6deg)}
-.tabs{display:flex;gap:6px}.tabs a{min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700}.tabs a[aria-current=page]{background:var(--y);color:var(--k)}
+.top{position:sticky;top:0;z-index:5;background:var(--k);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px;text-decoration:none;color:#fff;flex:none}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--y);color:var(--k);font-size:18px;transform:rotate(-6deg)}
+.top form{flex:1;display:flex;background:#fff;border-radius:12px;overflow:hidden}
+.top input{flex:1;border:0;min-height:44px;padding:0 14px;color:#141109;background:#fff}
+.top form button{border:0;background:var(--y);color:var(--k);font-weight:800;padding:0 16px;cursor:pointer}
+.top nav{display:flex;gap:4px;flex:none}
+.top nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px;min-height:44px;display:grid;place-items:center}
+.top nav a:hover{background:#2a2414}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap}.top form{order:3;flex-basis:100%}.top nav a{padding:8px 10px;font-size:15px}}
 </style>
-<nav><div class="logo"><b>أ</b>Arkhas</div><div class="tabs"><a href="#all" id="tAll">All products</a><a href="#best-offers" id="tBest">Best offers</a></div></nav>
+<header class="top"><div class="wrap">
+<a class="logo" href="#"><b>أ</b>Arkhas</a>
+<form id="sf" role="search"><input id="q" type="search" placeholder="Search phones, TVs, fridges…" aria-label="Search products" autocomplete="off"><button>Search</button></form>
+<nav><a href="#deals">Best offers</a><a href="#weekly">Weekly deals</a></nav>
+</div></header>
 
 <style>
-.hero{background:var(--y);color:var(--k);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:var(--o);opacity:.9}
-.hero .wrap{position:relative;z-index:1}
-.tag{display:inline-block;background:var(--k);color:var(--y);font-weight:700;padding:6px 12px;border-radius:999px;font-size:14px;transform:rotate(-2deg)}
-.hero h1{font-size:clamp(34px,6vw,60px);font-weight:900;max-width:15ch;margin:14px 0 10px;letter-spacing:-.02em}
-.hero p{margin:0 0 20px;max-width:52ch;font-size:17px}
-.sbox{display:flex;max-width:760px;background:var(--k);border-radius:16px;padding:6px;box-shadow:6px 6px 0 var(--o)}
-.sbox input{flex:1;min-height:54px;border:0;background:transparent;color:#fff;padding:0 14px}
-.sbox input::placeholder{color:#a99f80}
-.sbox span{display:grid;place-items:center;padding:0 18px;background:var(--y);border-radius:12px;font-weight:800}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--k);background:transparent;font-weight:700;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--k);color:var(--y)}
-.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;font-weight:700}
-.stats b{display:block;font-size:30px;font-weight:900}
+.hero{background:var(--y);color:var(--k)}
+.hero h1{font-size:clamp(30px,5vw,50px);font-weight:900;letter-spacing:-.02em;max-width:18ch}
+.hero p{margin:8px 0 18px;font-size:17px}
+.cats{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.cats a{flex:none;scroll-snap-align:start;display:grid;justify-items:center;gap:6px;width:92px;text-decoration:none;font-weight:600;font-size:14px;text-align:center}
+.cats i{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;border:2px solid var(--k);box-shadow:3px 3px 0 var(--k)}
+.cats svg{width:34px;height:34px}
 </style>
 <section class="hero band" id="home"><div class="wrap">
-<span class="tag">Official stores only</span>
-<h1>Stop overpaying for electronics in Jordan.</h1>
-<p>We check every official store daily and show the cheapest first. Phones, TVs, laptops, consoles and more.</p>
-<label class="sbox"><input id="q" type="search" placeholder="Search iPhone 16, PS5, 55-inch TV…" aria-label="Search products"><span>Search</span></label>
-<div class="chips" id="cats"></div>
-<div class="stats"><div><b id="sStores">10</b>stores</div><div><b id="sProds">–</b>products</div><div><b id="sSave">–</b>biggest saving today</div></div>
+<h1>Find the cheapest price in Jordan.</h1>
+<p id="sub">Comparing official stores, updated every morning.</p>
+<div class="cats" id="cats"></div>
 </div></section>
 
 <style>
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.bar h2{font-size:clamp(24px,3.5vw,34px);font-weight:900}
-.bar select{min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--ink);background:var(--card);font-weight:600}
-.demo{margin:0 0 14px;font-size:14px;color:var(--o);font-weight:600}
-#upd{color:var(--mut);font-size:14px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
-.card{background:var(--card);border:2px solid var(--k);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;position:relative;box-shadow:5px 5px 0 var(--k)}
-:root[data-theme=dark] .card,.card{--sh:var(--k)}
-.top{display:flex;gap:12px;align-items:flex-start}
-.pic{height:170px;border-radius:12px;background:light-dark(#fff3c4,#2c2513);display:grid;place-items:center;overflow:hidden;margin-top:6px}
-.pic img{width:100%;height:100%;object-fit:contain;padding:10px;background:#fff}
-.pic svg{width:84px;height:84px}
-.pic svg *{stroke:var(--ink)}
-.badge{position:absolute;top:-12px;right:14px;background:var(--o);color:#fff;font-weight:800;padding:6px 12px;border-radius:999px;transform:rotate(3deg);font-size:15px}
-.cat{font-size:13px;color:var(--mut);font-weight:500}
-.card h3{font-size:19px;font-weight:700;margin-top:2px}
-.low{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.low strong{font-size:36px;font-weight:900;letter-spacing:-.02em}
-.low s{color:var(--mut)}
-.at{font-size:15px}
-.at b{background:var(--y);color:var(--k);padding:1px 6px;border-radius:6px}
-.rows{display:none;flex-direction:column;gap:8px;padding-top:10px;border-top:2px dashed var(--line)}
-.card.open .rows{display:flex}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.2em;align-items:center;gap:8px;font-size:14px}
-.row a{color:inherit;font-weight:600}
-.row i{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
-.row i b{display:block;height:100%;background:var(--mut)}
-.row.best i b{background:var(--o)}
-.row em{font-style:normal;text-align:right;font-weight:800}
-.row .note{grid-column:1/-1;margin-top:-4px;font-size:13px;color:var(--mut)}
-.oos{opacity:.55}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.acts a,.acts button{min-height:44px;padding:0 14px;border-radius:12px;font-weight:700;cursor:pointer;display:inline-grid;place-items:center;text-decoration:none;border:2px solid var(--ink);background:transparent;color:inherit}
-.acts .go{background:var(--k);color:var(--y);border-color:var(--k)}
-:root[data-theme=dark] .acts .go{background:var(--y);color:var(--k)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .acts .go{background:var(--y);color:var(--k)}}
-.acts .on{background:var(--o);border-color:var(--o);color:#fff}
-.empty{padding:40px 0;color:var(--mut)}
+.row{margin-bottom:30px}
+.rh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rh h2{font-size:clamp(22px,3vw,28px);font-weight:900}
+.rh a{font-weight:700;color:var(--o);text-decoration:none;white-space:nowrap}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,210px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px}
+.strip>*{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
+.c{position:relative;background:var(--card);border:2px solid var(--k);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;text-decoration:none;box-shadow:4px 4px 0 var(--k)}
+.c:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--k)}
+.im{aspect-ratio:1;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.im img{width:100%;height:100%;object-fit:contain;padding:8px}
+.im svg{width:46%;height:46%;opacity:.55}
+.bd{position:absolute;top:-10px;left:10px;background:var(--o);color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;transform:rotate(-3deg)}
+.c h3{font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pr strong{font-size:22px;font-weight:900}
+.pr s{color:var(--mut);font-size:14px}
+.st{font-size:13px;color:var(--mut)}
+.st b{color:var(--ink)}
+.oos{color:#c0392b;font-weight:600}
+.more{margin:18px auto 0;display:block;min-height:46px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);background:transparent;font-weight:800;cursor:pointer}
+.vh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.vh h2{font-size:clamp(24px,3.5vw,34px);font-weight:900}
+.vh select{min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--card);padding:0 10px;font-weight:600}
+.empty{color:var(--mut);padding:30px 0}
 </style>
-<section class="band" id="allList"><div class="wrap">
-<div class="bar"><div><h2>Today's best deals</h2><span id="upd">Loading prices…</span></div>
-<label>Sort <select id="sort"><option value="save">Biggest saving</option><option value="low">Lowest price</option><option value="stores">Most stores</option><option value="name">Name</option></select></label></div>
-<p class="demo" id="demo" hidden>Sample prices for testing, not real store prices.</p>
-<div id="list"></div>
-</div></section>
+<main class="band"><div class="wrap">
+<div id="vHome"></div>
+<div id="vGrid" hidden><div class="vh"><h2 id="gTitle"></h2><label>Sort <select id="sort"><option value="deal">Biggest saving</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="stores">Most stores</option></select></label></div><div class="grid" id="grid"></div><button class="more" id="more">Show more</button></div>
+<div id="vProd" hidden></div>
+</div></main>
 
 <style>
-.bhead{background:var(--o);color:#fff}
-.bhead h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-.02em;max-width:16ch;margin:12px 0 8px}
-.bhead p{margin:0;max-width:56ch;font-size:17px}
-.bhead .tag{background:var(--y);color:var(--k)}
-.hero1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;background:var(--card);border:3px solid var(--k);border-radius:22px;padding:20px;box-shadow:8px 8px 0 var(--k);position:relative;margin-top:-10px}
-@media(max-width:700px){.hero1{grid-template-columns:1fr}}
-.hero1 .pic{height:260px}
-.hero1 .pic svg{width:130px;height:130px}
-.hero1 h2{font-size:clamp(24px,3.5vw,34px);font-weight:900;margin:6px 0 10px}
-.hero1 .low strong{font-size:clamp(40px,6vw,58px)}
-.crown{display:inline-block;background:var(--y);color:var(--k);font-weight:800;padding:5px 12px;border-radius:999px;border:2px solid var(--k)}
-.why{margin:10px 0 14px;font-size:16px}
-.why b{color:var(--o)}
-#rank{display:grid;gap:12px;margin-top:26px;counter-reset:r}
-.rk{display:grid;grid-template-columns:52px 84px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:2px solid var(--k);border-radius:16px;padding:12px;box-shadow:4px 4px 0 var(--k);color:inherit;text-decoration:none}
-.rk .n{width:44px;height:44px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:18px}
-.rk .pic{height:72px;margin:0}.rk .pic svg{width:40px;height:40px}
-.rk h3{font-size:17px;font-weight:700}
-.rk small{color:var(--mut)}
-.rk .pr{text-align:right}.rk .pr strong{display:block;font-size:22px;font-weight:900}
-.rk .pr span{background:var(--o);color:#fff;font-weight:800;padding:2px 8px;border-radius:999px;font-size:14px;white-space:nowrap}
-@media(max-width:560px){.rk{grid-template-columns:44px minmax(0,1fr) auto}.rk .pic{display:none}}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+@media(max-width:760px){.pp{grid-template-columns:1fr}.pp .im{aspect-ratio:4/3}}
+.pp .im{border:2px solid var(--k);border-radius:18px;box-shadow:6px 6px 0 var(--k)}
+.back{display:inline-block;margin-bottom:14px;font-weight:700;color:var(--o);text-decoration:none}
+.pp h2{font-size:clamp(24px,3.5vw,34px);font-weight:900;margin:4px 0 12px}
+.pp .pr strong{font-size:clamp(34px,5vw,46px)}
+.buy{display:inline-grid;place-items:center;min-height:50px;padding:0 22px;border-radius:12px;background:var(--k);color:var(--y);font-weight:800;text-decoration:none;margin:12px 8px 0 0}
+.soon{display:inline-grid;place-items:center;min-height:50px;padding:0 18px;border-radius:12px;border:2px dashed var(--mut);color:var(--mut);font-weight:600;margin-top:12px}
+.offers{margin-top:24px;border:2px solid var(--k);border-radius:16px;background:var(--card);overflow:hidden}
+.of{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.of:first-child{border-top:0;background:light-dark(#fff3c4,#2c2513)}
+.of b{font-size:17px}
+.of small{display:block;color:var(--mut)}
+.of em{font-style:normal;font-weight:900;font-size:19px;white-space:nowrap}
+.of a{min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:10px;border:2px solid var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.of:first-child a{background:var(--o);border-color:var(--o);color:#fff}
+.hist{margin-top:24px}
+.hist h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.hist svg{width:100%;height:180px;display:block;background:var(--card);border:2px solid var(--k);border-radius:14px}
 </style>
-<div id="bestPage" hidden>
-<section class="bhead band"><div class="wrap">
-<span class="tag">Updated every morning</span>
-<h1>The best offers in Jordan right now.</h1>
-<p>Ranked by how much you save: the gap between the cheapest official store and the rest, or the store's own discount, whichever is bigger.</p>
+
+<style>
+.wk{background:var(--o);color:#fff}
+.wk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.wk .wrap{grid-template-columns:1fr}}
+.wk h2{font-size:clamp(28px,4.5vw,44px);font-weight:900;letter-spacing:-.01em}
+.wk p{font-size:17px;margin:10px 0 0}
+.wk iframe{width:100%;height:460px;border:0;border-radius:16px;background:#fffbea}
+.wk .alt{display:block;margin-top:10px;color:#fff;font-weight:700}
+</style>
+<section class="wk band" id="weekly"><div class="wrap">
+<div><h2>Get the week's best deals in your inbox.</h2><p>Once a week, the biggest price drops on phones, TVs, laptops and home appliances from official Jordanian stores. Free, unsubscribe any time.</p></div>
+<div><iframe src="https://tally.so/embed/jex75x?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Weekly deals signup" loading="lazy"></iframe><a class="alt" href="https://tally.so/r/jex75x" target="_blank" rel="noopener">Form not showing? Sign up here</a></div>
 </div></section>
-<section class="band"><div class="wrap">
-<p class="demo" id="demo2" hidden>Sample prices for testing, not real store prices.</p>
-<div id="best1"></div>
-<h2 style="font-size:clamp(24px,3.5vw,34px);font-weight:900;margin-top:36px">Top 10 deals today</h2>
-<div id="rank"></div>
-</div></section>
-</div>
 
 <style>
 .stores{background:var(--k);color:#fff}
-.stores h2,.how h2{font-size:clamp(26px,3.5vw,38px);font-weight:900;margin-bottom:6px}
-.stores p{color:#d9cfa8;margin:0 0 18px}
-#stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
-#stores div{background:#221d10;border-radius:14px;padding:14px;border:2px solid #3a321c}
-#stores b{display:block;font-size:18px;color:var(--y)}
+.stores h2{font-size:clamp(24px,3.5vw,34px);font-weight:900;margin-bottom:6px}
+.stores p{color:#d9cfa8;margin:0 0 16px}
+#stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
+#stores div{background:#221d10;border:2px solid #3a321c;border-radius:14px;padding:12px}
+#stores b{display:block;color:var(--y);font-size:17px}
 #stores span{font-size:14px;color:#d9cfa8}
+footer{background:var(--k);color:#a99f80;font-size:14px;border-top:1px solid #2a2414}
 </style>
 <section class="stores band"><div class="wrap">
-<h2>Every official store. One search.</h2>
-<p>Only authorised stores with warranty. No second-hand listings.</p>
+<h2>Official stores only.</h2>
+<p>Authorised sellers with warranty. No second-hand listings.</p>
 <div id="stores"></div>
 </div></section>
-
-<style>
-.how{background:var(--o);color:#fff}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:16px}
-.steps div{background:#fff;color:var(--k);border-radius:16px;padding:18px;border:2px solid var(--k);box-shadow:4px 4px 0 var(--k)}
-.steps b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--y);font-weight:900;margin-bottom:8px}
-.steps strong{display:block;font-size:18px}
-.steps p{margin:4px 0 0;color:#4a4535}
-footer{background:var(--k);color:#a99f80;font-size:14px}
-</style>
-<section class="how band"><div class="wrap">
-<h2>How Arkhas finds the cheapest price</h2>
-<div class="steps">
-<div><b>1</b><strong>We check every store</strong><p>Every night, all 10 official stores.</p></div>
-<div><b>2</b><strong>We match the products</strong><p>The same model at every store, side by side.</p></div>
-<div><b>3</b><strong>You see the cheapest</strong><p>Lowest price first, with what you save.</p></div>
-<div><b>4</b><strong>You buy from the store</strong><p>One tap takes you straight to the store.</p></div>
-</div></div></section>
-<footer class="band"><div class="wrap">Arkhas · Amman, Jordan · Prices come from store websites and update daily. Always check the final price at the store.</div></footer>
+<footer class="band"><div class="wrap">Prices come from store websites and update every morning. Always check the final price at the store before you buy.</div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const f=v=>(+v).toFixed(v%1?2:0)+" JOD";
-const safeUrl=u=>/^https:\/\//.test(u)?u:"#";
-const S='fill="none" stroke="#141109" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-const ICON={
-"Phones":`<svg viewBox="0 0 24 24" ${S}><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>`,
-"Laptops":`<svg viewBox="0 0 24 24" ${S}><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>`,
-"Tablets & watches":`<svg viewBox="0 0 24 24" ${S}><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V2h6v4M9 18v4h6v-4"/></svg>`,
-"TV & audio":`<svg viewBox="0 0 24 24" ${S}><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
-"Gaming":`<svg viewBox="0 0 24 24" ${S}><path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.5 1.7L15 13H9l-1.5 1.7A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/></svg>`,
-"Accessories":`<svg viewBox="0 0 24 24" ${S}><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg>`,
-"Home appliances":`<svg viewBox="0 0 24 24" ${S}><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14M8 5.5h1M8 12v3"/></svg>`,
-"Other":`<svg viewBox="0 0 24 24" ${S}><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg>`};
-const pic=p=>p.image&&/^https:\/\//.test(p.image)?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(ICON_HTML['${esc(p.category)}']||ICON_HTML.Other))">`:(ICON[p.category]||ICON.Other);
-window.ICON_HTML=ICON;
-const AL={ps5:"playstation 5",ps4:"playstation 4",mac:"macbook"};
-let P=[],cat="All",open=new Set(),alerts=new Set();
-const live=p=>p.offers.filter(o=>o.in_stock);
-const save=p=>{const v=live(p).map(o=>o.price);return v.length>1?+(Math.max(...v)-Math.min(...v)).toFixed(2):0};
-function draw(){
-const words=$("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(w=>AL[w]||w);
-const hay=p=>(p.name+" "+p.brand+" "+p.category).toLowerCase()+" "+p.name.toLowerCase().replace(/\s+/g,"");
-let L=P.filter(p=>(cat==="All"||p.category===cat)&&words.every(w=>hay(p).includes(w)));
-const s=$("sort").value;
-L.sort(s==="low"?(a,b)=>a.lowest-b.lowest:s==="save"?(a,b)=>save(b)-save(a):s==="stores"?(a,b)=>b.offers.length-a.offers.length:(a,b)=>a.name.localeCompare(b.name));
-$("list").innerHTML=L.length?L.slice(0,120).map(p=>{
-const hi=Math.max(...p.offers.map(o=>o.price)),sv=save(p),o0=p.offers.find(o=>o.store===p.lowest_store)||p.offers[0],inS=live(p).length>0;
-return `<article class="card${open.has(p.id)?" open":""}">
-${sv?`<span class="badge">Save ${f(sv)}</span>`:""}
-<div class="pic">${pic(p)}</div><div><div class="cat">${esc(p.category)} · ${p.offers.length} stores</div><h3>${esc(p.name)}</h3></div>
-<div class="low"><strong>${f(p.lowest)}</strong>${sv?`<s>${f(p.lowest+sv)}</s>`:""}</div>
-<div class="at">Cheapest at <b>${esc(p.lowest_store)}</b>${inS?"":" · out of stock"}</div>
-<div class="rows">${p.offers.map((o,k)=>`<div class="row${k?"":" best"}${o.in_stock?"":" oos"}"><span><a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">${esc(o.store)}</a></span><i><b style="width:${Math.round(o.price/hi*100)}%"></b></i><em>${f(o.price)}</em>${o.in_stock?"":`<span class="note">Out of stock</span>`}${o.note?`<span class="note">${esc(o.note)}</span>`:""}</div>`).join("")}</div>
-<div class="acts"><a class="go" href="${esc(safeUrl(o0.url))}" target="_blank" rel="noopener">Buy at ${esc(o0.store)}</a>
-<button data-o="${p.id}">${open.has(p.id)?"Hide stores":"Compare "+p.offers.length+" stores"}</button>
-<button data-a="${p.id}" class="${alerts.has(p.id)?"on":""}">${alerts.has(p.id)?"Alert on":"Price alert"}</button></div>
-</article>`}).join(""):`<p class="empty">No products match. Try another search.</p>`;
+const jd=v=>{v=+v;return (Number.isInteger(v)?v:v.toFixed(2))+" JOD"};
+const safe=u=>/^https:\/\//.test(u||"")?u:"";
+const S='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const CATS=[
+["Phones","phones",`<svg viewBox="0 0 24 24" ${S}><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>`],
+["Laptops","laptops",`<svg viewBox="0 0 24 24" ${S}><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>`],
+["TV & audio","tv-audio",`<svg viewBox="0 0 24 24" ${S}><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`],
+["Home appliances","appliances",`<svg viewBox="0 0 24 24" ${S}><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14M8 5.5h1M8 12v3"/></svg>`],
+["Gaming","gaming",`<svg viewBox="0 0 24 24" ${S}><path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.5 1.7L15 13H9l-1.5 1.7A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/></svg>`],
+["Tablets & watches","tablets-watches",`<svg viewBox="0 0 24 24" ${S}><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V2h6v4M9 18v4h6v-4"/></svg>`],
+["Accessories","accessories",`<svg viewBox="0 0 24 24" ${S}><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg>`],
+["Other","other",`<svg viewBox="0 0 24 24" ${S}><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg>`]];
+const ICON=Object.fromEntries(CATS.map(c=>[c[0],c[2]]));
+const SLUG=Object.fromEntries(CATS.map(c=>[c[1],c[0]]));
+const AL={ps5:"playstation 5",ps4:"playstation 4",tv:"tv",mac:"macbook",fridge:"refrigerator"};
+let D=null,I=[],byId={},list=[],shown=0,title="";
+const cache={};
+const shard=(kind,id)=>{const k=kind+id[0];return cache[k]||(cache[k]=fetch(`${kind}-${id[0]}.json`).then(r=>r.json()).catch(()=>({})))};
+
+const pic=p=>{const u=safe(p.g);return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.f" data-f="${esc(ICON[p.c]||ICON.Other)}">`:(ICON[p.c]||ICON.Other)};
+const badge=p=>p.o&&p.x?`<span class="bd">-${Math.round((p.o-p.p)/p.o*100)}%</span>`:p.d>0?`<span class="bd">Save ${jd(p.d)}</span>`:"";
+const card=p=>`<a class="c" href="#p-${esc(p.i)}">${badge(p)}<div class="im">${pic(p)}</div><h3>${esc(p.n)}</h3>
+<div class="pr"><strong>${jd(p.p)}</strong>${p.o?`<s>${jd(p.o)}</s>`:""}</div>
+<div class="st">${p.x?`at <b>${esc(p.s)}</b>`:`<span class="oos">Out of stock</span>`}${p.k>1?` · ${p.k} stores`:""}</div></a>`;
+
+const score=p=>(p.x?1:0)*1e6+(p.g?5e5:0)+p.k*1e4+p.d;
+function home(){
+  const live=I.filter(p=>p.x);
+  const deals=live.filter(p=>p.d>0).sort((a,b)=>(b.k>1)-(a.k>1)||b.d-a.d).slice(0,20);
+  let h=`<section class="row"><div class="rh"><h2>Top deals today</h2><a href="#deals">See all</a></div><div class="strip">${deals.map(card).join("")}</div></section>`;
+  for(const [name,slug] of CATS){
+    if(name==="Other")continue;
+    const r=live.filter(p=>p.c===name).sort((a,b)=>score(b)-score(a)).slice(0,16);
+    if(r.length)h+=`<section class="row"><div class="rh"><h2>${esc(name)}</h2><a href="#c-${slug}">See all</a></div><div class="strip">${r.map(card).join("")}</div></section>`;
+  }
+  $("vHome").innerHTML=h||`<p class="empty">No prices yet. Check back tomorrow morning.</p>`;
 }
-const deal=p=>{const L=live(p);if(!L.length)return{v:0,pct:0,why:""};const c=L[0],own=c.old&&c.old>c.price?+(c.old-c.price).toFixed(2):0,gap=save(p);
-const v=Math.max(own,gap),base=own>=gap?c.old:Math.max(...L.map(o=>o.price));
-return{v,pct:v?Math.round(v/base*100):0,why:own>=gap?`<b>${esc(c.store)}</b> cut its price from ${f(c.old)}`:`<b>${f(gap)} cheaper</b> than the most expensive official store`}};
-function drawBest(){
-const R=P.map(p=>({p,d:deal(p)})).filter(x=>x.d.v>0).sort((a,b)=>b.d.v-a.d.v).slice(0,10);
-if(!R.length){$("best1").innerHTML=`<p class="empty">No offers found today.</p>`;$("rank").innerHTML="";return}
-const {p,d}=R[0],o0=p.offers.find(o=>o.store===p.lowest_store)||p.offers[0];
-$("best1").innerHTML=`<article class="hero1"><span class="badge">Save ${f(d.v)}</span><div class="pic">${pic(p)}</div><div>
-<span class="crown">Best offer in Jordan today</span><h2>${esc(p.name)}</h2>
-<div class="low"><strong>${f(p.lowest)}</strong><s>${f(p.lowest+d.v)}</s></div>
-<p class="why">${d.why} · ${d.pct}% off</p>
-<div class="acts"><a class="go" href="${esc(safeUrl(o0.url))}" target="_blank" rel="noopener">Buy at ${esc(o0.store)}</a><a href="#all" data-find="${esc(p.name)}">Compare ${p.offers.length} stores</a></div></div></article>`;
-$("rank").innerHTML=R.map(({p,d},i)=>{const o0=p.offers.find(o=>o.store===p.lowest_store)||p.offers[0];
-return `<a class="rk" href="${esc(safeUrl(o0.url))}" target="_blank" rel="noopener"><span class="n">${i+1}</span><div class="pic">${pic(p)}</div><div><h3>${esc(p.name)}</h3><small>Cheapest at ${esc(p.lowest_store)} · ${p.offers.length} stores</small></div><div class="pr"><strong>${f(p.lowest)}</strong><span>Save ${f(d.v)}</span></div></a>`}).join("");
+function grid(items,t){
+  list=items;title=t;shown=0;$("gTitle").textContent=t;$("grid").innerHTML="";sortList();more();
 }
-function route(){const b=location.hash==="#best-offers";
-$("bestPage").hidden=!b;$("home").hidden=b;$("allList").hidden=b;
-$("tBest").toggleAttribute("aria-current",b);$("tAll").toggleAttribute("aria-current",!b);
-if(b){$("tBest").setAttribute("aria-current","page")}else{$("tAll").setAttribute("aria-current","page")}
-scrollTo(0,0)}
+function sortList(){
+  const s=$("sort").value;
+  list.sort(s==="low"?(a,b)=>(b.x-a.x)||a.p-b.p:s==="high"?(a,b)=>(b.x-a.x)||b.p-a.p:s==="stores"?(a,b)=>b.k-a.k||b.d-a.d:(a,b)=>(b.x-a.x)||b.d-a.d||b.k-a.k);
+}
+function more(){
+  const next=list.slice(shown,shown+48);shown+=next.length;
+  $("grid").insertAdjacentHTML("beforeend",next.map(card).join(""));
+  if(!list.length)$("grid").innerHTML=`<p class="empty">Nothing found. Try another word, like "iphone 16" or "washing machine".</p>`;
+  $("more").hidden=shown>=list.length;
+}
+function search(q){
+  const w=q.toLowerCase().split(/\s+/).filter(Boolean).map(x=>AL[x]||x);
+  const r=I.filter(p=>w.every(x=>p._h.includes(x)));
+  grid(r,`${r.length} results for “${q}”`);show("vGrid");
+}
+async function product(id){
+  const p=byId[id];show("vProd");
+  if(!p){$("vProd").innerHTML=`<a class="back" href="#">← Back</a><p class="empty">This product isn't in today's prices.</p>`;return}
+  $("vProd").innerHTML=`<a class="back" href="#" onclick="history.length>1&&(event.preventDefault(),history.back())">← Back</a>
+<div class="pp"><div class="im">${pic(p)}</div><div>
+<div class="st">${esc(p.c)}${p.b?` · ${esc(p.b)}`:""}</div><h2>${esc(p.n)}</h2>
+<div class="pr"><strong>${jd(p.p)}</strong>${p.o?`<s>${jd(p.o)}</s>`:""}</div>
+<div class="st">${p.x?`Cheapest at <b>${esc(p.s)}</b> · ${p.k} store${p.k>1?"s":""}`:`<span class="oos">Out of stock everywhere right now</span>`}</div>
+<div id="buy"></div><span class="soon">Price alerts coming soon</span>
+<div class="offers" id="offers"><div class="of"><span>Loading store prices…</span></div></div>
+<div class="hist"><h3>Price history</h3><div id="hist"><p class="st">Loading…</p></div></div>
+</div></div>`;
+  scrollTo(0,0);
+  const [of,hi]=await Promise.all([shard("offers",id),shard("history",id)]);
+  const O=of[id]||[];
+  const best=O.find(o=>o[3])||O[0];
+  if(best&&safe(best[4]))$("buy").innerHTML=`<a class="buy" href="${esc(safe(best[4]))}" target="_blank" rel="noopener">Buy at ${esc(best[0])}</a>`;
+  $("offers").innerHTML=O.map(o=>`<div class="of"><div><b>${esc(o[0])}</b><small>${o[3]?"In stock":"Out of stock"}${o[2]&&o[2]>o[1]?` · was ${jd(o[2])}`:""}${o[5]?` · ${esc(o[5])}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a href="${esc(safe(o[4]))}" target="_blank" rel="noopener">Go to store</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>No store details.</span></div>`;
+  drawHist(hi[id]||[]);
+}
+function drawHist(h){
+  if(h.length<2){$("hist").innerHTML=`<p class="st">${h.length?`Lowest price on ${fmtDay(h[0][0])}: <b>${jd(h[0][1])}</b>. `:""}The chart fills in as prices change. We check every morning.</p>`;return}
+  const pts=[...h,[todayKey(),h[h.length-1][1]]];
+  const t=pts.map(p=>day(p[0]).getTime()),v=pts.map(p=>p[1]);
+  const t0=Math.min(...t),t1=Math.max(...t)||t0+1,v0=Math.min(...v)*.97,v1=Math.max(...v)*1.03;
+  const W=600,H=180,X=x=>40+(x-t0)/(t1-t0||1)*(W-60),Y=y=>H-24-(y-v0)/(v1-v0||1)*(H-44);
+  let d="";pts.forEach((p,i)=>{const x=X(t[i]),y=Y(v[i]);d+=i?`H${x.toFixed(1)}V${y.toFixed(1)}`:`M${x.toFixed(1)} ${y.toFixed(1)}`});
+  const lo=Math.min(...v),hiV=Math.max(...v);
+  $("hist").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Lowest price over time"><path d="${d}" fill="none" stroke="#ff5a1f" stroke-width="3"/>
+<text x="8" y="${Y(hiV)+4}" font-size="12" fill="currentColor">${Math.round(hiV)}</text><text x="8" y="${Y(lo)+4}" font-size="12" fill="currentColor">${Math.round(lo)}</text>
+<text x="40" y="${H-6}" font-size="12" fill="currentColor">${fmtDay(pts[0][0])}</text><text x="${W-20}" y="${H-6}" font-size="12" fill="currentColor" text-anchor="end">Today</text></svg>
+<p class="st">Lowest seen: <b>${jd(lo)}</b> · Highest: <b>${jd(hiV)}</b></p>`;
+}
+const day=k=>new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8));
+const fmtDay=k=>day(k).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
+
+function show(v){for(const x of ["vHome","vGrid","vProd"])$(x).hidden=x!==v;$("home").hidden=v!=="vHome"}
+function route(){
+  if(!D)return;
+  const h=location.hash.slice(1);
+  if(h.startsWith("p-"))return product(h.slice(2));
+  if(h.startsWith("c-")&&SLUG[h.slice(2)]){const c=SLUG[h.slice(2)];grid(I.filter(p=>p.c===c),c);show("vGrid");return scrollTo(0,0)}
+  if(h==="deals"){grid(I.filter(p=>p.x&&p.d>0),"Best offers in Jordan today");$("sort").value="deal";show("vGrid");return scrollTo(0,0)}
+  if(h==="weekly"){show("vHome");return $("weekly").scrollIntoView()}
+  show("vHome");
+}
+
+$("cats").innerHTML=CATS.map(([n,s,ic])=>`<a href="#c-${s}"><i>${ic}</i>${esc(n)}</a>`).join("");
+$("sf").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim();if(!q)return;if(location.hash)history.pushState(null,"",location.pathname);search(q);scrollTo(0,0)});
+$("q").addEventListener("input",()=>{const q=$("q").value.trim();if(q.length>=2&&D){search(q)}else if(!q){route()}});
+$("sort").addEventListener("change",()=>{$("grid").innerHTML="";shown=0;sortList();more()});
+$("more").addEventListener("click",more);
 addEventListener("hashchange",route);
-document.addEventListener("click",e=>{const a=e.target.closest("[data-find]");if(a){$("q").value=a.dataset.find;setTimeout(draw)}});
-function start(d){
-P=d.products;$("demo").hidden=!d.demo;$("demo2").hidden=!d.demo;
-$("upd").textContent="Updated "+new Date(d.updated+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · "+P.length+" products";
-const best=Math.max(0,...P.map(p=>deal(p).v));
-$("sProds").textContent=P.length;$("sSave").textContent=f(best);
-const cats=["All",...["Phones","Laptops","Tablets & watches","TV & audio","Gaming","Home appliances","Accessories","Other"].filter(c=>P.some(p=>p.category===c))];
-$("cats").innerHTML=cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
-const counts={};P.forEach(p=>p.offers.forEach(o=>counts[o.store]=(counts[o.store]||0)+1));
-const list=d.stores||Object.keys(counts).map(name=>({name}));
-$("sStores").textContent=list.length;
-drawBest();route();
-$("stores").innerHTML=list.map(s=>`<div><b>${esc(s.name)}</b><span>${counts[s.name]||0} products${s.note?" · "+esc(s.note):""}</span></div>`).join("");
-draw();
-}
-$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;document.querySelectorAll("#cats button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
-$("q").addEventListener("input",draw);$("sort").addEventListener("change",draw);
-$("list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-if(b.dataset.o){const i=+b.dataset.o;open.has(i)?open.delete(i):open.add(i)}
-if(b.dataset.a){const i=+b.dataset.a;alerts.has(i)?alerts.delete(i):alerts.add(i)}draw()});
-addEventListener("claude:export",e=>e.detail.setRows("#list",P.map(p=>({Product:p.name,Category:p.category,Cheapest:f(p.lowest)+" at "+p.lowest_store,"All stores":p.offers.map(o=>o.store+" "+f(o.price)).join(", ")}))));
-fetch("products.json").then(r=>r.json()).then(start).catch(()=>{$("upd").textContent="Prices could not load. Try again later."});
+addEventListener("claude:export",e=>e.detail.setRows("#grid",list.map(p=>({Product:p.n,Category:p.c,Cheapest:jd(p.p)+" at "+p.s,Stores:p.k}))));
+
+fetch("list.json").then(r=>r.json()).then(d=>{
+  D=d;I=d.items;for(const p of I){byId[p.i]=p;p._h=(p.n+" "+p.b+" "+p.c).toLowerCase()+" "+p.n.toLowerCase().replace(/\s+/g,"")}
+  const n=I.length.toLocaleString("en"),s=d.stores.length;
+  $("sub").textContent=`Comparing ${n} products from ${s} official stores. Updated ${new Date(d.updated+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})}.`;
+  const cnt={};for(const p of I)cnt[p.s]=(cnt[p.s]||0)+1;
+  $("stores").innerHTML=d.stores.map(s=>`<div><b>${esc(s.name)}</b><span>${s.note?esc(s.note):"Official store"}</span></div>`).join("");
+  home();route();
+}).catch(()=>{$("vHome").innerHTML=`<p class="empty">Prices could not load. Please try again in a minute.</p>`});
 }
 </script>
 </body>
