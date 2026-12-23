@@ -9,18 +9,40 @@ Output:
   data/health-YYYY-MM-DD.txt   which stores worked, which broke (send this as your daily alert)
 """
 import csv
+import json
+import re
 import sys
 import datetime
 import pathlib
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 
 from stores import STORES
-from bots import BOTS
+from bots import BOTS, PAGES
 
 MIN_PRODUCTS = 5  # fewer than this = treat the store as broken and alert
 
 FIELDS = ["store", "title", "variant", "sku", "price_jod", "old_price_jod",
           "in_stock", "url", "image", "category", "note", "scraped_at"]
+
+
+def alert(health, today):
+    """Compare with the last good count of each store (data/good.json) and say in plain words what is wrong."""
+    path = pathlib.Path("data/good.json")
+    good = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    bad = []
+    for line in health:
+        m = re.match(r"(OK|LOW|FAIL)\s+(.+?): (?:(\d+) products)?(.*)", line, re.S)
+        state, name, n, why = m[1], m[2], int(m[3] or 0), m[4].strip()[:160]
+        last = good.get(name)
+        if state == "FAIL":
+            bad.append(f"{name}: could not be read ({why}). Last good day: {last[0] if last else 'never'}")
+        elif state == "LOW" or (last and n < last[1] * 0.6):
+            bad.append(f"{name}: only {n} products, normally {last[1] if last else 'more'}")
+        else:
+            good[name] = [today, n]
+    path.write_text(json.dumps(good, ensure_ascii=False), encoding="utf-8")
+    return f"{today}\n" + ("PROBLEM\n" + "\n".join(bad) if bad else "ALL GOOD") + "\n"
 
 
 def main():
@@ -34,10 +56,23 @@ def main():
     out.mkdir(exist_ok=True)
 
     all_rows, health = [], []
-    for s in stores:
+
+    def read(s):
         try:
-            rows = [r for r in BOTS[s["bot"]](s) if r["price_jod"]]
-            ok = len(rows) >= MIN_PRODUCTS
+            return BOTS[s["bot"]](s), None
+        except Exception as e:
+            return None, e
+
+    # all stores at the same time; each store still gets one slow request after the other
+    with ThreadPoolExecutor(len(stores) or 1) as pool:
+        results = list(pool.map(read, stores))
+    PAGES.save()
+    for s, (got, error) in zip(stores, results):
+        try:
+            if error:
+                raise error
+            rows = [r for r in got if r["price_jod"]]
+            ok = len(rows) >= (1 if s.get("small") else MIN_PRODUCTS)
             health.append(f"{'OK  ' if ok else 'LOW '} {s['name']}: {len(rows)} products")
             for r in rows:
                 r["scraped_at"] = now
@@ -58,6 +93,7 @@ def main():
             w.writeheader()
             w.writerows(all_rows)
         (out / f"health-{today}.txt").write_text("\n".join(health) + "\n", encoding="utf-8")
+        (out / "alert.txt").write_text(alert(health, today), encoding="utf-8")
 
     print("\n" + "\n".join(health))
     print(f"\nTotal: {len(all_rows)} prices from {len(stores)} stores")

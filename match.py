@@ -54,6 +54,7 @@ K = [
  ("monitor", "Laptops", r"\bmonitors?\b(?!ing)(?!.*(?:baby|blood))|شاشة كمبيوتر|شاشة ألعاب"),
  ("tv", "TV & audio", r"\btvs?\b|televisions?|\bqled\b|\boled tv|mini ?led|google tv|تلفزيون|شاشة سمارت"),
  ("streamer", "TV & audio", r"tv (?:box|stick)|fire tv|chromecast|\breceiver\b|echo (?:show|dot)|رسيفر"),
+ ("ring", "Tablets & watches", r"\boura ring|smart ?ring\b|galaxy ring|aizo ring|خاتم ذكي|الخاتم الذكي"),
  ("watch", "Tablets & watches", r"smart ?watch|apple watch|galaxy (?:watch|fit)|watch (?:gt|fit|ultra|series|se|s\d|d\d|\d)|smart ?band|\bband \d|fitness (?:band|tracker)|ساعة ذكية|ساعة .{0,14}الذكية|ساعات ذكية"),
  ("tablet", "Tablets & watches", r"\bipad\b|\btablets?\b(?!s)|galaxy tab|matepad|redmi pad|xiaomi pad|honor pad|\btab [a-z]?\d|تابلت|آيباد|جهاز لوحي"),
  ("printer", "Accessories", r"\bprinters?\b|\bscanner\b|\btoner|ink cartridge|\binks?\b|طابعة|حبر|تونر"),
@@ -101,6 +102,12 @@ K = [
 ]
 KINDS = [(k, c, re.compile(p, re.I)) for k, c, p in K]
 CATEGORY = {k: c for k, c, _ in K}
+CATEGORY["home"] = "Furniture & home"
+# IKEA: only its real appliances go with the other appliances, the rest is furniture and home
+IKEA_KIND = [(k, re.compile(p, re.I)) for k, p in [
+    ("fridge", r"^(?:integrated |freestanding |built-in )?(?:fridge|freezer|refrigerator)"), ("dishwasher", r"dishwasher(?!.*(?:front|rack|basket))"), ("washdry", r"washer-?/?dryer|washing machine.*dryer"),
+    ("washer", r"washing machine(?!.*(?:cabinet|front))"), ("microwave", r"^microwave"), ("oven", r"^(?:forced air |combi |.*pyrolytic |built-in )?oven(?!.*(?:dish|glove|mitt|cabinet|serving|-safe))"),
+    ("hob", r"(?:induction|gas|ceramic|glass) .*hob$|^hob\b"), ("hood", r"extractor hood|cooker hood"), ("air", r"air purifier$"), ("speaker", r"speaker$|speaker lamp"), ("charger", r"wireless charger$|^usb charger|battery charger"), ("power", r"smart plug|power strip")]]
 # store categories used only when the title says nothing clear
 STORE_CAT_SKIP = re.compile(r"cookware|toy|perfume|watches$|watches\b(?<!smart watches)|textile|عطور|شنط|أدوات|عدد|car care|بودرة|كريم|skin care|hardware & tools|construction", re.I)
 
@@ -235,7 +242,7 @@ def inches(title, variant):
     return set()
 
 
-USED = re.compile(r"\bused\b|refurb|open ?box|renewed|pre-?owned|مستعمل|مجدد", re.I)
+USED = re.compile(r"\bused\b|like new|refurb|open ?box|renewed|pre-?owned|مستعمل|مجدد", re.I)
 PHONE_NOISE = re.compile(r"\b(?:apple|samsung|xiaomi|mobile|phone|smartphone|smart phone|dual|sim|card|open|market|ver|version|with|new|5g|4g|lte|official|warranty|esim|ram|rom|edition|international|global|middle east)\b", re.I)
 PHONE_RX = [
     re.compile(r"(iphone)\s*(\d{2}e?|air|se|duo)\s*(pro ?max|pro|plus|mini)?", re.I),
@@ -363,6 +370,7 @@ def facts(r):
     f["codes"] = f["title_codes"] | codes(r.get("sku", ""))
     f["gb"], f["ram"], f["inch"] = storage(t, v), rams(t, v), inches(t, v)
     f["used"] = bool(USED.search(t + " " + v))
+    f["esim"] = r["kind"] == "phone" and bool(re.search(r"e-?sim only|us version|usa version", f"{t} {v}", re.I))
     f["phone"], f["five"] = phone_name(t) if r["kind"] == "phone" else ("", "")
     f["station"] = station_name(t) if r["kind"] == "powerstation" else ""
     f["short"] = short_codes(t) if r["kind"] in SHORT else set()
@@ -372,7 +380,7 @@ def facts(r):
 def can_merge(a, b):
     """Hard stops. a and b are listings (dicts with 'f')."""
     fa, fb = a["f"], b["f"]
-    if fa["kind"] != fb["kind"] or fa["used"] != fb["used"]:
+    if fa["kind"] != fb["kind"] or fa["used"] != fb["used"] or fa["esim"] != fb["esim"]:
         return False
     if fa["brand"] and fb["brand"] and fa["brand"] != fb["brand"]:
         return False
@@ -540,6 +548,9 @@ def main(csv_path, out="site/list.json"):
         r["in_stock"] = str(r.get("in_stock")).lower() in ("true", "1", "yes")
         r["kind"] = kind_of(r["title"], r.get("category", ""))
         r["kind"] = refine(r["kind"], r["title"], r.get("category", ""), r["price_jod"])
+        if r.get("category", "").startswith("IKEA:"):
+            what = r["category"][5:].strip()
+            r["kind"] = next((k for k, rx in IKEA_KIND if rx.search(what)), "home")
         if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
             r["f"] = facts(r)
             keep.append(r)
@@ -575,6 +586,8 @@ def main(csv_path, out="site/list.json"):
         prices = [o["price_jod"] for o in live]
         gap = round(max(prices) - min(prices), 2) if len(prices) > 1 else 0
         own = round(old - best["price_jod"], 2) if old else 0
+        if not live and len(offers) == 1:  # sold out in the only store that has it: nobody can buy it, keep only its history
+            continue
         found = sorted({c for o in g for c in o["f"]["codes"]}, key=len)
         cat = CATEGORY[best["kind"]]
         votes = collections.Counter(b for b in (shown_brand(o["title"], cat) for o in offers) if b)
@@ -620,17 +633,22 @@ def main(csv_path, out="site/list.json"):
                             int(o["in_stock"]), title, o["sku"], o["url"]])
 
     items.sort(key=lambda p: (-p["k"], -p["d"]))
+    furniture = [p for p in items if p["t"] == "home"]
+    items = [p for p in items if p["t"] != "home"]
     meta = {"updated": today.isoformat(),
             "stores": [{"name": s["name"], "note": s.get("note", "")} for s in shops]}
+    if furniture:
+        meta["more"] = "home.json"
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     (site / "list.json").write_text(dump({**meta, "items": items}), encoding="utf-8")
+    (site / "home.json").write_text(dump(furniture), encoding="utf-8")
     # split offers and history into 16 small files (by first letter of id) so phones load fast
     for ch in "0123456789abcdef":
         (site / f"offers-{ch}.json").write_text(dump({k: v for k, v in offers_by_id.items() if k[0] == ch}), encoding="utf-8")
         (site / f"history-{ch}.json").write_text(dump({k: v for k, v in new_hist.items() if k[0] == ch}), encoding="utf-8")
     hist_path.write_text(dump(new_hist), encoding="utf-8")
     multi = sum(1 for v in offers_by_id.values() if len(v) > 1)
-    print(f"{total} prices, {len(keep)} electronics -> {len(items)} products ({multi} found in 2+ stores), "
+    print(f"{total} prices, {len(keep)} electronics -> {len(items)} products + {len(furniture)} furniture ({multi} found in 2+ stores), "
           f"{len(working)} stores -> {site}/list.json")
 
 
@@ -639,7 +657,7 @@ def stable_id(g):
     cs = sorted({c for o in g for c in o["f"]["title_codes"] or o["f"]["codes"]}, key=lambda c: (len(c), c))
     f = g[0]["f"]
     if f["phone"] and f["gb"]:
-        key = ["phone", f["phone"], str(f["gb"]), f["five"], str(min((min(o["f"]["ram"]) for o in g if o["f"]["ram"]), default=0))]
+        key = ["phone", f["phone"], str(f["gb"]), f["five"], str(min((min(o["f"]["ram"]) for o in g if o["f"]["ram"]), default=0))] + (["esim"] if f["esim"] else []) + (["used"] if f["used"] else [])
     elif cs:
         key = [f["kind"], cs[0], str(f["gb"])]
     else:

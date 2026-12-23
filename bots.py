@@ -1,9 +1,15 @@
 """The four bots. Each returns a list of rows:
 {store, title, variant, sku, price_jod, old_price_jod, in_stock, url, category}
 """
+import datetime
+import gzip
 import json
+import os
+import pathlib
 import re
+import threading
 import time
+import zlib
 import requests
 from bs4 import BeautifulSoup
 
@@ -298,38 +304,168 @@ def _ld_products(html):
     return out
 
 
+class Pages:
+    """What each product page said last time, kept between nights (data/pages.json.gz).
+
+    In-stock products are read again every night. Sold-out ones and pages that are not products are read about once a week,
+    so we do not load thousands of dead pages from a store every night.
+    """
+    def __init__(self, path="data/pages.json.gz"):
+        self.path, self.lock, self.today = pathlib.Path(path), threading.Lock(), datetime.date.today()
+        try:
+            self.d = json.loads(gzip.decompress(self.path.read_bytes()))
+        except (OSError, ValueError):
+            self.d = {}
+
+    def age(self, url):
+        e = self.d.get(url)
+        return (self.today - datetime.date.fromisoformat(e[0])).days if e else None
+
+    def due(self, url):
+        n = self.age(url)
+        if n is None or n < 0:
+            return True
+        e = self.d[url]
+        live = bool(e[1] and e[1]["in_stock"] and e[1]["price_jod"])
+        return n >= 1 if live else n >= 5 + zlib.crc32(url.encode()) % 5
+
+    def put(self, url, row):
+        with self.lock:
+            self.d[url] = [self.today.isoformat(), row]
+
+    def save(self):
+        old = [u for u in self.d if self.age(u) > 30]
+        for u in old:
+            del self.d[u]
+        self.path.parent.mkdir(exist_ok=True)
+        self.path.write_bytes(gzip.compress(json.dumps(self.d, ensure_ascii=False, separators=(",", ":")).encode(), 6))
+
+
+PAGES = Pages()
+
+
+def _sitemap_urls(store):
+    todo, urls, read = list(store.get("sitemaps") or [store["base"] + "/sitemap.xml"]), {}, 0  # a dict keeps the store's order: newest first
+    while todo and read < 40:
+        r = requests.get(todo.pop(0), headers=HEADERS, timeout=60)
+        r.raise_for_status()
+        read += 1
+        locs = [u.replace("&amp;", "&") for u in re.findall(r"<loc>\s*(?:<!\[CDATA\[)?([^<\]\s]+)", r.text)]
+        if "<sitemapindex" in r.text:
+            todo += [u for u in locs if re.search(store.get("child", "."), u)]
+        else:
+            urls.update(dict.fromkeys(u for u in locs if re.search(store["product"], u)))
+    return urls
+
+
+def _page_row(store, page, html):
+    """One product page -> one row, or None if the page is not a product with a price in JOD."""
+    found = _ld_products(html)
+    if found:
+        p = found[0]  # the page's own product comes first; related products are ignored
+        offer = p.get("offers") or {}
+        offer = offer[0] if isinstance(offer, list) and offer else offer
+        offer = offer if isinstance(offer, dict) else {}
+        img = p.get("image") or ""
+        img = img[0] if isinstance(img, list) and img else img
+        img = img.get("url", "") if isinstance(img, dict) else img
+        price = _num(offer.get("price") or offer.get("lowPrice")) if offer.get("priceCurrency", "JOD") == "JOD" else None
+        name, sku, cat = p.get("name", ""), p.get("mpn") or p.get("model") or p.get("sku") or "", p.get("category") or ""
+        sku = sku.get("name", "") if isinstance(sku, dict) else sku
+        gone = re.search(r"outofstock|soldout|discontinued", str(offer.get("availability", "")), re.I)
+    else:  # older shops write the same facts as itemprop="..." (Newton)
+        s = BeautifulSoup(html, "html.parser")
+        val = lambda k: (lambda e: (e.get("content") or e.get_text(" ", strip=True)) if e else "")(s.select_one(f'[itemprop="{k}"]'))
+        if store.get("plain"):  # no data in the page at all: headline and the price as written (Garmin)
+            h, box = s.select_one("h1"), s.select_one("main") or s
+            text = box.get_text(" ", strip=True)
+            now = re.search(r"Current price is:\s*JOD\s*([\d,.]+)", text) or re.search(r"JOD\s*([\d,.]+)", text)
+            if not h or not now:
+                return None
+            pic = s.select_one('meta[property="og:image"]')
+            return {"store": store["name"], "title": "Garmin " + re.sub(r"^garmin\s+", "", h.get_text(" ", strip=True), flags=re.I), "variant": "",
+                    "sku": page.rstrip("/").split("/")[-1], "price_jod": _num(now[1]), "old_price_jod": None,
+                    "in_stock": not re.search(r"out of stock", text, re.I), "url": page, "category": store.get("category", ""), "image": pic["content"] if pic else ""}
+        if val("priceCurrency") != "JOD":
+            return None
+        name, price, img, sku, cat = val("name"), _num(val("price")), val("image"), "", ""
+        gone = re.search(r"out of stock", s.get_text(" "), re.I)
+    if not price or not name:
+        return None
+    return {"store": store["name"], "title": BeautifulSoup(str(name), "html.parser").get_text().strip(),
+            "variant": "", "sku": str(sku).strip(), "price_jod": price, "old_price_jod": None, "in_stock": not gone,
+            "url": page, "category": BeautifulSoup(str(cat), "html.parser").get_text() if isinstance(cat, str) else "",
+            "image": (store["base"] + img) if str(img).startswith("/") else str(img)}
+
+
 def sitemap(store):
-    r = requests.get(store["base"] + "/sitemap.xml", headers=HEADERS, timeout=60)
-    r.raise_for_status()
-    urls = sorted({u.strip() for u in re.findall(r"<loc>([^<]+)</loc>", r.text) if re.search(store["product"], u)})
-    rows, errors = [], 0
-    for u in urls:
+    urls = list(_sitemap_urls(store))
+    # slow shops with thousands of pages are filled in over a few nights
+    end = time.time() + float(os.environ.get("MINUTES") or 150) * 60
+    # first what was in stock, then pages never read, then old sold-out ones: if time runs out, the least useful is left
+    def rank(u):
+        e = PAGES.d.get(u)
+        return 1 if e is None else 0 if e[1] and e[1]["in_stock"] else 2
+    due, errors, reached = sorted([u for u in urls if PAGES.due(u)], key=rank), 0, 0
+    for u in due:
+        if time.time() > end:
+            break
         page = re.sub(*store["swap"], u) if store.get("swap") else u
         try:
             h = requests.get(page, headers=HEADERS, timeout=30)
+            if h.status_code in (404, 410):
+                PAGES.put(u, None)
+                continue
             h.raise_for_status()
         except requests.RequestException:
             errors += 1
-            if errors > 25:
+            if errors > 25 and errors > reached:  # the store is down or refuses us
                 raise
+            if errors > 200:
+                break
             continue
-        found = _ld_products(h.content.decode("utf-8", "replace"))
-        if found:
-            p = found[0]  # the page's own product comes first; related products are ignored
-            offer = p.get("offers") or {}
-            offer = offer[0] if isinstance(offer, list) and offer else offer
-            img = p.get("image") or ""
-            img = img[0] if isinstance(img, list) and img else img
-            img = img.get("url", "") if isinstance(img, dict) else img
-            cur = offer.get("priceCurrency", "JOD")
-            price = _num(offer.get("price") or offer.get("lowPrice")) if cur == "JOD" else None
-            rows.append({"store": store["name"], "title": BeautifulSoup(p.get("name", ""), "html.parser").get_text().strip(),
-                         "variant": "", "sku": str(p.get("mpn") or p.get("model") or p.get("sku") or ""),
-                         "price_jod": price, "old_price_jod": None,
-                         "in_stock": "outofstock" not in str(offer.get("availability", "")).lower(),
-                         "url": page, "category": str(p.get("category") or ""),
-                         "image": (store["base"] + img) if str(img).startswith("/") else img})
-        time.sleep(store.get("pause", 0.7))
+        reached += 1
+        PAGES.put(u, _page_row(store, page, h.content.decode("utf-8", "replace")))
+        time.sleep(store.get("pause", 0.6))
+    print(f"   {store['name']}: {len(urls)} pages listed, {reached} read, {errors} errors", flush=True)
+    out = []
+    for u in urls:
+        e = PAGES.d.get(u)
+        # a price we could not check again for 3 days is not shown; sold-out rows may be older
+        if e and e[1] and (PAGES.age(u) <= 2 or not e[1]["in_stock"]):
+            out.append({**e[1], "store": store["name"]})
+    return out
+
+
+# ---------- IKEA Jordan ----------
+# The list the IKEA site itself loads on its category pages (its robots.txt allows everyone).
+def ikea(store):
+    rows, seen, start, step = [], set(), 0, 500
+    while start < 20000:
+        r = requests.get("https://sik.search.blue.cdtapps.com/jo/en/product-list-page/more-products",
+                         params={"category": "products", "start": start, "end": start + step}, headers=HEADERS, timeout=90)
+        r.raise_for_status()
+        window = (r.json().get("moreProducts") or {}).get("productWindow") or []
+        if not window:
+            break
+        for p in window:
+            for v in [p] + ((p.get("gprDescription") or {}).get("variants") or []):
+                sp, url = v.get("salesPrice") or {}, v.get("pipUrl") or ""
+                price = _num(sp.get("numeral")) or _num(v.get("priceNumeral"))
+                if not price or not url or url in seen or sp.get("currencyCode", "JOD") != "JOD":
+                    continue
+                seen.add(url)
+                prev = sp.get("previous") or {}
+                old = _num(prev.get("numeral") or (str(prev.get("wholeNumber", "")) + "." + str(prev.get("decimals") or "0") if prev.get("wholeNumber") else ""))
+                kind = v.get("typeName") or p.get("typeName") or ""
+                alt = " ".join(x for x in [v.get("name") or p.get("name"), kind, v.get("itemMeasureReferenceText") or p.get("itemMeasureReferenceText")] if x)
+                colour = ", ".join(c.get("name", "") for c in (v.get("colors") or [])[:2]) if v is p else ""
+                rows.append({"store": store["name"], "title": f"IKEA {alt}" + (f", {colour}" if colour else ""), "variant": "",
+                             "sku": str(v.get("itemNo") or v.get("id") or ""), "price_jod": price, "old_price_jod": old if old and old > price else None,
+                             "in_stock": v.get("onlineSellable", True) is not False, "url": url, "category": f"IKEA: {kind}",
+                             "image": v.get("mainImageUrl") or v.get("imageUrl") or ""})
+        start += step
+        time.sleep(PAUSE)
     return rows
 
 
@@ -366,4 +502,4 @@ def magento(store):
     return rows
 
 
-BOTS = {"magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
+BOTS = {"ikea": ikea, "magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}

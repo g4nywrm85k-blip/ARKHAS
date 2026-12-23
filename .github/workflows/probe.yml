@@ -1,0 +1,18 @@
+name: Test new stores
+on: {push: {branches: [probe-stores2]}}
+permissions: {contents: write}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt && python -m playwright install --with-deps chromium >/dev/null
+      - run: python -u run.py
+        env: {MINUTES: "8"}
+      - run: |
+          cat data/health-*.txt data/alert.txt
+          mkdir /tmp/o && cp data/prices-*.csv /tmp/o/prices.csv && cp data/pages.json.gz data/good.json /tmp/o/ && gzip -9 /tmp/o/prices.csv && cd /tmp/o && git init -q && git checkout -q -b x && git add . 
+          git -c user.name=t -c user.email=t@users.noreply.github.com commit -qm t && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" x:test-data
