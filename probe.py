@@ -1,7 +1,16 @@
-import re,requests,bots
-B="https://volumejo.com"
-r=requests.get(B+"/robots.txt",headers=bots.HEADERS,timeout=20); print("ROB",r.status_code,r.text[:700].replace("\n"," ; "))
-h=requests.get(B,headers=bots.HEADERS,timeout=20).text
-print("TXT",re.sub(r"\s+"," ",re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>"," ",h,flags=re.S))[:900]); print("LEN",len(h),"shopify" in h.lower(),"woocommerce" in h.lower(),"__NEXT" in h, re.findall(r'src="([^"]+)"',h)[:8])
-for p in ("/products.json?limit=3","/wp-json/wc/store/v1/products?per_page=3","/sitemap.xml"):
-    x=requests.get(B+p,headers=bots.HEADERS,timeout=20); print("GET",p,x.status_code,x.headers.get("content-type"),x.text[:500].replace("\n"," "))
+import re,requests,bots,json
+def g(u):
+    try: return requests.get(u,headers=bots.HEADERS,timeout=25)
+    except Exception as e:
+        class X: status_code=0; text=type(e).__name__; headers={}
+        return X()
+for B in ("https://printie3d.com","https://store.jordan-automation.com","https://mikroelectron.com","https://www.mikroelectron.com"):
+    print("ZZ=====",B)
+    r=g(B+"/robots.txt"); print("ZZ robots",r.status_code,r.text[:900].replace("\n"," ; "))
+    for p in ("/wp-json/wc/store/v1/products?per_page=2","/products.json?limit=2","/sitemap.xml","/wp-sitemap.xml","/sitemap_index.xml"):
+        x=g(B+p); t=x.text; print("ZZ",p,x.status_code,x.headers.get("content-type"),x.headers.get("x-wp-total"),t.count("<loc>"),t[:350].replace("\n"," "))
+x=g("https://printie3d.com/sitemap.xml").text; L=re.findall(r"<loc>(.*?)</loc>",x); S=[u for u in L if "/store/" in u]; print("ZZ store urls",len(S),S[:6])
+for u in S[:3]:
+    h=g(u).text
+    for j in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>',h,re.S)[:4]: print("ZZ LD",u[-50:],j[:900])
+    print("ZZ parse",[str(p)[:500] for p in bots._ld_products(h)][:2])
