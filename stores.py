@@ -82,7 +82,7 @@ STORES = [
     {"name": "Beauty Box", "bot": "shopify", "base": "https://beautyboxjo.com", "section": "beauty", "status": "ready"},
     {"name": "Taj Class", "bot": "shopify", "base": "https://tajclass.com", "section": "beauty", "status": "ready"},
     {"name": "Skinior", "bot": "sitemap", "base": "https://skinior.com", "product": r"skinior\.com/shop/(?!category|brand)", "section": "beauty", "status": "ready"},
-    {"name": "Top Beauty", "bot": "sitemap", "base": "https://topbeautyjo.com", "product": r"topbeautyjo\.com/shop/", "plain": True, "near": True,
+    {"name": "Top Beauty", "bot": "sitemap", "base": "https://topbeautyjo.com", "product": r"topbeautyjo\.com/shop/", "plain": True, "near": True, "pause": 2,
      "section": "beauty", "status": "ready"},
     {"name": "Health Boutique", "bot": "shopify", "base": "https://healthboutiquejo.com", "section": "beauty", "status": "ready"},
     # Sports
@@ -92,6 +92,9 @@ STORES = [
     # V Perfumes, Abu Laila, Blue Moon, Genie (not clear that the perfumes are original), Kanzooz and Abdeen (a handful of products).
     # Not added: OfficeJo, Maysaloon, Umniat, Al Baraka Sooq (block our reader), Markat (robots.txt says no),
     # Catchy and Amman Hardware (no shop address on their site), TechWave and AmmanZone (site down on 2026-12-23).
+
+    # Golden Connector: exclusive Anker agent ("Anker Jordan"), Mobile Street, 7th Circle
+    {"name": "Anker Jordan", "bot": "shopify", "base": "https://www.goldjo.com", "status": "ready"},
 
     # WooCommerce: store API (checked; lang=en gives English names)
     {"name": "Leaders Center", "bot": "woocommerce", "base": "https://leaders.jo", "status": "ready"},
