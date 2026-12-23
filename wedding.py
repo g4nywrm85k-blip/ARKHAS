@@ -9,7 +9,7 @@ LIST = [
         ("65-inch TV", "شاشة 65 إنش", ["UA65M70HAUXTW", "UA65M80HAUXTW", "QA65Q7FAAUXTW"]),
         ("Washing machine", "غسالة", ["LF7384M4B", "F4V5TYP0WSBWPEL", "B3WFU51042ESMG"]),
         ("Clothes dryer", "نشافة ملابس", ["TDH8SGT3DX", "B5T68254MG"]),
-        ("Gas cooker", "طباخ غاز", ["FK961DGD", "TUS95C81CN"]),
+        ("Gas cooker", "فرن غاز", ["FK961DGD", "TUS95C81CN"]),
         ("Dishwasher", "جلاية", ["BDFN26460X", "DWFA3Y9N1DX", "BDEN38523XQ"]),
         ("Air conditioner, 1 ton", "مكيف 1 طن", ["TAC12CHSD", "TAC1218CHSD"]),
         ("Freezer", "فريزر", ["RN440FR3FX", "FV356N4ASU", "RN270FR3EIBG"]),

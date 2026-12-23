@@ -436,8 +436,8 @@ async function search(q,all){
 async function product(id){
   show("vProd");const full=(await get(`d/p/${id.slice(0,2)}.json`)||{})[id],p=byId[id]||(full&&prep(full[0]));
   if(location.hash!=="#p-"+id)return;
-  if(!p){$("vProd").innerHTML=`<a class="back" href="#">${t("← Back")}</a><p class="empty">${t("This product isn't in today's prices.")}</p>`;return}
-  $("vProd").innerHTML=`<a class="back" href="#" onclick="history.length>1&&(event.preventDefault(),history.back())">${t("← Back")}</a>
+  if(!p){$("vProd").innerHTML=`<a class="back" href="#" data-back>${t("← Back")}</a><p class="empty">${t("This product isn't in today's prices.")}</p>`;return}
+  $("vProd").innerHTML=`<a class="back" href="#" data-back>${t("← Back")}</a>
 <div class="pp"><div class="im">${pic(p)}</div><div>
 <div class="st">${esc(t(p.c))}${p.b?` · ${esc(p.b)}`:""}</div><h2>${esc(p.n)}</h2>
 <div class="pr"><strong>${jd(p.p)}</strong>${p.o?`<s>${jd(p.o)}</s>`:""}</div>
@@ -460,7 +460,7 @@ async function wed(){
   if(!G||!G.length){$("grid").innerHTML=`<p class="empty">${t("No prices yet. Check back tomorrow morning.")}</p>`;return}
   let off=[];try{off=JSON.parse(localStorage.getItem("wed-off")||"[]")}catch{}
   const all=G.flatMap(g=>g.items);
-  $("vProd").innerHTML=`<div class="wed"><a class="back" href="#">${t("← Back")}</a><h2>${t("The newlywed home list")}</h2><p>${t("Everything a new home needs, with the cheapest price in Jordan for one real model of each. Untick what you don't need and the total changes.")}</p>
+  $("vProd").innerHTML=`<div class="wed"><a class="back" href="#" data-back>${t("← Back")}</a><h2>${t("The newlywed home list")}</h2><p>${t("Everything a new home needs, with the cheapest price in Jordan for one real model of each. Untick what you don't need and the total changes.")}</p>
 <div class="wt" id="wt" aria-live="polite"></div><div class="hist"><h3>${t("Price history of the whole list")}</h3><div id="hist"></div></div>
 ${G.map(g=>`<h3>${esc(T(g.en,g.ar))}</h3><div class="wl">${g.items.map(r=>`<div class="wr${off.includes(r.en)?" off":""}"><input type="checkbox" data-w="${esc(r.en)}" aria-label="${esc(T(r.en,r.ar))}"${off.includes(r.en)?"":" checked"}><span class="ph">${pic(r.p)}</span><a href="#p-${esc(r.p.i)}"><b>${esc(T(r.en,r.ar))}</b><small>${esc(r.p.n)}</small><span>${t("Price history")}</span></a><em>${jd(r.p.p)}${r.hi>r.p.p?`<small>${T("up to","لحد")} ${jd(r.hi)}</small>`:""}</em></div>`).join("")}</div>`).join("")}</div>`;
   const sum=()=>{const on=all.filter(r=>!off.includes(r.en)),lo=on.reduce((a,r)=>a+r.p.p,0),hi=on.reduce((a,r)=>a+r.hi,0),J=v=>Math.round(v).toLocaleString("en")+T(" JOD"," د.أ");
@@ -574,7 +574,7 @@ function route(){
 }
 
 $("cats").innerHTML=CATS.filter(c=>c[0]!=="Other").map(([n,s,ic])=>`<a href="#c-${s}"><i>${ic}</i>${esc(t(n))}</a>`).join("");
-$("sf").addEventListener("submit",e=>{e.preventDefault();clearTimeout(QT);const q=$("q").value.trim();if(!q||!D)return;if(location.hash)history.pushState(null,"",location.pathname);search(q);scrollTo(0,0)});
+$("sf").addEventListener("submit",e=>{e.preventDefault();clearTimeout(QT);const q=$("q").value.trim();if(!q||!D)return;if(location.hash){history.pushState(null,"",location.pathname);trail("")}search(q);scrollTo(0,0)});
 let QT;$("q").addEventListener("input",()=>{clearTimeout(QT);const q=$("q").value.trim();if(!q)return route();if(q.length>=3&&D&&!location.hash)QT=setTimeout(()=>search(q),450)});
 $("sort").addEventListener("change",()=>{$("grid").innerHTML="";shown=0;sortList();more()});
 $("more").addEventListener("click",more);
@@ -582,7 +582,29 @@ $("fbtn").addEventListener("click",()=>{const o=$("fp").hidden;$("fp").hidden=!o
 $("fp").addEventListener("change",e=>{const x=e.target;if(!x.name)return;F[x.name]=x.type==="checkbox"?x.checked:x.value;apply()});
 $("fp").addEventListener("submit",e=>e.preventDefault());
 $("fp").addEventListener("click",e=>{if(e.target.id==="clr"){F={};apply()}});
-addEventListener("hashchange",route);
+// Back: the site keeps its own trail of pages, so it works when a product was opened from Instagram, Google or a shared link,
+// and it returns to the same place in the list.
+let TR=[location.hash],CL=false,RS=0;const SCR={};
+const keep=()=>{try{sessionStorage.setItem("hd-trail",JSON.stringify(TR.slice(-30)))}catch(e){}};
+const trail=h=>{if(TR[TR.length-1]!==h)TR.push(h);keep()};
+try{const o=JSON.parse(sessionStorage.getItem("hd-trail"));if(Array.isArray(o)&&o.length>1&&o[o.length-1]===location.hash)TR=o}catch(e){}
+if(TR.length<2&&location.hash&&history.length===1){const h=location.hash;history.replaceState(null,"",location.pathname+location.search);history.pushState(null,"",h);TR=["",h]}  // a new tab: the phone's own back button goes to our home page
+keep();
+function restore(h){
+  const [y,n]=SCR[h]||[0,0],id=++RS,t0=Date.now();if(!y)return;
+  (function go(){if(id!==RS||location.hash!==h||Date.now()-t0>4000)return;
+    if(!$("vGrid").hidden)while(shown<n&&shown<list.length)more();
+    if(document.documentElement.scrollHeight-innerHeight>=y-2)scrollTo(0,y);
+    if(Math.abs(scrollY-y)>3||Date.now()-t0<250)setTimeout(go,60)})()}
+for(const e of ["touchstart","wheel","keydown"])addEventListener(e,()=>{RS++},{passive:true});
+addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(!a.hasAttribute("data-back")){SCR[location.hash]=[scrollY,shown];CL=a.hash!==location.hash;return}
+  e.preventDefault();const h=location.hash,prev=TR.length>1?TR[TR.length-2]:null;
+  if(prev===null){if(history.length>1&&document.referrer.startsWith(location.origin+"/"))history.back();else location.hash="";return}
+  history.back();setTimeout(()=>{if(location.hash===h)location.hash=prev},400)},true);
+addEventListener("hashchange",()=>{const h=location.hash,back=!CL&&TR.length>1&&TR[TR.length-2]===h;CL=false;
+  if(back){TR.pop();keep()}else trail(h);
+  route();if(back)restore(h)});
 addEventListener("claude:export",e=>e.detail.setRows("#grid",list.map(p=>({Product:p.n,Category:p.c,Cheapest:jd(p.p)+" at "+p.s,Stores:p.k}))));
 
 fetch("d/top.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
