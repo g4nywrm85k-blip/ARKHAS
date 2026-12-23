@@ -20,6 +20,9 @@ STORES = [
      "product": r"hmg\.jo/product/", "swap": (r"hmg\.jo/product/", "hmg.jo/en/product/"), "status": "ready"},
     {"name": "Smart Touch", "bot": "sitemap", "base": "https://www.smarttouchjo.com",
      "product": r"/p/\d+", "status": "ready"},
+    # Magento shop: one list with every product
+    {"name": "Darwish", "bot": "magento", "base": "https://darwishelectronics.jo",
+     "pages": ["/en/all-products-0.html"], "status": "ready"},
     # JoCell is now called Cart (same store, already above)
 
     # WooCommerce: store API (checked; lang=en gives English names)

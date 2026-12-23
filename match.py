@@ -541,6 +541,16 @@ def main(csv_path, out="site/list.json"):
         if pid not in new_hist and h and (today - datetime.datetime.strptime(h[-1][0], "%Y%m%d").date()).days < 60:
             new_hist[pid] = h
 
+    # every matched price of today, for the archive (archive.py) and the market reports (report.py)
+    names = {p["i"]: p for p in items}
+    with open(pathlib.Path(csv_path).parent / "matched.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "name", "brand", "category", "store", "price", "old", "stock"])
+        for pid, offers in offers_by_id.items():
+            p = names[pid]
+            for o in offers:
+                w.writerow([pid, p["n"], p["b"], p["c"], o[0], o[1], o[2] or "", int(o[3])])
+
     items.sort(key=lambda p: (-p["k"], -p["d"]))
     working = {r["store"] for r in keep}  # only stores that really gave prices today
     meta = {"updated": today.isoformat(),
