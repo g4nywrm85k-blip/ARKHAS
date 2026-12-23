@@ -29,6 +29,7 @@ NOT_ELECTRONICS = re.compile(
     r"perfume|eau de|parfum|cologne|lipstick|lip gloss|mascara|foundation|concealer|shampoo|hair conditioner|blush|serum|sunscreen|toothpaste|lotion|duvet|bed ?sheet|fitted sheet|quilt|comforter|towel|bath ?mat|\brug\b|carpet|candle|jigsaw|puzzle|\bdoll|lego|die-?cast|\btoy|building set|\bvinyl\b|frying pan|casserole|cookware|cutlery|dinner set|plate set|glass set|\bmug\b|tumbler|thermos|water bottle|lunch box|teapot|serving tray|suitcase|sunglasses|wallet|bracelet|wrench|screwdriver|plier|hammer\b|drill|grinder disc|cutting disc|\bsaw\b|\bsaws\b|nailer|welding|chisel|sandpaper|spanner|gift card|stationery|\bshirt|\bshoes|\bboots|gloves|robe\b|diaper|baby bottle|padel|hedge|lawn ?mower|chainsaw|jadever|workpro|air compressor|multimeter|casio|daniel ?klein|bigotti| عطر|عطور|بارفان|بارفيوم|تواليت|أحمر شفاه|ماسكارا|كريم|شامبو|بلسم|كونسيلر|سيروم|سيرم|لحاف|منشفة|مناشف|سجاد|شمع|مفك|كماشة|مطرقة|مفتاح ربط|منشار|صنفرة|طقم سكاكين|مقلاة|قدر |قدور|صحن|أطباق|كاسات|حذاء|قفاز|لعبة|ألعاب أطفال|\bhape\b|vtech|minnie|mickey|barbie|disney|paw patrol|blood pressure|thermometer|glucose|soap dish|changing mat|memory foam|emtop|\bwadfow|\bsocket set|hedge|jigsaw|لقمة|لقم |جلاخ|درل|شنيور|مثقاب|أزميل|ملزمة|كشاف رأس|ضغط الدم|car wash", re.I)
 TOOLS = re.compile(r"^\s*(?:TOTAL|JADEVER|INGCO|WORKPRO|EMTOP)\b")
 K = [
+ ("powerstation", "Power stations", r"(?!\s*(?:لوح|solar panel|foldable))(?!.*(?:power ?bank|باور ?بانك|ever ?frost|بطارية إضافية|extra battery|desktop power|powercombo|لتشغيل المولد))(?:.*(?:portable power station|(?<!charging )power ?station|power ?house \d|محطة طاقة|محطات طاقة|محطة كهرباء|مولد طاقة محمول|dji power \d))"),
  ("part", "Accessories", r"replacement|spare|filter\b|\brefill|dust ?bag|\bdescal|cleaning (?:kit|solution|tablet)|فلتر|قطع غيار|بديل"),
  ("security", "Accessories", r"access control|face recognition"),
  ("case", "Accessories", r"\buniq\b(?!.*(?:power ?bank|cable|charger\b))|nillkin|spigen|dux ducis"),
@@ -95,7 +96,7 @@ K = [
  ("fan", "Home appliances", r"stand fan|tower fan|wall fan|ceiling fan|\bfan\b|مروحة"),
  ("air", "Home appliances", r"purifier|humidifier|dehumidifier|منقي هواء|مرطب"),
  ("water", "Home appliances", r"water (?:dispenser|cooler|heater|purifier)|موزع مياه|برادة مياه|كولر"),
- ("power", "Accessories", r"power station|power strip|surge protect|extension (?:lead|socket)|\bups\b|محطة طاقة|smart (?:plug|switch|bulb)|وصلة توزيع"),
+ ("power", "Accessories", r"power strip|surge protect|extension (?:lead|socket)|\bups\b|smart (?:plug|switch|bulb)|وصلة توزيع"),
  ("phone", "Phones", r"\biphone|galaxy (?:s|a|m|z|note)|\bredmi\b|\bpoco\b|google pixel|\bhonor (?:x|magic|\d|play|choice)|\boppo\b|\bvivo\b|\brealme\b|\btecno\b|\binfinix\b|\bnokia\b|motorola|\bmoto g|\brazr\b|\bnubia\b|\bhuawei (?:nova|pura|mate)|smart ?phone|mobile phone|هاتف|موبايل"),
 ]
 KINDS = [(k, c, re.compile(p, re.I)) for k, c, p in K]
@@ -128,12 +129,14 @@ def kind_of(title, cat):
 GADGET = re.compile(r"phone|mobile|\bgalaxy|\bipad|tablet|laptop|macbook|\bwatch|airpods|ear ?buds|usb|hdmi|type-?c|lightning|magsafe|magnetic|wireless|charg|camera|gopro|\bdji|playstation|\bps[45]\b|xbox|nintendo|\btvs?\b|monitor|printer|ethernet|cat ?[5678]|audio|bluetooth|vacuum|coffee|espresso|purifier|selfie|\bmic|car (?:holder|mount)|هاتف|هواتف|موبايل|جوال|آيفون|ايفون|جالاكسي|آيباد|تابلت|لابتوب|ماك ?بوك|ساعة ذكية|ساعة آبل|كاميرا|شاحن|لاسلكي|مغناطيسي|بلوتوث|شاشة|تلفزيون|مكنسة|قهوة", re.I)
 NEEDS_GADGET = {"part", "protector", "case", "strap", "cable", "mount", "adapter", "pen"}
 # a "phone" for 12 JOD is really something for a phone
-FLOOR = {"phone": 45, "tablet": 45, "laptop": 110, "tv": 60, "monitor": 30, "fridge": 45, "washer": 60, "ac": 100, "console": 90, "watch": 10}
+FLOOR = {"powerstation": 120, "phone": 45, "tablet": 45, "laptop": 110, "tv": 60, "monitor": 30, "fridge": 45, "washer": 60, "ac": 100, "console": 90, "watch": 10}
 
 
 def refine(kind, title, cat, price):
     if kind in NEEDS_GADGET and not GADGET.search(title) and not GADGET.search(cat):
         return ""
+    if kind == "powerstation" and (price < FLOOR[kind] or re.search(r"\bcase\b|cover|\bbag\b|cable", title, re.I)):
+        return "powerbank" if price < 120 else "power"
     if price < FLOOR.get(kind, 0):
         return "case" if GADGET.search(title) and kind in ("phone", "tablet", "laptop") and not re.search("notebook", title, re.I) else ""
     return kind
@@ -153,7 +156,7 @@ BRANDS = {
     "apple": "Apple", "iphone": "Apple", "ipad": "Apple", "macbook": "Apple", "airpods": "Apple", "imac": "Apple",
     "samsung": "Samsung", "galaxy": "Samsung", "سامسونج": "Samsung", "xiaomi": "Xiaomi", "redmi": "Xiaomi", "poco": "Xiaomi", "شاومي": "Xiaomi",
     "honor": "Honor", "huawei": "Huawei", "هواوي": "Huawei", "oppo": "Oppo", "vivo": "Vivo", "realme": "Realme", "tecno": "Tecno",
-    "infinix": "Infinix", "nokia": "Nokia", "motorola": "Motorola", "moto": "Motorola", "google": "Google", "pixel": "Google",
+    "infinix": "Infinix", "ecoflow": "EcoFlow", "إيكوفلو": "EcoFlow", "kodak": "Kodak", "كوداك": "Kodak", "أنكر": "Anker", "solix": "Anker", "سوليكس": "Anker", "nokia": "Nokia", "motorola": "Motorola", "moto": "Motorola", "google": "Google", "pixel": "Google",
     "oneplus": "OnePlus", "hp": "HP", "dell": "Dell", "lenovo": "Lenovo", "asus": "Asus", "acer": "Acer", "msi": "MSI", "lg": "LG",
     "sony": "Sony", "سوني": "Sony", "playstation": "Sony", "ps5": "Sony", "xbox": "Microsoft", "nintendo": "Nintendo", "tcl": "TCL",
     "hisense": "Hisense", "jbl": "JBL", "anker": "Anker", "soundcore": "Anker", "kingston": "Kingston", "sandisk": "SanDisk",
@@ -263,6 +266,35 @@ def phone_name(title):
     return "", ""
 
 
+AR_EN = [("ريفر", "river"), ("ديلتا", "delta"), ("ماكس", "max"), ("بلس", "plus"), ("ألترا", "ultra"), ("برو", "pro"), ("إير", "air"),
+         ("ميني", "mini"), ("سوليكس", "solix"), ("كوداك", "kodak"), ("الجيل الثاني", "gen 2"), ("دي جي آي باور", "dji power"), ("باور تانك", "powertank")]
+
+
+def station_name(title):
+    """'EcoFlow RIVER 3 Max' and 'إيكوفلو ريفر 3 ماكس' -> 'river3max'. '' if the title gives no clear model."""
+    t = title.lower().translate(DIGITS)
+    for a, b in AR_EN:
+        t = t.replace(a, b)
+    m = re.search(r"\b(river|delta)\s*(pro)?\s*(\d)\s*(c\b)?", t)
+    if m:
+        extra = [w for w in ("max", "plus", "ultra", "pro", "air", "ups", "mini") if re.search(rf"\b{w}\b", t)]
+        size = re.search(rf"{m[1]}\s*3\s*(1500|1000|2000)\b", t)
+        return m[1] + m[3] + (m[4] or "") + "".join(extra) + (size[1] if size else "")
+    m = re.search(r"\b([cf]\d{3,4}x?)\b(\s*dc\b)?", t)
+    if m and "solix" in t:
+        return m[1] + ("dc" if m[2] else "") + ("gen2" if re.search(r"gen\s*2", t) else "") + ("+panel" if re.search(r"\+.*(?:panel|لوح)", t) else "")
+    m = re.search(r"kodak\s*(s\d{3,4})\b", t) or re.search(r"(powertank[ -]?600)", t) or re.search(r"(dji power \d{3,4}(?: mini| v2)?)", t)
+    return re.sub(r"\W", "", m[1]) if m else ""
+
+
+SHORT = {"powerbank", "charger", "cable", "adapter", "earbuds", "headphones", "speaker", "mic", "mouse", "keyboard", "network", "powerstation"}
+
+
+def short_codes(title):
+    """Short maker numbers like PB92 or K10 that codes() skips."""
+    return {t for t in re.findall(r"\b[A-Z]{1,3}-?\d{2,3}[A-Z]?\b", title) if not SPEC.match(t.replace("-", "")) and not re.match(r"(?:PD|QC|IP|BT|USB|CAT|ANC|LED|RGB|XM)", t)}
+
+
 def brand_of(title):
     for w in re.findall(r"[a-z][a-z'\-]*\d?|[\u0600-\u06ff]+", title.lower()):
         if w in BRANDS:
@@ -280,6 +312,8 @@ def facts(r):
     f["gb"], f["ram"], f["inch"] = storage(t, v), rams(t, v), inches(t, v)
     f["used"] = bool(USED.search(t + " " + v))
     f["phone"], f["five"] = phone_name(t) if r["kind"] == "phone" else ("", "")
+    f["station"] = station_name(t) if r["kind"] == "powerstation" else ""
+    f["short"] = short_codes(t) if r["kind"] in SHORT else set()
     return f
 
 
@@ -293,6 +327,8 @@ def can_merge(a, b):
     lo, hi = sorted((a["price_jod"], b["price_jod"]))
     if lo <= 0 or hi / lo > MAX_RATIO:
         return False
+    if fa["kind"] == "powerstation" and hi / lo > 1.7:  # versions (DC, X) are often left out of the title
+        return False
     if fa["gb"] and fb["gb"] and fa["gb"] != fb["gb"]:
         return False
     if fa["inch"] and fb["inch"] and min(abs(x - y) for x in fa["inch"] for y in fb["inch"]) > 1:
@@ -300,6 +336,13 @@ def can_merge(a, b):
     # both titles name a model number and none agree -> different models
     if fa["title_codes"] and fb["title_codes"] and not any(same_code(x, y) for x in fa["title_codes"] for y in fb["title_codes"]):
         return False
+    if fa["station"] and fb["station"] and fa["station"] != fb["station"]:
+        return False
+    # "PB92" and "PB94" are different products even if a store reused a number
+    if fa["short"] and fb["short"]:
+        A, B = (re.sub(r"\W", "", x["title"].upper()) for x in (a, b))
+        if not any(x.replace("-", "") in B for x in fa["short"]) and not any(x.replace("-", "") in A for x in fb["short"]):
+            return False
     return True
 
 
@@ -397,6 +440,19 @@ def group(rows):
                     pa, pb = parent_codes(a), parent_codes(b)
                     if not (pa and pb and not (pa & pb)):
                         union(idx[x], idx[y])
+    # c) power stations: brand + model name; skipped if one store has that name at two prices (unclear which one it is)
+    ps = collections.defaultdict(list)
+    for i, r in enumerate(rows):
+        if r["f"]["station"]:
+            ps[(r["f"]["brand"], r["f"]["station"])].append(i)
+    for idx in ps.values():
+        per = collections.defaultdict(set)
+        for i in idx:
+            per[rows[i]["store"]].add(rows[i]["price_jod"])
+        idx = [i for i in idx if len(per[rows[i]["store"]]) == 1]
+        for x in range(len(idx)):
+            for y in range(x + 1, len(idx)):
+                union(idx[x], idx[y])
     groups = collections.defaultdict(list)
     for i in range(len(rows)):
         groups[find(i)].append(rows[i])

@@ -1,6 +1,7 @@
 """The four bots. Each returns a list of rows:
 {store, title, variant, sku, price_jod, old_price_jod, in_stock, url, category}
 """
+import json
 import re
 import time
 import requests
@@ -273,4 +274,63 @@ def samsung(store):
     return rows
 
 
-BOTS = {"samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
+# ---------- Stores with a product sitemap (Haider Murad, Smart Touch) ----------
+# The sitemap lists every product page; each page carries its own name, price and stock as schema.org data.
+def _ld_products(html):
+    out = []
+    def walk(x):
+        if isinstance(x, list):
+            for y in x:
+                walk(y)
+        elif isinstance(x, dict):
+            t = x.get("@type")
+            if t == "Product" or (isinstance(t, list) and "Product" in t):
+                out.append(x)
+            elif "@graph" in x:
+                walk(x["@graph"])
+            elif "mainEntity" in x:
+                walk(x["mainEntity"])
+    for s in BeautifulSoup(html, "html.parser").select('script[type="application/ld+json"]'):
+        try:
+            walk(json.loads(s.string or s.get_text()))
+        except ValueError:
+            pass
+    return out
+
+
+def sitemap(store):
+    r = requests.get(store["base"] + "/sitemap.xml", headers=HEADERS, timeout=60)
+    r.raise_for_status()
+    urls = sorted({u.strip() for u in re.findall(r"<loc>([^<]+)</loc>", r.text) if re.search(store["product"], u)})
+    rows, errors = [], 0
+    for u in urls:
+        page = re.sub(*store["swap"], u) if store.get("swap") else u
+        try:
+            h = requests.get(page, headers=HEADERS, timeout=30)
+            h.raise_for_status()
+        except requests.RequestException:
+            errors += 1
+            if errors > 25:
+                raise
+            continue
+        found = _ld_products(h.content.decode("utf-8", "replace"))
+        if found:
+            p = found[0]  # the page's own product comes first; related products are ignored
+            offer = p.get("offers") or {}
+            offer = offer[0] if isinstance(offer, list) and offer else offer
+            img = p.get("image") or ""
+            img = img[0] if isinstance(img, list) and img else img
+            img = img.get("url", "") if isinstance(img, dict) else img
+            cur = offer.get("priceCurrency", "JOD")
+            price = _num(offer.get("price") or offer.get("lowPrice")) if cur == "JOD" else None
+            rows.append({"store": store["name"], "title": BeautifulSoup(p.get("name", ""), "html.parser").get_text().strip(),
+                         "variant": "", "sku": str(p.get("mpn") or p.get("model") or p.get("sku") or ""),
+                         "price_jod": price, "old_price_jod": None,
+                         "in_stock": "outofstock" not in str(offer.get("availability", "")).lower(),
+                         "url": page, "category": str(p.get("category") or ""),
+                         "image": (store["base"] + img) if str(img).startswith("/") else img})
+        time.sleep(store.get("pause", 0.7))
+    return rows
+
+
+BOTS = {"sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}

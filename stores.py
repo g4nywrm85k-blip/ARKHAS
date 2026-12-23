@@ -12,6 +12,16 @@ STORES = [
     {"name": "Cart", "bot": "shopify", "base": "https://cart.jo", "status": "ready"},
     {"name": "SmartBuy", "bot": "shopify", "base": "https://smartbuy-me.com", "status": "ready"},
 
+    {"name": "Jafar Shop", "bot": "shopify", "base": "https://www.jafarshop.com", "status": "ready"},
+    {"name": "iGeek", "bot": "shopify", "base": "https://igeekjo.com", "status": "ready"},
+
+    # Product sitemap + schema.org data on each product page
+    {"name": "Haider Murad", "bot": "sitemap", "base": "https://hmg.jo",
+     "product": r"hmg\.jo/product/", "swap": (r"hmg\.jo/product/", "hmg.jo/en/product/"), "status": "ready"},
+    {"name": "Smart Touch", "bot": "sitemap", "base": "https://www.smarttouchjo.com",
+     "product": r"/p/\d+", "status": "ready"},
+    # JoCell is now called Cart (same store, already above)
+
     # WooCommerce: store API (checked; lang=en gives English names)
     {"name": "Leaders Center", "bot": "woocommerce", "base": "https://leaders.jo", "status": "ready"},
 
