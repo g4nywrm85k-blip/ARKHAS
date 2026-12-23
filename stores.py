@@ -82,6 +82,7 @@ STORES = [
     # 3D printing (Majeed, 23 Dec 2026). PRINTie 3D: Queen Rania St, since 2012. MikroElectron sells thousands of electronic parts: only its 3D printing products are taken.
     # JOCAM (store.jordan-automation.com) answers our bot with 403, so it is not read.
     {"name": "PRINTie 3D", "bot": "sitemap", "base": "https://printie3d.com", "product": r"printie3d\.com/en/store/[^/?]+$", "section": "3d", "own_brand": True, "status": "ready"},
+    {"name": "Amman 3D", "bot": "sitemap", "base": "https://www.amman3d.com", "product": r"amman3d\.com/product-page/", "section": "3d", "own_brand": True, "status": "ready"},   # Al Yasmin
     {"name": "MikroElectron", "bot": "sitemap", "base": "https://mikroelectron.com", "product": r"mikroelectron\.com/product/", "section": "3d", "cut": " | ", "own_brand": True,
      "only": r"\b3d[ -]?(?:print|pen|scan)|filament|\bpla\b|\bpetg\b|\btpu\b|creality|bambu|\bender[- ]?\d|anycubic|elegoo|esun|hot ?end|extruder|\bmk8\b|\be3d\b|nozzle|build plate|heat ?bed|\bpei\b", "status": "ready"},
     # asked for by Majeed 23 Dec 2026; both checked: Amman address and phone, prices in JOD, robots.txt allows reading
