@@ -736,7 +736,7 @@ def show_name(offers):
 
 SLUGS = {"Phones": "phones", "Laptops": "laptops", "TV & audio": "tv-audio", "Home appliances": "appliances", "Power stations": "power-stations", "Gaming": "gaming",
          "Tablets & watches": "tablets-watches", "Accessories": "accessories", "Tools & hardware": "tools", "Stationery & school": "stationery", "Toys & games": "toys",
-         "Baby": "baby", "Perfume & beauty": "beauty", "Kitchen & dining": "kitchen", "Sports & outdoors": "sports", "Bags & luggage": "bags", "Car accessories": "car"}
+         "Baby": "baby", "Perfume & beauty": "beauty", "Kitchen & dining": "kitchen", "Sports & outdoors": "sports", "Bags & luggage": "bags", "Car accessories": "car", "3D printing": "3d-printing"}
 AR_NORM = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": "ي", "ـ": None, **{chr(c): None for c in range(0x64B, 0x653)}})
 
 
@@ -853,7 +853,8 @@ def main(csv_path, out="site/list.json"):
         r["in_stock"] = str(r.get("in_stock")).lower() in ("true", "1", "yes")
         e = kind_of(r["title"], r.get("category", ""))
         e = refine(e, r["title"], r.get("category", ""), r["price_jod"])
-        r["kind"] = sections.decide(r["title"], r.get("category", ""), SHOP.get(r["store"], ""), e)
+        shop = SHOP.get(r["store"], "")
+        r["kind"] = sections.three_d(r["title"], r.get("category", ""), r["price_jod"], shop == "3d") or sections.decide(r["title"], r.get("category", ""), shop, e)
         if r.get("category", "").startswith("IKEA:"):
             what = r["category"][5:].strip()
             fitted = re.search(r"\bfronts?\b|\bcab(?:inet)?\b|\bf b-in\b|\bcover|^(?!air purifier).*filter$|handle|rack|shade|pedestal|frame w |shel(?:f|ves)|bracket|\bkit for\b|separator|pipe|plinth|\blid$|^table", what, re.I)
@@ -861,7 +862,7 @@ def main(csv_path, out="site/list.json"):
         r["used_cat"] = r.get("category", "")
     agree(rows)
     for r in rows:
-        if r["kind"] and not r["used_cat"].startswith("IKEA:"):
+        if r["kind"] and not r["used_cat"].startswith("IKEA:") and not r["kind"].endswith("3d"):
             r["kind"] = correct(r["kind"], r["title"], r["used_cat"], r["price_jod"])
         if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
             r["f"] = facts(r)

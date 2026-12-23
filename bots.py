@@ -407,12 +407,17 @@ def _page_row(store, page, html):
         gone = re.search(r"out of stock", s.get_text(" "), re.I)
     if not price or not name:
         return None
+    price = round(price, 2)
+    if store.get("cut"):  # "PLA filament 1kg | 3D, Printing, Black": search words after the name
+        name = str(name).split(store["cut"])[0]
+    if store.get("only") and not re.search(store["only"], str(name), re.I):  # the other products are looked at again only every week or so
+        return None
     if not cat and store.get("urlcat"):  # the address says the section: /en/calculators-1065/casio-...
         cat = " ".join(page.split("/")[4:-1]).replace("-", " ")
     ean = str((found[0].get("gtin13") or found[0].get("gtin") or "") if found else "")
     return {"store": store["name"], "title": BeautifulSoup(str(name), "html.parser").get_text().strip(),
-            "gtin": ean if re.fullmatch(r"\d{12,14}", ean) else "", "vendor": (lambda b: (b.get("name") if isinstance(b, dict) else b) or "")(found[0].get("brand")) if found else "",
-            "variant": BeautifulSoup(str(found[0].get("name", "")), "html.parser").get_text().strip() if store.get("alt") and found[0].get("alternateName") else "", "sku": str(sku).strip(), "price_jod": price, "old_price_jod": None, "in_stock": not gone,
+            "gtin": ean if re.fullmatch(r"\d{12,14}", ean) else "", "vendor": (lambda b: (b.get("name") if isinstance(b, dict) else b) or "")(found[0].get("brand")) if found and not store.get("own_brand") else "",
+            "variant": BeautifulSoup(str(found[0].get("name", "")), "html.parser").get_text().strip() if store.get("alt") and found[0].get("alternateName") else "", "sku": "" if store.get("own_brand") else str(sku).strip(), "price_jod": price, "old_price_jod": None, "in_stock": not gone,
             "url": page, "category": BeautifulSoup(str(cat), "html.parser").get_text() if isinstance(cat, str) else "",
             "image": (store["base"] + img) if str(img).startswith("/") else str(img)}
 
