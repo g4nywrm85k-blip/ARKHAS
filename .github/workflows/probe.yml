@@ -2,14 +2,19 @@ name: Probe stores
 on:
   push:
     branches: ["probe-**"]
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q -r requirements.txt
       - run: python -u probe.py
+        env: {MINUTES: "30"}
+      - if: always()
+        run: |
+          mkdir /tmp/o; gzip -9c data/prices-*.csv > /tmp/o/new.csv.gz; cp data/health-*.txt data/pages.json.gz /tmp/o/; cd /tmp/o; git init -q -b t; git add .; git -c user.name=b -c user.email=b@x.y commit -qm t
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" t:test-data3
