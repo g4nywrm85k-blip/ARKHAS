@@ -96,19 +96,39 @@ SECTION = {k: s for k, s, _ in X}
 SECTION.update({"printer3d": "3D printing", "filament3d": "3D printing", "part3d": "3D printing"})
 D3 = re.compile(r"\b3d[ -]?print(?:er|ing (?:filament|material|resin))\b|\b(?:fdm|sla|resin) 3d\b|\b(?:pla|petg|abs|tpu)\+?\b.{0,25}filament|filament.{0,25}\b(?:pla|petg|abs|tpu)\b|ankermake|bambu ?lab|creality|anycubic|طابعة ثلاثية|طابعات ثلاثية|فيلامنت", re.I)
 NOT_D3 = re.compile(r"bulb|\blamp|toothbrush|bottle|dispenser|\bbook\b|design thinking|strapping|stand for|printed\b|puzzle|curved|screen|واقي", re.I)
-MATERIAL = re.compile(r"filament|\bresin\b(?!.*printer)|\bpla\b|\bpetg\b|\babs\b|\btpu\b|\basa\b|\bpa6|nylon|materials?\b|فيلامنت", re.I)
+MATERIAL = re.compile(r"filament|\bresin\b(?!.*printer)|\bpla\b|\bpetg\b|\babs\b|\btpu\b|\basa\b|\bpa6|nylon|\bpva\b|\bpaht|\bpet-?cf|\bcpe\b|\btpe\b|timberfill|materials?\b|فيلامنت", re.I)
 PRINTER = re.compile(r"printer|scanner|combo|طابعة|طابعات", re.I)
+
+
+MODEL = re.compile(r"\bsaturn \d|neptune \d|jupiter|\bmars \d|photon (?:mono )?(?:m\d|d2)|\bmono (?:m?\d)|sonic (?:mini|mighty)|\b(?:a1|p1s|p2s|h2[dcs]|x2d|x1c?)\b|orange ?storm|\bnbee\b|\bender|\bhalot|centauri", re.I)
+SPARE = re.compile(r"\bfor\b|\blcd\b|\bvat\b|platform|board\b|\bfilm\b|plates?\b|screen|\bkit\b|\bams\b", re.I)
+
+
+def tidy_3d(t):
+    """The shops write the same printer differently: "Bambu A1mini", "Bambulab P2S", "Orange Storm", "Mono M7 Pro"."""
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\bbambu ?lab(?=h?\d|\b)|\bbambu\b", "Bambu Lab", t, flags=re.I)
+    t = re.sub(r"\bA1mini\b", "A1 mini", t, flags=re.I)
+    t = re.sub(r"\borange ?storm\b", "OrangeStorm", t, flags=re.I)
+    t = re.sub(r"^(?:anycubic )?(?:photon )?mono(?= m?\d)", "Anycubic Photon Mono", t, flags=re.I)
+    return re.sub(r"\((\d+k)\)", r"\1", t, flags=re.I)
 
 
 def three_d(title, cat, price, shop):
     """Type inside the 3D printing section, or "" if it is something else. shop = the store sells only this."""
     if not shop and (NOT_D3.search(title) or not D3.search(title)):
         return ""
-    if re.search(r"hot ?end|extruder|wheel|nozzle|throat|\bgear|bearing|pulley|heat ?bed", title, re.I):
+    if re.search(r"hot ?end|extruder|wheel|nozzle|throat|\bvat\b|\bgear|bearing|pulley|cutter|detector|tool ?kit|heat ?bed", title, re.I):
         return "part3d"
+    if shop and re.search(r"\bresin\b|filament", title, re.I) and not re.search(r"printer(?! (?:resin|filament))|\bfor\b", title, re.I):
+        return "filament3d"
     if MATERIAL.search(title) and price < 150 or shop and re.search(r"material|filament|resin", cat, re.I) and "printer" not in cat.lower():
         return "filament3d"
-    if price >= 90 and (PRINTER.search(title) or re.search(r"printer|scanner", cat, re.I)):
+    if shop and re.search(r"cubroid", title, re.I):
+        return "toy"
+    if shop and price >= 150 and MODEL.search(title) and not SPARE.search(title):
+        return "printer3d"
+    if price >= 90 and (PRINTER.search(title) and not re.search(r"\bfor\b", title, re.I) or re.search(r"printer|scanner|laser.machine", cat, re.I)):
         return "printer3d"
     return "part3d"
 

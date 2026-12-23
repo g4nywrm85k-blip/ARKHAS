@@ -381,7 +381,7 @@ def _page_row(store, page, html):
         offer = offer if isinstance(offer, dict) else {}
         img = p.get("image") or ""
         img = img[0] if isinstance(img, list) and img else img
-        img = img.get("url", "") if isinstance(img, dict) else img
+        img = (img.get("url") or img.get("contentUrl") or "") if isinstance(img, dict) else img
         price = _num(offer.get("price") or offer.get("lowPrice")) if offer.get("priceCurrency", "JOD") == "JOD" else None
         name, sku, cat = (p.get("alternateName") or p.get("name", "")) if store.get("alt") else p.get("name", ""), p.get("mpn") or p.get("model") or p.get("sku") or "", p.get("category") or ""
         sku = sku.get("name", "") if isinstance(sku, dict) else sku
