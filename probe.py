@@ -1,48 +1,46 @@
-import re,json,requests,collections
-from concurrent.futures import ThreadPoolExecutor
-from urllib.robotparser import RobotFileParser
+import re,json,requests
 from bs4 import BeautifulSoup
 from bots import HEADERS,_ld_products
-B="""https://bashitihardware.com https://bashitidepot.com https://www.bashitistores.com https://www.ammanhardware.com https://www.safarihardware.com https://esco.jo https://www.total-jo.com https://www.totaltools.jo https://acejordan.com https://www.acejordan.com https://ace.jo
-https://www.almashreqjo.com https://istiklallibrary.com https://samirandghassan.com https://www.samirandghassan.com https://www.shalati.com
-https://beautyboxjo.com https://skinior.com https://tajclass.com https://topbeautyjo.com https://www.bathandbodyworks.jo https://shophuna.com https://healthboutiquejo.com https://genieperfume.shop https://abulailasperfumes.com https://bluemoonjo.com
-https://www.dumyah.com https://www.bambinijo.com https://theoutfit.me https://www.kenzionline.com https://kanzooz.com https://matjarii.com https://abdeenbabyshop.com
-https://www.zananirijo.com https://brotherssportjo.com https://www.barakasports.com https://www.hypermax.com.jo https://floward.com https://pharmacy1.com https://www.pharmacy-1.com https://www.mumzworld.com https://sportsworld.jo https://www.decathlon.jo https://www.virginmegastore.jo https://readers.jo https://www.goldentulip.jo https://www.wardexpress.com""".split()
-def get(u,**k): return requests.get(u,headers=HEADERS,timeout=25,**k)
-def one(b):
-    o=[f"\n=== {b}"]
+S=requests.Session(); S.headers.update(HEADERS)
+def get(u,**k): return S.get(u,timeout=40,**k)
+def page(u):
     try:
-        r=get(b); t=r.text; s=BeautifulSoup(t,'html.parser'); tx=s.get_text(' ',strip=True)
-        o.append(f"home {r.status_code} {r.url} {len(t)} | {(s.title.get_text(strip=True) if s.title else '')[:90]}")
-        o.append("addr: "+' || '.join(dict.fromkeys(m.strip() for m in re.findall(r'.{0,60}(?:\+?962|Street|St\.|شارع|Circle|الدوار|Mall).{0,60}',tx)[:5])))
-    except Exception as e: o.append(f"home FAIL {type(e).__name__} {str(e)[:90]}"); return '\n'.join(o)
-    if r.status_code>=400: return '\n'.join(o)
+        r=get(u); s=BeautifulSoup(r.text,'html.parser'); ld=_ld_products(r.text)
+        print('PAGE',r.status_code,round(r.elapsed.total_seconds(),1),r.url[:140],len(r.text)); print('  h1',(s.h1.get_text(' ',strip=True)[:90] if s.h1 else None),'| ld',len(ld),json.dumps(ld[0],ensure_ascii=False)[:700] if ld else '', '| itemprop',[(e.get('itemprop'),(e.get('content') or e.get_text(strip=True))[:30]) for e in s.select('[itemprop]')][:8])
+        if not ld: print('  prices',re.findall(r'.{30}(?:JOD|JD|دينار|د\.أ).{20}',s.get_text(' ',strip=True))[:4])
+        return r,s
+    except Exception as e: print('PAGE FAIL',u,repr(e)[:150]); return None,None
+def maps(b,m,pat,n=2):
     try:
-        rb=get(b+'/robots.txt'); rp=RobotFileParser(); rp.parse(rb.text.splitlines() if rb.status_code==200 else [])
-        ua=HEADERS['User-Agent']; o.append('robots '+str(rb.status_code)+' '+str({p:rp.can_fetch(ua,b+p) for p in ('/products.json','/wp-json/wc/store/v1/products','/products/x','/product/x','/en/x')})+' maps '+str(re.findall(r'(?i)sitemap:\s*(\S+)',rb.text)[:4]))
-    except Exception as e: o.append('robots FAIL')
+        L=[u.replace('&amp;','&') for u in re.findall(r'<loc>\s*(?:<!\[CDATA\[)?([^<\]\s]+)',get(m).text)]; P=[u for u in L if re.search(pat,u)]
+        print('\n#####',b,len(L),len(P))
+        for u in [P[len(P)//3],P[2*len(P)//3]][:n]: page(u)
+        return P
+    except Exception as e: print('MAP FAIL',b,repr(e)[:150]); return []
+maps('safari','https://www.safarihardware.com/sitemap.xml','/product/')
+maps('esco','https://esco.jo/sitemap-products.xml','/en/products/')
+maps('total','https://www.totaltools.jo/sitemap.xml',r'/en/.+/.+/.+')
+maps('skinior','https://skinior.com/sitemap.xml',r'skinior.com/shop/(?!category|brand)')
+maps('topbeauty','https://topbeautyjo.com/sitemap.xml','/shop/')
+for b in ('dumyah','shalati'): maps(b,f'https://www.{b}.com/sitemap/products-1.xml','/en/',1)
+maps('kenzi','https://www.kenzionline.com/sitemap/product-1.xml','/en/',1)
+x=get('https://www.dumyah.com/sitemap/sitemap.xml').text; print(re.findall(r'<loc>([^<]+)',x))
+c=re.findall(r'<loc>([^<]+)',get('https://www.dumyah.com/sitemap/categories.xml').text); print(len(c),[u for u in c if '/en/' in u and u.count('/')<=4][:60])
+print('robots dumyah',get('https://www.dumyah.com/robots.txt').text[:900])
+def listing(u):
+    r,s=page(u)
+    if not s: return
+    a=[e for e in s.select('a[href]') if re.search(r'\d\s*(JOD|JD)',(e.parent.parent.get_text(' ',strip=True) if e.parent and e.parent.parent else ''))]
+    print('  LIST cards?',len(a))
+    m=re.search(r'\d+\.\d\d\s*(?:<[^>]+>\s*)*JOD',r.text)
+    if m: i=m.start(); print('  HTML',re.sub(r'\s+',' ',r.text[max(0,i-2600):i+500]))
+    print('  scripts',[ (t.get('id'),t.get('type'),len(t.string or '')) for t in s.select('script') if len(t.string or '')>3000][:6])
+listing('https://www.dumyah.com/en/toy-store-list?limit=100&page=3')
+listing('https://www.kenzionline.com/en/toys-834?page=2&limit=100')
+listing('https://samirandghassan.com/art-supplies?limit=100')
+listing('https://www.readers.jo/')
+page('https://readers.jo/index.php?route=extension/feed/google_sitemap')
+for u in ('https://www.ammanhardware.com/policies/contact-information','https://www.ammanhardware.com/pages/contact','https://shophuna.com/policies/contact-information','https://shophuna.com/pages/about-us','https://healthboutiquejo.com/policies/contact-information','https://www.bambinijo.com/policies/contact-information','https://brotherssportjo.com/policies/contact-information','https://genieperfume.shop/policies/contact-information','https://www.safarihardware.com/contact/','https://www.barakasports.com/policies/contact-information'):
     try:
-        q=get(b+'/products.json',params={'limit':250}); P=q.json()['products']; o.append(f"SHOPIFY {len(P)} first page; "+str([(p['title'][:50],p['variants'][0]['price'],p.get('product_type')) for p in P[:3]]))
-        n=0
-        for a in (1000,2500,5000,10000,20000,25000):
-            try:
-                if get(b+'/products.json',params={'limit':250,'page':a//250}).json().get('products'): n=a
-                else: break
-            except Exception: break
-        o.append(f"  size >= {n}"); o.append('  currency '+str(re.findall(r'"?currency"?:\s*"?([A-Z]{3})|Shopify.currency = \{"active":"(\w+)"',t)[:2])); return '\n'.join(o)
-    except Exception: pass
-    try:
-        q=get(b+'/wp-json/wc/store/v1/products',params={'per_page':3}); P=q.json(); o.append(f"WOO total {q.headers.get('X-WP-Total')} "+str([(p['name'][:50],p['prices']['price'],p['prices']['currency_code'],p['prices']['currency_minor_unit']) for p in P[:3]])); return '\n'.join(o)
-    except Exception: pass
-    try:
-        todo=re.findall(r'(?i)sitemap:\s*(\S+)',rb.text)[:3] or [b+'/sitemap.xml']; L=[]; seen=0
-        while todo and seen<9:
-            x=get(todo.pop(0)); seen+=1; l=[u.replace('&amp;','&') for u in re.findall(r'<loc>\s*(?:<!\[CDATA\[)?([^<\]\s]+)',x.text)]
-            o.append(f"  map {x.status_code} {x.url[:90]} {len(l)} {'INDEX' if '<sitemapindex' in x.text else ''} {l[:2]} {l[-1:]}")
-            if '<sitemapindex' in x.text: todo+=sorted(l,key=lambda u:-('prod' in u))[:6]
-            else: L+=l
-    except Exception as e: o.append('  map FAIL '+type(e).__name__)
-    links=[a['href'] for a in s.select('a[href]')]; o.append('  links '+str(list(dict.fromkeys(l for l in links if len(l)>25))[:8])); o.append('  gen '+str([m.get('content') for m in s.select('meta[name=generator]')])+' '+' '.join(k for k in ('opencart','route=product','magento','Magento','odoo','nopcommerce','salla','zid','__NEXT_DATA__','bigcommerce','cs-cart') if k in t))
-    return '\n'.join(o)
-with ThreadPoolExecutor(12) as p:
-    for x in p.map(one,B): print(x,flush=True)
+        t=BeautifulSoup(get(u).text,'html.parser'); m=t.select_one('main') or t; print('CONTACT',u,'|',m.get_text(' ',strip=True)[:380])
+    except Exception as e: print('CONTACT FAIL',u,repr(e)[:80])
