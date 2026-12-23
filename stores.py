@@ -63,7 +63,7 @@ STORES = [
     {"name": "Amman Hardware", "bot": "shopify", "base": "https://www.ammanhardware.com", "lang": "/en", "section": "tools", "status": "ready"},  # online shop of the Bashiti group
     {"name": "Safari Hardware", "bot": "sitemap", "base": "https://www.safarihardware.com", "product": r"/product/", "section": "tools", "status": "ready"},
     {"name": "ESCO", "bot": "sitemap", "base": "https://esco.jo", "sitemaps": ["https://esco.jo/sitemap-products.xml"], "product": r"/en/products/",
-     "alt": True, "section": "tools", "status": "ready"},  # Engineering Stores Company, since 1994
+     "alt": True, "section": "tools", "status": "off"},  # its pages say price 0: prices only on request (checked 2026-12-23)
     # Stationery and toys
     {"name": "Al Mashreq", "bot": "shopify", "base": "https://www.almashreqjo.com", "section": "stationery", "status": "ready"},
     {"name": "Istiklal Library", "bot": "shopify", "base": "https://istiklallibrary.com", "section": "stationery", "status": "ready"},   # since 1940
@@ -79,6 +79,9 @@ STORES = [
     {"name": "HUNA", "bot": "shopify", "base": "https://shophuna.com", "tags": True, "status": "ready"},                                 # marketplace
     {"name": "Zananiri", "bot": "shopify", "base": "https://www.zananirijo.com", "lang": "/en", "section": "kitchen", "status": "ready"},  # Tefal agent
     # Perfume and beauty. Shops selling "Dior" or "Chanel" for 12-60 JOD without saying they are inspired copies are left out on purpose.
+    # asked for by Majeed 23 Dec 2026; both checked: Amman address and phone, prices in JOD, robots.txt allows reading
+    {"name": "Brandat", "bot": "shopify", "base": "https://brandatjordan.com", "status": "ready"},                                        # SharkNinja distributor
+    {"name": "Brand VIP", "bot": "shopify", "base": "https://www.brandvip.me", "section": "beauty", "status": "ready"},                    # Dabouq
     {"name": "Beauty Box", "bot": "shopify", "base": "https://beautyboxjo.com", "section": "beauty", "status": "ready"},
     {"name": "Taj Class", "bot": "shopify", "base": "https://tajclass.com", "section": "beauty", "status": "ready"},
     {"name": "Skinior", "bot": "sitemap", "base": "https://skinior.com", "product": r"skinior\.com/shop/(?!category|brand)", "section": "beauty", "status": "ready"},

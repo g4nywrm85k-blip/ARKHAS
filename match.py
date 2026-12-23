@@ -1,6 +1,6 @@
 """Step 2: keep electronics, group the same product across stores, write the website's data files.
 
-  python match.py data/prices-2026-12-21.csv     -> site/list.json, offers-*.json, history-*.json
+  python match.py data/prices-2026-12-21.csv     -> site/d/ (what visitors load), data/list.json, data/offers.json
 
 How it works (rules, no AI):
   1. KIND: every listing gets a kind ("tv", "phone", "case"...) from its title, else its store category.
@@ -20,7 +20,14 @@ import hashlib
 import json
 import pathlib
 import re
+import shutil
 import sys
+
+import sections
+from stores import STORES as ALL_STORES
+
+SHOP = {s["name"]: s.get("section", "") for s in ALL_STORES}
+EXTRA = set(sections.SECTION)  # types that are not electronics
 
 MAX_RATIO = 1.9  # same product, but one store almost double: more likely a wrong match
 
@@ -70,7 +77,7 @@ K = [
  ("keyboard", "Accessories", r"keyboards?|كيبورد|لوحة مفاتيح"),
  ("network", "Accessories", r"router|\bmodem\b|wi-?fi extender|range extender|access point|أكسس بوينت|مقو[ّ]?ي واي|mesh wi-?fi|\bmi-?fi\b|network switch|راوتر|مقوي شبكة|مودم"),
  ("security", "Accessories", r"(?:security|surveillance|ip|wi-?fi|outdoor|indoor|dome|bullet|baby) camera|\bcctv\b|\bnvr\b|\bdvr\b|network video recorder|doorbell|smart lock|قفل ذكي|كاميرا مراقبة|كاميرات مراقبة|كاميرا أمان|مسجل فيديو|جرس باب"),
- ("camera", "Accessories", r"action camera|web ?cam|\bgopro|osmo (?:pocket|action)|\bcamera\b|\bdrone\b|\bdji\b|instax|درون|كاميرا"),
+ ("camera", "Accessories", r"action camera|web ?cam|aputure|nanlite|godox|soft ?box|ring light|(?:video|studio) light|rgb led (?:light panel|tube)|\bgopro|osmo (?:pocket|action)|\bcamera\b|\bdrone\b|\bdji\b|instax|درون|كاميرا"),
  ("robotvac", "Home appliances", r"robot(?:ic)? ?vacuum|vacuum robot|\bdeebot|roborock|cleaning robot|مكنسة روبوت|روبوت المكنسة|مكنسة ذكية|robot"),
  ("vacuum", "Home appliances", r"vacuum|\bhoover\b|spot cleaner|steam mop|مكنسة|مكانس"),
  ("washdry", "Home appliances", r"washer[ -/&]*(?:and )?dryer|wash(?:er)? ?/? ?dry|غسالة ونشافة"),
@@ -107,6 +114,7 @@ K = [
 KINDS = [(k, c, re.compile(p, re.I)) for k, c, p in K]
 CATEGORY = {k: c for k, c, _ in K}
 CATEGORY["smarthome"] = "Accessories"
+CATEGORY.update(sections.SECTION)
 # IKEA: only its electronics and appliances. Furniture, lamps, kitchenware and everything else stay out.
 IKEA_KIND = [(k, re.compile(p, re.I)) for k, p in [
     ("powerbank", r"^power bank$"), ("smarthome", r"^hub for smart|(?:motion|window|quality|leakage|humidity) sensor$|^remote control$|^plug(?: with remote control)?$"),
@@ -144,13 +152,26 @@ NEEDS_GADGET = {"part", "protector", "case", "strap", "cable", "mount", "adapter
 FLOOR = {"powerstation": 120, "phone": 45, "tablet": 45, "laptop": 110, "tv": 60, "monitor": 30, "fridge": 45, "washer": 60, "ac": 100, "console": 90, "watch": 10}
 
 
+def eans(r):
+    """Barcodes (EAN-13 / UPC) of a listing. The last digit must be right, so shop numbers are not taken for barcodes."""
+    out = set()
+    for x in (r.get("gtin"), r.get("sku"), *re.findall(r"\b\d{12,13}\b", r["title"])):
+        x = re.sub(r"\s", "", str(x or "")).split("-")[0]
+        if re.fullmatch(r"\d{12,13}", x):
+            x = x.zfill(13)
+            # 02 and 2x are made up inside a shop; long rows of zeros are placeholders
+            if (10 - sum(int(c) * (3 if i % 2 else 1) for i, c in enumerate(x[:12])) % 10) % 10 == int(x[12]) and x[0] != "2" and x[:2] != "02" and "00000" not in x:
+                out.add(x)
+    return out
+
+
 def agree(rows):
     """Stores describe the same model differently ("12 Microphones" in a headphone title). When the exact model number
     is sold by several stores at a similar price, the type most of them say wins."""
     by = collections.defaultdict(list)
     for r in rows:
         if not r["used_cat"].startswith("IKEA:"):
-            for c in codes(r["title"]):
+            for c in codes(r["title"]) | {"EAN" + x for x in eans(r)}:
                 if len(c) >= 6 and re.search("[A-Z]", c) and not SPEC.search(c):
                     by[c].append(r)
     for c, g in sorted(by.items()):
@@ -165,7 +186,7 @@ def agree(rows):
         ref = sorted(r["price_jod"] for r in g if r["kind"] == best)
         mid = ref[len(ref) // 2]
         for r in g:
-            if r["kind"] != best and mid / 1.6 <= r["price_jod"] <= mid * 1.6 and not NOT_ELECTRONICS.search(r["title"]) and not TOOLS.search(r["title"]):
+            if r["kind"] != best and mid / 1.6 <= r["price_jod"] <= mid * 1.6 and (best in EXTRA or not (NOT_ELECTRONICS.search(r["title"]) or TOOLS.search(r["title"]))) and (r["kind"] or not sections.OUT.search(r["title"])):
                 r["kind"] = best
 
 
@@ -209,8 +230,8 @@ BRANDS = {
 }
 DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 # things that look like a model number but are a spec or a chip
-SPEC = re.compile(r"^(?:\d+(?:WATTS?|LITS?|LTRS?|GMIN|GRAMS?|BTUS?|HOURS?|HROURS|FUNCTIONS?|BURNERS?|MINS?|SEC|PERSONS?|GB|TB|MB|MAH|WH?|KW|HZ|KHZ|IN|INCH|L|LTR|LITER|LITRE|KG|G|MM|CM|M|PA|KPA|BTU|K|MP|V|A|AH|RPM|ML|FPS|PCS?|DPI|MBPS|GBPS|H|HR|HRS|HOURS|NM|BAR|SETS?|TON|CORE|TH|ND|RD|IN1|WAY|PORT|PORTS|CH|CHANNELS?|PROGRAMS?|D|P|X|DB|NITS|YEARS?|MONTHS?|POE|HDDS?|LED|GEN|SPEED|CUPS?|STAGE|LAYERS?)"
-                  r"|\d+X\d+\w*|I[3579]\d*\w*|\d{4,5}(?:H|HX|U|P|HS|HK|KF|F|HQ|G\d)|RTX\w+|GTX\w+|RX\d+\w*|DDR\d\w*|LPDDR\w*|HDR\w*|WIFI\w*|BT\d+|USB\w*|HDMI\w*|IP[X\dX]\w*|IPX?\d+|TYPE\w|WIN\d+|ANDROID\d+|4K\w*|8K\w*|FHD\w*|QHD\w*|UHD\w*|1080P|2160P|R\d{1,3}|GPT\d?|PD\d+W?|QC\d\w*|S?\d{2,3}V\w*|IOS\d+|INCH\d+|M\d|A\d{2}(?:PRO)?|5G\w*|4G\w*|MP3|AAA?\d*|CLASS\d+|CORE\w*|ULTRA\d*|GALAXY\w+|IPHONE\w+|IPAD\w*|IP\d+\w*|SERIES\d+|XBOX\w*)$")
+SPEC = re.compile(r"^(?:\d+(?:WATTS?|LITS?|LTRS?|GMIN|GRAMS?|BTUS?|HOURS?|HROURS|FUNCTIONS?|BURNERS?|MINS?|SEC|PERSONS?|GB|TB|MB|MAH|WH?|KW|HZ|KHZ|IN|INCH|L|LTR|LITER|LITRE|KG|G|MM|CM|M|PA|KPA|BTU|K|MP|V|A|AH|RPM|ML|FPS|PCS?|DPI|MBPS|GBPS|H|HR|HRS|HOURS|NM|BAR|SETS?|TON|CORE|TH|ND|RD|IN1|WAY|PORT|PORTS|CH|CHANNELS?|PROGRAMS?|D|P|X|DB|NITS|YEARS?|MONTHS?|POE|HDDS?|LED|GEN|SPEED|CUPS?|STAGE|LAYERS?|GHZ\w*|MHZ|PIECES?|CORES|MS|MTS|DEGREES?|BIT|MG|CC|PACKS?|COUNT|GBE|VA|PSI|MET(?:ER|RE)S?|AWG|PINS?|INH|KMH|DIGITS?|STEPS?|KEYS?|POCKETS?|GM|LINES?|TOOTH|TEETH|OUTLETS?|CTFCT|HP|CMS?|MMX|INCHES)"
+                  r"|80PLUS\w*|(?:AX|AC|BE)\d{3,5}|80211\w*|\d+X\d+\w*|I[3579]\d*\w*|\d{4,5}(?:H|HX|U|P|HS|HK|KF|F|HQ|G\d)|RTX\w+|GTX\w+|RX\d+\w*|DDR\d\w*|LPDDR\w*|HDR\w*|WIFI\w*|BT\d+|USB\w*|HDMI\w*|IP[X\dX]\w*|IPX?\d+|TYPE\w|WIN\d+|ANDROID\d+|4K\w*|8K\w*|FHD\w*|QHD\w*|UHD\w*|1080P|2160P|R\d{1,3}|GPT\d?|PD\d+W?|QC\d\w*|S?\d{2,3}V\w*|IOS\d+|INCH\d+|M\d|A\d{2}(?:PRO)?|5G\w*|4G\w*|MP3|AAA?\d*|CLASS\d+|CORE\w*|ULTRA\d*|GALAXY\w+|IPHONE\w+|IPAD\w*|IP\d+\w*|SERIES\d+|XBOX\w*)$")
 STORE_SKU = re.compile(r"^[A-Z]{3}\d{4}ST\d+$|^\d+[A-Z]?$")  # the stores' own numbers
 
 
@@ -362,7 +383,7 @@ Vidvie Awei Celebrat LDNIO Budi Nitecore Momax Mcdodo Eltech WaterPlus Bestway T
 MAKER = {b.replace("-", " ").lower() if b in ("Russell-Hobbs", "Berlinger-Haus", "Home-Electric", "Super-Crest", "National-Sonic", "Perfect-House", "Green-Lion",
          "General-Viva", "Black-Shark", "Hamilton-Beach", "Rush-Brush", "Home-Master", "Al-Baik") else b.lower(): b.replace("-", " ") if "-" in b and b not in
          ("TP-Link", "D-Link", "G-Guard", "Oral-B", "Audio-Technica") else b for b in MAKERS}
-MAKER.update({"al baik": "Albaik", "albaik": "Albaik", "soundcore": "Anker", "solix": "Anker", "redmi": "Xiaomi", "poco": "Xiaomi", "delonghi": "De'Longhi", "steelseries": "SteelSeries",
+MAKER.update({"total": "Total", "jadever": "Jadever", "ingco": "Ingco", "workpro": "Workpro", "makita": "Makita", "dewalt": "DeWalt", "milwaukee": "Milwaukee", "emtop": "Emtop", "stanley": "Stanley", "crown": "Crown", "casio": "Casio", "karaca": "Karaca", "luxor": "Luxor", "artline": "Artline", "lego": "LEGO", "barbie": "Barbie", "hot wheels": "Hot Wheels", "nerf": "Nerf", "play-doh": "Play-Doh", "clementoni": "Clementoni", "hape": "Hape", "funko": "Funko", "playmobil": "Playmobil", "our generation": "Our Generation", "staedtler": "Staedtler", "faber-castell": "Faber-Castell", "faber castell": "Faber-Castell", "crayola": "Crayola", "maped": "Maped", "bazic": "Bazic", "pilot": "Pilot", "stabilo": "Stabilo", "leitz": "Leitz", "jansport": "JanSport", "eastpak": "Eastpak", "herschel": "Herschel", "kipling": "Kipling", "samsonite": "Samsonite", "chicco": "Chicco", "philips avent": "Philips Avent", "avent": "Philips Avent", "tommee tippee": "Tommee Tippee", "joie": "Joie", "cybex": "Cybex", "graco": "Graco", "maybelline": "Maybelline", "flormar": "Flormar", "topface": "Topface", "golden rose": "Golden Rose", "bioderma": "Bioderma", "la roche-posay": "La Roche-Posay", "la roche posay": "La Roche-Posay", "vichy": "Vichy", "cerave": "CeraVe", "eucerin": "Eucerin", "garnier": "Garnier", "pyrex": "Pyrex", "contigo": "Contigo", "hydro flask": "Hydro Flask", "berlinger haus": "Berlinger Haus", "intex": "Intex", "adidas": "Adidas", "al baik": "Albaik", "albaik": "Albaik", "soundcore": "Anker", "solix": "Anker", "redmi": "Xiaomi", "poco": "Xiaomi", "delonghi": "De'Longhi", "steelseries": "SteelSeries",
               "western digital": "Western Digital", "cooler master": "Cooler Master", "homeelectric": "Home Electric", "g guard": "G-Guard", "tp link": "TP-Link",
               "سامسونج": "Samsung", "سامسونغ": "Samsung", "شاومي": "Xiaomi", "هواوي": "Huawei", "سوني": "Sony", "أنكر": "Anker", "انكر": "Anker", "سوليكس": "Anker", "آبل": "Apple", "ابل": "Apple",
               "ال جي": "LG", "إل جي": "LG", "تي سي إيل": "TCL", "تي سي ال": "TCL", "هايسنس": "Hisense", "فيليبس": "Philips", "براون": "Braun", "كرابس": "Krups", "تيفال": "Tefal", "تفال": "Tefal", "نينجا": "Ninja",
@@ -378,6 +399,17 @@ DEVICE = {"iphone": "Apple", "ipad": "Apple", "macbook": "Apple", "imac": "Apple
 _rx = lambda d: re.compile(r"(?<![\w'])(?:" + "|".join(sorted(map(re.escape, d), key=len, reverse=True)) + r")(?![\w])", re.I)
 MAKER_RX, DEVICE_RX = _rx(MAKER), _rx(DEVICE)
 FOR = re.compile(r"\bfor\b|\bcompatible\b|\bfits\b| لجهاز | لهاتف | لهواتف | لساعة | لسماعات | متوافق| لـ ?| لآيفون| لايفون", re.I)
+
+
+def vendor_brand(o):
+    """The brand the shop itself gives, when it is really a brand: it is written in the title and is not the shop's own name."""
+    v = re.sub(r"\s+", " ", o.get("vendor") or "").strip()
+    if not 2 < len(v) < 26 or v.lower() == o["store"].lower() or not re.search(rf"(?<!\w){re.escape(v)}(?!\w)", o["title"], re.I):
+        return ""
+    return BRAND_CASE.setdefault(re.sub(r"\W", "", v.lower()), v if not v.isupper() or len(v) < 5 else v.title())
+
+
+BRAND_CASE = {}
 
 
 def shown_brand(title, category):
@@ -406,7 +438,34 @@ def esim_only(t):
 # names of one company that stores use for the same product
 FAMILY = {"Eufy": "Anker", "Tapo": "TP-Link", "Mercusys": "TP-Link", "Harman": "JBL", "Beats": "Apple", "Black Shark": "Xiaomi", "HyperX": "HP", "Kingston": "HP", "Shark": "Ninja",
           "Hoover": "Candy", "Haier": "Candy", "Meta": "Meta", "Oculus": "Meta", "Nubia": "ZTE", "Sapphire": "AMD", "Moulinex": "Tefal", "Rowenta": "Tefal", "Krups": "Tefal", "Dreame": "Xiaomi", "Roborock": "Xiaomi"}
-SERIES = re.compile(r"(?<![a-z])(tune|live|quantum|endurance|wave|vibe)(?=[\s\d])", re.I)  # JBL Tune 780NC is not JBL Live 780NC
+SERIES = re.compile(r"(?<![a-z])(tune|live|quantum|endurance|wave|vibe|jr)(?=[\s\d])", re.I)  # JBL Tune 780NC is not JBL Live 780NC
+
+
+UNIT = {"ml": 1, "l": 1000, "cl": 10, "g": 1, "gr": 1, "gm": 1, "kg": 1000, "mm": 1, "cm": 10, "m": 1000, "pcs": 1, "pc": 1, "piece": 1, "pieces": 1, "sheets": 1, "oz": 1, "inch": 1, "v": 1, "w": 1, "ah": 1, "nm": 1}
+KIND_OF_UNIT = {"ml": "vol", "l": "vol", "cl": "vol", "g": "wt", "gr": "wt", "gm": "wt", "kg": "wt", "mm": "len", "cm": "len", "m": "len", "pcs": "n", "pc": "n", "piece": "n", "pieces": "n", "sheets": "sh", "oz": "oz", "inch": "in", "v": "v", "w": "w", "ah": "ah", "nm": "nm"}
+
+
+def sizes(t, v):
+    """'Sauvage EDP 100ml' -> {('vol', 100)}. Two listings that both give a size of the same sort must give the same one."""
+    out = collections.defaultdict(set)
+    for n, u in re.findall(r"(\d+(?:[.,]\d+)?)\s*(ml|cl|l|kg|gr|gm|g|mm|cm|m|pcs|pc|pieces|piece|sheets|oz|inch|ah|nm|v|w)\b", f"{t} {v}".lower().translate(DIGITS)):
+        out[KIND_OF_UNIT[u]].add(round(float(n.replace(",", ".")) * UNIT[u], 2))
+    return tuple(sorted((k, tuple(sorted(x))) for k, x in out.items()))
+
+
+FILLER = set("""the a an and of for with by in to from on new original set jordan women woman men man ladies unisex her him ladies's women's men's pour femme homme spray perfume fragrance natural
+offer jo shop size color colour total""".split())
+
+
+def name_key(t, v, vendor):
+    """The words of a name in any order: 'Armani Si EDP 50ml' = 'Si by Armani Eau de Parfum - 50 ML'. Only equal sets match."""
+    t = f"{t} {v}".lower().translate(DIGITS)
+    t = re.sub(r"eau de parfum|\be\.?d\.?p\b", " edp ", t)
+    t = re.sub(r"eau de toilette|\be\.?d\.?t\b", " edt ", t)
+    t = re.sub(r"(\d)\s*(ml|g|gr|kg|l|cm|mm|pcs|pc|pieces|w|v)\b", r"\1\2 ", t).replace("&", " ").replace("'", "").replace("’", "")
+    w = {x for x in re.findall(r"[a-z0-9\u0600-\u06ff.]+", t.replace(". ", " ")) if x not in FILLER and x != "."}
+    # too short or without a brand = could be anything ("hammer 500g")
+    return " ".join(sorted(w)) if len(w) >= 4 and sum(len(x) > 2 and not x[0].isdigit() for x in w) >= 3 else ""
 
 
 def facts(r):
@@ -425,6 +484,13 @@ def facts(r):
     f["series"] = {x.lower() for x in SERIES.findall(t)} if r["kind"] in ("headphones", "earbuds", "speaker") else set()
     f["bundle"] = bool(re.search(r"\bbundle\b|\bcombo\b(?!.*(?:creator|fly more|keyboard|mouse|gimbal))|study kit", t, re.I))
     f["short"] = short_codes(t) if r["kind"] in SHORT else set()
+    f["ean"] = eans(r)
+    f["mah"] = mah(t + " " + v) if r["kind"] == "powerbank" else set()
+    f["extra"] = r["kind"] in EXTRA
+    f["size"] = sizes(t, v) if f["extra"] else ()
+    f["name"] = name_key(t, v, r.get("vendor", "")) if f["extra"] else ""
+    if r["kind"] == "lego":  # the set number is on every box
+        f["codes"] |= {"LEGO" + n for n in re.findall(r"(?<![\d-])(\d{5})(?![\d-])(?! ?p)", t + " " + r.get("sku", ""))}
     return f
 
 
@@ -433,9 +499,51 @@ def hi_lo(a, b):
     return hi / lo if lo > 0 else 99
 
 
+MSI = re.compile(r"\b(\d{3}[A-Z]{1,5}) ([EX]\d{2}[A-Z]*)\b", re.I)
+BARE = re.compile(r"tool only|bare ?tool|bare unit|without (?:a )?batter|no batter|solo\b|بدون بطاري|بلا بطاري", re.I)
+
+
+def mah(t):
+    t = t.lower().translate(DIGITS).replace(",", "")
+    return {int(n) for n in re.findall(r"(\d{4,6})\s*(?:mah|مللي|ملي)", t)} | {int(n) * 1000 for n in re.findall(r"\b(\d{1,2})k\b", t)}
+
+
+def latin(r):
+    return {w for w in re.findall(r"[a-z]{4,}", r["title"].lower())}
+
+
+def one_two(r):
+    return frozenset(re.findall(r"\b(?:single|double)\b", r["title"].lower())) or None if re.search(r"\b(?:single|double)\b", r["title"], re.I) else ""
+
+
 def can_merge(a, b):
     """Hard stops. a and b are listings (dicts with 'f')."""
     fa, fb = a["f"], b["f"]
+    if fa["extra"] and fb["extra"]:
+        lo, hi = sorted((a["price_jod"], b["price_jod"]))
+        if lo <= 0 or fa["kind"] != fb["kind"]:
+            return False
+        makers = fa["maker"] and fb["maker"] and fa["maker"] != fb["maker"]
+        if fa["ean"] & fb["ean"]:  # a shop sometimes types the barcode of another product: then the names have nothing in common
+            wa, wb = latin(a), latin(b)
+            return hi / lo <= 2.5 and not makers and (not wa or not wb or bool(wa & wb))
+        if hi / lo > 1.8:
+            return False
+        x, y = dict(fa["size"]), dict(fb["size"])
+        if any(not set(x[k]) & set(y[k]) for k in x.keys() & y.keys()):
+            return False
+        # TAGLI211156 comes without a battery, TAGLI2111561 with one: a digit more is another product
+        near = lambda p, q: p == q or (same_code(p, q) and not max(p, q, key=len)[min(len(p), len(q)):].isdigit())
+        if fa["title_codes"] and fb["title_codes"] and not any(near(p, q) for p in fa["title_codes"] for q in fb["title_codes"]):
+            return False
+        # the same check with the shop's own codes: TIWLI2045 has two batteries, TIWLI20455 has one
+        if not fa["codes"] & fb["codes"] and any(p != q and same_code(p, q) and not near(p, q) for p in fa["codes"] for q in fb["codes"]):
+            return False
+        if CATEGORY[fa["kind"]] == "Tools & hardware" and hi / lo > 1.12 and bool(BARE.search(a["title"])) != bool(BARE.search(b["title"])):
+            return False
+        if one_two(a) != one_two(b):
+            return False
+        return not makers
     if fa["kind"] != fb["kind"] or fa["used"] != fb["used"] or fa["esim"] != fb["esim"]:
         return False
     if fa["brand"] and fb["brand"] and fa["brand"] != fb["brand"]:
@@ -449,6 +557,8 @@ def can_merge(a, b):
     lo, hi = sorted((a["price_jod"], b["price_jod"]))
     if lo <= 0 or hi / lo > MAX_RATIO:
         return False
+    if fa["mah"] and fb["mah"] and not fa["mah"] & fb["mah"]:
+        return False
     if fa["kind"] == "powerstation" and hi / lo > 1.7:  # versions (DC, X) are often left out of the title
         return False
     if fa["gb"] and fb["gb"] and fa["gb"] != fb["gb"]:
@@ -457,6 +567,12 @@ def can_merge(a, b):
         return False
     # both titles name a model number and none agree -> different models
     if fa["title_codes"] and fb["title_codes"] and not any(same_code(x, y) for x in fa["title_codes"] for y in fb["title_codes"]):
+        return False
+    # MSI monitors: "MAG 274QPF E20" and "MAG 274QPF X30MV" are different screens
+    ga, gb_ = MSI.search(a["title"]), MSI.search(b["title"])
+    if ga and gb_ and ga[1].upper() == gb_[1].upper() and ga[2].upper() != gb_[2].upper():
+        return False
+    if bool(re.search(r"\bapex\b", a["title"], re.I)) != bool(re.search(r"\bapex\b", b["title"], re.I)) and hi / lo > 1.2:
         return False
     if fa["station"] and fb["station"] and fa["station"] != fb["station"]:
         return False
@@ -498,9 +614,14 @@ def collapse(rows):
             out[key] = r
         else:
             o["f"]["codes"] |= f["codes"]
+            o["f"]["ean"] |= f["ean"]
             if r["in_stock"] and not o["in_stock"]:
-                r["f"]["codes"] = o["f"]["codes"]
+                r["f"]["codes"], r["f"]["ean"] = o["f"]["codes"], o["f"]["ean"]
                 out[key] = r
+    # one page with several prices (sizes, colours): the name must say which one it is
+    n = collections.Counter((r["store"], r["url"].split("?")[0]) for r in out.values())
+    for r in out.values():
+        r["several"] = n[(r["store"], r["url"].split("?")[0])] > 1
     return list(out.values())
 
 
@@ -547,6 +668,19 @@ def group(rows):
             for y in range(x + 1, len(idx)):
                 if ram_ok(rows[idx[x]], rows[idx[y]]) and words_ok(rows[idx[x]], rows[idx[y]]):
                     union(idx[x], idx[y])
+    # a2) same barcode, or exactly the same words in the name
+    for what in ("ean", "name"):
+        by = collections.defaultdict(list)
+        for i, r in enumerate(rows):
+            for c in (r["f"]["ean"] if what == "ean" else [r["f"]["name"]] if r["f"]["name"] else []):
+                by[c].append(i)
+        for idx in by.values():
+            if len(idx) > 40:
+                continue
+            for x in range(len(idx)):
+                for y in range(x + 1, len(idx)):
+                    if rows[idx[x]]["store"] != rows[idx[y]]["store"]:
+                        union(idx[x], idx[y])
     # b) phones: brand + model name + storage
     ph = collections.defaultdict(list)
     for i, r in enumerate(rows):
@@ -595,9 +729,116 @@ def show_name(offers):
         return (arabic, len(t) < 18, abs(len(t) - 55))
     o = min(offers, key=rank)
     v, t = o.get("variant", ""), re.sub(r"\s+", " ", o["title"]).strip()
-    if v and (gb(v) or re.search(r"\d+\s*(?:\"|in|inch)", v)) and v.lower() not in t.lower():
+    if v and (o.get("several") or gb(v) or re.search(r"\d+\s*(?:\"|in|inch)", v)) and v.lower() not in t.lower():
         t = f"{t} ({v})"
     return t
+
+
+SLUGS = {"Phones": "phones", "Laptops": "laptops", "TV & audio": "tv-audio", "Home appliances": "appliances", "Power stations": "power-stations", "Gaming": "gaming",
+         "Tablets & watches": "tablets-watches", "Accessories": "accessories", "Tools & hardware": "tools", "Stationery & school": "stationery", "Toys & games": "toys",
+         "Baby": "baby", "Perfume & beauty": "beauty", "Kitchen & dining": "kitchen", "Sports & outdoors": "sports", "Bags & luggage": "bags", "Car accessories": "car"}
+AR_NORM = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": "ي", "ـ": None, **{chr(c): None for c in range(0x64B, 0x653)}})
+
+
+def write_site(d, meta, items, offers, hist, dump):
+    """Many small files, so a phone loads only what the visitor opens:
+      top.json       front page     c-<section>.json  one section     deals.json  best offers
+      p/ab.json      products whose id starts with "ab": store prices and price history
+      w/<xx>.json    words starting with these two letters -> which sections have them (for the search)"""
+    shutil.rmtree(d, ignore_errors=True)
+    (d / "p").mkdir(parents=True)
+    (d / "w").mkdir()
+    order = list(SLUGS.values())
+    by, kinds, top, words = collections.defaultdict(list), {}, {}, collections.defaultdict(lambda: collections.Counter())
+    for p in items:
+        s = SLUGS[p["c"]]
+        by[s].append(p)
+        kinds[p["t"]] = s
+        text = f"{p['n']} {p['b']} {p['c']} {p.get('m') or ''}".lower().translate(AR_NORM)
+        for w in {w for t in text.split() for w in [t, *re.split(r"[^0-9a-z\u0600-\u06ff]+", t)] if len(w) > 1}:
+            words[w][order.index(s)] += 1
+    live = [p for p in items if p["x"]]
+    deals = sorted((p for p in live if p["d"] > 0), key=lambda p: (-(p["k"] > 1), -p["d"]))
+    # the front page shows deals from several sections, not twenty televisions
+    front, per = [], collections.Counter()
+    for p in deals:
+        if p["k"] > 1 and per[p["t"]] < 2 and per[p["c"]] < 3 and p["g"]:
+            per[p["t"]] += 1
+            per[p["c"]] += 1
+            front.append(p)
+        if len(front) == 20:
+            break
+    top = {p["i"]: p for p in front}
+    for s, v in by.items():
+        best = sorted((p for p in v if p["x"]), key=lambda p: (not p["g"], -p["k"], -p["d"]))
+        per, n = collections.Counter(), 0
+        for p in best:
+            if per[p["t"]] < 5 or s == "phones":
+                per[p["t"]] += 1
+                n += 1
+                top[p["i"]] = p
+            if n == 16:
+                break
+        (d / f"c-{s}.json").write_text(dump(v), encoding="utf-8")
+    (d / "deals.json").write_text(dump(deals[:1500]), encoding="utf-8")
+    (d / "top.json").write_text(dump({**meta, "total": len(items), "cats": {s: len(by[s]) for s in order if by[s]}, "order": order, "kinds": kinds,
+                                      "deals": [p["i"] for p in front], "items": list(top.values())}), encoding="utf-8")
+    files = collections.defaultdict(dict)
+    for p in items:
+        files[p["i"][:2]][p["i"]] = [p, offers[p["i"]], hist.get(p["i"], [])]
+    for k, v in files.items():
+        (d / "p" / f"{k}.json").write_text(dump(v), encoding="utf-8")
+    files = collections.defaultdict(dict)
+    for w, c in words.items():
+        files["-".join(f"{ord(x):x}" for x in w[:2])][w] = [[k, n] for k, n in c.items()]
+    for k, v in files.items():
+        (d / "w" / f"{k}.json").write_text(dump(v), encoding="utf-8")
+
+
+PHONE_FIRST = re.compile(r"^[^A-Za-z]*(?:(?:new|apple|samsung|xiaomi|google|smartphone|mobile|phone|the)\W+)*(iphone(?: ?(?:\d|se\b|air|duo|x))|galaxy[ -](?:s\d|a\d|m\d|z\b|note)|redmi (?:note )?[a-z]?\d|poco [a-z]\d|pixel \d)", re.I)
+NOT_PHONE = re.compile(r"(?<!with )\b(?:cases?|covers?|protect\w*|cables?|charg(?:er|ers)|chargers? |straps?|holders?|mounts?|lens(?:es)?|film|glass|replacement|spare|lcd|flex|housing|skins?|stickers?|buds|earbuds|watch|tab|tablet|pad|adapter|power ?bank|headphones?|airpods|compatible|fits|magsafe wallet|gimbal|kit|toy)\b|كفر|لاصق|حماية|شاحن|كيبل|جراب", re.I)
+PC_FAN = re.compile(r"\b(?:120|140|360|240) ?mm\b.*\b(?:fans?|argb|rgb|pwm)\b|\bcase fans?\b|\b(?:argb|pwm)\b.*\bfans?\b|\bfans?\b.*\b(?:argb|pwm)\b|\bcooling pad\b|\buni fan\b|\bmasterfan\b|\bsickleflow\b", re.I)
+CLOTHES_IRON = re.compile(r"steam|garment|clothes|ironing|travel iron|dry iron|\d ?w(?:att)?s?\b|soleplate|philips|braun|tefal|kenwood|بخار|مكوا|كوي|كواية|واط", re.I)
+
+
+def correct(kind, title, cat, price):
+    """Last check of the section, for the mistakes seen in the audit of 23 Dec 2026."""
+    t = title.lower()
+    if kind not in ("phone", "case", "protector") and price >= 60:
+        m = PHONE_FIRST.search(title)
+        if m and price >= (190 if "iphone" in m[0].lower() else 60) and not NOT_PHONE.search(re.split(r"\bwith\b|\+|\|| – | - ", title, maxsplit=1)[0]):
+            return "phone"
+    if kind == "phone":
+        if re.search(r"vivo ?book|laptop", t): return "laptop"
+        if re.search(r"intercom|انتركوم", t): return "security"
+        if re.search(r"ear ?buds?\b|open clip", t): return "earbuds"
+        if re.search(r"\bchoice\b.*\bwatch\b", t): return "watch"
+    if kind == "iron":
+        if re.search(r"solder|لحام", t): return "welding"
+        if re.search(r"padlock|\block\b|قفل", t): return "lock"
+        if not CLOTHES_IRON.search(title) or re.search(r"\bchain\b|scraper|shears|\bwire\b|\bcast iron\b|\bnails?\b|\bsaw\b|\bdrill", t):
+            x = sections.kind_ext(title, "", "tools")
+            return x if x != "iron" else "hardware"
+    if kind in ("fan", "controller", "monitor") and PC_FAN.search(title):
+        return "pc"
+    if kind == "controller" and re.search(r"led (?:light )?strip|light strip|fog machine|gaming lamp", t):
+        return "electrical"
+    if kind == "hood" and re.search(r"suction|زجاجة", t):
+        return "bottle" if "زجاجة" in t else "handtool"
+    if kind == "shaver" and re.search(r"toothbrush (?:cup|holder)", t): return "plumbing"
+    if kind == "coffee" and re.search(r"cup set|cups? (?:&|and) saucer|\bmugs?\b", t) and not re.search(r"machine|maker", t): return "tableware"
+    if kind == "monitor":
+        if re.search(r"tommee|chicco|movement|motorola.*baby|baby", t): return "babygear"
+        if re.search(r"studio monitor|powered monitor", t): return "speaker"
+        if re.search(r"on-camera|field monitor|multi camera|selfie screen|\bimou\b", t): return "camera"
+    if kind in sections.SECTION and sections.SECTION[kind] in sections.SOFT and not re.search(r"\btoys?\b|play|pretend|funko|lego|doll|kids|baby|\by\+|\d-\dy", t):
+        if sections.TOOL_BRAND.search(title) and re.search(r"drill|grinder|\bsaw\b|wrench|screwdriver|pliers", t):
+            return sections.kind_ext(title, "", "tools") or kind
+        e = kind_of(title, "")  # a mixer, vacuum or cable sold in a toy shop
+        if e in sections.HOME_KINDS and re.search(r"\d{3,4} ?w(?:att)?s?\b|cordless|bissell|cuisinart|daewoo", t) or e in ("cable", "charger") and re.search(r"xiaomi|anker|ugreen|usb-c", t):
+            return e
+        if re.search(r"\bkipling\b.*\b(?:tote|bag|backpack)", t): return "bag"
+    return kind
 
 
 def main(csv_path, out="site/list.json"):
@@ -608,8 +849,9 @@ def main(csv_path, out="site/list.json"):
         r["price_jod"] = float(r["price_jod"])
         r["old_price_jod"] = float(r["old_price_jod"]) if r.get("old_price_jod") else None
         r["in_stock"] = str(r.get("in_stock")).lower() in ("true", "1", "yes")
-        r["kind"] = kind_of(r["title"], r.get("category", ""))
-        r["kind"] = refine(r["kind"], r["title"], r.get("category", ""), r["price_jod"])
+        e = kind_of(r["title"], r.get("category", ""))
+        e = refine(e, r["title"], r.get("category", ""), r["price_jod"])
+        r["kind"] = sections.decide(r["title"], r.get("category", ""), SHOP.get(r["store"], ""), e)
         if r.get("category", "").startswith("IKEA:"):
             what = r["category"][5:].strip()
             fitted = re.search(r"\bfronts?\b|\bcab(?:inet)?\b|\bf b-in\b|\bcover|^(?!air purifier).*filter$|handle|rack|shade|pedestal|frame w |shel(?:f|ves)|bracket|\bkit for\b|separator|pipe|plinth|\blid$|^table", what, re.I)
@@ -617,6 +859,8 @@ def main(csv_path, out="site/list.json"):
         r["used_cat"] = r.get("category", "")
     agree(rows)
     for r in rows:
+        if r["kind"] and not r["used_cat"].startswith("IKEA:"):
+            r["kind"] = correct(r["kind"], r["title"], r["used_cat"], r["price_jod"])
         if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
             r["f"] = facts(r)
             keep.append(r)
@@ -655,7 +899,7 @@ def main(csv_path, out="site/list.json"):
             continue
         found = sorted({c for o in g for c in o["f"]["codes"]}, key=len)
         cat = CATEGORY[best["kind"]]
-        votes = collections.Counter(b for b in (shown_brand(o["title"], cat) for o in offers) if b)
+        votes = collections.Counter(b for b in (shown_brand(o["title"], cat) or vendor_brand(o) for o in offers) if b)
         items.append({"i": pid, "n": name, "b": votes.most_common(1)[0][0] if votes else "",
                       "c": CATEGORY[best["kind"]], "p": best["price_jod"], "s": best["store"], "o": old, "g": img,
                       "k": len(live) or len(offers), "x": bool(live), "d": max(gap, own), "m": " ".join(found[:4]),
@@ -701,18 +945,17 @@ def main(csv_path, out="site/list.json"):
                             int(o["in_stock"]), title, o["sku"], o["url"]])
 
     items.sort(key=lambda p: (-p["k"], -p["d"]))
-    meta = {"updated": today.isoformat(),
-            "stores": [{"name": s["name"], "note": s.get("note", "")} for s in shops]}
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
-    (site / "list.json").write_text(dump({**meta, "items": items}), encoding="utf-8")
-    # split offers and history into 16 small files (by first letter of id) so phones load fast
-    for ch in "0123456789abcdef":
-        (site / f"offers-{ch}.json").write_text(dump({k: v for k, v in offers_by_id.items() if k[0] == ch}), encoding="utf-8")
-        (site / f"history-{ch}.json").write_text(dump({k: v for k, v in new_hist.items() if k[0] == ch}), encoding="utf-8")
+    meta = {"updated": today.isoformat(), "stores": [{"name": s["name"], "note": s.get("note", "")} for s in shops]}
+    # everything together, for the Google pages, the weekly email and the reports (not sent to visitors)
+    work = pathlib.Path(csv_path).parent
+    (work / "list.json").write_text(dump({**meta, "items": items}), encoding="utf-8")
+    (work / "offers.json").write_text(dump({"offers": offers_by_id, "history": {p["i"]: new_hist.get(p["i"], []) for p in items}}), encoding="utf-8")
+    write_site(site / "d", meta, items, offers_by_id, new_hist, dump)
     hist_path.write_text(dump(new_hist), encoding="utf-8")
     multi = sum(1 for v in offers_by_id.values() if len(v) > 1)
-    print(f"{total} prices, {len(keep)} electronics -> {len(items)} products ({multi} found in 2+ stores), "
-          f"{len(working)} stores -> {site}/list.json")
+    print(f"{total} prices, {len(keep)} kept -> {len(items)} products ({multi} found in 2+ stores), "
+          f"{len(working)} stores")
 
 
 def assign_ids(groups, path, today):
