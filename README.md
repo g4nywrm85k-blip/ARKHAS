@@ -1,6 +1,6 @@
 # Habibi Deals: daily electronics prices in Jordan
 
-Every night: collect prices from 10 official stores -> group the same product -> update the website.
+Every night: collect prices from 7 official stores -> group the same product -> update the website.
 
 ```
 run.py    collects prices      -> data/prices-DATE.csv, data/health-DATE.txt
@@ -34,8 +34,8 @@ The site address will be `https://YOUR-NAME.github.io/REPO-NAME/` until you conn
 | Orange | browser bot | yes |
 | Talabat Mart | browser bot | yes |
 | Samsung | own bot (samsung.com/levant) | see latest run |
-| Zain | page reader | no: connection from GitHub times out |
-| Ubuy | browser bot | no: site returns errors |
+| Zain | off | excluded: connection from GitHub times out |
+| Ubuy | off | excluded: site returns errors |
 | Carrefour | off | address no longer exists |
 
 ## How matching works

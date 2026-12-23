@@ -2,6 +2,7 @@
 
 status:
   "ready" = the data format was checked on the live site
+  "off"   = excluded, not checked or shown
   "test"  = run `python run.py --test` once and check the output
 """
 
@@ -16,7 +17,7 @@ STORES = [
 
     # nopCommerce: category pages
     {"name": "Zain", "bot": "nopcommerce", "base": "https://eshop.jo.zain.com",
-     "pages": ["/en/mobile-phones", "/en/best-seller"], "status": "test"},
+     "pages": ["/en/mobile-phones", "/en/best-seller"], "status": "off"},
     {"name": "Orange", "bot": "browser", "base": "https://eshop.orange.jo",
      "pages": ["/en/mobile-phone"], "status": "test"},
 
@@ -32,6 +33,6 @@ STORES = [
     {"name": "Talabat Mart", "bot": "browser", "base": "https://www.talabat.com",
      "pages": ["/jordan/talabat-mart/electronics/mobiles-accessories"], "status": "test"},
     {"name": "Ubuy", "bot": "browser", "base": "https://www.ubuy.com.jo",
-     "pages": ["/en/category/mobiles-tablets"], "status": "test",
+     "pages": ["/en/category/mobiles-tablets"], "status": "off",
      "note": "+ shipping & customs at checkout"},
 ]
