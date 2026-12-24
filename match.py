@@ -795,7 +795,9 @@ def write_site(d, meta, items, offers, hist, dump, drops, shops, full):
         if len(few) == 16:
             break
     top = {p["i"]: p for p in front}
+    ads = set(re.findall(r'"(\w{10})"', re.search(r"const AD=\[(.*?)\]", pathlib.Path("site/index.html").read_text(encoding="utf-8"))[1]))
     for s, v in by.items():
+        top.update({p["i"]: p for p in v if p["i"] in ads})  # shown first on the front page
         best = sorted((p for p in v if p["x"]), key=lambda p: (not p["g"], -p["k"], -p["d"]))
         per, n = collections.Counter(), 0
         for p in best:
