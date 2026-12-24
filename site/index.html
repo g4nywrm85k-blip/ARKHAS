@@ -471,7 +471,7 @@ async function product(id){
   const O=full?full[1]:[];
   const best=O.find(o=>o[3])||O[0];
   if(best&&safe(best[4]))$("buy").innerHTML=`<a class="buy" data-go="${esc(best[0])}" data-id="${esc(id)}" href="${esc(out(best[4]))}" target="_blank" rel="noopener">${T("Buy at","اشترِ من")} ${esc(best[0])}</a>`;
-  $("offers").innerHTML=O.map(o=>`<div class="of"><div><b>${shopOf(o[0])?`<a href="#s-${shopOf(o[0]).slug}">${esc(o[0])}</a>`:esc(o[0])}</b><small>${t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(o[5].startsWith("Code ")?T("Discount code on their site: ","كود خصم على موقعهم: ")+o[5].slice(5):t(o[5]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
+  $("offers").innerHTML=O.map(o=>`<div class="of"><div><b>${shopOf(o[0])?`<a href="#s-${shopOf(o[0]).slug}">${esc(o[0])}</a>`:esc(o[0])}</b><small>${t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(o[5].startsWith("Checked ")?T("Price checked on ","السعر بتاريخ ")+o[5].slice(8):o[5].startsWith("Code ")?T("Discount code on their site: ","كود خصم على موقعهم: ")+o[5].slice(5):t(o[5]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
   drawHist(full?full[2]:[]);
 }
 let HR="all",HO=null,HT="";
