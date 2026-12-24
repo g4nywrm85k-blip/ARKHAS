@@ -234,7 +234,7 @@ const menu=()=>chips([[T("Help me choose","ساعدني أختار"),choose,1],[
 const here=()=>MAIN&&location.hash.startsWith("#p-")?location.hash.slice(3):"";
 const tongue=ar=>{AR=ar;log.dir=ar?"rtl":"ltr";log.lang=ar?"ar":"en"};
 const start=async()=>{run++;ask=null;ctx=null;log.innerHTML="";tongue(RTL);await load();const n=D?D.stores.length:58;
-  q(".hd small").textContent=T(`I know ${n} stores`,`بعرف ${n} محل`);
+  q(".hd small").textContent=T("Ask me anything","اسألني أي شي");
   habib(`<p>${T("Hi, I'm <b>Habib</b>.","مرحبا، أنا <b>حبيب</b>.")}</p><p>${T("How can I help you?","كيف بقدر أساعدك؟")}</p><p class="n">${T("Ask me anything, like: compare prices.","اسألني أي شي، زي: قارن أسعار.")}</p>`);menu()};
 
 /* 1. help me choose */
