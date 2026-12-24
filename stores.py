@@ -38,8 +38,8 @@ STORES = [
     {"name": "PC Circle", "bot": "woocommerce", "base": "https://pccircle.com", "pause": 8, "status": "ready"},
     {"name": "WeTechJo", "bot": "woocommerce", "base": "https://wetechjo.com", "status": "ready"},
     {"name": "YouCam", "bot": "woocommerce", "base": "https://www.youcamjor.com", "status": "ready"},    # Irbid, cameras
-    # Camera shop, Al-Madina Al-Munawara St 114, Amman. Read once on 2026-12-24, then it answered our reader with a "verify your request" page. Off until the store agrees.
-    {"name": "Mediatek", "bot": "cards", "base": "https://www.mediatekjo.com", "status": "off", "step": 12, "note": "Often about 2 weeks' delivery",
+    # Camera shop, Al-Madina Al-Munawara St 114, Amman. Its manager agreed by phone on 2026-12-24 that we show its prices; read slowly, once a day.
+    {"name": "Mediatek", "bot": "cards", "base": "https://www.mediatekjo.com", "status": "ready", "browser": True, "pause": 3, "step": 12, "note": "Often about 2 weeks' delivery",
      "pages": ["/index.php/" + x for x in ("mirrorless-cameras", "dslr-cameras", "camcorders", "cine-cameras", "special-cameras", "action-cameras", "lenses", "cine-lenses", "lens-adapters", "gimbal-n-stabilizers",
                "tripods-monopods", "speedlites", "led-panel-light", "led-spot-light", "fresnel-light", "stick-ring-light", "studio-light", "softboxes-umbrellas", "reflectors-diffusers", "backdrops", "backdrop-support",
                "light-stands", "light-triggers", "bags-backpacks", "batteries-n-grips", "filters", "field-monitors", "rigs-grips", "microphones", "sound-recorders", "digital-n-electronics/memory-cards")],

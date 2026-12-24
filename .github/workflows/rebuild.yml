@@ -23,6 +23,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - if: inputs.stores != ''
+        run: python -m playwright install --with-deps chromium
       - run: |
           for i in 1 2 3; do git clone -q --depth 1 -b data https://github.com/${{ github.repository }}.git /tmp/last && break || sleep 20; done
           test -d /tmp/last/.git && mkdir -p data
@@ -42,8 +44,12 @@ jobs:
           good = json.load(open("data/good.json", encoding="utf-8"))
           for s in STORES:
               if s["name"] in names:
-                  rows = [r for r in BOTS[s["bot"]](s) if r["price_jod"]]
-                  assert len(rows) >= 5, s["name"]
+                  try:
+                      rows = [r for r in BOTS[s["bot"]](s) if r["price_jod"]]
+                      assert len(rows) >= 5, f"only {len(rows)} products"
+                  except Exception as e:  # the site still goes out with what we have
+                      print("NOT READ", s["name"], e, flush=True)
+                      continue
                   old = list(csv.DictReader(open(path, encoding="utf-8", newline="")))
                   now = datetime.datetime.now().isoformat(timespec="seconds")
                   for r in rows:

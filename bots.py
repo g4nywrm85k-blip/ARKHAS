@@ -11,6 +11,7 @@ import threading
 import time
 import zlib
 import requests
+from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 
 HEADERS = {"User-Agent": "HabibiDealsPriceBot/0.2 (+contact: habibi.deals11@gmail.com)"}
@@ -473,14 +474,55 @@ def sitemap(store):
 
 
 # ---------- shops where the category pages already show name, price and picture (Kenzi, Samir & Ghassan) ----------
+TAB = {}
+
+
+def _open(store, url):
+    """One page in one browser that says who we are. If the shop's check does not let us in, we stop: no second way around it."""
+    from playwright.sync_api import sync_playwright
+    if store["name"] not in TAB:
+        play = sync_playwright().start()
+        TAB[store["name"]] = play, play.chromium.launch()
+        TAB[store["name"]] += (TAB[store["name"]][1].new_page(user_agent=HEADERS["User-Agent"], locale="en-US"),)
+    pg = TAB[store["name"]][2]
+    pg.goto(url, wait_until="domcontentloaded", timeout=90000)
+    for _ in range(15):
+        if "one moment" not in (pg.title() or "").lower():
+            break
+        pg.wait_for_timeout(2000)
+    else:
+        raise RuntimeError(f"{store['name']}: its site asks our reader to verify and does not let it in")
+    pg.wait_for_load_state("domcontentloaded")
+    return pg.content()
+
+
+def _shut(store):
+    if store["name"] in TAB:
+        play, b, _ = TAB.pop(store["name"])
+        b.close()
+        play.stop()
+
+
 def cards(store):
+    try:
+        return _cards(store)
+    finally:
+        _shut(store)
+
+
+def _cards(store):
     out, base = {}, store["base"]
     for start in store["pages"]:
         for n in range(1, 400):
             step = store.get("step")  # some shops count products (?start=12), not pages
-            r = requests.get(base + start, params=({"start": (n - 1) * step} if n > 1 else {}) if step else {"limit": 100, "page": n}, headers=HEADERS, timeout=90)
-            r.raise_for_status()
-            s, new = BeautifulSoup(r.text, "html.parser"), 0
+            ask = ({"start": (n - 1) * step} if n > 1 else {}) if step else {"limit": 100, "page": n}
+            if store.get("browser"):  # the shop agreed, and its pages open with a short check that needs a real browser
+                html = _open(store, base + start + ("?" + urlencode(ask) if ask else ""))
+            else:
+                r = requests.get(base + start, params=ask, headers=HEADERS, timeout=90)
+                r.raise_for_status()
+                html = r.text
+            s, new = BeautifulSoup(html, "html.parser"), 0
             for c in s.select(store["card"]):
                 a, pr = c.select_one(store["name_at"]), c.select_one(store["price_at"])
                 a = a if a is None or a.name == "a" else a.find_parent("a")
