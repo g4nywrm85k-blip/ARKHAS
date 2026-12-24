@@ -41,6 +41,9 @@ jobs:
         env:
           MINUTES: ${{ inputs.minutes || '150' }}
       - run: python match.py
+      # the newlywed list's "Buy all" button; the site still goes out without it
+      - run: python carts.py
+        continue-on-error: true
       # one page per product and per category in Arabic and English, so Google can find them. The site still goes out if this fails
       - run: python seo.py
         continue-on-error: true
