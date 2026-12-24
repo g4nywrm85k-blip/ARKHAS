@@ -14,5 +14,5 @@ jobs:
       - run: pip install -q -r requirements.txt
       - run: python -u probe.py > /tmp/out.txt 2>&1 || true
       - run: |
-          mkdir /tmp/o; cp /tmp/out.txt /tmp/o/; cd /tmp/o; git init -q -b t; git add .; git -c user.name=b -c user.email=b@x.y commit -qm t
+          mkdir /tmp/o; cp /tmp/out.txt /tmp/o/; gzip -9c data/prices-*.csv > /tmp/o/new.csv.gz; cp data/health-*.txt /tmp/o/; cd /tmp/o; git init -q -b t; git add .; git -c user.name=b -c user.email=b@x.y commit -qm t
           git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" t:test-data4
