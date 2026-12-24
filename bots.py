@@ -278,11 +278,13 @@ def samsung(store):
             except Exception:
                 pass
             cards = {}
-            for _ in range(8):
-                pg.mouse.wheel(0, 3000)
+            for n in range(12):
+                pg.mouse.wheel(0, 1200 if n < 4 else 3000)
                 pg.wait_for_timeout(800)
                 for c in pg.evaluate(SAMSUNG_JS):  # before each click: the page drops some cards when it loads more
                     cards.setdefault(c["sku"], c)
+                if n < 4:  # first look at everything that is already there
+                    continue
                 more = pg.get_by_role("button", name="View more").first
                 try:
                     if more.is_visible():
