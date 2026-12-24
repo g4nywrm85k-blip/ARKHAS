@@ -116,7 +116,7 @@ K = [
  ("phone", "Phones", r"\biphone|galaxy (?:s|a|m|z|note)|\bredmi\b|\bpoco\b|google pixel|\bhonor (?:x|magic|\d|play|choice)|\boppo\b|\bvivo\b|\brealme\b|\btecno\b|\binfinix\b|\bnokia\b|motorola|\bmoto g|\brazr\b|\bnubia\b|\bhuawei (?:nova|pura|mate)|smart ?phone|mobile phone|هاتف|موبايل"),
 ]
 KINDS = [(k, c, re.compile(p, re.I)) for k, c, p in K]
-CATEGORY = {k: c for k, c, _ in K}
+CATEGORY = {**{k: c for k, c, _ in K}, "geyser": "Home appliances", "heatpump": "Home appliances"}
 CATEGORY["smarthome"] = "Accessories"
 CATEGORY.update(sections.SECTION)
 CATEGORY.update(photo.SECTION)
@@ -156,7 +156,7 @@ def kind_of(title, cat):
 GADGET = re.compile(r"phone|mobile|\bgalaxy|\bipad|tablet|laptop|macbook|\bwatch|airpods|ear ?buds|usb|hdmi|type-?c|lightning|magsafe|magnetic|wireless|charg|camera|gopro|\bdji|playstation|\bps[45]\b|xbox|nintendo|\btvs?\b|monitor|printer|ethernet|cat ?[5678]|audio|bluetooth|vacuum|coffee|espresso|purifier|selfie|\bmic|car (?:holder|mount)|هاتف|هواتف|موبايل|جوال|آيفون|ايفون|جالاكسي|آيباد|تابلت|لابتوب|ماك ?بوك|ساعة ذكية|ساعة آبل|كاميرا|شاحن|لاسلكي|مغناطيسي|بلوتوث|شاشة|تلفزيون|مكنسة|قهوة", re.I)
 NEEDS_GADGET = {"part", "protector", "case", "strap", "cable", "mount", "adapter", "pen"}
 # a "phone" for 12 JOD is really something for a phone
-FLOOR = {"powerstation": 120, "phone": 45, "tablet": 45, "laptop": 110, "tv": 60, "monitor": 30, "fridge": 45, "washer": 60, "ac": 100, "console": 90, "watch": 10}
+FLOOR = {"powerstation": 120, "phone": 45, "tablet": 45, "laptop": 110, "tv": 60, "monitor": 30, "fridge": 45, "washer": 60, "ac": 100, "geyser": 30, "heatpump": 600, "console": 90, "watch": 10}
 
 
 def eans(r):
@@ -492,7 +492,7 @@ def facts(r):
     f["bundle"] = bool(re.search(r"\bbundle\b|\bcombo\b(?!.*(?:creator|fly more|keyboard|mouse|gimbal))|study kit", t, re.I))
     f["short"] = short_codes(t) if r["kind"] in SHORT else set()
     f["ean"] = eans(r)
-    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else cctv.name(r["kind"], t, v) if r["kind"] in cctv.SECTION else ""
+    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else cctv.name(r["kind"], t, v) if r["kind"] in cctv.SECTION else ac_line(f"{t} {v}") if r["kind"] == "ac" else ""
     f["mah"] = mah(t + " " + v) if r["kind"] == "powerbank" else set()
     f["extra"] = r["kind"] in EXTRA
     f["size"] = sizes(t, v) if f["extra"] else ()
@@ -830,7 +830,46 @@ PC_FAN = re.compile(r"\b(?:120|140|360|240) ?mm\b.*\b(?:fans?|argb|rgb|pwm)\b|\b
 CLOTHES_IRON = re.compile(r"steam|garment|clothes|ironing|travel iron|dry iron|\d ?w(?:att)?s?\b|soleplate|philips|braun|tefal|kenwood|بخار|مكوا|كوي|كواية|واط", re.I)
 
 
+WARM = re.compile(r"geyser|water ?heater|keizer|electric boiler|كيزر|قيزر|جيزر|سخان (?:ماء|مياه|كهرباء|كهربائي|فوري|شمسي)|سخانات مياه|solar (?:water )?heater", re.I)
+PUMP = re.compile(r"\bheat ?pumps?\b|مضخ(?:ة|ات) حراري|هيت بمب|\behs\b.*(?:r290|r32|mono|split)", re.I)
+
+
+def warm(kind, title, price):
+    """Water heaters (geysers) and heat pumps for the house have their own sections; a 1.7 litre "water heater" is a kettle."""
+    t = title.lower().translate(DIGITS)
+    if PUMP.search(t) and price >= 600 and not re.search(r"dry|wash|laundry|نشاف|مجفف|غسال", t):
+        return "heatpump"
+    if WARM.search(t) and kind in ("", "water", "heater", "kettle", "fan", "cooker", "hardware", "plumbing", "air", "pump", "electrical", "kitchentool") and not re.search(r"pump|مضخة|switch|thermostat|\begg|كبسة|تركيب كيزر|لحام|مكتبي|valve|element|spare|cable|timer|fish|aquarium", t):
+        l = re.search(r"(\d+(?:\.\d+)?)\s*-?(?:l\b|lt|lit|لتر)", t)
+        if (l and float(l[1]) >= 10 and price >= 30) or (not l and price >= 57 and not re.search(r"kettle|كاتيل|غلاي|ariete|smeg|kenwood|delonghi|gorenje", t)):
+            return "geyser"
+        if kind in ("water", "heater", "") and price < 90 and (not l or float(l[1]) < 5) and re.search(r"kettle|glass|1\.\d ?l|2200|conti|braun|philips|panasonic|لتر|steel|1500|electric", t):
+            return "kettle"
+    return kind
+
+
+AC_LINE = [("gree", r"clivia|pular|fairy|charmo|lomo|amber|i-?shine|t-?fresh"), ("midea", r"eco ?master|breezeless|all ?easy(?: pro)?|xtreme(?: protech)?|genti|mission|oasis"),
+           ("aux", r"q ?plus|q ?pro|c-?pro|c[uxac]\b|apa|premium gold"), ("comfee", r"xpert(?: pro)?|plus"), ("nesma", r"wall|nesma")]
+
+
+def ac_line(title):
+    """Air conditioners often have no model number in the name: 'Gree Clivia 1 ton' and 'مكيف Gree Clivia انفرتر 1 طن' are the same unit."""
+    t = title.lower().translate(DIGITS)
+    ton = re.search(r"(\d(?:\.\d)?)\s*-?\s*(?:tons?\b|t\b|طن)", t)
+    if not ton:
+        return ""
+    for brand, rx in AC_LINE:
+        m = re.search(rf"\b{brand}\b.*?\b({rx})", t)
+        if m:
+            return f"{brand} {re.sub(r'[^a-z0-9]', '', m[1])} {float(ton[1]):g}" + (" black" if re.search(r"black|أسود|اسود", t) else "")
+    return ""
+
+
 def correct(kind, title, cat, price):
+    return warm(_correct(kind, title, cat, price), title, price)
+
+
+def _correct(kind, title, cat, price):
     """Last check of the section, for the mistakes seen in the audit of 23 Dec 2026."""
     t = title.lower()
     if kind not in ("phone", "case", "protector") and price >= 60:

@@ -56,6 +56,8 @@ def shopify(store):
         if not products:
             break
         for p in products:
+            if store.get("skip") and re.search(store["skip"], p.get("product_type") or "", re.I):  # novels and so on: we have no place for them
+                continue
             many = len(p.get("variants", [])) > 1
             for v in p.get("variants", []):
                 rows.append({
@@ -80,9 +82,18 @@ def shopify(store):
 # ---------- WooCommerce (Leaders Center) ----------
 def woocommerce(store):
     rows, page, waits = [], 1, 0
+    if store.get("sizes"):  # one model sold in several sizes, each with its own price (AUX: 1, 1.5 and 2 ton)
+        one = {**store, "sizes": None}
+        whole, part = woocommerce(one), woocommerce({**one, "ask": {"type": "variation"}})
+        many = {x["url"].split("?")[0] for x in part}
+        rows = [x for x in whole if x["url"].split("?")[0] not in many] + part
+        for x in rows:
+            x["title"] = store["sizes"].format(name=x["title"], size=x["variant"]).replace("  ", " ").strip()
+            x["variant"] = ""
+        return rows
     while True:
         r = requests.get(f"{store['base']}/wp-json/wc/store/v1/products",
-                         params={"per_page": 100, "page": page, "lang": "en"}, headers=HEADERS, timeout=30)
+                         params={"per_page": 100, "page": page, "lang": "en", **store.get("ask", {})}, headers=HEADERS, timeout=30)
         if r.status_code == 400:  # past the last page
             break
         if r.status_code == 429 and waits < 5:  # the store asks us to slow down: wait as long as it says
@@ -101,7 +112,7 @@ def woocommerce(store):
             rows.append({
                 "store": store["name"],
                 "title": BeautifulSoup(p.get("name", ""), "html.parser").get_text().strip(),
-                "variant": "",
+                "variant": str(p.get("variation") or "").split(":")[-1].strip() if store.get("ask") else "",
                 "sku": p.get("sku", ""),
                 "price_jod": price,
                 "old_price_jod": old if old and price and old > price else None,
@@ -434,7 +445,7 @@ def _page_row(store, page, html):
             "gtin": ean if re.fullmatch(r"\d{12,14}", ean) else "", "vendor": (lambda b: (b.get("name") if isinstance(b, dict) else b) or "")(found[0].get("brand")) if found and not store.get("own_brand") else "",
             "variant": BeautifulSoup(str(found[0].get("name", "")), "html.parser").get_text().strip() if store.get("alt") and found[0].get("alternateName") else "", "sku": "" if store.get("own_brand") else str(sku).strip(), "price_jod": price, "old_price_jod": None, "in_stock": not gone,
             "url": page, "category": BeautifulSoup(str(cat), "html.parser").get_text() if isinstance(cat, str) else "",
-            "image": (store["base"] + img) if str(img).startswith("/") else str(img)}
+            "image": ((store["base"] + img) if str(img).startswith("/") else str(img)).replace(" ", "%20")}
 
 
 def sitemap(store):
@@ -524,6 +535,17 @@ def cards(store):
         _shut(store)
 
 
+def _plain(t):
+    """Rokon Baghdad's names come from page addresses: "Trisa Water Heater 2200W 1 7L A Plus Plus Black 7640306326904"."""
+    t = re.sub(r"\bA((?: Plus){1,4})\b", lambda m: "A" + "+" * m[1].count("Plus"), t)
+    t = re.sub(r"\b(\d{1,2}) (\d) ?L\b", r"\1.\2L", t)
+    size = re.search(r"([\d.]+) ?L\b", t)
+    if re.search(r"\bWater Heater\b", t) and not (size and float(size[1]) >= 8):
+        t = t.replace("Water Heater", "Electric Kettle")
+    # an air conditioner with no size and no model says nothing to a shopper
+    return "" if re.fullmatch(r"\w+ Air Conditioner(?: A\+*)?(?: (?:Black|White|Gold|Silver|Gr[ae]y))?(?: \d{5,})?", t, re.I) else t
+
+
 def _cards(store):
     out, base = {}, store["base"]
     for start in store["pages"]:
@@ -546,12 +568,16 @@ def _cards(store):
                 url = url if url.startswith("http") else base + url
                 if url in out:
                     continue
+                name = a.get("title") or a.get_text(" ", strip=True)
+                if store.get("tidy") and not (name := _plain(name)):
+                    new += 1
+                    continue
                 now = pr.select_one(store.get("now_at", ".price-new")) or pr
                 was = pr.select_one(store.get("was_at", ".price-old"))
                 price, old, text = _num(now.get_text(" ", strip=True)), _num(was.get_text(" ", strip=True)) if was else None, c.get_text(" ", strip=True)
                 i = next((x for x in c.select("img") if re.search(store.get("img", r"/image/"), x.get("data-src") or x.get("src") or "")), None)
                 new += 1
-                out[url] = {"store": store["name"], "title": a.get("title") or a.get_text(" ", strip=True), "variant": "", "sku": "", "price_jod": price,
+                out[url] = {"store": store["name"], "title": name, "variant": "", "sku": "", "price_jod": price,
                             "gtin": code.get_text(strip=True) if (code := store.get("code_at") and c.select_one(store["code_at"])) else "",
                             "old_price_jod": old if old and price and old > price else None,
                             "in_stock": not re.search(r"out of stock|sold out|available:\s*(?:0\b|out)", text, re.I), "url": url,
@@ -628,6 +654,38 @@ def magento(store):
     return rows
 
 
+# ---------- Izzat Marji, the Gree agent: each product page lists its sizes and colours with price and stock ----------
+def marji(store):
+    rows = []
+    for u in _sitemap_urls(store):
+        r = requests.get(u, headers=HEADERS, timeout=30)
+        r.raise_for_status()
+        s = BeautifulSoup(r.text, "html.parser")
+        h, tag, box = s.select_one("h1"), s.select_one("#priceCurrent"), s.select_one("#product-variants")
+        if not h or not tag:
+            continue
+        name = re.sub(r"\s+", " ", h.get_text(" ", strip=True)).replace(" — ", " - ").replace("Wall-Mounted AC - with Artificial Intelligence Technology", "AI Inverter Split Air Conditioner").replace("Wall-Mounted AC – Intelligent Comfort, Year-Round Efficiency", "Inverter Split Air Conditioner")
+        opt = {int(b["data-option-id"]): (b["data-option-value"], "swatch" in (b.get("class") or [])) for b in s.select("[data-option-id][data-option-value]")}
+        pic = s.select_one("#mainProductImage")
+        base = {"store": store["name"], "sku": "", "url": u, "category": "air conditioners" if re.search(r"\bAC\b", name) else "", "variant": ""}
+        best = {}  # one row for each size: the colours cost the same, and one in stock is enough
+        for v in json.loads(box.string or "[]") if box and box.string else []:
+            size = " ".join(opt[i][0] for i in v["optionIds"] if i in opt and not opt[i][1])
+            row = {**base, "title": (name if not size or size.lower() in name.lower() else f"{name}, {size}"), "price_jod": _num(v["finalPrice"]),
+                   "old_price_jod": _num(v.get("comparePrice")) if (v.get("comparePrice") or 0) > v["finalPrice"] else None, "in_stock": (v.get("stock") or 0) > 0,
+                   "image": store["base"] + v["imagePath"] if v.get("imagePath") else ""}
+            if size not in best or (row["in_stock"], -row["price_jod"]) > (best[size]["in_stock"], -best[size]["price_jod"]):
+                best[size] = row
+        if not best:
+            old = _num(tag.get("data-old-price"))
+            now = _num(tag.get("data-base-price"))
+            best[""] = {**base, "title": name, "price_jod": now, "old_price_jod": old if old and now and old > now else None,
+                        "in_stock": not re.search(r"out of stock", s.get_text(" "), re.I), "image": store["base"] + pic["src"] if pic and pic.get("src", "").startswith("/") else ""}
+        rows += best.values()
+        time.sleep(store.get("pause", PAUSE))
+    return rows
+
+
 def by_hand(store):
     """Prices somebody looked up on the shop's website (hand/<name>.tsv). Shown with their date, and only for 7 days."""
     lines = [l for l in (pathlib.Path(__file__).parent / store["file"]).read_text(encoding="utf-8").splitlines() if l and l[0] != "#"]
@@ -641,4 +699,4 @@ def by_hand(store):
     return rows
 
 
-BOTS = {"by_hand": by_hand, "cards": cards, "ikea": ikea, "magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
+BOTS = {"marji": marji, "by_hand": by_hand, "cards": cards, "ikea": ikea, "magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
