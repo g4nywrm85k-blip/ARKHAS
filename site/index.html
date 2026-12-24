@@ -351,6 +351,8 @@ const card=p=>`<a class="c" href="#p-${esc(p.i)}">${badge(p)}<div class="im">${p
 <div class="st">${p.at?`<span class="ch">${T("Cheaper at","أرخص عند")} <bdi>${esc(p.at[0])}</bdi>${RTL?"\u200f":""}: ${jd(p.at[1])}</span>`:p.x?`${T("at","عند")} <b><bdi>${esc(p.s)}</bdi></b>${RTL?"\u200f":""}`:`<span class="oos">${t("Out of stock")}</span>`}${p.k>1?` · ${nStores(p.k)}`:""}</div></a>`;
 
 const score=p=>(p.x?1:0)*1e6+(p.g?5e5:0)+p.k*1e4+p.d;
+// stores that are joining but whose prices we do not have yet; one drops out here by itself once its prices arrive
+const SOON=[["Dumyah","https://www.dumyah.com/"]];
 // the products in our Instagram posts and ads, first thing on the page
 const AD=["51445e6a08","7f71c6e155","a5b5154272"];
 async function ads(){
@@ -641,7 +643,7 @@ fetch("d/top.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   D=d;const n=d.total.toLocaleString("en");
 const s0=d.stores.length,day0=new Date(d.updated+"T12:00").toLocaleDateString(LOC,{day:"numeric",month:"short"});
   $("sub").textContent=T(`Comparing ${n} products from ${s0} stores. Updated ${day0}.`,`منقارن ${n} منتج من ${s0} متجر. آخر تحديث ${day0}.`);
-  $("stores").innerHTML=d.stores.map(s=>`<a href="#s-${esc(s.slug)}"><b>${esc(s.name)}</b><span>${T(`${s.n.toLocaleString("en")} products`,`${s.n.toLocaleString("en")} منتج`)}${s.note?`<br>${esc(t(s.note))}`:""}</span></a>`).join("");
+  $("stores").innerHTML=d.stores.map(s=>`<a href="#s-${esc(s.slug)}"><b>${esc(s.name)}</b><span>${T(`${s.n.toLocaleString("en")} products`,`${s.n.toLocaleString("en")} منتج`)}${s.note?`<br>${esc(t(s.note))}`:""}</span></a>`).join("")+SOON.filter(x=>!d.stores.some(s=>s.name===x[0])).map(x=>`<a data-go="${esc(x[0])}" href="${esc(out(x[1]))}" target="_blank" rel="noopener"><b>${esc(x[0])}</b><span>${T("Prices coming soon. Visit the store","الأسعار قريباً. زيارة المتجر")}</span></a>`).join("");
   const q0=new URLSearchParams(location.search).get("q");if(q0){$("q").value=q0;history.replaceState(null,"",location.pathname+location.hash)}
   home();ads();route();
 }).catch(()=>{$("vHome").innerHTML=`<p class="empty">${t("Prices could not load. Please try again in a minute.")}</p>`});
