@@ -426,16 +426,18 @@ function more(){
 }
 // Arabic words people type -> what the store titles say. Each word may match any of its options.
 const nrm=x=>x.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064b-\u0652ـ]/g,"");
-const SY={};for(const [k,v] of Object.entries({"ايفون":"iphone","سامسونج سامسونغ":"samsung","جالاكسي جلاكسي":"galaxy","شاومي":"xiaomi","هواوي":"huawei","هونر اونر":"honor","ابل":"apple","سوني":"sony","دايسون":"dyson","انكر":"anker","بوش":"bosch","بيكو":"beko","هايسنس":"hisense","شارب":"sharp","لينوفو":"lenovo","اسوس":"asus","ديل":"dell","ايكيا":"ikea","نينجا":"ninja","فيليبس":"philips","جارمن جارمين":"garmin","اورا":"oura","برو":"pro","ماكس":"max","بلس":"plus","الترا":"ultra","ميني":"mini","بود بودز ايربودز":"buds|airpods",
+const SY={};for(const [k,v] of Object.entries({"جري":"gree","ميديا":"midea","كاريير كارير":"carrier","يورك":"york","جنرال":"general","اوكس":"aux","توشيبا":"toshiba","باناسونيك":"panasonic","هيتاشي":"hitachi","هاير":"haier","دايكن":"daikin","فريجيدير":"frigidaire","كونتي":"conti","اطلس":"atlas","جورينيه":"gorenje","ويرلبول":"whirlpool","سبليت split unit units وحده وحدات":"k:ac","ac acs aircon conditioner conditioners كندشن كونديشن":"k:ac","ايفون":"iphone","سامسونج سامسونغ":"samsung","جالاكسي جلاكسي":"galaxy","شاومي":"xiaomi","هواوي":"huawei","هونر اونر":"honor","ابل":"apple","سوني":"sony","دايسون":"dyson","انكر":"anker","بوش":"bosch","بيكو":"beko","هايسنس":"hisense","شارب":"sharp","لينوفو":"lenovo","اسوس":"asus","ديل":"dell","ايكيا":"ikea","نينجا":"ninja","فيليبس":"philips","جارمن جارمين":"garmin","اورا":"oura","برو":"pro","ماكس":"max","بلس":"plus","الترا":"ultra","ميني":"mini","بود بودز ايربودز":"buds|airpods",
 "درل دريل دريلات هيلتي":"k:drill","عده عدد":"k:handtool|k:powertool|k:toolbox","مفك مفكات زراديه":"k:handtool","مولد":"k:generator","سلم سلالم":"k:ladder","واقي":"k:sun","لعبه العاب":"k:toy|k:doll|k:boardgame|k:toycar|k:lego|k:blocks|k:console","ليغو ليجو":"lego","باربي":"barbie","بازل":"k:boardgame","قلم اقلام":"k:writing","دفتر دفاتر":"k:notebook","حاسبه":"k:calculator","شنطه شنط حقيبه حقائب":"k:backpack|k:bag|k:luggage","مدرسه مدرسي مدرسيه":"k:backpack|k:pencilcase|k:lunchbox|k:notebook|school","عربايه عربه عربيه":"k:stroller","حفاض حفاضات فوط":"k:diaper","رضاعه رضاعات":"k:feeding","طنجره طناجر مقلاه مقلى":"k:cookware","مطره ترمس":"k:bottle","سكين سكاكين":"k:knife","دمبل دمبلز اوزان":"k:weights","تردميل":"k:treadmill","بسكليت دراجه سكوتر":"k:bike",
 "موبايل موبايلات تلفون هاتف هواتف خلوي":"k:phone","شاشه شاشات تلفزيون تلفاز":"k:tv|k:monitor","ثلاجه ثلاجات براد فريزر":"k:fridge","غساله غسالات":"k:washer|k:washdry|k:dishwasher","نشافه":"k:dryer|k:washdry","جلايه جلايات":"k:dishwasher","مكيف مكيفات":"k:ac","لابتوب لابتوبات":"k:laptop","تابلت ايباد":"k:tablet","ساعه ساعات":"k:watch","خاتم":"k:ring","سماعه سماعات":"k:earbuds|k:headphones|k:speaker","شاحن شواحن":"k:charger","كفر كفرات":"k:case","كيبل كابل":"k:cable","مكنسه مكانس":"k:vacuum|k:robotvac","فرن افران":"k:oven|k:cooker","غاز":"k:cooker|k:hob","مايكرويف ميكروويف":"k:microwave","قلايه":"k:airfryer","قهوه":"k:coffee","خلاط":"k:blender","غلايه":"k:kettle","سشوار":"k:hairdryer","صوبه صوبات دفايه":"k:heater","مروحه":"k:fan","طابعه":"k:printer","كاميرا كاميرات كامرا كامرات":"k:camera|k:actioncam|k:instantcam|k:seccam|k:camkit","مراقبه المراقبه":"k:seccam|k:camkit|k:recorder|cctv","cctv":"k:seccam|k:camkit|k:recorder|cctv","جرس اجراس انتركم انتركوم":"k:doorbell|intercom|doorbell","قفل اقفال":"k:smartlock|k:lock","تابو":"tapo","هيكفيجن هيكفجن":"hikvision","داهوا":"dahua","ايزفيز":"ezviz","تصوير":"k:camera|k:actioncam|k:lens|k:camlight|k:tripod","عدسه عدسات":"k:lens","كانون":"canon","نيكون":"nikon","فوجي فوجيفيلم":"fujifilm","جوبرو قوبرو":"gopro","جو قو":"gopro","اكشن":"k:actioncam","ترايبود تريبود":"k:tripod","سيلفي":"k:tripod","جيمبال جمبل":"k:gimbal","درون درونز":"k:drone","فوريه انستاكس":"k:instantcam","فلاش":"k:camlight|flash","راوتر":"k:network","بلايستيشن بليستيشن":"playstation|ps5","اكسبوكس":"xbox","كنبه كنبايه صوفا":"sofa","تخت":"bed","طاوله":"table|desk","كرسي":"chair","خزانه":"wardrobe|cabinet","لمبه اضاءه":"lamp|light"}))for(const w of k.split(" "))SY[w]=v.split("|");
 // which sections can hold a word: small files by the first two letters, so a search loads only those sections
 const wfile=x=>"d/w/"+[...x.slice(0,2)].map(c=>c.charCodeAt(0).toString(16)).join("-")+".json";
 const where=async o=>{const n={},add=(c,k)=>n[c]=(n[c]||0)+k;
   for(const x of o){if(x.startsWith("k:")){const c=D.kinds[x.slice(2)];if(c)add(c,1e4);continue}
-    const y=x.split(" ")[0],f=y.length>1&&await get(wfile(y));if(f)for(const w in f)if(w.startsWith(y))f[w].forEach(([c,k])=>add(D.order[c],k))}
+    const y=x.split(" ")[0],f=y.length>1&&await get(wfile(y));if(f)for(const w in f)if(w.startsWith(y))f[w].forEach(([c,k])=>add(D.order[c],w===y?k*1e3:k))}
   return n};
-const find=w=>I.filter(p=>w.every(o=>o.some(x=>x.startsWith("k:")?p.t===x.slice(2):p._h.includes(x)||(/\d/.test(x)&&p._c.includes(x)))));
+// a brand is a whole word: "gree" is not "green", "lg" is not "dlg"
+const find=w=>{const br=new Set(I.map(p=>nrm(p.b||""))),whole={};for(const o of w)for(const x of o)if(/^[a-z]{2,}$/.test(x)&&br.has(x))whole[x]=new RegExp("(?:^|[^a-z0-9])"+x+"(?![a-z])");
+  return I.filter(p=>w.every(o=>o.some(x=>x.startsWith("k:")?p.t===x.slice(2):whole[x]?whole[x].test(p._h):p._h.includes(x)||(/\d/.test(x)&&p._c.includes(x)))))};
 let SQ=0;
 async function search(q,all){
   const id=++SQ,w=nrm(q).split(/\s+/).filter(Boolean).map(x=>[AL[x]||x,...(SY[x]||SY[x.replace(/^ال/,"")]||[])]);
@@ -649,6 +651,6 @@ const s0=d.stores.length,day0=new Date(d.updated+"T12:00").toLocaleDateString(LO
 }).catch(()=>{$("vHome").innerHTML=`<p class="empty">${t("Prices could not load. Please try again in a minute.")}</p>`});
 }
 </script>
-<script src="habib.js?4" defer></script>
+<script src="habib.js?5" defer></script>
 </body>
 </html>
