@@ -643,7 +643,7 @@ fetch("d/top.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   D=d;const n=d.total.toLocaleString("en");
 const s0=d.stores.length,day0=new Date(d.updated+"T12:00").toLocaleDateString(LOC,{day:"numeric",month:"short"});
   $("sub").textContent=T(`Comparing ${n} products from ${s0} stores. Updated ${day0}.`,`منقارن ${n} منتج من ${s0} متجر. آخر تحديث ${day0}.`);
-  $("stores").innerHTML=d.stores.map(s=>`<a href="#s-${esc(s.slug)}"><b>${esc(s.name)}</b><span>${T(`${s.n.toLocaleString("en")} products`,`${s.n.toLocaleString("en")} منتج`)}${s.note?`<br>${esc(t(s.note))}`:""}</span></a>`).join("")+SOON.filter(x=>!d.stores.some(s=>s.name===x[0])).map(x=>`<a data-go="${esc(x[0])}" href="${esc(out(x[1]))}" target="_blank" rel="noopener"><b>${esc(x[0])}</b><span>${T("Prices coming soon. Visit the store","الأسعار قريباً. زيارة المتجر")}</span></a>`).join("");
+  $("stores").innerHTML=[...d.stores].sort((a,b)=>a.name.localeCompare(b.name,"en",{sensitivity:"base"})).map(s=>`<a href="#s-${esc(s.slug)}"><b>${esc(s.name)}</b><span>${T(`${s.n.toLocaleString("en")} products`,`${s.n.toLocaleString("en")} منتج`)}${s.note?`<br>${esc(t(s.note))}`:""}</span></a>`).join("")+SOON.filter(x=>!d.stores.some(s=>s.name===x[0])).map(x=>`<a data-go="${esc(x[0])}" href="${esc(out(x[1]))}" target="_blank" rel="noopener"><b>${esc(x[0])}</b><span>${T("Prices coming soon. Visit the store","الأسعار قريباً. زيارة المتجر")}</span></a>`).join("");
   const q0=new URLSearchParams(location.search).get("q");if(q0){$("q").value=q0;history.replaceState(null,"",location.pathname+location.hash)}
   home();ads();route();
 }).catch(()=>{$("vHome").innerHTML=`<p class="empty">${t("Prices could not load. Please try again in a minute.")}</p>`});
