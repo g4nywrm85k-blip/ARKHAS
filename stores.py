@@ -93,7 +93,7 @@ STORES = [
     {"name": "Beauty Box", "bot": "shopify", "base": "https://beautyboxjo.com", "section": "beauty", "status": "ready"},
     {"name": "Taj Class", "bot": "shopify", "base": "https://tajclass.com", "section": "beauty", "status": "ready"},
     {"name": "Skinior", "bot": "sitemap", "base": "https://skinior.com", "product": r"skinior\.com/shop/(?!category|brand)", "section": "beauty", "status": "ready"},
-    {"name": "Top Beauty", "bot": "sitemap", "base": "https://topbeautyjo.com", "product": r"topbeautyjo\.com/shop/", "plain": True, "near": True, "pause": 2,
+    {"name": "Top Beauty", "bot": "sitemap", "base": "https://topbeautyjo.com", "product": r"topbeautyjo\.com/shop/", "plain": True, "near": True, "pause": 4,
      "section": "beauty", "status": "ready"},
     {"name": "Health Boutique", "bot": "shopify", "base": "https://healthboutiquejo.com", "section": "beauty", "status": "ready"},
     # Sports

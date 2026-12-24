@@ -431,6 +431,7 @@ def sitemap(store):
         e = PAGES.d.get(u)
         return 1 if e is None else 0 if e[1] and e[1]["in_stock"] else 2
     due, errors, reached = sorted([u for u in urls if PAGES.due(u)], key=rank), 0, 0
+    busy, stopped = 0, None  # busy: how many times in a row the store said "too much right now"
     for u in due:
         if time.time() > end:
             break
@@ -440,13 +441,20 @@ def sitemap(store):
             if h.status_code in (404, 410):
                 PAGES.put(u, None)
                 continue
+            busy = busy + 1 if h.status_code in (429, 503) else 0
             h.raise_for_status()
-        except requests.RequestException:
+        except requests.RequestException as e:
             errors += 1
-            if errors > 25 and errors > reached:  # the store is down or refuses us
-                raise
+            if busy >= 8 or (errors > 25 and errors > reached):  # the store is down or refuses us: leave it alone until tomorrow
+                stopped = e
+                break
             if errors > 200:
                 break
+            if busy >= 3:  # not one bad page, the store needs a rest: wait as long as it says, or longer every time
+                ask = h.headers.get("Retry-After") or ""
+                time.sleep(min(int(ask) if ask.isdigit() else 60 * (busy - 2), 300))
+            elif busy:
+                time.sleep(store.get("pause", 0.6))
             continue
         reached += 1
         PAGES.put(u, _page_row(store, page, h.content.decode("utf-8", "replace")))
@@ -458,6 +466,9 @@ def sitemap(store):
         # a price we could not check again for 3 days is not shown; sold-out rows may be older
         if e and e[1] and (PAGES.age(u) <= 2 or not e[1]["in_stock"]):
             out.append({**e[1], "store": store["name"]})
+    if stopped:
+        stopped.rows = out  # run.py still shows these and reports the problem
+        raise stopped
     return out
 
 

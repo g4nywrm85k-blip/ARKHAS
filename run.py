@@ -61,7 +61,7 @@ def main():
         try:
             return BOTS[s["bot"]](s), None
         except Exception as e:
-            return None, e
+            return getattr(e, "rows", None), e  # a store that stopped halfway still gives its prices of the last 2 days
 
     # all stores at the same time; each store still gets one slow request after the other
     with ThreadPoolExecutor(len(stores) or 1) as pool:
@@ -69,11 +69,12 @@ def main():
     PAGES.save()
     for s, (got, error) in zip(stores, results):
         try:
-            if error:
+            if error and not got:
                 raise error
             rows = [r for r in got if r["price_jod"]]
             ok = len(rows) >= (1 if s.get("small") else MIN_PRODUCTS)
-            health.append(f"{'OK  ' if ok else 'LOW '} {s['name']}: {len(rows)} products")
+            health.append(f"FAIL {s['name']}: stopped halfway, still showing {len(rows)} prices from the last 2 days; {error.__class__.__name__}: {error}" if error
+                          else f"{'OK  ' if ok else 'LOW '} {s['name']}: {len(rows)} products")
             for r in rows:
                 r["scraped_at"] = now
                 r["note"] = s.get("note", "")
