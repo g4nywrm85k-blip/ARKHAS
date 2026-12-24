@@ -223,9 +223,9 @@ def main():
         bc, ld = crumbs(ar, [("المتاجر" if ar else "Stores", "stores/")])
         body = f"{bc}<h1>{h1}</h1><p>{intro}</p><div class=\"t\">" + "".join(f'<a href="/{lang}/stores/{s["slug"]}/"><bdi>{E(s["name"])}</bdi></a>' for s in shops) + f'</div><p><a class="btn" href="/#sell">{"أضف متجرك" if ar else "Add your store"}</a></p>'
         page("stores/", ar, f"{h1} | " + ("حبيبي ديلز" if ar else "Habibi Deals"), f"{h1}. {intro}", body, {"@context": "https://schema.org", "@graph": [ld]})
-        h1 = "منتجات رخصت هالأسبوع في الأردن" if ar else "Price drops this week in Jordan"
+        h1 = "لقطات الأسبوع في الأردن" if ar else "Price drops this week in Jordan"
         intro = "منقارن سعر كل متجر مع سعره قبل أسبوع. هاي المنتجات نزل سعرها فعلاً." if ar else "We compare each store's price with its own price a week ago. These products really got cheaper."
-        bc, ld = crumbs(ar, [("شو رخص؟" if ar else "Price drops", "price-drops/")])
+        bc, ld = crumbs(ar, [("لقطات الأسبوع" if ar else "Price drops", "price-drops/")])
         rows = "".join(f'<li><a href="/#p-{p["i"]}">' + (f'<img src="{E(p["g"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if (p["g"] or "").startswith("https://") else "") + f'<span><b>{E(short(p["n"], 90))}</b><strong>{jd(p["p"], ar)}</strong> <s class="m">{jd(p["q"], ar)}</s> <span class="m">{"عند" if ar else "at"} <bdi>{E(p["s"])}</bdi></span></span></a></li>' for p in drops[:120])
         body = f"{bc}<h1>{h1}</h1><p>{intro}</p>" + (f'<ul class="g">{rows}</ul>' if rows else f"<p>{'ما في نزول كبير حالياً. ارجع بكرا.' if ar else 'No big drops right now. Check back tomorrow.'}</p>")
         page("price-drops/", ar, f"{h1} | " + ("حبيبي ديلز" if ar else "Habibi Deals"), f"{h1}. {intro}", body, {"@context": "https://schema.org", "@graph": [ld]})
@@ -247,7 +247,7 @@ def main():
         order = sorted(of, key=lambda k: -len(of[k]))
         h1 = "مقارنة الأسعار في الأردن" if ar else "Compare prices in Jordan"
         intro = f"منقارن {len(items):,} منتج من {len(data['stores'])} متجر أردني كل يوم." if ar else f"We compare {len(items):,} products from {len(data['stores'])} stores in Jordan every day."
-        body = f"<h1>{h1}</h1><p>{intro}</p>" + f'<div class="t"><a href="/{lang}/price-drops/">{"شو رخص هالأسبوع؟" if ar else "Price drops this week"}</a><a href="/{lang}/stores/">{"المتاجر" if ar else "Stores"}</a></div>'
+        body = f"<h1>{h1}</h1><p>{intro}</p>" + f'<div class="t"><a href="/{lang}/price-drops/">{"لقطات الأسبوع" if ar else "Price drops this week"}</a><a href="/{lang}/stores/">{"المتاجر" if ar else "Stores"}</a></div>'
         body += "<h2>" + ("الأقسام" if ar else "Categories") + '</h2><div class="t">' + "".join(f'<a href="/{lang}/{kslug[k]}/">{E(AR.get(KN[k], KN[k]) if ar else KN[k])}</a>' for k in order) + "</div>"
         body += "<h2>" + ("أكثر المنتجات مقارنة" if ar else "Most compared products") + '</h2><ul class="g">' + "".join(card(p, ar) for p in rank([p for p in items if p["i"] in has])[:60]) + "</ul>"
         page("", ar, f"{h1} | " + ("حبيبي ديلز" if ar else "Habibi Deals"), f"{h1}. {intro}", body, {"@context": "https://schema.org", "@graph": [crumbs(ar, [])[1]]})
