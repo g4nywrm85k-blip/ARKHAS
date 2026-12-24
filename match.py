@@ -23,6 +23,7 @@ import re
 import shutil
 import sys
 
+import photo
 import wedding
 import sections
 from stores import STORES as ALL_STORES
@@ -116,6 +117,8 @@ KINDS = [(k, c, re.compile(p, re.I)) for k, c, p in K]
 CATEGORY = {k: c for k, c, _ in K}
 CATEGORY["smarthome"] = "Accessories"
 CATEGORY.update(sections.SECTION)
+CATEGORY.update(photo.SECTION)
+CATEGORY["webcam"] = "Accessories"
 # IKEA: only its electronics and appliances. Furniture, lamps, kitchenware and everything else stay out.
 IKEA_KIND = [(k, re.compile(p, re.I)) for k, p in [
     ("powerbank", r"^power bank$"), ("smarthome", r"^hub for smart|(?:motion|window|quality|leakage|humidity) sensor$|^remote control$|^plug(?: with remote control)?$"),
@@ -486,6 +489,7 @@ def facts(r):
     f["bundle"] = bool(re.search(r"\bbundle\b|\bcombo\b(?!.*(?:creator|fly more|keyboard|mouse|gimbal))|study kit", t, re.I))
     f["short"] = short_codes(t) if r["kind"] in SHORT else set()
     f["ean"] = eans(r)
+    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else ""
     f["mah"] = mah(t + " " + v) if r["kind"] == "powerbank" else set()
     f["extra"] = r["kind"] in EXTRA
     f["size"] = sizes(t, v) if f["extra"] else ()
@@ -575,6 +579,10 @@ def can_merge(a, b):
         return False
     if bool(re.search(r"\bapex\b", a["title"], re.I)) != bool(re.search(r"\bapex\b", b["title"], re.I)) and hi / lo > 1.2:
         return False
+    if fa["cam"] and fb["cam"] and (fa["cam"] != fb["cam"] or hi / lo > 1.5):
+        return False
+    if CATEGORY[fa["kind"]] == photo.NAME and fa["kind"] in ("camera", "actioncam", "drone") and bool(fa["cam"]) != bool(fb["cam"]) and hi / lo > 1.15:
+        return False  # one of the two is probably a kit or bundle
     if fa["station"] and fb["station"] and fa["station"] != fb["station"]:
         return False
     # "PB92" and "PB94" are different products even if a store reused a number
@@ -586,7 +594,7 @@ def can_merge(a, b):
 
 
 MODEL_WORDS = {"pro", "max", "ultra", "plus", "mini", "lite", "fe", "slim", "se", "active", "neo", "fold", "flip"}
-STRICT = {"phone", "watch", "tablet", "earbuds", "headphones", "speaker", "console", "camera", "powerbank", "robotvac"}
+STRICT = {"phone", "watch", "tablet", "earbuds", "headphones", "speaker", "console", "powerbank", "robotvac"}
 
 
 def model_words(t):
@@ -702,6 +710,8 @@ def group(rows):
     for i, r in enumerate(rows):
         if r["f"]["station"]:
             ps[(r["f"]["brand"], r["f"]["station"])].append(i)
+        elif r["f"]["cam"]:  # cameras and lenses the same way
+            ps[(r["kind"], r["f"]["cam"])].append(i)
     for idx in ps.values():
         per = collections.defaultdict(set)
         for i in idx:
@@ -737,7 +747,7 @@ def show_name(offers):
 
 SLUGS = {"Phones": "phones", "Laptops": "laptops", "TV & audio": "tv-audio", "Home appliances": "appliances", "Power stations": "power-stations", "Gaming": "gaming",
          "Tablets & watches": "tablets-watches", "Accessories": "accessories", "Tools & hardware": "tools", "Stationery & school": "stationery", "Toys & games": "toys",
-         "Baby": "baby", "Perfume & beauty": "beauty", "Kitchen & dining": "kitchen", "Sports & outdoors": "sports", "Bags & luggage": "bags", "Car accessories": "car", "3D printing": "3d-printing"}
+         "Baby": "baby", "Perfume & beauty": "beauty", "Kitchen & dining": "kitchen", "Sports & outdoors": "sports", "Bags & luggage": "bags", "Car accessories": "car", "3D printing": "3d-printing", "Cameras": "cameras"}
 AR_NORM = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": "ي", "ـ": None, **{chr(c): None for c in range(0x64B, 0x653)}})
 
 
@@ -880,6 +890,10 @@ def main(csv_path, out="site/list.json"):
     for r in rows:
         if r["kind"] and not r["used_cat"].startswith("IKEA:") and not r["kind"].endswith("3d"):
             r["kind"] = correct(r["kind"], r["title"], r["used_cat"], r["price_jod"])
+        shop = SHOP.get(r["store"], "")
+        if (not shop or r["kind"] == "camera") and not r["used_cat"].startswith("IKEA:"):
+            p = photo.photo(r["title"], r["used_cat"], r["price_jod"], r["store"], r["kind"])
+            r["kind"] = "" if p == "none" else p or (photo.rest(r["title"], r["used_cat"]) if r["kind"] == "camera" else r["kind"])
         if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
             r["f"] = facts(r)
             keep.append(r)

@@ -4,15 +4,7 @@ permissions: {contents: read}
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
-      - run: |
-          U="HabibiDealsPriceBot/0.2 (+contact: habibi.deals11@gmail.com)"
-          curl -sL -m 40 -A "$U" -o a.html -w "%{http_code} %{size_download} %{url_effective}\n" "https://www.mediatekjo.com/index.php/mirrorless-cameras"
-          python3 - <<'P'
-          import re
-          s=open('a.html',encoding='utf-8',errors='replace').read()
-          i=s.find('product/view/'); print(s[max(0,i-1800):i+3800])
-          print('=====PAGES'); print(sorted(set(re.findall(r'href="([^"]*start=\d+[^"]*)"',s)))[:10])
-          print('=====CATS'); print(sorted(set(re.findall(r'href="(/index\.php/[^"?]+)"',s))))
-          P
+      - uses: actions/checkout@v4
+      - run: pip install -q -r requirements.txt && mkdir -p data && python -u run.py Mediatek && grep -h "" data/prices-*.csv | cut -d, -f1-10
