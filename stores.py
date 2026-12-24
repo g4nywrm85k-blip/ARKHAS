@@ -38,6 +38,12 @@ STORES = [
     {"name": "PC Circle", "bot": "woocommerce", "base": "https://pccircle.com", "pause": 8, "status": "ready"},
     {"name": "WeTechJo", "bot": "woocommerce", "base": "https://wetechjo.com", "status": "ready"},
     {"name": "YouCam", "bot": "woocommerce", "base": "https://www.youcamjor.com", "status": "ready"},    # Irbid, cameras
+    # Camera shop, Al-Madina Al-Munawara St 114, Amman. Added 2026-12-24; robots.txt allows its shop pages. Counts products in the page address (?start=12).
+    {"name": "Mediatek", "bot": "cards", "base": "https://www.mediatekjo.com", "status": "ready", "step": 12, "note": "Often about 2 weeks' delivery",
+     "pages": ["/index.php/" + x for x in ("mirrorless-cameras", "dslr-cameras", "camcorders", "cine-cameras", "special-cameras", "action-cameras", "lenses", "cine-lenses", "lens-adapters", "gimbal-n-stabilizers",
+               "tripods-monopods", "speedlites", "led-panel-light", "led-spot-light", "fresnel-light", "stick-ring-light", "studio-light", "softboxes-umbrellas", "reflectors-diffusers", "backdrops", "backdrop-support",
+               "light-stands", "light-triggers", "bags-backpacks", "batteries-n-grips", "filters", "field-monitors", "rigs-grips", "microphones", "sound-recorders", "digital-n-electronics/memory-cards")],
+     "card": ".product[class*=productitem_]", "name_at": ".item-title a", "price_at": ".main-price .price", "code_at": ".jshop_code_prod span", "img": r"img_products/"},
     {"name": "New Vision", "bot": "woocommerce", "base": "https://newvision.jo", "status": "ready"},     # LG agent
     {"name": "Homeplug", "bot": "magento", "base": "https://homeplug.jo", "status": "ready",
      "pages": ["/en/shop-by-category/built-in.html", "/en/shop-by-category/freestanding.html", "/en/shop-by-category.html"]},

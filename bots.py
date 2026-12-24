@@ -477,7 +477,8 @@ def cards(store):
     out, base = {}, store["base"]
     for start in store["pages"]:
         for n in range(1, 400):
-            r = requests.get(base + start, params={"limit": 100, "page": n}, headers=HEADERS, timeout=90)
+            step = store.get("step")  # some shops count products (?start=12), not pages
+            r = requests.get(base + start, params=({"start": (n - 1) * step} if n > 1 else {}) if step else {"limit": 100, "page": n}, headers=HEADERS, timeout=90)
             r.raise_for_status()
             s, new = BeautifulSoup(r.text, "html.parser"), 0
             for c in s.select(store["card"]):
@@ -492,13 +493,14 @@ def cards(store):
                 now = pr.select_one(store.get("now_at", ".price-new")) or pr
                 was = pr.select_one(store.get("was_at", ".price-old"))
                 price, old, text = _num(now.get_text(" ", strip=True)), _num(was.get_text(" ", strip=True)) if was else None, c.get_text(" ", strip=True)
-                i = next((x for x in c.select("img") if re.search(r"/image/", x.get("data-src") or x.get("src") or "")), None)
+                i = next((x for x in c.select("img") if re.search(store.get("img", r"/image/"), x.get("data-src") or x.get("src") or "")), None)
                 new += 1
                 out[url] = {"store": store["name"], "title": a.get("title") or a.get_text(" ", strip=True), "variant": "", "sku": "", "price_jod": price,
+                            "gtin": code.get_text(strip=True) if (code := store.get("code_at") and c.select_one(store["code_at"])) else "",
                             "old_price_jod": old if old and price and old > price else None,
                             "in_stock": not re.search(r"out of stock|sold out|available:\s*(?:0\b|out)", text, re.I), "url": url,
                             "image": (i.get("data-src") or i.get("src")) if i else "",
-                            "category": " ".join(url.split("/")[4:-1]).replace("-", " ") or start.strip("/").replace("-", " ")}
+                            "category": ("" if step else " ".join(url.split("/")[4:-1]).replace("-", " ")) or start.replace("/index.php", "").strip("/").replace("-", " ")}
             time.sleep(store.get("pause", PAUSE))
             if not new:
                 break

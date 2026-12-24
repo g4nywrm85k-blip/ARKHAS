@@ -1,0 +1,74 @@
+name: Rebuild from today's prices
+# Builds the site again from tonight's saved prices, without visiting every store again. Optional: read a few (new) stores first.
+on:
+  workflow_dispatch:
+    inputs:
+      stores: {description: "Stores to read now, comma separated", default: ""}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: daily-prices
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: |
+          for i in 1 2 3; do git clone -q --depth 1 -b data https://github.com/${{ github.repository }}.git /tmp/last && break || sleep 20; done
+          test -d /tmp/last/.git && mkdir -p data
+          for f in pages.json.gz ids.json.gz seen.json.gz good.json alert.txt; do cp "/tmp/last/$f" data/ 2>/dev/null || echo "no $f"; done
+          P=$(ls /tmp/last/prices-*.csv.gz | sort | tail -1); gunzip -c "$P" > "data/$(basename "$P" .gz)"; ls -la data
+          gunzip -c /tmp/last/history.json.gz > site/history.json
+      - env:
+          NAMES: ${{ inputs.stores }}
+        run: |
+          python - <<'PY'
+          import csv, datetime, glob, json, os
+          from bots import BOTS
+          from run import FIELDS
+          from stores import STORES
+          names = [x.strip() for x in os.environ["NAMES"].split(",") if x.strip()]
+          path = sorted(glob.glob("data/prices-*.csv"))[-1]
+          good = json.load(open("data/good.json", encoding="utf-8"))
+          for s in STORES:
+              if s["name"] in names:
+                  rows = [r for r in BOTS[s["bot"]](s) if r["price_jod"]]
+                  assert len(rows) >= 5, s["name"]
+                  old = list(csv.DictReader(open(path, encoding="utf-8", newline="")))
+                  now = datetime.datetime.now().isoformat(timespec="seconds")
+                  for r in rows:
+                      r["scraped_at"], r["note"] = now, s.get("note", "")
+                  with open(path, "w", encoding="utf-8", newline="") as f:
+                      w = csv.DictWriter(f, FIELDS); w.writeheader()
+                      w.writerows([r for r in old if r["store"] != s["name"]] + rows)
+                  good[s["name"]] = [datetime.date.today().isoformat(), len(rows)]
+                  print(s["name"], len(rows))
+          json.dump(good, open("data/good.json", "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+      - run: python match.py
+      - run: python seo.py
+        continue-on-error: true
+      - run: |
+          test -s site/d/top.json
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          cp data/*.json.gz data/good.json /tmp/last/
+          for f in data/prices-*.csv; do gzip -9c "$f" > "/tmp/last/$(basename "$f").gz"; done
+          gzip -9c site/history.json > /tmp/last/history.json.gz
+          cd /tmp/last && rm -rf .git && git init -q && git checkout -q -b data && git add .
+          git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "rebuild $(date +%F)"
+          for i in 1 2 3; do git push -fq "$U" data && exit 0; sleep 20; done; exit 1
+      - run: rm -f site/history.json site/home.json && du -sh site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
