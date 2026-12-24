@@ -77,7 +77,7 @@ def main():
                           else f"{'OK  ' if ok else 'LOW '} {s['name']}: {len(rows)} products")
             for r in rows:
                 r["scraped_at"] = now
-                r["note"] = s.get("note", "")
+                r["note"] = r.get("note") or s.get("note", "")
             all_rows += rows
             if test:
                 print(f"\n== {s['name']} ({len(rows)} products)")

@@ -72,8 +72,8 @@ X = [  # (type, section, pattern) the first match wins; the category is read bef
  ("oral", "Perfume & beauty", r"tooth ?(?:paste|brush)|mouth ?wash|dental|whiten(?:ing)? strips?|whitestrips|floss|\boral\b|معجون أسنان|فرشاة أسنان"),
  ("haircare", "Perfume & beauty", r"shampoo|(?<!air )(?<!air-)conditioner(?!s? ?(?:split|unit|\d))|hair[- ](?:care|mask|oil|serum|colou?r|dye|treatment|spray|cream|gel|wax|tonic|styling|loss|lotion|vitamin|food)|leave-?in|anti-?dandruff|hair ?brush|\bcombs?\b|keratin|شامبو|بلسم|صبغة شعر|زيت شعر"),
  ("supplement", "Perfume & beauty", r"vitamins?\b(?=.*(?:tablet|capsule|gumm|softgel|suppl|iu\b|mg\b|drops|effervescent))|supplement|omega ?3|multi-?vitamin|collagen (?:peptide|powder|drink|tablet)|probiotic|\bwhey\b|creatine|protein powder|mass gainer|pre-?workout|\bbcaa|مكمل|فيتامين"),
- ("skincare", "Perfume & beauty", r"skin ?care|\bserums?\b|moisturi[sz]|cleans(?:er|ing)|\btoner\b|face (?:mask|wash|cream|scrub|mist|oil|care)|sheet mask|eye (?:cream|contour|patch)|exfoliat|peeling|anti-?(?:aging|ageing|wrinkle)|micellar|retinol|hyaluron|niacinamide|acne|(?<!ice )(?<!ice-)\bcreams?\b(?!.*(?:maker|machine|whip|shav|colou?r|beige|white|mat\b))|\bessence\b|make-?up remover|day cream|night cream|سيروم|غسول|تونر|مرطب|(?<!آيس )(?<!ايس )كريم(?! أساس)"),
- ("bodycare", "Perfume & beauty", r"body (?:lotion|butter|wash|scrub|care|cream|milk|oil|spray)|shower gel|bath (?:&|bomb|salt|foam|soap)|\bsoaps?\b|deodorant|anti-?perspirant|hand (?:cream|wash|soap)|foot (?:cream|care)|roll-?on|hair removal|\bwax(?:ing)?\b(?=.*(?:strip|hair|body|depil))|razor|لوشن|مزيل عرق|صابون|جل استحمام"),
+ ("skincare", "Perfume & beauty", r"skin ?care|\bserums?\b|moisturi[sz]|cleans(?:er|ing)|\btoner\b|face (?:mask|wash|cream|scrub|mist|oil|care)|sheet mask|eye (?:cream|contour|patch)|exfoliat|peeling|anti-?(?:aging|ageing|wrinkle)|micellar|retinol|hyaluron|niacinamide|acne|(?<!ice )(?<!ice-)\bcreams?\b(?!.*(?:maker|machine|whip|shav|colou?r|beige|white|mat\b))|\bessence\b|make-?up remover|day cream|night cream|سيروم|غسول|تونر|مرطب|(?<!آيس )(?<!ايس )كريم(?! أساس)(?!ي|ا)"),
+ ("bodycare", "Perfume & beauty", r"body (?:lotion|butter|wash|scrub|care|cream|milk|oil|spray)|shower gel|bath (?:&|bomb|salt|foam|soap)|\bsoaps?\b|deodorant|anti-?perspirant|hand (?:cream|wash|soap)|foot (?:cream|care)|roll-?on|hair removal|\bwax(?:ing)?\b(?=.*(?:strip|hair|body|depil))|razor|(?<!فو)(?<!ڤو)(?<!فول)لوشن|مزيل عرق|صابون|جل استحمام"),
  ("treadmill", "Sports & outdoors", r"treadmills?|exercise bike|spin(?:ning)? bike|elliptical|cross ?trainer|rowing machine|stepper|home ?gym|smith machine|cable machine|جهاز (?:مشي|جري)|تردميل"),
  ("weights", "Sports & outdoors", r"dumb ?bells?|bar ?bells?|kettle ?bells?|weight (?:plate|bench|rack|lifting|glove)|weightlifting|\bbench(?:es)?\b(?=.*(?:weight|press|gym|adjust))|دمبل|أوزان (?:حديد|رياضية)|اوزان الحديد"),
  ("bike", "Sports & outdoors", r"bicycles?|\bbikes?\b|bmx|e-?scooter|electric scooter|\bscooters?\b|skate ?board|roller ?(?:skate|blade)|hover ?board|دراجة|سكوتر|بسكليت"),
@@ -187,3 +187,49 @@ def decide(title, cat, section, electronics):
     if by_cat and (SECTION[by_cat] in SOFT or by_cat in CARE) and electronics not in ("hairdryer", "shaver", "iron", "console", "controller"):
         return by_cat
     return electronics
+
+
+# ---------- Perfume and beauty: off since 24 Dec 2026 (not our segment) ----------
+# Shops of perfume and make-up are "off" in stores.py. The other shops sell some too: those products are left out,
+# but not what only looks like beauty by a word ("Cream" chair, "Blush" MacBook) or runs on electricity (hair dryers, IPL, electric toothbrushes).
+BEAUTY = "Perfume & beauty"
+_B = [x for x in X if x[1] == BEAUTY]
+_NOT_B = [x for x in X if x[1] != BEAUTY]
+HAIR_TOOL = re.compile(r"\bdyson\b|straight(?:e?n|ning)|hair ?dryer|styler|hair curl|\bair ?brush|hot air|heated|rotating|volume ?brush|hair styling tool|forte pro|air ?gliss|air ?glam|blow dryer|hair brush.*\d{3,4} ?w\b|مجفف|مصفف|فرشاة تصفيف", re.I)
+CARE_TOOL = re.compile(r"silk[- .]?.{0,2}(?:epil|pil|expert)|hair removal,? (?:device|\d)|long.lasting hair removal|laser hair|\bipl\b|epilator|(?:electric|sonic|rechargeable) (?:kids'? )?tooth ?brush|water flosser|oral-?b (?:io|pro|vitality)|"
+                       r"(?:manicure|pedicure|nail file).*(?:device|heads|\bmp ?\d\d)|فرشاة أسنان كهربائية|إزالة الشعر", re.I)
+INK = re.compile(r"laser ?jet|cartridge|خرطوش|خراطيش|طابع", re.I)
+
+
+def no_beauty(kind, title, cat, electronics):
+    """The type of a product that the rules above call beauty, or "" when it really is."""
+    if SECTION.get(kind) != BEAUTY:
+        return kind
+    both = f"{cat} | {title}"
+    if re.search(r"\bmacbook\b", title, re.I):
+        return "case" if re.search(r"\bcase\b|cover|sleeve|\bbag\b", title, re.I) else "laptop"
+    if re.search(r"\bhuawei (?:nova|pura|mate)|galaxy [sazm]\d|\biphone \d", title, re.I) and electronics in ("", "phone"):
+        return "phone" if re.search(r"\d ?gb\b", title, re.I) else ""
+    if HAIR_TOOL.search(title) and not re.search(r"spray|cream|serum|shampoo|lotion|make-?up|tanning|\d ?ml\b|mask|protect", title, re.I):
+        return "hairdryer"
+    if kind == "haircare" and re.search(r"\d ?-?w(?:att)?s?\b|\d{3}(?: ?-\d{3})? ?°|cordless iron|curler|volumi[sz]er|sta?r?aigh?t?e?ne?r|flip dryer|in-1 styling", title, re.I) and not re.search(r"\d ?ml\b", title, re.I):
+        return "hairdryer"
+    if re.search(r"ترطيب (?:ال)?(?:هواء|جو)|جهاز ترطيب", title):
+        return "air"
+    if re.search(r"عصارة", title):
+        return "juicer"
+    if re.search(r"print, ?scan|copy ?/ ?print|laser ?jet|all-in-one.{0,40}(?:copy|print)", title, re.I):
+        return "printer"
+    if re.search(r"\bkaraca\b", title, re.I):
+        return "kitchentool"
+    if re.search(r"body groomer", title, re.I):
+        return "shaver"
+    if CARE_TOOL.search(title):
+        return "shaver"
+    if electronics == "printer":
+        return "printer" if INK.search(both) else ""
+    if electronics in HOME_KINDS - {"air", "hob", "cooker", "dryer", "iron"}:
+        return electronics
+    if cat and not any(x[2].search(cat) for x in _B):  # the shop itself files it elsewhere
+        return next((x[0] for x in _NOT_B if x[2].search(cat)), "")
+    return ""

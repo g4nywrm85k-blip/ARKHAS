@@ -1,4 +1,4 @@
-"""The Cameras section (Majeed, 24 Dec 2026): camera bodies, action cameras, lenses, drones, lights, tripods and what belongs to them.
+"""The Cameras section (added 24 Dec 2026): camera bodies, action cameras, lenses, drones, lights, tripods and what belongs to them.
 
 These products used to sit under "Accessories". photo() looks at a listing after the general rules and moves it here when the title
 (or, in a camera shop, the shop's own category) clearly says photography. Webcams, security cameras, dash cams and phone parts stay out."""

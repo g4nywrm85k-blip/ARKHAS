@@ -53,7 +53,7 @@ jobs:
                   old = list(csv.DictReader(open(path, encoding="utf-8", newline="")))
                   now = datetime.datetime.now().isoformat(timespec="seconds")
                   for r in rows:
-                      r["scraped_at"], r["note"] = now, s.get("note", "")
+                      r["scraped_at"], r["note"] = now, r.get("note") or s.get("note", "")
                   with open(path, "w", encoding="utf-8", newline="") as f:
                       w = csv.DictWriter(f, FIELDS); w.writeheader()
                       w.writerows([r for r in old if r["store"] != s["name"]] + rows)

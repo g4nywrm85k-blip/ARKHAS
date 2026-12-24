@@ -84,8 +84,8 @@ STORES = [
     {"name": "Bambini JO", "bot": "shopify", "base": "https://www.bambinijo.com", "tags": True, "status": "ready"},
     {"name": "HUNA", "bot": "shopify", "base": "https://shophuna.com", "tags": True, "status": "ready"},                                 # marketplace
     {"name": "Zananiri", "bot": "shopify", "base": "https://www.zananirijo.com", "lang": "/en", "section": "kitchen", "status": "ready"},  # Tefal agent
-    # Perfume and beauty. Shops selling "Dior" or "Chanel" for 12-60 JOD without saying they are inspired copies are left out on purpose.
-    # 3D printing (Majeed, 23 Dec 2026). PRINTie 3D: Queen Rania St, since 2012. MikroElectron sells thousands of electronic parts: only its 3D printing products are taken.
+    # Perfume and beauty: OFF since 24 Dec 2026: not our segment. To bring it back: status "ready" here and sections.no_beauty. Shops selling "Dior" or "Chanel" for 12-60 JOD without saying they are inspired copies are left out on purpose.
+    # 3D printing (added 23 Dec 2026). PRINTie 3D: Queen Rania St, since 2012. MikroElectron sells thousands of electronic parts: only its 3D printing products are taken.
     # JOCAM (store.jordan-automation.com) answers our bot with 403, so it is not read.
     {"name": "PRINTie 3D", "bot": "sitemap", "base": "https://printie3d.com", "product": r"printie3d\.com/en/store/[^/?]+$", "section": "3d", "own_brand": True, "status": "ready"},
     {"name": "Amman 3D", "bot": "sitemap", "base": "https://www.amman3d.com", "product": r"amman3d\.com/product-page/", "section": "3d", "own_brand": True, "status": "ready"},   # Al Yasmin
@@ -93,15 +93,15 @@ STORES = [
      "pages": ["/3d-printers-more/fdm-printers.html", "/3d-printers-more/resin-printers.html", "/3d-printers-more/3d-scanners.html", "/3d-printers-more/laser-machines.html", "/3d-printers-more/multi-material.html", "/materials/3d-printing-filaments.html", "/materials/3d-printing-resins.html", "/brands/bambu-lab-5.html", "/brands/creality.html", "/brands/elegoo.html", "/brands/fillamentum.html", "/brands/formfutura.html", "/brands/formlabs.html", "/brands/micro-swiss.html", "/brands/prusa.html", "/brands/shining-3d.html", "/brands/ultimaker.html", "/brands/flux.html", "/brands/snapmaker.html"]},
     {"name": "MikroElectron", "bot": "sitemap", "base": "https://mikroelectron.com", "product": r"mikroelectron\.com/product/", "section": "3d", "cut": " | ", "own_brand": True,
      "only": r"\b3d[ -]?(?:print|pen|scan)|filament|\bpla\b|\bpetg\b|\btpu\b|creality|bambu|\bender[- ]?\d|anycubic|elegoo|esun|hot ?end|extruder|\bmk8\b|\be3d\b|nozzle|build plate|heat ?bed|\bpei\b", "status": "ready"},
-    # asked for by Majeed 23 Dec 2026; both checked: Amman address and phone, prices in JOD, robots.txt allows reading
+    # added 23 Dec 2026; both checked: Amman address and phone, prices in JOD, robots.txt allows reading
     {"name": "Brandat", "bot": "shopify", "base": "https://brandatjordan.com", "status": "ready"},                                        # SharkNinja distributor
-    {"name": "Brand VIP", "bot": "shopify", "base": "https://www.brandvip.me", "section": "beauty", "status": "ready"},                    # Dabouq
-    {"name": "Beauty Box", "bot": "shopify", "base": "https://beautyboxjo.com", "section": "beauty", "status": "ready"},
-    {"name": "Taj Class", "bot": "shopify", "base": "https://tajclass.com", "section": "beauty", "status": "ready"},
-    {"name": "Skinior", "bot": "sitemap", "base": "https://skinior.com", "product": r"skinior\.com/shop/(?!category|brand)", "section": "beauty", "status": "ready"},
+    {"name": "Brand VIP", "bot": "shopify", "base": "https://www.brandvip.me", "section": "beauty", "status": "off"},                    # Dabouq
+    {"name": "Beauty Box", "bot": "shopify", "base": "https://beautyboxjo.com", "section": "beauty", "status": "off"},
+    {"name": "Taj Class", "bot": "shopify", "base": "https://tajclass.com", "section": "beauty", "status": "off"},
+    {"name": "Skinior", "bot": "sitemap", "base": "https://skinior.com", "product": r"skinior\.com/shop/(?!category|brand)", "section": "beauty", "status": "off"},
     {"name": "Top Beauty", "bot": "sitemap", "base": "https://topbeautyjo.com", "product": r"topbeautyjo\.com/shop/", "plain": True, "near": True, "pause": 4,
-     "section": "beauty", "status": "ready"},
-    {"name": "Health Boutique", "bot": "shopify", "base": "https://healthboutiquejo.com", "section": "beauty", "status": "ready"},
+     "section": "beauty", "status": "off"},
+    {"name": "Health Boutique", "bot": "shopify", "base": "https://healthboutiquejo.com", "section": "beauty", "status": "off"},
     # Sports
     {"name": "Brothers Sport", "bot": "shopify", "base": "https://brotherssportjo.com", "section": "sports", "status": "ready"},
     {"name": "Baraka Sports", "bot": "shopify", "base": "https://www.barakasports.com", "section": "sports", "status": "ready"},         # since 1975
@@ -128,7 +128,8 @@ STORES = [
     # Samsung moved its Jordan shop pages to samsung.com/levant (old address is an empty page, checked 2026-12-23)
     {"name": "Samsung", "bot": "samsung", "base": "https://www.samsung.com/levant",
      "pages": ["/smartphones/all-smartphones/", "/tablets/all-tablets/", "/tvs/all-tvs/",
-               "/refrigerators/all-refrigerators/", "/washers-and-dryers/all-washers-and-dryers/"], "status": "test"},
+               "/refrigerators/all-refrigerators/", "/washers-and-dryers/all-washers-and-dryers/",
+               "/dishwashers/all-dishwashers/", "/air-conditioners/all-air-conditioners/"], "status": "test"},
     # Carrefour: carrefourjordan.com no longer resolves (checked 2026-12-23). Off until a new address is found.
     {"name": "Carrefour", "bot": "browser", "base": "https://www.carrefourjordan.com",
      "pages": ["/mafjor/en/c/NFJOR4000000"], "status": "off"},

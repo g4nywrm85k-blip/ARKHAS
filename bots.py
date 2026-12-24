@@ -252,7 +252,9 @@ SAMSUNG_JS = r"""
     const size = (el.innerText.match(/(\d+\s*(?:GB|TB))\s*\n?\s*selected/i) || [])[1] || '';
     const im = el.querySelector('img');
     out.push({title: m[1].trim(), sku: m[2], price: p[1], size, href: a.href,
-              img: im ? (im.currentSrc || im.src || '') : '', oos: /out of stock|notify me/i.test(el.innerText)});
+              img: im ? (im.currentSrc || im.src || '') : '', oos: /out of stock|notify me/i.test(el.innerText),
+              was: (el.innerText.match(/([\d,]+(?:\.\d+)?)\s*(?:JD|JOD)\s*Save/i) || [])[1] || '',
+              code: (el.innerText.match(/^\s*Use\s+"([A-Z0-9]{4,20})"/m) || [])[1] || ''});
   }
   return out;
 }
@@ -271,7 +273,14 @@ def samsung(store):
             except Exception:
                 continue
             pg.wait_for_timeout(7000)
-            for _ in range(6):
+            try:  # the cookie bar covers "View more": say no to the optional ones
+                pg.locator("#truste-consent-required").first.click(timeout=2500)
+            except Exception:
+                pass
+            cards = {}
+            for _ in range(8):
+                for c in pg.evaluate(SAMSUNG_JS):
+                    cards.setdefault(c["sku"], c)
                 pg.mouse.wheel(0, 3000)
                 pg.wait_for_timeout(800)
                 more = pg.get_by_role("button", name="View more").first
@@ -282,11 +291,14 @@ def samsung(store):
                 except Exception:
                     pass
             for c in pg.evaluate(SAMSUNG_JS):
-                if c["sku"] in seen or not _num(c["price"]):
+                cards.setdefault(c["sku"], c)
+            for c in cards.values():
+                if c["sku"] in seen or not _num(c["price"]) or re.match(r"DB\d\d-", c["sku"]):  # DB..: spare parts
                     continue
                 seen.add(c["sku"])
                 rows.append({"store": store["name"], "title": "Samsung " + c["title"].replace('\\"', '"'), "variant": c["size"], "sku": c["sku"],
-                             "price_jod": _num(c["price"]), "old_price_jod": None, "in_stock": not c["oos"], "url": c["href"],
+                             "price_jod": _num(c["price"]), "old_price_jod": _num(c["was"]) if c["was"] else None, "in_stock": not c["oos"], "url": c["href"],
+                             "note": f"Code {c['code']}" if c["code"] else "",
                              "category": path.strip("/").split("/")[-1],
                              "image": c["img"] if c["img"].startswith("http") else ""})
             time.sleep(PAUSE)

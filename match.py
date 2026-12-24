@@ -30,6 +30,7 @@ import sections
 from stores import STORES as ALL_STORES
 
 SHOP = {s["name"]: s.get("section", "") for s in ALL_STORES}
+OFF = {s["name"] for s in ALL_STORES if s.get("status") == "off"}  # their saved prices are not shown either
 EXTRA = set(sections.SECTION)  # types that are not electronics
 
 MAX_RATIO = 1.9  # same product, but one store almost double: more likely a wrong match
@@ -873,7 +874,7 @@ def correct(kind, title, cat, price):
 
 def main(csv_path, out="site/list.json"):
     with open(csv_path, encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if r["price_jod"]]
+        rows = [r for r in csv.DictReader(f) if r["price_jod"] and r["store"] not in OFF]
     total, keep = len(rows), []
     for r in rows:
         r["price_jod"] = float(r["price_jod"])
@@ -881,6 +882,7 @@ def main(csv_path, out="site/list.json"):
         r["in_stock"] = str(r.get("in_stock")).lower() in ("true", "1", "yes")
         e = kind_of(r["title"], r.get("category", ""))
         e = refine(e, r["title"], r.get("category", ""), r["price_jod"])
+        r["e"] = e
         shop = SHOP.get(r["store"], "")
         if shop == "3d":
             r["title"] = sections.tidy_3d(r["title"])
@@ -903,6 +905,7 @@ def main(csv_path, out="site/list.json"):
         if shop in ("", "tools") and r["kind"] not in photo.SECTION and not r["used_cat"].startswith("IKEA:"):
             p = cctv.secure(r["title"], r["used_cat"], r["price_jod"], r["kind"], r["store"])
             r["kind"] = "" if p == "none" else p or r["kind"]
+        r["kind"] = sections.no_beauty(r["kind"], r["title"], r["used_cat"], r["e"])
         if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
             r["f"] = facts(r)
             keep.append(r)

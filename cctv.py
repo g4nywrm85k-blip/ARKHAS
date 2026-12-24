@@ -1,4 +1,4 @@
-"""The Security & CCTV section (Majeed, 24 Dec 2026): home and shop security cameras, recorders, doorbells and intercoms, smart locks, alarms.
+"""The Security & CCTV section (added 24 Dec 2026): home and shop security cameras, recorders, doorbells and intercoms, smart locks, alarms.
 
 They used to sit under "Accessories". secure() runs after photo.photo() and moves a listing here when its title, or the shop's own
 category, clearly says so. Webcams, dash cams, photo cameras, robot vacuums, monitors and hard drives stay where they are."""
