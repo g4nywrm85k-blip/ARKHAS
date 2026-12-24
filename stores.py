@@ -105,6 +105,7 @@ STORES = [
     # Sports
     {"name": "Brothers Sport", "bot": "shopify", "base": "https://brotherssportjo.com", "section": "sports", "status": "ready"},
     {"name": "Baraka Sports", "bot": "shopify", "base": "https://www.barakasports.com", "section": "sports", "status": "ready"},         # since 1975
+    # Dumyah, 24 Dec 2026: robots.txt and the sitemap (75,686 products) allow us, but category and product pages answer 403 with a check page. Off until they allow HabibiDealsPriceBot.
     # Not added: Dumyah and Bath & Body Works (answer our reader with "forbidden"), ACE (its site is an empty page), Total Tools (no prices shown),
     # V Perfumes, Abu Laila, Blue Moon, Genie (not clear that the perfumes are original), Kanzooz and Abdeen (a handful of products).
     # Not added: OfficeJo, Maysaloon, Umniat, Al Baraka Sooq (block our reader), Markat (robots.txt says no),
