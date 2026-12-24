@@ -3,7 +3,7 @@
    One file for the main page and for the /ar/ and /en/ pages. */
 (()=>{
 if(window.__habib)return;window.__habib=1;
-const LIVE=false;  // false = only people who opened the site once with ?habib see him; true = everybody
+const LIVE=true;  // false = only people who opened the site once with ?habib see him
 try{if(/[?&]habib\b/.test(location.search))localStorage.setItem("hb-try","1");if(!LIVE&&!localStorage.getItem("hb-try"))return}catch(e){if(!LIVE)return}
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
