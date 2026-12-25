@@ -1,24 +1,23 @@
-import json,re,os
-from concurrent.futures import ThreadPoolExecutor as T
-from collections import Counter
+import json,re,io,os,time,base64
 from playwright.sync_api import sync_playwright
 from bots import HEADERS
-L=json.load(open('tools/stock.json')); RX={'Zagzoog':r'(?m)^\s*(Add to cart|Out of Stock|Notify me)\s*$','Infiniarc':r'(?m)^\s*(In Stock|Out of Stock)\s*$'}
-def work(s):
-    o=[]
-    with sync_playwright() as pw:
-        b=pw.chromium.launch(); pg=b.new_page(user_agent=HEADERS['User-Agent'],locale='en-US'); pg.route(re.compile(r'\.(png|jpe?g|webp|gif|woff2?)(\?|$)'),lambda r:r.abort())
-        for n,u,p in [x for x in L if x[0]==s]:
-            x=''
-            try:
-                pg.goto(u,wait_until='domcontentloaded',timeout=60000)
-                try: pg.wait_for_function("/(^|\\n)\\s*(add to cart|out of stock|in stock|notify me)\\s*(\\n|$)/i.test(document.body.innerText)",timeout=9000)
-                except Exception: pass
-                pg.wait_for_timeout(700); x=pg.evaluate('document.body.innerText')
-            except Exception as e: pass
-            m=re.search(RX[s],x,re.I); v=float(p); seen=f'{v:,.0f}' in x or f'{v:.0f}' in x
-            o.append([u,(m[1].lower() if m else ''),seen]); pg.wait_for_timeout(500)
-        b.close()
-    print(s,Counter(x[1] for x in o),'price seen',sum(x[2] for x in o),'of',len(o),flush=True); return o
-with T(2) as X: R=[r for o in X.map(work,['Zagzoog','Infiniarc']) for r in o]
-os.makedirs('data',exist_ok=True); open('data/prices-stock.csv','w').write(json.dumps(R))
+from PIL import Image
+L=json.load(open('tools/verify.json')); ok=0; S=[]
+with sync_playwright() as pw:
+    b=pw.chromium.launch(); pg=b.new_page(user_agent=HEADERS['User-Agent'],locale='en-US',viewport={'width':1000,'height':900})
+    for s,p,t,u in L:
+        try:
+            r=pg.goto(u,wait_until='domcontentloaded',timeout=60000); pg.wait_for_timeout(6000); x=pg.evaluate('document.body.innerText')
+        except Exception as e: print('ERR',s,p,type(e).__name__,u); continue
+        v=float(p); f={f'{v:,.0f}',f'{v:.0f}',f'{v:,.2f}',f'{v:.2f}'}; n=re.sub(r'[\u00a0\u202f]',' ',x)
+        hit=[k for k in f if re.search(r'(?<![\d,.])'+re.escape(k)+r'(?![\d,]|\.\d)',n)]; ok+=bool(hit)
+        c=re.findall(r'[^\n]*(?:SAR|SR|⃁|ر\.س)[^\n]*|\n[\d,]{3,7}(?:\.\d\d)?(?=\n)',n)[:8]
+        out=re.search(r'(?im)^\s*(out of stock|sold out|notify me.*|unavailable)\s*$',n); add=re.search(r'(?i)add to (?:cart|bag)|buy now|اضف',n); print('SOLD?' if out and not add else 'stock',end=' '); print('OK ' if hit else 'NO ',s,p,'|',t,'|',r.status if r else '','' if hit else (u,c,n[:200].replace('\n',' / ')),flush=True)
+        try: S.append(Image.open(io.BytesIO(pg.screenshot(type='jpeg',quality=60))).resize((330,297)))
+        except Exception: pass
+    b.close()
+print('match',ok,'of',len(L))
+if S:
+    o=Image.new('RGB',(6*336,(len(S)+5)//6*303),'white')
+    for i,m in enumerate(S): o.paste(m,(i%6*336,i//6*303))
+    q=io.BytesIO(); o.save(q,'JPEG',quality=70); os.makedirs('data',exist_ok=True); open('data/prices-shot.csv','w').write(base64.b64encode(q.getvalue()).decode())
