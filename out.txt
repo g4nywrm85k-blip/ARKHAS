@@ -1,0 +1,102 @@
+## eXtra 2149 Zamil Comfort Split AC 12,400 BTU, Heat & Cool, Rotary Compr 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 399 Sony PS5 HYPERPOP DualSense Wireless Controller Techno Red 
+   SEEN ['Add To Cart', 'IN STOCK', 'IN STOCK'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":true', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stockLevel":1', '"stockLevel":112', '"stockLevel":32', '"stockLevel":581', '"stockLevelStatus":{"code":"inStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"lowStock","type":"StockLevelStatus"}']
+## eXtra 2999 Xiaomi 14T Pro, 5G, 1TB, Titan Black 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 10549 Apple IPAD PRO 2025, 2 TB, 16GB, 11 INCH, 5G M5, SILVER 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 1799 TCL, 50 Inch, QLED, 4K Smart TV, AI, Google TV 
+   SEEN ['Add To Cart', 'OUT OF STOCK'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":true', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevel":1', '"stockLevel":16', '"stockLevel":2', '"stockLevel":5', '"stockLevel":9', '"stockLevelStatus":{"code":"inStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"lowStock","type":"StockLevelStatus"}']
+## eXtra 2199 Ikarao, Karaoke, speaker with 13.3'' screen, 2 Wireless Micr 
+   SEEN ['Add To Cart', 'OUT OF STOCK'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":true', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevel":2', '"stockLevel":4', '"stockLevelStatus":{"code":"inStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"lowStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 369 Logitech Keys to GO 2 Wireless Keyboard, Graphite 
+   SEEN ['Add To Cart', 'OUT OF STOCK', 'IN STOCK'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stockLevel":0', '"stockLevel":19', '"stockLevelStatus":{"code":"inStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 3999 SAMSUNG Galaxy S25 Ultra, 5G, 512 GB, Titanium Silverblue 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevel":14', '"stockLevel":334', '"stockLevel":408', '"stockLevel":440', '"stockLevelStatus":{"code":"inStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 399 Apple 41mm Pacific Blue Magnetic Link,S/M 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 487 Honor X7d, 4G, 256 GB, Meteor Silver 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":"Last_Piece_Deal"', '"productStatus":"extra12"', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 7299 SAMSUNG Galaxy Z Fold 6, 5G, 256 GB, Navy 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 519 Samsung Galaxy A05s, 4G, 128GB, Black. 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 3179 LG One Door Referigerator, 13.6 Cu.ft, Linear Cooling , Inve 
+   SEEN ['Add To Cart', 'IN STOCK'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevel":96', '"stockLevelStatus":{"code":"inStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 2399 Infinix, XBOOK B14, AMD Ryzen 3, 14 Inch FHD , 8GB, 512GB, S 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 4000 Samsung QLED 4K TV, 85 Inch, 4K Upscaling, Secured by Knox 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":"extra10"', '"productStatus":"extra12"', '"productStatusHtml":null', '"purchasable":true', '"stockLevel":0', '"stockLevel":6', '"stockLevelStatus":{"code":"lowStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 7799 Hitachi, Side by Side 4-Doors (Total 20.3 C.F.) REF 14.8 C.F 
+   SEEN ['Add To Cart'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":"Online Exclusive"', '"productStatus":"extra10"', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevel":12', '"stockLevel":6', '"stockLevelStatus":{"code":"inStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"lowStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 5749 APPLE IPAD AIR 6 GEN, 5G, 13 INCH, 512 GB, SPACE GREY 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 1599 OPPO Reno 15 F, 5G, 256 GB, Aurora Blue 
+   SEEN ['Add To Cart', 'OUT OF STOCK', 'IN STOCK', 'IN STOCK'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":true', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevel":1', '"stockLevel":26', '"stockLevel":75', '"stockLevelStatus":{"code":"inStock","type":"StockLevelStatus"}', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 1299 Apple iPhone 12, 5G, 256GB, Red 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 999 Apple iPhone 12, 5G, 64GB, White 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 4699 Apple iPhone 13 Pro , 5G, 128GB, Gold 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## eXtra 5199 Apple iPhone 13 Pro , 5G, 256GB, Silver 
+   SEEN ['OUT OF STOCK', 'Unavailable', 'Notify me when it’s available', 'Notify me'] 
+   RAW ['"availability": "https://schema.org/InStock"', '"availabilityCode":"pieces"', '"availableForPickUpInStore":false', '"availableForPickup":false', '"productStatus":null', '"productStatusHtml":null', '"purchasable":true', '"stock":null', '"stockLevel":0', '"stockLevelStatus":{"code":"outOfStock","type":"StockLevelStatus"}']
+## Alkhunaizan 2099.00 LG Washing Machine Automatic Front Load Drying 75% 7 kg, Dir 
+   SEEN ['Buy Now , Pay Later', 'ADD TO CART'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":16']
+## Alkhunaizan 2599.00 HAIER Air Conditioner Split Cold Only 18000 BTU Inverter Wif 
+   SEEN ['Buy Now , Pay Later', 'ADD TO CART'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":81']
+## Alkhunaizan 2799.00 MIDEA Built-In Refrigerator 8.5 Cu.ft 240 L White Efficiency 
+   SEEN ['Buy Now , Pay Later', 'ADD TO CART'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":3']
+## Alkhunaizan 6699.00 SAMSUNG Refrigerator SBS 21.5 Cu.ft 609 L Water Dispenser Si 
+   SEEN ['Buy Now , Pay Later', 'ADD TO CART'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":5']
+## Alkhunaizan 899.00 KENWOOD Food Processor 1000 W, 3 L 36 Functions 
+   SEEN ['Buy Now , Pay Later', 'OUT OF STOCK', 'NOTIFY ME'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":0']
+## Alkhunaizan 2099.00 MIDEA Refrigerator TMF Inverter 15.9 Cu.ft, 450 L 450 L Silv 
+   SEEN ['Buy Now , Pay Later', 'ADD TO CART'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":35']
+## Alkhunaizan 124.00 BLACK+DECKER Blender 400 W With 2 Grinding Mills Practical P 
+   SEEN ['Buy Now , Pay Later', 'ADD TO CART'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":1']
+## Alkhunaizan 3999.00 LG Refrigerator SBS 17.9 Cu.ft Effective Cooling With Practi 
+   SEEN ['Buy Now , Pay Later', 'ADD TO CART'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":10']
+## Alkhunaizan 799.00 MIDEA Washing Machine Twin Tub 10 kg Strong And Practical Wa 
+   SEEN ['Buy Now , Pay Later', 'OUT OF STOCK', 'NOTIFY ME'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":0']
+## Alkhunaizan 179.00 PHILIPS Steam Iron 2100 W Steam 30 g/min White 
+   SEEN ['Buy Now , Pay Later', 'ADD TO CART'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":49']
+## Alkhunaizan 5949.00 LG Dryer Condenser Heat Pump 18 kg With Drying Sensor, Sensi 
+   SEEN ['Buy Now , Pay Later', 'OUT OF STOCK', 'NOTIFY ME'] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":0']
+## Alkhunaizan 2199.00 MIDEA Built-In Dishwasher 2 Rack 14-Place Setting 7 Programs 
+   SEEN [] 
+   RAW ['"availability": "https://schema.org/InStock"', '\\"Qty\\":\\"Qty\\"', '\\"Quantity\\":\\"Quantity\\"', '\\"availability\\": \\"https://schema.org/InStock\\"', '\\"qty\\":0']
