@@ -1,0 +1,177 @@
+Sony stop 2 200
+Sony World 298 [{'store': 'Sony World', 'title': 'Sony NP-SA100 | SA-type high capacity rechargeable battery pack', 'brand': 'Sony World - KSA', 'sku': 'NP-SA100', 'mpn': 'NP-SA100', 'gtin': '', 'price': '459.00', 'old': '459.00', 'cur': 'SAR', 'stock': 'InStock', 'stock2': '', 'image': 'https://cdn.shopify.com/s/files/1/0924/8338/7704/files/VX9591_right-Mid.jpg?v=1778656242', 'url': 'https://sonyworld.sa/en/products/sony-np-sa100-sa-type-high-capacity-rechargeable-battery-pack'}, {'store': 'Sony World', 'title': 'Sony RX10 V | 24–600 mm* High-zoom Camera with Real-time Recognition AF, 20.1 MP Sensor and 30 fps blackout-free burst shooting | DSC-RX10M5', 'brand': 'Sony World - KSA', 'sku': 'DSC-RX10M5BCAP2', 'mpn': 'DSC-RX10M5BCAP2', 'gtin': '', 'price': '9899.00', 'old': '9899.00', 'cur': 'SAR', 'stock': 'OutOfStock', 'stock2': '', 'image': 'https://cdn.shopify.com/s/files/1/0924/8338/7704/files/CX64130_front_turry-Mid_17e5c6d8-ead3-4986-97d1-962ed18b15a9.jpg?v=1783583165', 'url': 'https://sonyworld.sa/en/products/sony-rx10-v-24-600-mm-high-zoom-camera-20-1-mp-sensor-30-fps-blackout-free-burst-shooting-dsc-rx10m5'}, {'store': 'Sony World', 'title': 'Sony PlayStation 5 Grand Theft Auto VI - GTA Limited-Edition DualSense® Wireless Controller White', 'brand': 'Sony World - KSA', 'sku': 'CFI-ZCT2WZIX', 'mpn': 'CFI-ZCT2WZIX', 'gtin': '', 'price': '399.00', 'old': '399.00', 'cur': 'SAR', 'stock': 'InStock', 'stock2': '', 'image': 'https://cdn.shopify.com/s/files/1/0924/8338/7704/files/DSWC_LE_GTA_VI_WHITE_RNDR_LT_PROD_RGB_KIA_260819.jpg?v=1788777843', 'url': 'https://sonyworld.sa/en/products/sony-playstation-5-grand-theft-auto-vi-gta-limited-edition-dualsense®-wireless-controllers'}]
+SM dyson 646 646 ['https://www.dyson.sa/en-SA/', 'https://www.dyson.sa/en-SA/products', 'https://www.dyson.sa/en-SA/products/vacuum-cleaners', 'https://www.dyson.sa/en-SA/products/vacuum-cleaners/dyson-v8', 'https://www.dyson.sa/en-SA/products/vacuum-cleaners/dyson-v8/overview'] ['https://www.dyson.sa/en-SA/', 'https://www.dyson.sa/en-SA/products', 'https://www.dyson.sa/en-SA/products/vacuum-cleaners']
+## dyson 200 213494 https://www.dyson.sa/en-SA/new-launch/washg1
+    SAR|"price" 1
+        'Leap/js/dyson-language-change": {}\n         }\n    }</script><script>\n    \n    window.focVariable = \'Your order total is SAR0.00, so no payment is required. Please confirm your order and we will deliver to you for free.\';</script> <div class="widget block block-static-block"></div'
+## dyson 200 218174 https://www.dyson.sa/en-SA/new-launch/ontrac
+    SAR|"price" 1
+        'Leap/js/dyson-language-change": {}\n         }\n    }</script><script>\n    \n    window.focVariable = \'Your order total is SAR0.00, so no payment is required. Please confirm your order and we will deliver to you for free.\';</script> <div class="widget block block-static-block"></div'
+SM zamil 132 26 ['https://zamilac.com/en/product/air-flow-deflector-easy-installation-no-wall-drilling-required', 'https://zamilac.com/en/product/zamil-classic-window-ac-inverter-20600-btu-coldhot', 'https://zamilac.com/en/product/zamil-window-ac-18000-btu-cold-hot', 'https://zamilac.com/en/product/cooline-inverter-pro-x-2027-cold-30000-btu-ai-vision-smart-link-wifi-uvc', 'https://zamilac.com/en/product/cooline-inverter-pro-x-2027-cold-24000-btu'] ['https://zamilac.com/en/buying-guide', 'https://zamilac.com/en/about-us', 'https://zamilac.com/en/about-us/senaat']
+## zamil 200 443302 https://zamilac.com/en/product/zamil-oasis-inverter-split-ac-30000-btu-cold
+   LD {"@context":"https://schema.org","@type":"Product","@id":"http://zamilac.com/en/product/zamil-oasis-inverter-split-ac-30000-btu-cold/#product","name":"Zamil Oasis Inverter - Split AC - 30,000 BTU - Cold","description":"","image":["https://dev.zamilac-static.com/data/uploads/20-05-2026/6b0cc95673e46b4cdb1824c50669d6ef396ff820/AIZ-IDU-2026.png"],"model":"AIZ30ECIKBB-R32 - AKZ30EIRCJKBB-R32","sku":"AIZ30EC0R32","brand":{"@type":"Organization","@id":"http://zamilac.com/en/brand/zamil-oasis#organizat
+    SAR|"price" 7
+        's":{"@type":"Offer","url":"http://zamilac.com/en/product/zamil-oasis-inverter-split-ac-30000-btu-cold","priceCurrency":"SAR","price":3999,"availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@id":"http://zamilac.com/en#organizat'
+        '@type":"Offer","url":"http://zamilac.com/en/product/zamil-oasis-inverter-split-ac-30000-btu-cold","priceCurrency":"SAR","price":3999,"availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@id":"http://zamilac.com/en#organization"}'
+        '"_92\\":-5,\\"_93\\":75,\\"_94\\":95,\\"_96\\":81},\\"active\\",true,\\"title\\",\\"Save Before the Year Ends! Get Your AC for Only SAR 1,799\\",\\"fontSize\\",1.25,\\"fontWeight\\",950,\\"backgroundColor\\",\\"#ff0000\\",\\"textColor\\",\\"#ffffff\\",\\"logoEn\\",\\"logoAr\\",\\"date\\",\\"25-12-2026\\",\\"timer'
+        'lationPrices\\",[204,210,214,218,220],{\\"_92\\":205,\\"_206\\":207,\\"_208\\":209},\\"Remove fee for the old split AC unit 100 SAR and for Window AC 50 SAR\\",\\"unit\\",\\"per unit\\",\\"price\\",\\"100\\",{\\"_92\\":211,\\"_206\\":212,\\"_208\\":213},\\"Supply and installation of rubber bases for out'
+## zamil 200 430802 https://zamilac.com/en/product/zamil-oasis-inverter-split-ac-24000-btu-cold
+   LD {"@context":"https://schema.org","@type":"Product","@id":"http://zamilac.com/en/product/zamil-oasis-inverter-split-ac-24000-btu-cold/#product","name":"Zamil Oasis Inverter  - Split AC - 24,000 BTU - Cold","description":"","image":["https://dev.zamilac-static.com/data/uploads/10-09-2026/978b1f37978b15622ba4f37c054fdd7461839ad9/AIZ-IDU.png"],"model":"AIZ24ECIKBB-R32 - AKZ24EIRCJKBK-R32","sku":"AIZ24EC - R32","brand":{"@type":"Organization","@id":"http://zamilac.com/en/brand/zamil-oasis#organizatio
+    SAR|"price" 7
+        's":{"@type":"Offer","url":"http://zamilac.com/en/product/zamil-oasis-inverter-split-ac-24000-btu-cold","priceCurrency":"SAR","price":2699,"availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@id":"http://zamilac.com/en#organizat'
+        '@type":"Offer","url":"http://zamilac.com/en/product/zamil-oasis-inverter-split-ac-24000-btu-cold","priceCurrency":"SAR","price":2699,"availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@id":"http://zamilac.com/en#organization"}'
+        '"_92\\":-5,\\"_93\\":75,\\"_94\\":95,\\"_96\\":81},\\"active\\",true,\\"title\\",\\"Save Before the Year Ends! Get Your AC for Only SAR 1,799\\",\\"fontSize\\",1.25,\\"fontWeight\\",950,\\"backgroundColor\\",\\"#ff0000\\",\\"textColor\\",\\"#ffffff\\",\\"logoEn\\",\\"logoAr\\",\\"date\\",\\"25-12-2026\\",\\"timer'
+        'lationPrices\\",[204,210,214,218,220],{\\"_92\\":205,\\"_206\\":207,\\"_208\\":209},\\"Remove fee for the old split AC unit 100 SAR and for Window AC 50 SAR\\",\\"unit\\",\\"per unit\\",\\"price\\",\\"100\\",{\\"_92\\":211,\\"_206\\":212,\\"_208\\":213},\\"Supply and installation of rubber bases for out'
+SM honor 47978 1599 ['https://www.honor.com/sa-en/', 'https://www.honor.com/sa-en/album/', 'https://www.honor.com/sa-en/album/honor7x/', 'https://www.honor.com/sa-en/album/honor7x/1/', 'https://www.honor.com/sa-en/album/honor10/'] ['https://www.honor.com/cn/support/content/zh-cn15829083/', 'https://www.honor.com/cn/support/content/zh-cn15857506/', 'https://www.honor.com/cn/support/content/zh-cn15857144/']
+## honor 200 533643 https://www.honor.com/sa-en/blog/what-is-ram-and-rom-in-mobile/
+    SAR|"price" 2
+        'text/javascript">\n    window.putCurrencyFront=Boolean(true);\n    window.thousandSeparator=",";\n    window.currencyUnit="SAR";\n    window.isoCurrencyUnit="SAR";\n    window.decimalPoint= ".";\n    window.showCurrencySpace=Boolean(true);\n    window.showDecimal= Boolean(true);\n    win'
+        'rrencyFront=Boolean(true);\n    window.thousandSeparator=",";\n    window.currencyUnit="SAR";\n    window.isoCurrencyUnit="SAR";\n    window.decimalPoint= ".";\n    window.showCurrencySpace=Boolean(true);\n    window.showDecimal= Boolean(true);\n    window.putFromFront=Boolean(true);\n\n '
+## honor 200 526779 https://www.honor.com/sa-en/blog/is-wireless-charging-faster/
+    SAR|"price" 2
+        'text/javascript">\n    window.putCurrencyFront=Boolean(true);\n    window.thousandSeparator=",";\n    window.currencyUnit="SAR";\n    window.isoCurrencyUnit="SAR";\n    window.decimalPoint= ".";\n    window.showCurrencySpace=Boolean(true);\n    window.showDecimal= Boolean(true);\n    win'
+        'rrencyFront=Boolean(true);\n    window.thousandSeparator=",";\n    window.currencyUnit="SAR";\n    window.isoCurrencyUnit="SAR";\n    window.decimalPoint= ".";\n    window.showCurrencySpace=Boolean(true);\n    window.showDecimal= Boolean(true);\n    window.putFromFront=Boolean(true);\n\n '
+## lg 200 1053771 https://www.lg.com/sa_en/tv-soundbars/all-tvs/
+   LD {"@context":"https://schema.org","@type":["CollectionPage","WebPage"],"@id":"https://www.lg.com/sa_en/tv-soundbars/all-tvs/#webpage","name":"Discover All LG TVs and Home Displays | LG SA","description":"Browse all LG TVs on LG KSA including OLED, QNED, and UHD models. Compare screen sizes, smart features, and picture quality across the lineup.","mainEntity":{"@type":"ItemList","@id":"https://www.lg.com/sa_en/tv-soundbars/all-tvs/#list","itemListOrder":"https://schema.org/ItemListOrderAscending",
+    SAR|"price"|obsSellingPrice 91
+        'iewOptionsText&quot;:&quot;View Option&quot;,&quot;compareText&quot;:&quot;Compare&quot;,&quot;currencyCode&quot;:&quot;SAR&quot;,&quot;retailerPricingText&quot;:&quot;See Retailer for Pricing&quot;,&quot;wtbText&quot;:&quot;Where To Buy&quot;,&quot;wtbCTAText&quot;:&quot;Where T'
+        ';:{\\&quot;@type\\&quot;:\\&quot;Offer\\&quot;,\\&quot;price\\&quot;:\\&quot;4899.00\\&quot;,\\&quot;priceCurrency\\&quot;:\\&quot;SAR\\&quot;,\\&quot;availability\\&quot;:\\&quot;https://schema.org/InStock\\&quot;}}},{\\&quot;@type\\&quot;:\\&quot;ListItem\\&quot;,\\&quot;@id\\&quot;:\\&quot;https://w'
+        ';:{\\&quot;@type\\&quot;:\\&quot;Offer\\&quot;,\\&quot;price\\&quot;:\\&quot;2629.00\\&quot;,\\&quot;priceCurrency\\&quot;:\\&quot;SAR\\&quot;,\\&quot;availability\\&quot;:\\&quot;https://schema.org/InStock\\&quot;}}},{\\&quot;@type\\&quot;:\\&quot;ListItem\\&quot;,\\&quot;@id\\&quot;:\\&quot;https://w'
+        ';:{\\&quot;@type\\&quot;:\\&quot;Offer\\&quot;,\\&quot;price\\&quot;:\\&quot;9499.00\\&quot;,\\&quot;priceCurrency\\&quot;:\\&quot;SAR\\&quot;,\\&quot;availability\\&quot;:\\&quot;https://schema.org/InStock\\&quot;}}},{\\&quot;@type\\&quot;:\\&quot;ListItem\\&quot;,\\&quot;@id\\&quot;:\\&quot;https://w'
+   links 216 ['/sa_en/about-lg/career/', '/sa_en/about-lg/press-and-media/', '/sa_en/about-lg/sustainability/', '/sa_en/air-conditioning/', '/sa_en/air-conditioning/ac-tips/', '/sa_en/air-purifiers/', '/sa_en/all-offers/?utm_source=gnb_card&amp;utm_medium=LGESJ.html', '/sa_en/appliance-tips-and-guides/', '/sa_en/best/', '/sa_en/brandshop/', '/sa_en/built-in-appliances/', '/sa_en/built-in-appliances/all-built-in-appliances/']
+## lg2 404 600666 https://www.lg.com/sa_en/laundry/washing-machines/
+    SAR|"price"|obsSellingPrice 14
+        'iewOptionsText&quot;:&quot;View Option&quot;,&quot;compareText&quot;:&quot;Compare&quot;,&quot;currencyCode&quot;:&quot;SAR&quot;,&quot;retailerPricingText&quot;:&quot;See Retailer for Pricing&quot;,&quot;wtbText&quot;:&quot;Where To Buy&quot;,&quot;wtbCTAText&quot;:&quot;Where T'
+        'CASHBACK 2000&quot;,&quot;color&quot;:&quot;font-red&quot;},&quot;Use Code Big10&quot;:{&quot;name&quot;:&quot;Cashback SAR 199 for Next Purchase&quot;,&quot;color&quot;:&quot;font-red&quot;},&quot;BEST PRICE&quot;:{&quot;name&quot;:&quot;Kitchen Festival&quot;,&quot;color&quot;:'
+        '           page_type: "",\n              error_type: "",\n              country_code: "SA",\n              currency_code: "SAR",\n            },\n            product: {\n              category2: "",\n              category3: "",\n              category4: "",\n              sku: "",\n      '
+        '"><strong>Cookies Setting</strong></div></div></div><div class="c-list" role="list"><div class="c-list__item LGCOM_NECESSARY" role="listitem"><label class="c-checkbox-toggle" for="cookie-agree0" aria-labelledby="cookie-agree-label0"><input type="checkbox" id="cookie-agree0" name='
+   links 212 ['/sa_en/about-lg/career/', '/sa_en/about-lg/press-and-media/', '/sa_en/about-lg/sustainability/', '/sa_en/air-conditioning/', '/sa_en/air-conditioning/ac-tips/', '/sa_en/air-purifiers/', '/sa_en/all-offers/?utm_source=gnb_card&amp;utm_medium=LGESJ.html', '/sa_en/appliance-tips-and-guides/', '/sa_en/best/', '/sa_en/brandshop/', '/sa_en/built-in-appliances/', '/sa_en/built-in-appliances/all-built-in-appliances/']
+LG robots # LG.com robots.txt
+# Crawl policy is managed in the User-agent: * group.
+
+User-agent: *
+Allow: /
+Disallow: *?bvstate=pg*
+Disallow: /*nf-ec*
+Disallow: /*f-ec*
+Disallow: /*/search*?*
+Disallow: /*/*.ldwf*
+Disallow: /*/support/product-help/doc*
+Disallow: /*/support/error-pages
+Disallow: /error
+Disallow: /common/bug
+Disallow: /common/content_*
+Disallow: /common/error
+Disallow: /common/search/
+Disallow: /common/support
+Disallow: /templatedata
+Disallow: /war
+Disallow: /download/support/contactus
+Disallow: /download/support
+Disallow: /*.ajax$
+Disallow: /us/about-lg/investor-relations/
+Disallow: /*gclid
+Disallow: /us/includes/
+Disallow: /us/cms-templates/
+Disallow: /us/common/
+Disallow: /us/compare/
+Disallow: /us/sys/
+Disallow: /us/application-data
+Disallow: /us/secure
+Disallow: /us/*/*?bvdata=*
+Disallow: /us/*/*?bvroute*
+Disallow: /us/*/*?bvstate*
+Disallow: /u
+## huawei 200 158161 https://consumer.huawei.com/sa-en/shop/
+    SAR|"price" 1
+        'in";\n      var servingGatewayHost = "https:\\/\\/sgw\\-sg.c.huawei.com";\n\n      // 价格货币展示：货币代码\n      var ecCurrencyCode = "SAR";\n\n      // 价格货币展示：货币符号位置处理\n      var putCurrencyFront = "true" !== \'\'\n        ? JSON.parse("true")\n        : true;\n\n      // 价格货币展示：from显示与否\n      var show'
+   links 8 ['/sa-en/shop/cart/', '/sa-en/shop/delivery-policy/', '/sa-en/shop/faq/', '/sa-en/shop/find-your-order/', '/sa-en/shop/membership-policy/', '/sa-en/shop/return-policy/', '/sa-en/shop/sales-policy/', 'https://consumer.huawei.com/sa-en/shop/']
+## huawei2 200 336348 https://consumer.huawei.com/sa-en/phones/
+    SAR|"price" 1
+        'in";\n      var servingGatewayHost = "https:\\/\\/sgw\\-sg.c.huawei.com";\n\n      // 价格货币展示：货币代码\n      var ecCurrencyCode = "SAR";\n\n      // 价格货币展示：货币符号位置处理\n      var putCurrencyFront = "true" !== \'\'\n        ? JSON.parse("true")\n        : true;\n\n      // 价格货币展示：from显示与否\n      var show'
+## apple 200 330837 https://www.apple.com/sa-en/shop/buy-iphone
+    SAR|"price"|ر\.س 89
+        'ge":false,"encryptedStoreId":"wFJ7YH7P7XCTXUHDD","serverName":"868000","characterSetForCountry":"UTF-8","currencyCode":"SAR","computedChannel":"AOS: iPhone","storeSegmentVariable":"AOS: SA-EN Consumer","storeFrontId":"807066","computedCustomStoreName":"AOS: Saudi Arabia Consumer '
+        'mputedCustomStoreName":"AOS: Saudi Arabia Consumer EN","langAttribute":"en-sa","evarDataNodesEnabled":true},"currency":"SAR","area":"shop"}}</script>\n            <script type="application/json" id="graffiti-tags">[{"u":"","c":"sha256-Uf1iP7Db6BSVQPLhtolmz+Cyilxfnj4LddBdnjsKHBw=",'
+        'e price">\n                                                                                    From <span class="nowrap">SAR 9,499</span>\n                                                                                </div>\n                                                        '
+        'e price">\n                                                                                    From <span class="nowrap">SAR 5,699</span>\n                                                                                </div>\n                                                        '
+   links 0 []
+APPLE robots # robots.txt for https://www.apple.com/
+
+User-agent: *
+Disallow: /*shop/browse/overlay/*
+Disallow: /*shop/iphone/payments/overlay/*
+Disallow: /cn/*/aow/*
+Disallow: /tmall*
+Allow: /ac/globalnav/2.0/*/images/ac-globalnav/globalnav/search/*
+
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+Allow: /*shop/browse/overlay/*
+Allow: /*shop/iphone/payments/overlay/*
+
+User-agent: Baiduspider
+Disallow: /*
+Allow: /cn/*
+Allow: /cn-edu/*
+Allow: /cn-k12/*
+
+User-agent: HaoSouSpider
+Disallow: /*
+Allow: /cn/*
+Allow: /cn-edu/*
+Allow: /cn-k12/*
+
+User-agent: Sogou web spider
+Disallow: /*
+Allow: /cn/*
+Allow: /cn-k12/*
+
+User-agent: Sogou inst spider
+Disallow: /*
+Allow: /cn/*
+Allow: /cn-k12/*
+
+User-agent: Sogou spider2
+Disallow: /*
+Allow: /cn/*
+Allow: /cn-k12/*
+
+#DaumWebMasterTool:6ff40e0f09564a9d4e3bc80e7cbde7c196677a2f5f610eb9c029836774f9a8e9:D9a8IEFAzmC/NWsQ3tB0Wg==
+
+Sitemap: https://www.apple.com/shop/sitemap.xml
+Sitemap: https://www.apple.com/autopush/sitemap/sitemap-index.xml
+Sitemap: https://www.apple.com/newsroom/sitemap.xml
+Sitemap: https://www.apple.com/retail/sitemap/sitemap.xml
+Sitemap: https://www.apple.com/today/sitemap-index.xml
+
+## honor 200 928058 https://www.honor.com/sa-en/shop/
+    SAR|"price" 366
+        's and Promotions | HONOR KSA</title>\n    \n\n\n\n<meta name="keywords"/>\n\n\n    <meta name="description" content="Save up to SAR 2900 with 12 months 0% instalments and discover the latest promotions, offers, deals at HONOR Saudi Arabia. Including mobile phones, tablets and wearables."'
+        'ers and Promotions | HONOR KSA"/>\n    <meta property="og:url"/>\n    <meta property="og:description" content="Save up to SAR 2900 with 12 months 0% instalments and discover the latest promotions, offers, deals at HONOR Saudi Arabia. Including mobile phones, tablets and wearables."'
+        'text/javascript">\n    window.putCurrencyFront=Boolean(true);\n    window.thousandSeparator=",";\n    window.currencyUnit="SAR";\n    window.isoCurrencyUnit="SAR";\n    window.decimalPoint= ".";\n    window.showCurrencySpace=Boolean(true);\n    window.showDecimal= Boolean(true);\n    win'
+        'rrencyFront=Boolean(true);\n    window.thousandSeparator=",";\n    window.currencyUnit="SAR";\n    window.isoCurrencyUnit="SAR";\n    window.decimalPoint= ".";\n    window.showCurrencySpace=Boolean(true);\n    window.showDecimal= Boolean(true);\n    window.putFromFront=Boolean(true);\n\n '
+## philips 200 1319180 https://www.philips.sa/en/c-m-ho/cooking/airfryer/latest
+    SAR|"price" 5
+        '"$Ld1\\",null,{\\"pageContext\\":{\\"pageProps\\":{\\"locale_code\\":\\"en_SA\\",\\"locale_country\\":\\"sa\\",\\"locale_currency\\":\\"SAR\\",\\"locale_language\\":\\"en\\",\\"locale_region\\":\\"GR\\",\\"locale_zone\\":\\"META\\",\\"login_status\\":\\"guest\\",\\"page_affiliation\\":\\"public\\",\\"page_canonical\\"'
+        'e\\":\\"en\\",\\"locales\\":[\\"ar\\",\\"en\\"],\\"defaultLocale\\":\\"ar\\",\\"switchLocale\\":\\"\\",\\"country\\":\\"SA\\",\\"currency\\":\\"SAR\\",\\"region\\":\\"GR\\",\\"zone\\":\\"META\\",\\"navigation\\":\\"P2C main navigation\\",\\"dir\\":\\"ltr\\",\\"localeCode\\":\\"en_SA\\",\\"languageCode\\":\\"en-sa\\",\\"pubShopSi'
+        '"$Ld1\\",null,{\\"pageContext\\":{\\"pageProps\\":{\\"locale_code\\":\\"en_SA\\",\\"locale_country\\":\\"sa\\",\\"locale_currency\\":\\"SAR\\",\\"locale_language\\":\\"en\\",\\"locale_region\\":\\"GR\\",\\"locale_zone\\":\\"META\\",\\"login_status\\":\\"guest\\",\\"page_affiliation\\":\\"public\\",\\"page_canonical\\"'
+        '"$Ld1\\",null,{\\"pageContext\\":{\\"pageProps\\":{\\"locale_code\\":\\"en_SA\\",\\"locale_country\\":\\"sa\\",\\"locale_currency\\":\\"SAR\\",\\"locale_language\\":\\"en\\",\\"locale_region\\":\\"GR\\",\\"locale_zone\\":\\"META\\",\\"login_status\\":\\"guest\\",\\"page_section\\":\\"main\\",\\"page_sector\\":\\"CP\\",\\'
+## hp 200 1028531 https://www.hp.com/sa-en/shop/laptops-tablets.html
+    SAR|"price" 108
+        "  siteSubType: 'public',\n        errorPage: false,\n        mainSKU: '',\n        ecommerce: {\n            currencyCode: 'SAR'\n        }\n    };\n    pagePropertiesData.mainSKU = undefined;\n    \n    \n    \n            if (!pagePropertiesData.search) {\n            pagePropertiesData.se"
+        'icsuiteCatalog\\/js\\/autocomplete\\/product-attribute"}},\n                                    "priceFormat" : {"pattern":"SAR\\u00a0%s","precision":"2","requiredPrecision":"2","decimalSymbol":".","groupSymbol":",","groupLength":3,"integerRequired":false,"isShowDecimalForSavePrice":"'
+        '="filter-options-title "\n                                aria-expanded="true"\n                                data-code="price"\n                                data-key="1">\n                                                            <span class="filter-options-title-tooltip"\n   '
+        'ent"\n                                     class="filter-options-content"\n                                     data-code="price"\n                                     data-title="Price">\n                                    <div class="smile-es-range-slider stellar-body__extra-small'
+## delonghi 404 1174478 https://www.delonghi.com/en-sa/c/coffee
+    SAR|"price" 3
+        '"\\u002Fyinsi-zhengce","returnPolicy":""}]}},{"id":"delonghi-ww","l10n":{"supportedCurrencies":["EUR","BGN","RSD","AED","SAR","EGP"],"defaultCurrency":"EUR","defaultLocale":"en","supportedLocales":[{"id":"sr-RS","preferredCurrency":"RSD","alias":"sr-rs","cookiePolicy":"\\u002Fcooki'
+        'icy":"\\u002Fcookie-policy","privacyPolicy":"\\u002Fprivacy-policy","returnPolicy":""},{"id":"en-SA","preferredCurrency":"SAR","alias":"en-sa","cookiePolicy":"\\u002Fcookie-policy","privacyPolicy":"\\u002Fprivacy-policy","returnPolicy":""},{"id":"en-EG","preferredCurrency":"EGP","ali'
+        't\\t\\t\\"kenwood-ww\\",\\r\\n\\t\\t\\t\\"braun-ww\\"\\r\\n\\t\\t]\\r\\n\\t},\\r\\n\\t{\\r\\n\\t\\t\\"id\\": \\"en_SA\\",\\r\\n\\t\\t\\"currencyCode\\": \\"SAR\\",\\r\\n\\t\\t\\"siteID\\": [\\r\\n\\t\\t\\t\\"delonghi-ww\\",\\r\\n\\t\\t\\t\\"kenwood-ww\\",\\r\\n\\t\\t\\t\\"braun-ww\\"\\r\\n\\t\\t]\\r\\n\\t},\\r\\n\\t{\\r\\n\\t\\t\\"id\\": \\"en_EG\\",\\r\\n\\t\\t\\"'
+   links 1 ['/en-sa/privacy-policy']
+## https://www.samsung.com/robots.txt (200, 'User-agent: *\nUser-agent: Googlebot\nUser-agent: AdsBot-Google\nUser-agent: Googlebot-Image\nUser-agent: OAI-SearchBot\nUser-agent: GPTBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Google-Extended\nDisallow:\nDisallow: /*/business/search/\nDisallow: /*/parking\nDisallow: /*/parking/\nDisallow: /*/search/\nDisallow: /*/ai-search/\nDisallow: /*/business/ai-search/\nDisallow: /*/aisearch/\nDisallow: /*/business/aisearch/\nDisallow: /*/system/*\nAllow: /uk/info/contactus/email-the-ceo/\nDisallow: /*/info/contactus/email-the-ceo/\nDisallow: /*/c/p/\nDisallow: /de/aboutsamsung/inner-circle-2017/\nDisallow: /ru/cdm/*\nDisallow: /uk/*productcompare\nDisallow: /uk/wdc/*\nDisallow: /us/dealer/*\nDisallow: /us/epp/*\nDisallow: /us/support/service/agent/*\nDisallow: /us/business/search/\nDisallow: /us/api/\nDisallow: /us/trade-in/program-violation/\nDisallow: /sg/ab/*\nDisallow: /*/*bvstate*\nDisallow: /*/_j')
+## https://bhstore.com.sa/robots.txt (200, '<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.png?v="/><link rel="apple-touch-icon" href="/apple-touch-icon-192.png"/><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"/><link rel="manifest" href="/manifest.json"/><title>BH Store</title><link id="bootstrap-ltr" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"><link id="bootstrap-rtl" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous"><style>@media (min-width:120')
+## https://bhstore.com.sa/sa-en (200, '<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.png?v="/><link rel="apple-touch-icon" href="/apple-touch-icon-192.png"/><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"/><link rel="manifest" href="/manifest.json"/><title>BH Store</title><link id="bootstrap-ltr" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"><link id="bootstrap-rtl" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous"><style>@media (min-width:120')
+## https://bhstore.com.sa/sitemap.xml (200, '<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.png?v="/><link rel="apple-touch-icon" href="/apple-touch-icon-192.png"/><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#000000"/><link rel="manifest" href="/manifest.json"/><title>BH Store</title><link id="bootstrap-ltr" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"><link id="bootstrap-rtl" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous"><style>@media (min-width:120')
+## https://api.bhstore.com.sa/ (403, '{"status":403,"message":"Invalid API key","code":"invalid_api_key"}')
