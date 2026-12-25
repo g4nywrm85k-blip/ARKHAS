@@ -1,0 +1,12 @@
+ak-asset.jarir.com 24 bad 0
+images.samsung.com 8 bad 0
+cdn.shopify.com 32 bad 0
+zagzoog.com 7 bad 0
+images.tamkeenstores.com.sa 42 bad 0
+img.saco.sa 28 bad 0
+assets.bhstore.com.sa 57 bad 0
+img.alkhn.com 56 bad 0
+imgs.dev-almanea.com 89 bad 0
+media.extra.com 191 bad 0
+ms-cdn2.alsaifgallery.com 157 bad 0
+691 1627 KB
