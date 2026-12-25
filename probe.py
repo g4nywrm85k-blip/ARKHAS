@@ -1,25 +1,17 @@
 from lib_sa import *
-import bots
-from collections import Counter
-# prices here are in riyals, written before or after the number
-_a=r"match(/([\d,]+(?:\.\d+)?)\s*(?:JD|JOD)(?!\s*\/)/)"; _b=r"match(/([\d,]+(?:\.\d+)?)\s*(?:JD|JOD)\s*Save/i)"
-assert _a in bots.SAMSUNG_JS and _b in bots.SAMSUNG_JS
-bots.SAMSUNG_JS=bots.SAMSUNG_JS.replace(_a,r"match(/(?:\u20c1|SAR)\s*([\d,]+(?:\.\d+)?)(?!\s*\/)/)").replace(_b,r"match(/Regular Price:\s*(?:\u20c1|SAR)\s*([\d,]+(?:\.\d+)?)/i)")
-def sams():
-    paths=['/smartphones/all-smartphones/','/tablets/all-tablets/','/watches/all-watches/','/audio-sound/all-audio-sound/','/tvs/all-tvs/','/audio-devices/all-audio-devices/','/refrigerators/all-refrigerators/','/washers-and-dryers/all-washers-and-dryers/','/air-conditioners/all-air-conditioners/','/vacuum-cleaners/all-vacuum-cleaners/','/monitors/all-monitors/','/microwave-ovens/all-microwave-ovens/','/dishwashers/all-dishwashers/','/cooking-appliances/all-cooking-appliances/']
-    R=bots.samsung({'name':'Samsung','base':'https://www.samsung.com/sa_en','pages':paths}); print('Samsung',len(R),R[:1],Counter(x['category'] for x in R))
-    return [dict(store='Samsung',title=x['title']+' '+(x['variant'] or ''),brand='Samsung',sku=x['sku'],mpn=x['sku'],gtin='',price=x['price_jod'],old=x['old_price_jod'] or '',cur='SAR',stock='InStock' if x['in_stock'] else 'OutOfStock',stock2='',image=x['image'],url=x['url']) for x in R]
-
-R=[]
-try: R=sams()
-except Exception as e: print('FAILED',repr(e)[:500])
-if len(R)<20:
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as pw:
-        b=pw.chromium.launch(); pg=b.new_page(user_agent=HEADERS['User-Agent'],locale='en-US'); pg.goto('https://www.samsung.com/sa_en/smartphones/all-smartphones/',wait_until='domcontentloaded',timeout=60000); pg.wait_for_timeout(9000)
-        for _ in range(5): pg.mouse.wheel(0,1500); pg.wait_for_timeout(900)
-        print(repr(pg.evaluate('document.body.innerText')[1200:4500])); print(pg.evaluate("[...document.querySelectorAll('a')].map(a=>(a.getAttribute('aria-label')||a.title||a.innerText||'').trim()).filter(x=>/SM-|[A-Z]{2}\\d{3}/.test(x)).slice(0,15)")); b.close()
-os.makedirs('data',exist_ok=True)
-with open('data/prices-sam.csv','w',newline='') as f:
-    w=csv.DictWriter(f,'store title brand sku mpn gtin price old cur stock stock2 image url'.split()); w.writeheader(); w.writerows(R)
-print('total',len(R),R[:3])
+def look(n,u,pat,w=420,k=3,b=200):
+    r=g(u)
+    if r is None: print('##',n,'NONE'); return ''
+    t=r.text; print('##',n,r.status_code,len(t),r.url)
+    for p in pat:
+        m=list(re.finditer(p,t)); print('  ',p,len(m)); [print('      ',repr(t[max(0,x.start()-b):x.start()+w])) for x in m[:k]]
+    time.sleep(1.3); return t
+t=look('apple','https://www.apple.com/sa-en/shop/buy-iphone',[r'buy-iphone/[\w-]+'],160,3)
+L=sorted(set(re.findall(r'/sa-en/shop/buy-iphone/[\w-]+',t))); print(L)
+if L: look('apple2','https://www.apple.com'+L[0],[r'"partNumber"',r'"fullPrice"',r'"sku"',r'"prices"'],600,2)
+for x in ['buy-mac/macbook-air','buy-ipad/ipad-air','buy-watch','buy-airpods']: look('apple '+x,'https://www.apple.com/sa-en/shop/'+x,[r'"partNumber"',r'"fullPrice"'],300,1)
+look('hp','https://www.hp.com/sa-en/shop/laptops-tablets.html',[r'data-price-amount',r'product-item-info',r'data-product-sku|data-sku|"sku"',r'Page|page-link|\?p=2'],900,2)
+r=g('https://www.hp.com/robots.txt').text; print('HP robots',[l for l in r.splitlines() if re.search(r'^User-agent: \*|shop|\?|sa-en',l)][:60])
+look('honor','https://www.honor.com/sa-en/shop/',[r'"price"\s*:',r'data-price',r'data-(?:sku|spu)',r'SAR(?:&nbsp;| )?\s*\d'],700,2); look('honor2','https://www.honor.com/sa-en/phones/',[r'SAR(?:&nbsp;| )?\s*\d',r'"price"'],400,2)
+t=look('lulu','https://gcc.luluhypermarket.com/en-sa/bosch-series-4-front-load-washer-dryer-9-5-kg-1400-rpm-black/p/2474786/',[r'(?i)retail_price',r'(?i)in_stock',r'"price',r'SAR'],300,3)
+S=locs('https://gcc.luluhypermarket.com/en-sa/sitemap/products-1'); print('LULU',len(S),len([x for x in S if re.search(r'gb|inch|kg|litre|btu|w-',x)])); print(S[::60])
