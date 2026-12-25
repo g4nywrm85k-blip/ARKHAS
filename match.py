@@ -777,7 +777,7 @@ def write_site(d, meta, items, offers, hist, dump, drops, shops, full):
         for w in {w for t in text.split() for w in [t, *re.split(r"[^0-9a-z\u0600-\u06ff]+", t)] if len(w) > 1}:
             words[w][order.index(s)] += 1
     live = [p for p in items if p["x"]]
-    deals = sorted((p for p in live if p["d"] > 0), key=lambda p: (-(p["k"] > 1), -p["d"]))
+    deals = sorted((p for p in live if p["d"] > 0), key=lambda p: (not p["g"], -(p["k"] > 1), -p["d"]))
     # the front page shows deals from several sections, not twenty televisions
     front, per = [], collections.Counter()
     for p in deals:
@@ -1067,6 +1067,12 @@ def main(csv_path, out="site/list.json"):
     order = {s["name"]: n for n, s in enumerate(shops)}
     items, offers_by_id, new_hist, full = [], {}, {}, {}
     groups = group(keep)
+    by_code = {}  # model number -> a picture
+    for r in keep:
+        if r.get("image") and not CLOSED.search(r["image"]):
+            for c in r["f"]["title_codes"]:
+                if len(c) >= 6 and re.search(r"\d", c) and re.search(r"[A-Z]", c):
+                    by_code.setdefault((r["kind"], c), r["image"])
     ids = assign_ids(groups, pathlib.Path(csv_path).parent / "ids.json.gz", today)
     for g, pid in zip(groups, ids):
         # one line per store: its cheapest in-stock listing
@@ -1077,7 +1083,7 @@ def main(csv_path, out="site/list.json"):
         live = [o for o in offers if o["in_stock"]]
         best = (live or offers)[0]
         name = show_name(offers)
-        img = small_image(next((o.get("image") for o in offers if o.get("image")), ""))
+        img = small_image(shown_image([*offers, *g], by_code, best["kind"]))
         old = best["old_price_jod"] if best["old_price_jod"] and best["old_price_jod"] > best["price_jod"] else None
         prices = [o["price_jod"] for o in live]
         gap = round(max(prices) - min(prices), 2) if len(prices) > 1 else 0
@@ -1131,7 +1137,7 @@ def main(csv_path, out="site/list.json"):
                 w.writerow([pid, p["n"], p["b"], p["c"], o["kind"], p["m"], o["store"], o["price_jod"], o["old_price_jod"] or "",
                             int(o["in_stock"]), title, o["sku"], o["url"]])
 
-    items.sort(key=lambda p: (-p["k"], -p["d"]))
+    items.sort(key=lambda p: (not p["g"], -p["k"], -p["d"]))
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     meta = {"updated": today.isoformat(), "stores": [{"name": s["name"], "note": s.get("note", "")} for s in shops]}
     # everything together, for the Google pages, the weekly email and the reports (not sent to visitors)
@@ -1295,6 +1301,18 @@ def stable_id(g):
         o = min(g, key=lambda o: (o["store"], o["url"], o.get("variant", "")))
         key = [o["store"], o["url"].split("?")[0], str(f["gb"]), str(sorted(f["inch"]))]
     return hashlib.sha1("|".join(key).encode()).hexdigest()[:10]
+
+
+# picture files these shops keep closed to other websites: phones only get an error
+CLOSED = re.compile(r"clean-acabes-gcp|mediatekjo\.com|^https?://[^/]+https?:")
+
+
+def shown_image(offers, by_code, kind):
+    """A picture that opens: from any shop that sells it, or of exactly the same model number."""
+    u = next((o["image"] for o in offers if o.get("image") and not CLOSED.search(o["image"])), "")
+    if not u:
+        u = next((by_code[(kind, c)] for o in offers for c in sorted(o["f"]["title_codes"], key=len, reverse=True) if (kind, c) in by_code), "")
+    return u
 
 
 def small_image(url):

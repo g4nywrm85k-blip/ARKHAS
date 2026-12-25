@@ -416,7 +416,7 @@ function panel(){
 function sortList(){
   const s=$("sort").value,q=FK.startsWith("q:"),ac=p=>p.c==="Accessories"?1:0;  // searching "iphone 17": the phones before their cases
   if(s==="deal"&&(FK.startsWith("s:")||FK==="drops")){list.sort((a,b)=>b.x-a.x);return}  // already in the right order
-  list.sort(s==="low"?(a,b)=>(b.x-a.x)||a.p-b.p:s==="high"?(a,b)=>(b.x-a.x)||b.p-a.p:s==="stores"?(a,b)=>b.k-a.k||b.d-a.d:(a,b)=>(b.x-a.x)||(q?ac(a)-ac(b):0)||(b.k>1)-(a.k>1)||b.d-a.d||b.k-a.k);
+  list.sort(s==="low"?(a,b)=>(b.x-a.x)||a.p-b.p:s==="high"?(a,b)=>(b.x-a.x)||b.p-a.p:s==="stores"?(a,b)=>b.k-a.k||b.d-a.d:(a,b)=>(b.x-a.x)||(q?ac(a)-ac(b):0)||!!b.g-!!a.g||(b.k>1)-(a.k>1)||b.d-a.d||b.k-a.k);
 }
 function more(){
   const next=list.slice(shown,shown+48);shown+=next.length;
