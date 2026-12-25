@@ -266,6 +266,10 @@ REGION = re.compile(r"^(?:JO|JOR|LV|UK|EU|ME|MEA|LEV|BK|WH|BLK|WHT|N|GY|SL|\d{2}
 
 
 def same_code(a, b):
+    if SA:  # SRS-ULT50 and SRS-ULT500 are two products: the same number with one more digit
+        p, q = sorted((a, b), key=len)
+        if q.startswith(p) and len(q) > len(p) and p[-1].isdigit() and q[len(p)].isdigit():
+            return False
     if a == b:
         return True
     s, l = sorted((a, b), key=len)

@@ -56,7 +56,7 @@ if (out/'d').exists(): shutil.rmtree(out/'d')
 data={str(f.relative_to('site')):f.read_text(encoding='utf8') for f in pathlib.Path('site/d').rglob('*.json')}
 if len(sys.argv)>2:
     # preview: everything in a few files, because it cannot hold 1,300 small ones or load outside pictures
-    img=json.load(open(sys.argv[2])); (out/'img.json').write_text(json.dumps(img))
+    ST=json.load(open(sys.argv[2])); L=json.load(open('data/list.json'))['items']; T={p['i'] for p in json.load(open('site/d/top.json'))['items']}; Q=[p for p in L if p['g'] in ST and (p['i'] in T or p['k']>1)]; img={p['i']:ST[p['g']] for p in Q}; print('pictures',len(img)); (out/'img.json').write_text(json.dumps(img))
     core={k:data.pop(k) for k in ('d/top.json',)}; (out/'top.json').write_text(core['d/top.json'],encoding='utf8')
     data.pop('d/newlyweds.json',None)
     (out/'all.json').write_text('{'+',\n'.join(json.dumps(k)+':'+v.replace('\n',' ') for k,v in data.items())+'}',encoding='utf8')
