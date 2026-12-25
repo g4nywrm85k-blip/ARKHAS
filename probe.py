@@ -1,12 +1,23 @@
-import re,requests,time
+import json,re,io,os,time,base64
+from playwright.sync_api import sync_playwright
 from bots import HEADERS
-for n,u,P in [('eXtra','https://www.extra.com/en-sa/electronics/television/oledtv/samsung-77inch-4k-smart-tv-oled-120-hz/p/100512788',[r'(?i)cash ?back',r'extra10',r'(?i)"wasPrice"|"oldPrice"|13999']),('eXtra2','https://www.extra.com/en-sa/large-appliances-/cookers/gas-cookers/toshiba-gas-cooker-60x90cm-5-burner-stainless-steel-grey/p/100455013',[r'(?i)cash ?back',r'extra1\d',r'(?i)"productStatus":"[^"]+"']),('Almanea','https://www.almanea.sa/en/product/samsung-77-inch-4k-uhd-smart-oled-tv-qa77s85haexsa-p-139900599477009',[r'(?i)cash ?back',r'(?i)voucher']),('Almanea2','https://www.almanea.sa/en/product/samsung-galaxy-a57-256gb-8gb-5g-dual-sim-dark-blue-p-170100502030080',[r'(?i)cash ?back',r'(?i)voucher|coupon']),('Alkhunaizan','https://www.alkhunaizan.sa/en/product/samsung-tv-lifestyle-frame-qled-85-inch-smart-144-hz-anti-glare-and-anti-reflection-screen-tizen-system-p-qa85ls03heuxsa',[r'(?i)cash ?back',r'(?i)voucher|coupon|promo_?code']),('Tamkeen','https://tamkeenstores.com.sa/en/product/tcl-65-inch-q-mini-led-aipq-pro-dlg',[r'(?i)cash ?back',r'(?i)coupon|voucher'])]:
-    r=requests.get(u,headers=HEADERS,timeout=40); t=r.text; print('##',n,r.status_code,len(t))
-    for p in P:
-        m=list(re.finditer(p,t)); print('  ',p,len(m)); seen=set()
-        for x in m:
-            c=t[max(0,x.start()-170):x.end()+190].replace('\n',' ')
-            if c[150:200] in seen: continue
-            seen.add(c[150:200]); print('      ',x.start(),repr(c)); 
-            if len(seen)>7: break
-    time.sleep(1.5)
+from PIL import Image
+L=json.load(open('tools/verify.json')); ok=0; S=[]
+with sync_playwright() as pw:
+    b=pw.chromium.launch(); pg=b.new_page(user_agent=HEADERS['User-Agent'],locale='en-US',viewport={'width':1000,'height':900})
+    for s,p,t,u in L:
+        try:
+            r=pg.goto(u,wait_until='domcontentloaded',timeout=60000); pg.wait_for_timeout(6000); x=pg.evaluate('document.body.innerText')
+        except Exception as e: print('ERR',s,p,type(e).__name__,u); continue
+        v=float(p); f={f'{v:,.0f}',f'{v:.0f}',f'{v:,.2f}',f'{v:.2f}'}; n=re.sub(r'[\u00a0\u202f]',' ',x)
+        hit=[k for k in f if re.search(r'(?<![\d,.])'+re.escape(k)+r'(?![\d,]|\.\d)',n)]; ok+=bool(hit)
+        c=re.findall(r'[^\n]*(?:SAR|SR|⃁|ر\.س)[^\n]*|\n[\d,]{3,7}(?:\.\d\d)?(?=\n)',n)[:8]
+        out=re.search(r'(?im)^\s*(out of stock|sold out|notify me.*|unavailable)\s*$',n); add=re.search(r'(?i)add to (?:cart|bag)|buy now|اضف',n); print('SOLD?' if out and not add else 'stock',end=' '); print('OK ' if hit else 'NO ',s,p,'|',t,'|',r.status if r else '','' if hit else (u,c,n[:200].replace('\n',' / ')),flush=True)
+        try: S.append(Image.open(io.BytesIO(pg.screenshot(type='jpeg',quality=60))).resize((330,297)))
+        except Exception: pass
+    b.close()
+print('match',ok,'of',len(L))
+if S:
+    o=Image.new('RGB',(6*336,(len(S)+5)//6*303),'white')
+    for i,m in enumerate(S): o.paste(m,(i%6*336,i//6*303))
+    q=io.BytesIO(); o.save(q,'JPEG',quality=70); os.makedirs('data',exist_ok=True); open('data/prices-shot.csv','w').write(base64.b64encode(q.getvalue()).decode())
