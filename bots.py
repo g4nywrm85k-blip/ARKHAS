@@ -734,6 +734,56 @@ def marji(store):
     return rows
 
 
+def emart(store):
+    """Arabi E-Mart, Arab Bank's marketplace: every section page carries its 24 products as data."""
+    out = {}
+    for sec in store["pages"]:
+        n, last = 0, 1
+        while n < last:
+            for go in range(4):
+                try:
+                    r = requests.get(f"{store['base']}/jo-en/category/{sec}", params={"page": n} if n else {}, headers=HEADERS, timeout=60)
+                    if r.status_code < 429:
+                        break
+                except requests.RequestException:
+                    if go == 3:
+                        raise
+                time.sleep(20 * (go + 1))
+            r.raise_for_status()
+            m = re.search(r'__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
+            d = json.loads(m[1])["props"]["pageProps"] if m else {}
+            for p in d.get("products") or []:
+                if p.get("productStatus") != "PUBLISHED" or p.get("currency") != "JOD" or p.get("productType") != "PHYSICAL" or p.get("productVariantId") in out:
+                    continue
+                now, was = _num(p.get("price")), _num(p.get("originalPrice"))
+                out[p["productVariantId"]] = {"store": store["name"], "title": re.sub(r"\s+", " ", p.get("productLabel") or "").strip(), "variant": "", "sku": str(p.get("sku") or ""), "price_jod": now,
+                                              "old_price_jod": was if was and now and was > now else None, "in_stock": (p.get("quantity") or 0) > 0,
+                                              "url": f"{store['base']}/jo-en/product/{p['productLinkRewrite']}/{p['merchantId']}", "category": p.get("categoryLabel") or "",
+                                              "vendor": p.get("brandLabel") or "", "image": (p.get("imageUrl") or [""])[0]}
+            last = min((d.get("slugs") or {}).get("pagination", {}).get("totalPages") or 0, 700)
+            n += 1
+            time.sleep(store.get("pause", PAUSE))
+    return list(out.values())
+
+
+def solar(store):
+    """Al Najm Al Thaqib: solar water heaters. Its prices are what you pay after the 50% government support, so the name says so."""
+    rows = []
+    for u in _sitemap_urls(store):
+        r = requests.get(u, headers=HEADERS, timeout=30)
+        r.raise_for_status()
+        s = BeautifulSoup(r.text, "html.parser")
+        t = re.sub(r"\s+", " ", s.get_text(" ", strip=True))
+        litre, tubes, price, pic = re.search(r"السعة (\d+) لتر", t), re.search(r"(\d+) أنبوب", t), re.search(r'"price":\s*"?(\d+(?:\.\d+)?)', r.text), s.select_one('meta[property="og:image"]')
+        if not litre or not price:
+            continue
+        help_ = "50%" in r.text and "الدعم" in r.text
+        rows.append({"store": store["name"], "title": f"سخان شمسي {litre[1]} لتر" + (f" {tubes[1]} أنبوب" if tubes else "") + (" بضغط عالي" if "pressurized" in u else "") + "، شامل التركيب" + (" (السعر بعد دعم 50%)" if help_ else ""),
+                     "variant": "", "sku": "", "price_jod": _num(price[1]), "old_price_jod": None, "in_stock": True, "url": u, "category": "solar water heaters", "image": pic.get("content", "") if pic else ""})
+        time.sleep(PAUSE)
+    return rows
+
+
 def by_hand(store):
     """Prices somebody looked up on the shop's website (hand/<name>.tsv). Shown with their date, and only for 7 days."""
     lines = [l for l in (pathlib.Path(__file__).parent / store["file"]).read_text(encoding="utf-8").splitlines() if l and l[0] != "#"]
@@ -747,4 +797,4 @@ def by_hand(store):
     return rows
 
 
-BOTS = {"marji": marji, "by_hand": by_hand, "cards": cards, "ikea": ikea, "magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
+BOTS = {"marji": marji, "emart": emart, "solar": solar, "by_hand": by_hand, "cards": cards, "ikea": ikea, "magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
