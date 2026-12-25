@@ -492,11 +492,11 @@ def facts(r):
     f["bundle"] = bool(re.search(r"\bbundle\b|\bcombo\b(?!.*(?:creator|fly more|keyboard|mouse|gimbal))|study kit", t, re.I))
     f["short"] = short_codes(t) if r["kind"] in SHORT else set()
     f["ean"] = eans(r)
-    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else cctv.name(r["kind"], t, v) if r["kind"] in cctv.SECTION else ac_line(f"{t} {v}") if r["kind"] == "ac" else heater_line(f"{t} {v}") if r["kind"] == "geyser" else name_line(f"{t} {v}", r["price_jod"]) if r["kind"] in ("earbuds", "headphones", "console") else ""
+    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else cctv.name(r["kind"], t, v) if r["kind"] in cctv.SECTION else ac_line(f"{t} {v}") if r["kind"] == "ac" else heater_line(f"{t} {v}") if r["kind"] == "geyser" else (name_line(f"{t} {v}", r["price_jod"]) or audio_line(f"{t} {v}", r["price_jod"])) if r["kind"] in NAMED else ""
     f["mah"] = mah(t + " " + v) if r["kind"] == "powerbank" else set()
     f["extra"] = r["kind"] in EXTRA
     f["size"] = sizes(t, v) if f["extra"] else ()
-    f["name"] = name_key(t, v, r.get("vendor", "")) if f["extra"] else ""
+    f["name"] = name_key(t, v, r.get("vendor", "")) if f["extra"] else full_name(r["kind"], t, v)
     if r["kind"] == "lego":  # the set number is on every box
         f["codes"] |= {"LEGO" + n for n in re.findall(r"(?<![\d-])(\d{5})(?![\d-])(?! ?p)", t + " " + r.get("sku", ""))}
     return f
@@ -582,7 +582,7 @@ def can_merge(a, b):
         return False
     if bool(re.search(r"\bapex\b", a["title"], re.I)) != bool(re.search(r"\bapex\b", b["title"], re.I)) and hi / lo > 1.2:
         return False
-    if fa["cam"] and fb["cam"] and (fa["cam"] != fb["cam"] or hi / lo > 1.5):
+    if fa["cam"] and fb["cam"] and (fa["cam"] != fb["cam"] or hi / lo > (1.75 if fa["kind"] in NAMED else 1.5)):
         return False
     if CATEGORY[fa["kind"]] == photo.NAME and fa["kind"] in ("camera", "actioncam", "drone") and bool(fa["cam"]) != bool(fb["cam"]) and hi / lo > 1.15:
         return False  # one of the two is probably a kit or bundle
@@ -691,7 +691,7 @@ def group(rows):
                 continue
             for x in range(len(idx)):
                 for y in range(x + 1, len(idx)):
-                    if rows[idx[x]]["store"] != rows[idx[y]]["store"]:
+                    if rows[idx[x]]["store"] != rows[idx[y]]["store"] and (what == "ean" or rows[idx[x]]["f"]["extra"] or hi_lo(rows[idx[x]], rows[idx[y]]) <= 1.3):
                         union(idx[x], idx[y])
     # b) phones: brand + model name + storage
     ph = collections.defaultdict(list)
@@ -720,10 +720,10 @@ def group(rows):
         for i in idx:
             per[rows[i]["store"]].add(rows[i]["price_jod"])
         # a marketplace has the same unit from several sellers, each with a price: the cheapest one is shown
-        idx = [i for i in idx if len(per[rows[i]["store"]]) == 1 or rows[i]["store"] == "Arabi E-Mart" and rows[i]["kind"] in ("ac", "geyser", "earbuds", "headphones", "console")]
+        idx = [i for i in idx if len(per[rows[i]["store"]]) == 1 or rows[i]["kind"] in NAMED or rows[i]["store"] == "Arabi E-Mart" and rows[i]["kind"] in ("ac", "geyser")]  # speakers: often one colour is on sale
         for x in range(len(idx)):
             for y in range(x + 1, len(idx)):
-                if rows[idx[x]]["kind"] not in ("earbuds", "headphones", "console") or hi_lo(rows[idx[x]], rows[idx[y]]) <= 1.6:
+                if rows[idx[x]]["kind"] not in NAMED or hi_lo(rows[idx[x]], rows[idx[y]]) <= 1.75:
                     union(idx[x], idx[y])
     groups = collections.defaultdict(list)
     for i in range(len(rows)):
@@ -743,6 +743,9 @@ def show_name(offers):
         t = o["title"]
         arabic = len(re.findall(r"[\u0600-\u06ff]", t)) > len(t) * .3
         return (arabic, len(t) < 18, abs(len(t) - 55))
+    model = next((o["f"]["cam"] for o in offers if o.get("f") and o["kind"] in NAMED and o["f"]["cam"]), "").replace("wireless case", "").split()[1:]
+    if model:  # "JBL Portable Speaker Bluetooth, 25Watts" is the Flip 7: use a name that says so
+        offers = [o for o in offers if all(re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![0-9])", o["title"].lower()) for w in model)] or offers
     o = min(offers, key=rank)
     v, t = o.get("variant", ""), re.sub(r"\s+", " ", o["title"]).strip()
     if v and (o.get("several") or gb(v) or re.search(r"\d+\s*(?:\"|in|inch)", v)) and v.lower() not in t.lower():
@@ -867,6 +870,21 @@ def ac_line(title):
     return ""
 
 
+FILL = {"the", "with", "and", "for", "new", "original", "by", "a", "an", "in", "of", "to", "box", "color", "colour", "edition", "from", "up", "black", "white", "silver", "blue", "gold", "red", "pink", "grey", "gray", "green", "beige", "purple", "yellow", "orange", "brown", "cream"}
+
+
+def full_name(kind, title, variant=""):
+    """Electronics without a model number: exactly the same name in two shops ("Ufesa Sonora 2-in-1 Vacuum Cleaner with Mopping ... 500W").
+    Phones, tablets, laptops and watches are left out: the name often hides the storage or the size."""
+    if kind in ("phone", "tablet", "laptop", "watch", "console", "case", "protector", "charger", "cable", "adapter", "storage", "part", "pc"):
+        return ""
+    t = f"{title} {variant or ''}".lower().translate(DIGITS).replace("&amp;", "&")
+    w = {x for x in re.findall(r"[a-z0-9]+(?:\.\d+)?", t) if x not in FILL}
+    if len(w) < 4 or len("".join(w)) < 18 or len(re.findall(r"[\u0600-\u06ff]", t)) > 6:
+        return ""
+    return "=" + " ".join(sorted(w))
+
+
 FAKE = re.compile(r"\b(?:for|fits?|compatible|copy|style|like|yesido|joyroom|wiwu|green ?lion|case for|cover|skin|strap|tips?|hook|charging case only|used|refurb\w*|renewed|open ?box|left|right|single|replacement)\b(?!.*\bapple\b.*\bfor iphone)|مستعمل|تقليد|كفر|غطاء", re.I)
 
 
@@ -897,6 +915,33 @@ def name_line(title, price):
     return ""
 
 
+ROMAN = {"ii": "2", "iii": "3", "iv": "4", "v": "5"}
+NAMED = {"earbuds", "headphones", "console", "speaker", "robotvac", "tracker"}  # sections where name_line decides
+
+
+def audio_line(title, price):
+    """JBL and Marshall speakers and headphones, Tapo robot vacuums, fitness bands: the name is the model."""
+    t = re.sub(r"[^a-z0-9.\u0600-\u06ff ]+", " ", re.sub(r"wi-?fi", "wifi", title.lower().translate(DIGITS)))
+    t = re.sub(r"\s+", " ", t)
+    if re.search(r"\b(?:case|cover|strap|stand|replacement|used|refurb\w*|compatible)\b", t.split(" with ")[0]) and not re.search(r"charging case", t):
+        return ""
+    if "jbl" in t:
+        m = re.search(r"party ?box (encore|on the go|club|stage|ultimate|\d{3,4})(?: (essential|\d{3,4}|\d))?(?: (\d)\b)?", t)
+        if m: return "jbl partybox " + " ".join(x for x in m.groups() if x)
+        m = re.search(r"\b(go|clip|flip|charge|xtreme|boombox|grip)\b ?(essential)? ?(\d)?(?!\d)( wifi)?", t)
+        if m and (m[2] or m[3] or m[1] == "grip"): return "jbl " + " ".join(x.strip() for x in m.groups() if x)
+        m = re.search(r"\b(tune|wave|live|vibe) (buds|beam|flex) ?(\d)?(?!\d)( pro)?", t)
+        if m: return "jbl " + " ".join(x.strip() for x in m.groups() if x)
+        return ""
+    m = re.search(r"\bmarshall\b.*?\b(acton|stanmore|woburn|emberton|willen|middleton|kilburn|tufton|major|monitor|minor|motif)\b ?(iii|ii|iv|v|\d)?\b ?(a ?n ?c)?", t)
+    if m: return f"marshall {m[1]} {ROMAN.get(m[2], m[2] or 1)}" + (" anc" if m[3] else "")
+    m = re.search(r"\btapo\b.*?\b(rv\d{2}c?)\b ?(max)? ?(pro)? ?(plus)?", t)
+    if m: return "tapo " + " ".join(x for x in m.groups() if x)
+    m = re.search(r"\b(huawei|xiaomi|mi|redmi|honor|samsung galaxy)\b(?: smart)? (band|fit) ?(\d{1,2})\b ?(pro|active|nfc)?", t)
+    if m and price < 130: return f"{m[1].replace('xiaomi', 'mi')} {m[2]} {m[3]} {m[4] or ''}".strip()
+    return ""
+
+
 def heater_line(title):
     """'ARISTON ... 80L - PRO 1 R 80 H 2K' and 'Ariston 80L Boiler (PRO 1 R 80 H 2K)' are the same water heater."""
     t = title.lower().translate(DIGITS)
@@ -917,6 +962,7 @@ def _correct(kind, title, cat, price):
     if kind == "laptop" and re.search(r"freesync|\bcurved\b|\b(?:165|180|240|280) ?hz\b.*display ?port|\baoc\b", t) and not re.search(r"laptop|notebook|ideapad|\bcore\b|ryzen|\brtx", t): return "monitor"
     if kind in ("earbuds", "headphones") and re.search(r"\b(?:wall|stand|table|box|exhaust) fan\b|\bfan\b.*(?:blades|speeds)|مروحة", t):
         return "fan"
+    if kind == "watch" and price < 130 and re.search(r"\b(?:huawei|xiaomi|mi|redmi|honor)\b(?: smart)? band ?\d|smart ?band \d", t) and not re.search(r"strap|for (?:huawei|xiaomi|mi)", t): return "tracker"
     if kind == "case":
         if price >= 90 and re.search(r"\b(?:apple|galaxy) watch\b", t): return "watch"
         if price >= 40 and re.search(r"spinner|cabin|samsonite|suitcase|luggage|trolley", t): return "luggage"
