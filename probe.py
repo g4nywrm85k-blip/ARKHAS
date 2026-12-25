@@ -1,42 +1,52 @@
 from lib_sa import *
 import lib_sa
-R=[]
-for i in range(1,30):
-    r=g(f'https://sonyworld.sa/en/products.json?limit=250&page={i}')
-    P=r.json()['products'] if r is not None and r.status_code==200 else []
-    if not P: print('Sony stop',i,r.status_code if r is not None else None); break
-    for q in P:
-        for v in q['variants']: R.append(dict(store='Sony World',title=q['title']+('' if v['title']=='Default Title' else ' '+v['title']),brand=q['vendor'],sku=v.get('sku') or '',mpn=v.get('sku') or '',gtin=v.get('barcode') or '',price=v['price'],old=v.get('compare_at_price') or '',cur='SAR',stock='InStock' if v.get('available') else 'OutOfStock',stock2='',image=(q.get('images') or [{}])[0].get('src',''),url='https://sonyworld.sa/en/products/'+q['handle']))
-    time.sleep(1.5)
-print('Sony World',len(R),R[:3])
-os.makedirs('data',exist_ok=True)
-with open('data/prices-sony.csv','w',newline='') as f:
-    w=csv.DictWriter(f,'store title brand sku mpn gtin price old cur stock stock2 image url'.split()); w.writeheader(); w.writerows(R)
-def look(n,u,pat='',links=''):
+_r=lib_sa.row
+def row4(n,u,t):
+    if n=='Zamil AC':
+        r=_r(n,u,t); m=re.search(r'"model":"([^"]+)"',t)
+        if r and m: r['mpn']=m[1].split(' - ')[0]; r['title']+=' '+r['mpn']
+        return r
+    r=_r(n,u,t)
+    if r is None:
+        for s in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>',t,re.S):
+            try: o=json.loads(html.unescape(s),strict=False)
+            except Exception: continue
+            for p in ([o] if isinstance(o,dict) else o)+(o.get('@graph',[]) if isinstance(o,dict) else []):
+                if isinstance(p,dict) and 'Product' in str(p.get('@type')):
+                    f=p.get('offers') or {}; f=f[0] if isinstance(f,list) and f else f
+                    im=p.get('image'); im=im[0] if isinstance(im,list) and im else im
+                    return dict(store=n,title=str(p.get('name')),brand='LG' if n=='LG' else '',sku=p.get('sku') or '',mpn=p.get('mpn') or p.get('model') or p.get('sku') or '',gtin=p.get('gtin13') or p.get('gtin') or '',price=f.get('price') or '',old='',cur=f.get('priceCurrency') or '',stock=str(f.get('availability') or '').split('/')[-1],stock2='',image=im if isinstance(im,str) else '',url=u)
+    return r
+lib_sa.row=row4
+def zamil(): return read('Zamil AC',[u for u in locs('https://zamilac.com/sitemap-en.xml') if '/en/product/' in u])
+def lg():
+    S=[x for x in locs('https://www.lg.com/sitemap.xml') if 'sa_en' in x]; print('LG maps',S[:10]); U=[]
+    for s in S: U+=[x for x in tree(s)] if '.xml' in s else [s]
+    P=[u for u in dict.fromkeys(U) if re.search(r'/sa_en/(tv|laundry|refrig|air-cond|monitor|audio|speaker|vacuum|cooking|dish|kitchen|laptop|projector|air-pur|styler|microwave|computing|soundbar|refrigerators|lifestyle)',u) and u.count('/')>=6 and not re.search(r'/all-|/buying|/tips|/guide|/compare|/reviews',u)]
+    print('LG',len(U),len(P),P[:6],P[-4:]); return read('LG',P[:1500])
+def look(n,u,pat,w=420,k=3):
     r=g(u)
-    if r is None: print('##',n,u,'NONE'); return ''
-    t=r.text; print('##',n,r.status_code,len(t),r.url,flush=True)
-    for s in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>',t,re.S):
-        if 'Product' in s: print('   LD',s[:500].replace('\n',' '))
-    for p in [pat] if pat else []:
-        k=list(re.finditer(p,t)); print('   ',p,len(k)); [print('       ',repr(t[max(0,x.start()-120):x.start()+160])) for x in k[:4]]
-    if links: print('   links',len(set(re.findall(links,t))),sorted(set(re.findall(links,t)))[:12])
+    if r is None: print('##',n,'NONE'); return ''
+    t=r.text; print('##',n,r.status_code,len(t),r.url)
+    for p in pat:
+        m=list(re.finditer(p,t)); print('  ',p,len(m)); [print('      ',repr(t[max(0,x.start()-200):x.start()+w])) for x in m[:k]]
     time.sleep(1.3); return t
-def sm(n,u,filt):
-    try: L=tree(u)
-    except Exception as e: L=[]; print(n,repr(e))
-    M=[x for x in L if re.search(filt,x)]; print('SM',n,len(L),len(M),M[:5],L[:3],flush=True); return M
-for n,u,f in [('dyson','https://www.dyson.sa/media/sa/sitemap_en.xml','.'),('zamil','https://zamilac.com/sitemap-en.xml','product'),('honor','https://www.honor.com/honor-all-sitemap.xml','/sa-en/')]:
-    M=sm(n,u,f)
-    for x in M[len(M)//2:len(M)//2+2]: look(n,x,r'SAR|"price"')
-look('lg','https://www.lg.com/sa_en/tv-soundbars/all-tvs/',r'SAR|"price"|obsSellingPrice',r'href="(/sa_en/[^"]+)"')
-look('lg2','https://www.lg.com/sa_en/laundry/washing-machines/',r'SAR|"price"|obsSellingPrice',r'href="(/sa_en/[^"]+)"')
-t=g('https://www.lg.com/robots.txt').text; print('LG robots',t[:900])
-look('huawei','https://consumer.huawei.com/sa-en/shop/',r'SAR|"price"',r'href="([^"]*sa-en/shop[^"]+)"')
-look('huawei2','https://consumer.huawei.com/sa-en/phones/',r'SAR|"price"')
-look('apple','https://www.apple.com/sa/shop/buy-iphone',r'SAR|"price"|ر\.س',r'href="([^"]*/sa/shop/buy-iphone[^"]*)"'); print('APPLE robots',g('https://www.apple.com/robots.txt').text[:1500])
-look('honor','https://www.honor.com/sa-en/shop/',r'SAR|"price"')
-look('philips','https://www.philips.sa/en/c-m-ho/cooking/airfryer/latest',r'SAR|"price"')
-look('hp','https://www.hp.com/sa-en/shop/laptops.html',r'SAR|"price"')
-look('delonghi','https://www.delonghi.com/en-sa/c/coffee',r'SAR|"price"',r'href="([^"]*/en-sa/p[^"]*)"')
-for u in ['https://www.samsung.com/robots.txt','https://bhstore.com.sa/robots.txt','https://bhstore.com.sa/sa-en','https://bhstore.com.sa/sitemap.xml','https://api.bhstore.com.sa/']: print('##',u,(lambda r:(r.status_code,r.text[:900]) if r is not None else None)(g(u)))
+def looks():
+    t=look('apple','https://www.apple.com/sa-en/shop/buy-iphone',[r'href="[^"]*buy-iphone/[^"]+"'],160,6)
+    L=sorted(set(re.findall(r'/sa-en/shop/buy-iphone/[\w-]+',t))); print(L)
+    if L: look('apple2','https://www.apple.com'+L[0],[r'"partNumber"',r'"fullPrice"',r'"sku"'],500)
+    look('hp','https://www.hp.com/sa-en/shop/laptops-tablets.html',[r'data-price-amount',r'product-item-info',r'data-product-sku|data-sku'],700,2)
+    print(g('https://www.hp.com/robots.txt').text[:1500])
+    look('honor','https://www.honor.com/sa-en/shop/',[r'"price"\s*:',r'data-price',r'SAR&nbsp;|SAR ?\d'],500,3)
+    look('samsung','https://www.samsung.com/sa_en/smartphones/all-smartphones/',[r'"price"',r'SAR',r'modelCode|data-modelcode'],300,3)
+    m=[x for x in locs('https://www.samsung.com/sa_en/b2c-sitemap.xml')]; print('SAMSUNG map',len(m),m[:5],[x for x in m if x.count('/')>6][:10])
+    for x in [x for x in m if re.search(r'-sm-|qa\d\d|-rs\d\d|-ww',x)][:2]: look('samsung p',x,[r'"price"',r'"offers"'],300,2)
+with T(3) as X: a=X.submit(zamil); b=X.submit(lg); c=X.submit(looks)
+R=[]
+for f in (a,b,c):
+    try: R+=f.result() or []
+    except Exception as e: print('FAILED',repr(e))
+os.makedirs('data',exist_ok=True)
+with open('data/prices-lg.csv','w',newline='') as f:
+    w=csv.DictWriter(f,'store title brand sku mpn gtin price old cur stock stock2 image url'.split()); w.writeheader(); w.writerows(R)
+print('total',len(R),R[:2],R[-2:])
