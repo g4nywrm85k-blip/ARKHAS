@@ -11,11 +11,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q -r requirements.txt
+      - run: pip install -q -r requirements.txt pillow
       - run: python -m playwright install --with-deps chromium >/dev/null 2>&1
       - run: python -u probe.py > /tmp/out.txt 2>&1 || true
       - run: |
           mkdir /tmp/o; cp /tmp/out.txt /tmp/o/
           if ls data/prices-*.csv 2>/dev/null; then gzip -9c data/prices-*.csv > /tmp/o/new.csv.gz; fi
           cd /tmp/o; git init -q -b t; git add .; git -c user.name=b -c user.email=b@x.y commit -qm t
-          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" t:test-bh2
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" t:test-img2

@@ -1,24 +1,23 @@
-from lib_sa import *
-from playwright.sync_api import sync_playwright
-L=json.load(open('tools/bh.json')); R=[]; bad=0
-def work(part):
-    global bad
-    o=[]
-    with sync_playwright() as pw:
-        b=pw.chromium.launch(); pg=b.new_page(user_agent=HEADERS['User-Agent'],locale='en-US'); pg.route(re.compile(r'\.(png|jpe?g|webp|gif|woff2?)(\?|$)'),lambda r:r.abort())
-        for u,t,p,old,im in part:
-            x=''
-            try: pg.goto(u,wait_until='domcontentloaded',timeout=45000); pg.wait_for_function("/Model Code|not found/i.test(document.body.innerText)",timeout=12000); pg.wait_for_timeout(300); x=pg.evaluate('document.body.innerText')
-            except Exception as e: bad+=1
-            m=re.search(r'\n([^\n]+)\n([^\n]+)\nModel Code:\s*\n?([^\n|]+)',x); q=re.search(r'Model Code:.{0,120}?(?:Was:\s*([\d,.]+) SAR\s*)?([\d,.]+) SAR',x,re.S)
-            n=lambda s:float(s.replace(',','')) if s else ''
-            md=m[3].strip() if m else ''; pr=n(q[2]) if q else float(p)
-            o.append(dict(store='BH Store',title=t+(' '+md if md else ''),brand=m[1].strip() if m else '',sku=md,mpn=md,gtin='',price=pr,old=(n(q[1]) if q else old) or '',cur='SAR',stock='OutOfStock' if re.search(r'(?i)out of stock|sold out|notify me',x[:4000]) else 'InStock',stock2='' if q and abs(pr-float(p))<1 else f'list {p}',image=im,url=u)); time.sleep(.6)
-        b.close()
-    return o
-with T(2) as X: 
-    for o in X.map(work,[L[::2],L[1::2]]): R+=o
-os.makedirs('data',exist_ok=True)
-with open('data/prices-bh.csv','w',newline='') as f:
-    w=csv.DictWriter(f,'store title brand sku mpn gtin price old cur stock stock2 image url'.split()); w.writeheader(); w.writerows(R)
-print('total',len(R),'model',sum(bool(r['mpn']) for r in R),'bad',bad,'price differs',sum(bool(r['stock2']) for r in R),R[:2])
+import json,io,base64,requests,time,gzip,os
+from concurrent.futures import ThreadPoolExecutor as T
+from collections import defaultdict
+from PIL import Image
+from bots import HEADERS
+D=defaultdict(list)
+for i,u in json.load(open('tools/img.json')): D[u.split('/')[2]].append((i,u))
+def host(L):
+    o={}; bad=0
+    for i,u in L:
+        try:
+            r=requests.get(u,headers=HEADERS,timeout=30); im=Image.open(io.BytesIO(r.content)); 
+            if im.mode in('RGBA','LA','P'):
+                im=im.convert('RGBA'); w=Image.new('RGBA',im.size,'white'); w.alpha_composite(im); im=w
+            im=im.convert('RGB'); im.thumbnail((220,220)); b=io.BytesIO(); im.save(b,'WEBP',quality=52); o[i]=base64.b64encode(b.getvalue()).decode()
+        except Exception as e:
+            bad+=1
+            if bad<3: print(u,type(e).__name__)
+        time.sleep(.4)
+    print(L[0][1].split('/')[2],len(o),'bad',bad,flush=True); return o
+with T(8) as x: R=list(x.map(host,D.values()))
+o={k:v for r in R for k,v in r.items()}; os.makedirs('data',exist_ok=True)
+open('data/prices-img.csv','w').write(json.dumps(o)); print(len(o),sum(map(len,o.values()))//1024,'KB')
