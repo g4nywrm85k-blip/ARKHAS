@@ -1,19 +1,31 @@
+import sys
 from lib_sa import *
-def show(n,u,pats=(),w=250):
-    r=g(u)
-    if r is None: print('##',n,u,'NONE'); return ''
-    t=r.text; print('##',n,r.status_code,len(t),r.url,flush=True)
-    for p in pats:
-        k=list(re.finditer(p,t)); print('   ',p,len(k))
-        for x in k[:3]: print('       ',repr(t[max(0,x.start()-40):x.start()+w]))
-    time.sleep(1.5); return t
-t=show('extra robots','https://www.extra.com/robots.txt'); print(t[:3500])
-for u in ['https://www.extra.com/en-sa/electronics/television/c/1-109','https://www.extra.com/en-sa/electronics/television/c/1-109?pageSize=96','https://www.extra.com/en-sa/electronics/television/c/1-109?q=:relevance&pageSize=96&pg=2']:
-    t=show('extra list',u,[r'"priceData"',r'modelNumber|"model"|"sku"|"code":"1\d{8}"',r'selectedPageSize',r'unbxd|algolia|"totalNumberOfResults"|numberOfPages',r'productsInStock|inStockFlag'],500)
-    print('   products',len(set(re.findall(r'/p/(1\d{8})',t))))
-for u in ['https://gcc.luluhypermarket.com/robots.txt','https://gcc.luluhypermarket.com/en-sa/sitemap.xml','https://gcc.luluhypermarket.com/sitemap.xml','https://www.luluhypermarket.com/robots.txt','https://gcc.luluhypermarket.com/en-sa/electronics/']:
-    t=show('lulu',u); print(t[:1500]); print([x for x in re.findall(r'<loc>(.*?)</loc>',t) if 'sa' in x][:20])
-for u in ['https://www.mi.com/robots.txt','https://www.mi.com/sa-ar/','https://www.mi.com/sa/','https://www.mi.com/sa-ar/sitemap.xml','https://www.mi.com/sa-ar/store/','https://www.mi.com/sa-ar/product-list/xiaomi/']:
-    t=show('mi',u,[r'(?i)SAR|ر\.س']); print(repr(t[:600])); print(sorted(set(re.findall(r'href="([^"]*sa[^"]*)"',t)))[:60])
-for u in ['https://www.ikea.com/sa/en/','https://sik.search.blue.cdtapps.com/sa/en/product-list-page/more-products?category=st004&start=0&end=24','https://www.ikea.com/robots.txt','https://www.ikea.com/sitemaps/sitemap.xml']:
-    t=show('ikea',u); print(repr(t[:900])); print([x for x in re.findall(r'<loc>(.*?)</loc>',t) if 'en-SA' in x][:10])
+from collections import Counter
+PART=int(sys.argv[1])
+def extra():
+    done=set(open('tools/done.txt').read().split()); A=[]
+    for x in locs('https://www.extra.com/en-sa/sitemap.xml'):
+        if '/Product-' in x: A+=locs(x)
+    A=[a for a in dict.fromkeys(A) if not re.search(r'/p/MP',a) and re.search(r'/p/(\w+)',a) and re.search(r'/p/(\w+)',a)[1] not in done]
+    O=[r'mobiles-tablets/mobiles/smartphone',r'electronics/television',r'large-appliances-/(refrig|washing|air-cond|dish|dryer|freez|cook)',r'computer/laptops',r'mobiles-tablets/(tablets|wearable)/',r'large-appliances',r'electronic-games/(device|console|play)',r'mobiles-tablets/(mobiles|tablets|wearable)(?!.*(?:case|cover|protector|strap|band))',r'small-appliances/(food|home-env)',r'electronics/(home-ent|audio)|video',r'electronic-games']
+    def rank(a):
+        for i,p in enumerate(O):
+            if re.search(p,a,re.I): return i
+    B=[(rank(a),a) for a in A]; B=[b for b in B if b[0] is not None]; B.sort()
+    print('eXtra left',len(A),'wanted',len(B),Counter(b[0] for b in B)); N=2850
+    U=[b[1] for b in B][(PART-1)*N:PART*N]; return read('eXtra',U)
+def lulu():
+    S=locs('https://gcc.luluhypermarket.com/en-sa/sitemap/products-1'); print('Lulu list',len(S),S[:6])
+    W=re.compile(r'(?i)samsung|\blg\b|-lg-|hisense|tcl|sony|apple|iphone|ipad|macbook|galaxy|xiaomi|redmi|poco|honor|huawei|oppo|vivo|lenovo|\bhp-|asus|acer|dell|philips|braun|bosch|midea|haier|toshiba|panasonic|whirlpool|beko|candy|kenwood|moulinex|tefal|delonghi|ninja|dyson|anker|jbl|bose|playstation|xbox|nintendo|nikai|hommer|super-general|haam|gree|refrigerator|washing-machine|air-condition|smart-tv|led-tv|laptop|smartphone|air-fryer|vacuum-cleaner|microwave|blender|coffee-m')
+    N=re.compile(r'(?i)shampoo|conditioner-\d+ml|toothp|toothbrush-(?!.*sonic)|razor|baby|diaper|avent|coffee-(?!ma)|juice|cream|soap|biscuit|cable|case|cover|screen-protect|bulb|battery-')
+    U=[u for u in S if W.search(u) and not N.search(u)]; print('Lulu wanted',len(U),U[:5]); random.shuffle(U); return read('Lulu',U)
+J=[extra,lulu] if PART==1 else [extra]
+with T(2) as X: F=[X.submit(f) for f in J]
+R=[]
+for f in F:
+    try: R+=f.result()
+    except Exception as e: print('FAILED',repr(e))
+os.makedirs('data',exist_ok=True)
+with open('data/prices-sa-p.csv','w',newline='') as f:
+    w=csv.DictWriter(f,'store title brand sku mpn gtin price old cur stock stock2 image url'.split()); w.writeheader(); w.writerows(R)
+print('total',len(R))
