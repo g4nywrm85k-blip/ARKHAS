@@ -719,7 +719,8 @@ def group(rows):
         per = collections.defaultdict(set)
         for i in idx:
             per[rows[i]["store"]].add(rows[i]["price_jod"])
-        idx = [i for i in idx if len(per[rows[i]["store"]]) == 1]
+        # a marketplace has the same unit from several sellers, each with a price: the cheapest one is shown
+        idx = [i for i in idx if len(per[rows[i]["store"]]) == 1 or rows[i]["store"] == "Arabi E-Mart" and rows[i]["kind"] in ("ac", "geyser")]
         for x in range(len(idx)):
             for y in range(x + 1, len(idx)):
                 union(idx[x], idx[y])
