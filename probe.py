@@ -1,16 +1,25 @@
 from lib_sa import *
+import bots
 from collections import Counter
-A=[]
-for x in locs('https://www.jarir.com/sa-en/sitemap_sa_en.xml'):
-    if 'product' in x: A+=[html.unescape(u).replace(' ','') for u in locs(x)]; time.sleep(1.2)
-W=re.compile(r'smartphones?-|smart-phones?-|laptops?-|tablet-pc-|smart-tvs?-|-tvs?-|monitors?-|headphones?-|earphones?-|headsets?-|earbuds|smart-watch(?:es)?-|consoles?-|printers?-|cameras?-|speakers?-|soundbars?-|routers?-|projectors?-|air-condition|refriger|washing|vacuum|coffee-m|air-fry|microwave|desktop|all-in-one',re.I)
-N=re.compile(r'accessor|cases?-|cover|sleeve|bands?-|protect|strap|bags?-|cable|charger|ink|toner|cartridge|/[^/]*(?:97[89][0-9]{10})|renewed|gift|toy|book-|books-|ebook|stand|mount|skin',re.I)
-E=[u for u in dict.fromkeys(A) if W.search(u.rsplit('/',1)[-1]) and not N.search(u)]
-print('all',len(A),'wanted',len(E)); print(Counter('-'.join(u.rsplit('/',1)[-1].replace('.html','').split('-')[-3:-1]) for u in E).most_common(60))
-P=re.compile(r'smartphone|smart-phone|laptop|tablet-pc|smart-tv|-tvs?-|console',re.I)
-a=[u for u in E if P.search(u)]; b=[u for u in E if u not in set(a)]; random.shuffle(a); random.shuffle(b)
-R=read('Jarir',a+b)
+# prices here are in riyals, written before or after the number
+bots.SAMSUNG_JS=bots.SAMSUNG_JS.replace(r"p = (el.innerText || '').match(/([\d,]+(?:\.\d+)?)\s*(?:JD|JOD)(?!\s*\/)/);", r"p = (el.innerText || '').match(/(?:SAR|SR)\s*([\d,]+(?:\.\d+)?)(?!\s*\/)/) || (el.innerText || '').match(/([\d,]+(?:\.\d+)?)\s*(?:SAR|SR)(?!\s*\/)/);")
+assert 'SAR' in bots.SAMSUNG_JS
+bots.SAMSUNG_JS=bots.SAMSUNG_JS.replace('JD|JOD','SAR|SR')
+def sams():
+    paths=['/smartphones/all-smartphones/','/tablets/all-tablets/','/watches/all-watches/','/audio-sound/all-audio-sound/','/tvs/all-tvs/','/audio-devices/all-audio-devices/','/refrigerators/all-refrigerators/','/washers-and-dryers/all-washers-and-dryers/','/air-conditioners/all-air-conditioners/','/vacuum-cleaners/all-vacuum-cleaners/','/monitors/all-monitors/','/microwave-ovens/all-microwave-ovens/','/dishwashers/all-dishwashers/','/cooking-appliances/all-cooking-appliances/']
+    R=bots.samsung({'name':'Samsung','base':'https://www.samsung.com/sa_en','pages':paths}); print('Samsung',len(R),R[:1],Counter(x['category'] for x in R))
+    return [dict(store='Samsung',title=x['title']+' '+(x['variant'] or ''),brand='Samsung',sku=x['sku'],mpn=x['sku'],gtin='',price=x['price_jod'],old=x['old_price_jod'] or '',cur='SAR',stock='InStock' if x['in_stock'] else 'OutOfStock',stock2='',image=x['image'],url=x['url']) for x in R]
+
+R=[]
+try: R=sams()
+except Exception as e: print('FAILED',repr(e)[:500])
+if len(R)<20:
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        b=pw.chromium.launch(); pg=b.new_page(user_agent=HEADERS['User-Agent'],locale='en-US'); pg.goto('https://www.samsung.com/sa_en/smartphones/all-smartphones/',wait_until='domcontentloaded',timeout=60000); pg.wait_for_timeout(9000)
+        for _ in range(5): pg.mouse.wheel(0,1500); pg.wait_for_timeout(900)
+        print(repr(pg.evaluate('document.body.innerText')[1200:4500])); print(pg.evaluate("[...document.querySelectorAll('a')].map(a=>(a.getAttribute('aria-label')||a.title||a.innerText||'').trim()).filter(x=>/SM-|[A-Z]{2}\\d{3}/.test(x)).slice(0,15)")); b.close()
 os.makedirs('data',exist_ok=True)
-with open('data/prices-sa-jarir.csv','w',newline='') as f:
+with open('data/prices-sam.csv','w',newline='') as f:
     w=csv.DictWriter(f,'store title brand sku mpn gtin price old cur stock stock2 image url'.split()); w.writeheader(); w.writerows(R)
-print('total',len(R))
+print('total',len(R),R[:3])

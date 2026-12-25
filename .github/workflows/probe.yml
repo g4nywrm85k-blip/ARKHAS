@@ -18,4 +18,4 @@ jobs:
           mkdir /tmp/o; cp /tmp/out.txt /tmp/o/
           if ls data/prices-*.csv 2>/dev/null; then gzip -9c data/prices-*.csv > /tmp/o/new.csv.gz; fi
           cd /tmp/o; git init -q -b t; git add .; git -c user.name=b -c user.email=b@x.y commit -qm t
-          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" t:test-data5
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" t:test-sam
