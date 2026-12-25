@@ -86,12 +86,12 @@ def page(path, ar, title, desc, body, ld, img=""):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="ar" href="{ROOT}/ar/{path}"><link rel="alternate" hreflang="en" href="{ROOT}/en/{path}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{E(img or ROOT + '/logo.png')}">
-<link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/pages.css">
+<link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/app-180.png"><link rel="manifest" href="/app.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/pages.css">
 <script>try{{localStorage.setItem("hd-lang","{lang}")}}catch(e){{}}</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script></head><body>
 <header><div class="w"><a class="logo" href="/"><img src="/logo.svg" alt="">Habibi Deals</a><form action="/"><input name="q" type="search" aria-label="{'ابحث عن منتج' if ar else 'Search products'}" placeholder="{'ابحث عن أي منتج' if ar else 'Search any product'}"><button>{'بحث' if ar else 'Search'}</button></form><a class="lg" href="/{other}/{path}" hreflang="{other}" lang="{other}">{'English' if ar else 'عربي'}</a></div></header>
 <main class="w">{body}</main>
-<footer><div class="w">{'الأسعار من مواقع المتاجر وبتتحدث كل يوم. تأكد من السعر النهائي عند المتجر قبل ما تشتري.' if ar else 'Prices come from store websites and update every day. Check the final price at the store before you buy.'}</div></footer><script src="/habib.js?9" defer></script></body></html>"""
+<footer><div class="w">{'الأسعار من مواقع المتاجر وبتتحدث كل يوم. تأكد من السعر النهائي عند المتجر قبل ما تشتري.' if ar else 'Prices come from store websites and update every day. Check the final price at the store before you buy.'}</div></footer><script src="/habib.js?10" defer></script></body></html>"""
     f = SITE / lang / path / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(doc, encoding="utf-8")

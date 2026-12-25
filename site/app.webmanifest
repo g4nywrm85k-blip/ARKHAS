@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Habibi Deals حبيبي ديلز",
+  "short_name": "Habibi Deals",
+  "description": "لاقي أرخص سعر بالأردن. Find the cheapest price in Jordan.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffd23f",
+  "theme_color": "#141109",
+  "lang": "ar",
+  "categories": ["shopping"],
+  "icons": [
+    {"src": "/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

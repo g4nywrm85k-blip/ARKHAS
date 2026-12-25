@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{window.LANG=localStorage.getItem("hd-lang")}catch(e){}if(window.LANG==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}</script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" href="app-180.png">
+<link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#141109"><meta name="apple-mobile-web-app-title" content="Habibi Deals">
 <title>Habibi Deals حبيبي ديلز | Compare prices in Jordan مقارنة أسعار الأردن</title>
 <meta name="description" content="قارن أسعار الموبايلات والشاشات والأجهزة المنزلية والعدد والألعاب والكاميرات والقرطاسية بين متاجر الأردن، ولاقي أرخص سعر. Compare prices of phones, TVs, appliances, tools, toys, perfume and stationery across stores in Jordan, updated every day.">
 <link rel="canonical" href="https://habibideal.com/">
@@ -41,8 +42,10 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .lp h2 span{display:block}
 .lp button{display:block;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--k);font-weight:800;font-size:19px;cursor:pointer;margin-top:10px;background:var(--y);color:var(--k)}
 .lp button+button{background:#fff}
+.svb{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.svb i{position:absolute;top:1px;inset-inline-end:0;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--y);color:var(--k);font:800 12px/19px Rubik,sans-serif;text-align:center}
 .lang{flex:none;min-height:40px;min-width:48px;padding:0 12px;border-radius:999px;border:2px solid #5a4f30;background:transparent;color:#fff;font-weight:700;cursor:pointer}
-@media(max-width:760px){.lang{margin-inline-start:auto}.top nav{flex-basis:100%;width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}.top nav a{white-space:nowrap;flex:none}.top form{order:2!important}.top nav{order:3}}
+@media(max-width:760px){.svb{margin-inline-start:auto}.top nav{flex-basis:100%;width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}.top nav a{white-space:nowrap;flex:none}.top form{order:2!important}.top nav{order:3}}
 </style>
 <div class="lp" id="lp" role="dialog" aria-modal="true" aria-labelledby="lph" hidden><div><img src="logo.svg" alt="Habibi Deals">
 <h2 id="lph"><span lang="ar" dir="rtl">اختر لغتك</span><span lang="en" dir="ltr">Choose your language</span></h2>
@@ -62,7 +65,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 @media(max-width:760px){.top .wrap{flex-wrap:wrap}.top form{order:3;flex-basis:100%}.top nav a{padding:8px 10px;font-size:15px}}
 </style>
 <header class="top"><div class="wrap">
-<a class="logo" href="#" onclick="document.getElementById('q').value='';if(!location.hash)route()"><b><svg aria-hidden="true" viewBox="150 150 780 780" width="30" height="30"><path d="M728 252 L352 828" stroke="#141109" stroke-width="104" stroke-linecap="round"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(352 392) rotate(-8) scale(3.1)" fill="#ff5a1f"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(732 708) rotate(-8) scale(3.1)" fill="#ff5a1f"></path></svg></b>Habibi Deals</a><button class="lang" id="lang" type="button"></button>
+<a class="logo" href="#" onclick="document.getElementById('q').value='';if(!location.hash)route()"><b><svg aria-hidden="true" viewBox="150 150 780 780" width="30" height="30"><path d="M728 252 L352 828" stroke="#141109" stroke-width="104" stroke-linecap="round"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(352 392) rotate(-8) scale(3.1)" fill="#ff5a1f"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(732 708) rotate(-8) scale(3.1)" fill="#ff5a1f"></path></svg></b>Habibi Deals</a><a class="svb" id="svb" href="#saved"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.400A4.900 4.900 0 0 1 7.400 3.500c1.900 0 3.600 1 4.600 2.700 1-1.700 2.700-2.700 4.600-2.700a4.900 4.900 0 0 1 4.900 4.900c0 3.600-2.500 7.100-9.500 12.100z" fill="#ff5a1f"/></svg><i id="svn" hidden></i></a><button class="lang" id="lang" type="button"></button>
 <form id="sf" role="search"><input id="q" type="search" placeholder="Search phones, TVs, tools, toys…" aria-label="Search products" autocomplete="off"><button data-t>Search</button></form>
 <nav><a href="#deals" data-t>Best offers</a><a href="#drops" data-t>Price drops</a><a href="#newlyweds" data-t>Newlyweds</a><a href="#stores" data-t>Stores</a><a href="#weekly" data-t>Weekly deals</a><a href="#contact" data-t>Contact us</a></nav>
 </div></header>
@@ -157,6 +160,22 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .of>a{min-height:44px;display:grid;place-items:center;padding:0 14px;border-radius:10px;border:2px solid var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
 .of:first-child>a{background:var(--o);border-color:var(--o);color:#fff}
 .hist{margin-top:24px}
+.sav{margin-top:12px;border:2px solid var(--k);border-radius:14px;background:var(--card);padding:12px;display:grid;gap:10px}
+.sav button,.ins button,.how button{min-height:50px;border-radius:12px;border:2px solid var(--k);background:var(--y);color:var(--k);font-weight:800;cursor:pointer;padding:0 18px}
+.sav.on>button{background:transparent;color:var(--ink);border-color:var(--line);min-height:44px}
+.sav label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.sav input{width:110px;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);padding:0 10px;font-weight:800;text-align:center}
+.sav small{color:var(--mut);line-height:1.45}
+.sv1{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border:2px solid var(--k);border-radius:16px;padding:10px;margin-bottom:12px}
+.sv1.hit{background:light-dark(#fff3c4,#2c2513);box-shadow:4px 4px 0 var(--k)}
+.sv1 .im{width:72px;height:72px}.sv1>a{text-decoration:none;font-weight:700;line-height:1.35;display:grid;gap:4px;unicode-bidi:plaintext}
+.sv1 .st b{color:var(--o)}
+.sv1>button{width:44px;height:44px;border:0;background:transparent;color:var(--mut);font-size:22px;cursor:pointer}
+.ins,.svh{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--k);border-radius:16px;box-shadow:4px 4px 0 var(--k);padding:12px;margin-bottom:22px;text-decoration:none}
+.ins img{width:52px;height:52px;border-radius:13px;flex:none}.ins div,.svh span{flex:1;line-height:1.35}.ins b,.svh b{display:block;font-size:17px;font-weight:900}.ins small{color:var(--mut)}
+.ins .x{border:0;background:transparent;color:var(--mut);min-width:40px;padding:0;font-size:20px}
+.svh{background:var(--o);color:#141109}.svh i{font-style:normal;font-weight:800;background:var(--k);color:var(--y);border-radius:10px;padding:10px 14px}
+.how ol{text-align:start;margin:0 0 6px;padding-inline-start:26px;display:grid;gap:12px;font-size:17px}.how ol li::marker{font-weight:900;color:var(--o)}
 @media(min-width:761px) and (max-width:1300px){.top .wrap{flex-wrap:wrap}.top nav{flex-basis:100%;order:3;justify-content:center}#shops{scroll-margin-top:140px}}
 .wed h2{font-size:clamp(30px,5vw,48px);font-weight:900;letter-spacing:-.01em;line-height:1.1}
 .wed>p{font-size:17px;max-width:62ch;margin:10px 0 18px}
@@ -372,7 +391,7 @@ function home(){
     const r=live.filter(p=>p.c===name).sort((a,b)=>score(b)-score(a)).slice(0,16);
     if(r.length)h+=`<section class="row"><div class="rh"><h2>${esc(t(name))}</h2><a href="#c-${slug}">${t("See all")}</a></div><div class="strip">${r.map(card).join("")}</div></section>`;
   }
-  $("vHome").innerHTML=h||`<p class="empty">${t("No prices yet. Check back tomorrow morning.")}</p>`;
+  $("vHome").innerHTML=`<div id="svh"></div><div id="ins"></div>`+(h||`<p class="empty">${t("No prices yet. Check back tomorrow morning.")}</p>`);
 }
 const KN={phone:"Phones",laptop:"Laptops",monitor:"Monitors",pc:"PCs & parts",tv:"TVs",soundbar:"Soundbars",speaker:"Speakers",headphones:"Headphones",earbuds:"Earbuds",mic:"Microphones",projector:"Projectors",streamer:"TV boxes",tablet:"Tablets",watch:"Smart watches",powerstation:"Power stations",ring:"Smart rings",console:"Consoles",controller:"Controllers",
 part:"Spare parts",security:"Security cameras & locks",seccam:"Security cameras",camkit:"Security camera kits",recorder:"Recorders (NVR & DVR)",doorbell:"Video doorbells & intercoms",smartlock:"Smart locks",alarm:"Alarms & sensors",access:"Access control",secgear:"CCTV add-ons",case:"Cases & covers",protector:"Screen protectors",strap:"Watch straps",powerbank:"Power banks",charger:"Chargers",cable:"Cables",mount:"Holders & stands",adapter:"Adapters & hubs",tracker:"Trackers",storage:"Storage",pen:"Pens",printer:"Printers & ink",mouse:"Mice",keyboard:"Keyboards",network:"Routers & network",camera:"Professional & digital cameras",actioncam:"Action cameras & GoPro",lens:"Camera lenses",instantcam:"Instant cameras & film",drone:"Drones",camlight:"Photo & video lights",tripod:"Tripods & selfie sticks",gimbal:"Gimbals & stabilisers",cambag:"Camera bags",camgear:"Camera batteries & add-ons",webcam:"Webcams",power:"Power strips & plugs",smarthome:"Smart home",
@@ -465,17 +484,56 @@ async function product(id){
 <div class="st">${esc(t(p.c))}${p.b?` · ${esc(p.b)}`:""}</div><h2>${esc(p.n)}</h2>
 <div class="pr"><strong>${jd(p.p)}</strong>${p.o?`<s>${jd(p.o)}</s>`:""}</div>
 <div class="st">${p.x?`${T("Cheapest at","الأرخص عند")} <b><bdi>${esc(p.s)}</bdi></b>${RTL?"\u200f":""} · ${nStores(p.k)}`:`<span class="oos">${t("Out of stock everywhere right now")}</span>`}</div>
-<div id="buy"></div><span class="soon">${t("Price alerts coming soon")}</span>
+<div id="buy"></div><div class="sav" id="sav"></div>
 <div class="offers" id="offers"><div class="of"><span>${t("Loading store prices…")}</span></div></div>
 <div class="hist"><h3>${t("Price history")}</h3><div id="hist"><p class="st">${t("Loading…")}</p></div></div>
 </div></div>`;
-  scrollTo(0,0);HO=null;HR="all";HT="";
+  savBox(p);scrollTo(0,0);HO=null;HR="all";HT="";
   const O=full?full[1]:[];
   const best=O.find(o=>o[3])||O[0];
   if(best&&safe(best[4]))$("buy").innerHTML=`<a class="buy" data-go="${esc(best[0])}" data-id="${esc(id)}" href="${esc(out(best[4]))}" target="_blank" rel="noopener">${T("Buy at","اشترِ من")} ${esc(best[0])}</a>`;
   $("offers").innerHTML=O.map(o=>`<div class="of"><div><b>${shopOf(o[0])?`<a href="#s-${shopOf(o[0]).slug}">${esc(o[0])}</a>`:esc(o[0])}</b><small>${t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(o[5].startsWith("Checked ")?T("Price checked on ","السعر بتاريخ ")+o[5].slice(8):o[5].startsWith("Code ")?T("Discount code on their site: ","كود خصم على موقعهم: ")+o[5].slice(5):t(o[5]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
   drawHist(full?full[2]:[]);
 }
+// Saved products and price alerts. The list stays on this phone; we never see it. A target price is optional: without one, any drop counts.
+let SV=[];try{SV=JSON.parse(localStorage.getItem("hd-saved")||"[]");if(!Array.isArray(SV))SV=[]}catch(e){SV=[]}
+const svHit=s=>!!(s.x&&s.now!=null&&(s.t?s.now<=s.t:s.now<s.p));
+const svDraw=()=>{const n=SV.filter(svHit).length;$("svn").hidden=!n;$("svn").textContent=n;$("svb").setAttribute("aria-label",T("Saved products","المنتجات المحفوظة")+(n?` (${n})`:""))};
+const svKeep=()=>{let ok=true;try{localStorage.setItem("hd-saved",JSON.stringify(SV))}catch(e){ok=false}svDraw();return ok};
+const svNow=(s,p)=>{s.u=D.updated;if(p){s.now=p.p;s.x=p.x?1:0;s.s=p.s;s.n=p.n;s.g=p.g;s.c=p.c}else{s.x=0;s.now=null}};
+// today's price of each saved product, asked once a day
+async function svLoad(){const old=SV.filter(s=>s.u!==D.updated);if(!old.length)return;
+  await Promise.all(old.map(async s=>{const m=await get(`d/p/${s.i.slice(0,2)}.json`);if(m)svNow(s,m[s.i]&&m[s.i][0])}));svKeep()}
+function savBox(p){const b=$("sav"),s=SV.find(x=>x.i===p.i);b.classList.toggle("on",!!s);
+  if(!s){b.innerHTML=`<button type="button">♡ ${T("Save and watch the price","احفظه وراقب السعر")}</button>`;
+    b.firstChild.onclick=()=>{if(SV.length>=60){b.insertAdjacentHTML("beforeend",`<small>${T("Your list is full (60). Remove one first.","القائمة مليانة (60). احذف منتج أول.")}</small>`);return}
+      const n={i:p.i,p:p.p,t:0,d:D.updated};svNow(n,p);SV.unshift(n);const ok=svKeep();hit("save","",true);savBox(p);if(!ok)b.insertAdjacentHTML("beforeend",`<small>${T("This browser doesn't let us keep the list.","المتصفح مش سامح نحفظ القائمة.")}</small>`)};return}
+  b.innerHTML=`<label>${T("Tell me at","نبّهني إذا صار")} <input id="svt" type="number" inputmode="decimal" min="0" step="any" placeholder="${Math.floor(p.p*.9)||""}" value="${s.t||""}"> ${T("JOD or less","دينار أو أقل")}</label>
+<small>${T(`Saved at ${jd(s.p)}. Leave it empty to hear about any drop. You'll see the alert here when you open Habibi Deals.`,`انحفظ على ${jd(s.p)}. اتركه فاضي إذا بدك أي نزلة. التنبيه بطلعلك هون لما تفتح حبيبي ديلز.`)}</small>
+<button type="button">♥ ${T("Saved. Remove","محفوظ. احذفه")}</button>`;
+  $("svt").onchange=e=>{const v=parseFloat(e.target.value);s.t=v>0?v:0;svKeep()};
+  b.querySelector("button").onclick=()=>{SV=SV.filter(x=>x!==s);svKeep();savBox(p)}}
+function savedPage(){
+  const box=$("vSell"),draw=()=>{const L=[...SV].sort((a,b)=>svHit(b)-svHit(a));
+    box.innerHTML=`<div class="vh"><h2>${T("Saved products","المنتجات المحفوظة")}</h2></div>`+(L.length?L.map(s=>`<div class="sv1${svHit(s)?" hit":""}"><div class="im">${pic(s)}</div><a href="#p-${esc(s.i)}"><span>${esc(s.n)}</span>
+<span class="st">${s.now==null?t("This product isn't in today's prices."):!s.x?`<span class="oos">${t("Out of stock")}</span>`:`<b>${jd(s.now)}</b> ${s.now<s.p?T(`instead of ${jd(s.p)}`,`بدل ${jd(s.p)}`):s.now>s.p?T(`was ${jd(s.p)}`,`كان ${jd(s.p)}`):T("same price","نفس السعر")}`}${s.t?` · ${T(`target ${jd(s.t)}`,`هدفك ${jd(s.t)}`)}`:""}</span></a><button type="button" data-rm="${esc(s.i)}" aria-label="${T("Remove","احذف")}">✕</button></div>`).join(""):`<p class="empty">${T("Nothing saved yet. Open a product and press “Save and watch the price”.","لسا ما حفظت إشي. افتح أي منتج واضغط «احفظه وراقب السعر».")}</p>`)};
+  draw();show("vSell");scrollTo(0,0);box.onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;SV=SV.filter(s=>s.i!==b.dataset.rm);svKeep();draw()};
+  svLoad().then(()=>{if(location.hash==="#saved")draw()})}
+function svHome(){const b=$("svh");if(!b)return;const n=SV.filter(svHit).length;b.innerHTML=n?`<a class="svh" href="#saved"><span><b>${T(n===1?"A price you watch went down!":`${n} prices you watch went down!`,n===1?"نزل سعر منتج حفظته!":n===2?"نزل سعر منتجين حفظتهم!":n<=10?`نزل سعر ${n} منتجات حفظتها!`:`نزل سعر ${n} منتج حفظته!`)}</b></span><i>${T("Show me","فرجيني")}</i></a>`:""}
+// put Habibi Deals on the phone's home screen, like an app
+const APP=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),INAPP=/Instagram|FBAN|FBAV|TikTok|Snapchat/i.test(navigator.userAgent);
+let ASK=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ASK=e;insDraw()});
+addEventListener("appinstalled",()=>{hit("app-installed","",true);ASK=null;insOff()});
+const insOff=()=>{try{localStorage.setItem("hd-ins",String(Date.now()))}catch(e){}insDraw()};
+function insDraw(){const b=$("ins");if(!b)return;let off=0;try{off=+localStorage.getItem("hd-ins")||0}catch(e){}
+  if(APP||Date.now()-off<30*864e5||!(ASK||IOS||/Android/.test(navigator.userAgent))){b.innerHTML="";return}
+  b.innerHTML=`<div class="ins"><img src="app-192.png" alt=""><div><b>${T("Habibi Deals on your phone","حبيبي ديلز على موبايلك")}</b><small>${T("Opens like an app. Free.","بفتح زي التطبيق، وببلاش.")}</small></div><button type="button">${T("Add it","ضيفه")}</button><button type="button" class="x" aria-label="${T("Close","إغلاق")}">✕</button></div>`;
+  const [a,x]=b.querySelectorAll("button");x.onclick=insOff;a.onclick=()=>{hit("app-add","",true);if(ASK){const p=ASK;ASK=null;p.prompt();return}insHow(a)}}
+function insHow(from){const d=document.createElement("div");d.className="lp how";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+  const st=INAPP?[T("Press the ••• at the top and choose “Open in browser”.","اضغط ••• فوق واختار «فتح في المتصفح»."),T("Press “Add it” there again.","ارجع اضغط «ضيفه» هناك.")]:IOS?[T("Press the Share button. On newer iPhones it is inside the ••• menu.","اضغط زر المشاركة. بالآيفونات الجديدة بتلاقيه جوا قائمة •••."),T("Choose “Add to Home Screen”.","اختار «إضافة إلى الشاشة الرئيسية»."),T("Press “Add”.","اضغط «إضافة».")]:[T("Open the browser's ⋮ menu.","افتح قائمة المتصفح ⋮."),T("Choose “Add to Home screen” or “Install app”.","اختار «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».")];
+  d.innerHTML=`<div><img src="app-192.png" alt="" style="border-radius:18px"><h2>${T("Add Habibi Deals","ضيف حبيبي ديلز")}</h2><ol>${st.map(x=>`<li>${x}</li>`).join("")}</ol><button type="button">${T("Got it","تمام")}</button></div>`;
+  const close=()=>{d.remove();from.focus()};d.onclick=e=>{if(e.target===d||e.target.tagName==="BUTTON")close()};d.onkeydown=e=>{if(e.key==="Escape")close();if(e.key==="Tab")e.preventDefault()};document.body.append(d);d.querySelector("button").focus()}
+if(APP)try{if(!sessionStorage.getItem("hd-app")){sessionStorage.setItem("hd-app","1");hit("app-open","",true)}}catch(e){}
 let HR="all",HO=null,HT="";
 // the newlywed list: tick what you need, see the total and how it moved
 async function wed(){
@@ -598,13 +656,14 @@ function route(){
     if(!(m||[]).length)$("grid").innerHTML=`<p class="empty">${t("We compare each store's price with its own price a week ago. No big drops right now, so check back tomorrow morning.")}</p>`;show("vGrid")})}
   if(h.startsWith("s-"))return store(h.slice(2));
   if(h==="newlyweds")return wed();
+  if(h==="saved")return savedPage();
   if(h==="sell"){$("vSell").innerHTML=`<div class="sell"><div><h2>${t("Put your store on Habibi Deals.")}</h2><p>${t("Shoppers compare prices here, then go to your website to buy. Being listed is free right now.")}</p><ol>${["Send us your store with this form.","We check that it is a real store in Jordan with clear prices in JOD.","Your prices appear on the site and update every morning."].map(x=>`<li>${t(x)}</li>`).join("")}</ol><p><b>${t("The cheapest price always comes first.")}</b></p></div>
 <div><iframe src="https://tally.so/embed/Ar8AbD?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="${t("Add your store")}"></iframe><p><a href="https://tally.so/r/Ar8AbD" target="_blank" rel="noopener">${t("Form not showing? Open it here")}</a></p></div></div>`;show("vSell");return scrollTo(0,0)}
   if(h==="stores"){show("vHome");return $("shops").scrollIntoView()}
   if(h==="weekly"||h==="contact"){show("vHome");return $(h).scrollIntoView()}
   const q=$("q").value.trim();
   if(!h&&q.length>=2)return search(q);  // back from a product to the search results
-  show("vHome");
+  show("vHome");svHome();
 }
 
 $("cats").innerHTML=CATS.filter(c=>c[0]!=="Other").map(([n,s,ic])=>`<a href="#c-${s}"><i>${ic}</i>${esc(t(n))}</a>`).join("");
@@ -647,10 +706,10 @@ const s0=d.stores.length,day0=new Date(d.updated+"T12:00").toLocaleDateString(LO
   $("sub").textContent=T(`Comparing ${n} products from ${s0} stores. Updated ${day0}.`,`منقارن ${n} منتج من ${s0} متجر. آخر تحديث ${day0}.`);
   $("stores").innerHTML=[...d.stores].sort((a,b)=>a.name.localeCompare(b.name,"en",{sensitivity:"base"})).map(s=>`<a href="#s-${esc(s.slug)}"><b>${esc(s.name)}</b><span>${T(`${s.n.toLocaleString("en")} products`,`${s.n.toLocaleString("en")} منتج`)}${s.note?`<br>${esc(t(s.note))}`:""}</span></a>`).join("")+SOON.filter(x=>!d.stores.some(s=>s.name===x[0])).map(x=>`<a data-go="${esc(x[0])}" href="${esc(out(x[1]))}" target="_blank" rel="noopener"><b>${esc(x[0])}</b><span>${T("Prices coming soon. Visit the store","الأسعار قريباً. زيارة المتجر")}</span></a>`).join("");
   const q0=new URLSearchParams(location.search).get("q");if(q0){$("q").value=q0;history.replaceState(null,"",location.pathname+location.hash)}
-  home();ads();route();
+  home();ads();svDraw();svHome();insDraw();route();svLoad().then(svHome);
 }).catch(()=>{$("vHome").innerHTML=`<p class="empty">${t("Prices could not load. Please try again in a minute.")}</p>`});
 }
 </script>
-<script src="habib.js?9" defer></script>
+<script src="habib.js?10" defer></script>
 </body>
 </html>
