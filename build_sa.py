@@ -38,19 +38,31 @@ s=re.sub(r'const AD=\[[^\]]*\]','const AD=[]',s)
 s=s.replace('<a href="#newlyweds" data-t>Newlyweds</a>','').replace('<a href="#weekly" data-t>Weekly deals</a>','').replace('<a href="#contact" data-t>Contact us</a>','')
 s=re.sub(r'<section class="wk band" id="weekly">.*?</section>','',s,flags=re.S); s=re.sub(r'<section class="ct band" id="contact">.*?</section>','',s,flags=re.S)
 s=re.sub(r'<a class="sellb"[^>]*>.*?</a>','',s); s=re.sub(r'<div class="wrap" style="margin-top:12px"><a href="#sell".*?</div>','',s,flags=re.S)
-s=re.sub(r'<script src="habib\.js[^>]*></script>','',s); s=s.replace('svDraw();svHome();insDraw();','svDraw();svHome();')
+s=s.replace('svDraw();svHome();insDraw();','svDraw();svHome();')
 s=re.sub(r'<link rel="canonical"[^>]*>|<meta name="google-site-verification"[^>]*>|<script type="application/ld\+json">.*?</script>|<link rel="manifest"[^>]*>|<meta property="og:[^>]*>|<meta name="claude:search"[^>]*>','',s,flags=re.S)
 s=s.replace('</title>','</title><meta name="claude:search" content="Private draft of the Saudi version of a price comparison site: choose country and language, search products, browse sections and see each store price in riyals, cheapest first.">',1)
 s=s.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',1)
 s=re.sub(r'<title>.*?</title>','<title>Habibi Deals KSA (draft)</title>',s,1); s=re.sub(r'<meta name="description"[^>]*>','',s,1)
+# what the shop adds on top of its price, as written on its own page
+a='esc(o[5].startsWith("Checked ")'; i=s.index('${o[5]?` · ${'+a); j=s.index('</small></div><em>${jd(o[1])}</em>',i); s=s[:i]+'${o[5]&&OFFER(o[5])?`<b class="ofr">${esc(OFFER(o[5]))}</b>`:""}'+s[j:]
+s=s.replace('async function product(id){','window.OFFER=(x,ar=RTL)=>{const o=Object.fromEntries(String(x).split(";").map(y=>y.split(":"))),n=v=>(+v).toLocaleString("en"),p=[];if(o.cash)p.push(ar?`كاش باك ${n(o.cash)} ر.س`:`${n(o.cash)} SAR cash back`);if(o.voucher)p.push(ar?`قسيمة شرائية ${n(o.voucher)} ر.س`:`${n(o.voucher)} SAR shopping voucher`);if(o.code)p.push(ar?`كود خصم: ${o.code}`:`Discount code: ${o.code}`);if(o.until&&p.length){const d=new Date(o.until+"T12:00:00");p.push((ar?"حتى ":"until ")+d.toLocaleDateString(ar?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"long"}))}return p.join(" · ")};\nasync function product(id){',1)
+s=s.replace('$("offers").innerHTML=O.map(','$("offers").innerHTML=(O.some(o=>o[5]&&OFFER(o[5]))?`<p class="ofn">${T("Cash back, vouchers and codes are shown as the store writes them. They are not taken off the price. Check the terms at the store.","الكاش باك والقسائم والأكواد معروضة مثل ما يكتبها المحل، وما خصمناها من السعر. تأكد من الشروط عند المحل.")}</p>`:"")+O.map(',1)
+s=s.replace('</head>','<style>.ofr{display:block;width:fit-content;margin-top:5px;background:var(--y);border:2px solid var(--k);border-radius:9px;padding:2px 9px;font-size:13.5px;font-weight:700;color:#141109}.ofn{margin:0 0 10px;font-size:14px;color:#6b6350}</style></head>',1)
 s=s.replace('hd-lang','hd-lang-sa'); s=re.sub(r'T\("JOD or less","[^"]*"\)','T("SAR or less","ريال أو أقل")',s)
 # 4. country first, then language
 s=s.replace('<h2 id="lph">','<h2><span lang="ar" dir="rtl">وين تتسوّق؟</span><span lang="en" dir="ltr">Where do you shop?</span></h2><p class="ctry"><b aria-current="true">🇸🇦 السعودية</b><a href="https://habibideal.com/">🇯🇴 الأردن</a></p><h2 id="lph">',1)
 s=s.replace('</head>','<style>.ctry{display:flex;gap:10px;justify-content:center;margin:12px 0 22px}.ctry>*{flex:1;min-height:56px;display:grid;place-items:center;border-radius:14px;border:3px solid var(--k);font-weight:800;font-size:18px;text-decoration:none;background:#fff;color:#141109}.ctry b{background:var(--y)}.draft{background:#ff5a1f;color:#141109;text-align:center;font-weight:800;padding:8px 12px;font-size:15px}</style></head>',1)
 s=s.replace('<header class="top">','<div class="draft">Saudi draft, not public · 🇸🇦 نسخة تجريبية</div><header class="top">',1)
 for a,b in [('المتاجر','المحلات'),('متاجر','محلات'),('المتجر','المحل'),('متجر','محل'),('منقارن','نقارن'),('عم نعرض','نعرض'),('لتلاقي','عشان تلقى'),('هون','هنا'),('هلأ','الحين'),('بهالمحل','في هذا المحل'),('هالمحل','هذا المحل'),('بدك','تبي'),('بكرا الصبح','بكرة الصباح')]: s=s.replace(a,b)
+for l in open('site_sa_words.txt',encoding='utf8'):
+    x,y=l.rstrip('\n').split(' => ')
+    if x.strip() not in s: print('site word not found:',x)
+    s=s.replace(x.strip(),y.strip())
+s=s.replace('microwave:"Microwaves"','cooler:"Air coolers",microwave:"Microwaves"',1).replace('"Air purifiers":"','"Air coolers":"مكيفات صحراوية","Air purifiers":"',1)
 left=sorted(set(re.findall(r'.{25}(?:Jordan|JOD|أردن|دينار).{15}',s))); print('left',len(left),left[:12])
 out.mkdir(parents=True,exist_ok=True); (out/'index.html').write_text(s,encoding='utf8')
+import habib_sa
+h=habib_sa.change(open('site/habib.js',encoding='utf8').read(),len(sys.argv)>2); (out/'habib.js').write_text(h,encoding='utf8')
 for f in ('logo.svg','logo.png','app-180.png'): shutil.copy('site/'+f,out/f)
 if (out/'d').exists(): shutil.rmtree(out/'d')
 data={str(f.relative_to('site')):f.read_text(encoding='utf8') for f in pathlib.Path('site/d').rglob('*.json')}

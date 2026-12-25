@@ -124,6 +124,7 @@ K = [
 KINDS = [(k, c, re.compile(p, re.I)) for k, c, p in K]
 CATEGORY = {**{k: c for k, c, _ in K}, "geyser": "Home appliances", "heatpump": "Home appliances"}
 CATEGORY["smarthome"] = "Accessories"
+CATEGORY["cooler"] = "Home appliances"
 CATEGORY.update(sections.SECTION)
 CATEGORY.update(photo.SECTION)
 CATEGORY.update(cctv.SECTION)
@@ -207,6 +208,61 @@ SPEC = re.compile(r"^I[3579]\d{4}|^\d{4,5}(?:F|K|KF|HX|H|U|X|X3D)$|INCH|PORT$|MB
 FEATURE = {"part", "storage", "speaker", "mic", "case", "cable", "charger", "adapter", "mount", "network", "fan", "power", "protector"}
 
 
+LAST = ["washdry", "washer", "dishwasher", "oven", "cooker", "hob", "water", "kettle", "blender", "toaster"]
+
+
+def sa_kind(kind, t):
+    if re.search(r"desert (?:air )?cooler|evaporative|\bair cooler\b|(?:مكيف|مبرد) (?:صحراوي|هواء)", t, re.I) and not re.search(r"\bpad\b|pump|cover|motor|filter for", t, re.I):
+        return "cooler"
+    if kind == "ac" and re.search(r"straw|\bhp\b", t, re.I) and not re.search(r"btu|ton\b", t, re.I):
+        return "cooler"
+    if kind in ("washer", "dryer", "washdry"):
+        return "washdry" if re.search(r"combo(?!.*\btub)|washer[ -/&]*(?:and )?dryer|dry(?:ing|er)? 100%|100% dry|wash\S* ?\d* ?(?:kg)?.{0,14}\bdry(?:er|ing)? \d+ ?kg|\d+ ?/ ?\d+ ?kg", t, re.I) else kind
+    if re.search(r"water (?:dispenser|cooler)|dispenser.*water|loading (?:hot|cooler)|موزع مياه|برادة", t, re.I) and not re.search(r"refrigerator|fridge|filter for|ice maker only", t, re.I) and kind in ("washer", "part", "cooler", "kettle", "", "water"):
+        return "water"
+    if kind in ("airfryer", "part") and re.search(r"built-?in.*oven|\boven\b.*(?:8 programs|gas|electric).*60", t, re.I):
+        return "oven"
+    return kind
+
+
+def sa_agree(rows):
+    """Saudi shops: the type most shops give to one model wins, also when the number is written with other endings."""
+    by = collections.defaultdict(list)
+    for r in rows:
+        r["kind"] = sa_kind(r["kind"], r["title"])
+        for c in codes(r["title"]) | codes(r.get("sku", "")):
+            if len(c) >= 6 and re.search("[A-Z]", c) and not SPEC.search(c):
+                by[c].append(r)
+    keys, root = sorted(by), {}
+    for n, c in enumerate(keys):
+        root.setdefault(c, c)
+        for d in keys[n + 1:n + 40]:
+            if not d.startswith(c):
+                break
+            if same_code(c, d):
+                root.setdefault(d, root[c])
+    fam = collections.defaultdict(dict)
+    for c in keys:
+        for r in by[c]:
+            fam[root[c]][id(r)] = r
+    for g in fam.values():
+        g = list(g.values())
+        if len(g) > 40 or len({r["store"] for r in g}) < 2 or len({r["kind"] for r in g}) < 2:
+            continue
+        votes = {}
+        for r in g:
+            if r["kind"]:
+                votes.setdefault(r["kind"], set()).add(r["store"])
+        if not votes:
+            continue
+        best = max(sorted(votes), key=lambda k: (len(votes[k]), k not in FEATURE | {"tableware", "kitchentool", "airfryer", "hardware", "cookware"}, -LAST.index(k) if k in LAST else -99))
+        ref = sorted(r["price_jod"] for r in g if r["kind"] == best)
+        mid = ref[len(ref) // 2]
+        for r in g:
+            if r["kind"] != best and mid / 1.6 <= r["price_jod"] <= mid * 1.6:
+                r["kind"] = best
+
+
 def refine(kind, title, cat, price):
     if kind in NEEDS_GADGET and not GADGET.search(title) and not GADGET.search(cat):
         return ""
@@ -248,11 +304,19 @@ SPEC = re.compile(r"^(?:\d+(?:WATTS?|LITS?|LTRS?|GMIN|GRAMS?|BTUS?|HOURS?|HROURS
 STORE_SKU = re.compile(r"^[A-Z]{3}\d{4}ST\d+$|^\d+[A-Z]?$")  # the stores' own numbers
 
 
+SA_SPEC = re.compile(r"^\d+(?:CU|CUFT|CFT|CF|FT|LI|LTRS|PLACE\w*|SETTING\w*|SERIES|HX|PROGRAM\w*|BAR)$|^R(?:32|290|410A?|134A?|600A?)$|^(?:WEBOS|LGA|INSTA|TIZEN|QNED|QLED|OLED|VIDAA)\d+$|^\d{2,3}CU")
+
+
 def codes(text):
     """Maker model numbers in a text, without spaces or dashes."""
     out = set()
     for t in re.findall(r"[A-Z0-9][A-Z0-9\-/.]{3,}", (text or "").upper().translate(DIGITS)):
         raw = re.sub(r"[^A-Z0-9]", "", t)
+        if SA:
+            if SA_SPEC.match(raw):
+                continue
+            raw = re.sub(r"^SS(?=(?:WA|WW|WD|WF|DV|RT|RS|RF|RR|RL|RZ|UA|QA|AR|MS|MG|MC|DW)\d)|^LG(?=\d\d)", "", raw)
+            raw = re.sub(r"(?<=\d[CH]\d)(?:[NUS][KJ]\d|NR\d|SN\d)+$", "", raw)  # LG: AM182C0.UK2-NK2 is AM182C0
         if STORE_SKU.match(raw) or SPEC.match(raw):
             continue
         if len(raw) >= 5 and re.search("[A-Z]", raw) and len(re.findall(r"\d", raw)) >= 2:
@@ -265,6 +329,11 @@ def codes(text):
 REGION = re.compile(r"^(?:JO|JOR|LV|UK|EU|ME|MEA|LEV|BK|WH|BLK|WHT|N|GY|SL|\d{2}|\d|AE|A|B|APZPELF|XTW|TW)$")
 
 
+# Saudi shops: one writes the short model, another adds the maker's market letters (LK182H0 = LK182H0.NK0, DV80T7220BX = DV80T7220BX/YL)
+SA_END = re.compile(r"^(?:YL|ZA|SG|SA|SSSA|SSA|MG|MF|ME|MEA|60HZ|GIFT|[NUS]K\d(?:[NU]K\d)?|[NU]J\d|NR\d|SN\d|T3|T3N|T3DB\w{0,3}|A\w{2,3}N?(?:NAG|GH|AG)|AM[A-Z]{1,2}|E|A|CE|GMRSA|20\d\d)$")
+SA_COLOUR = re.compile(r"^(?:W|B|S|WH|BK|BL|BLK|WHT|SS|BZ|WZ|BCE|WZE|BZE|H)$")  # only at almost the same price
+
+
 def same_code(a, b):
     if SA:  # SRS-ULT50 and SRS-ULT500 are two products: the same number with one more digit
         p, q = sorted((a, b), key=len)
@@ -275,6 +344,8 @@ def same_code(a, b):
     s, l = sorted((a, b), key=len)
     if not l.startswith(s) or len(s) < 6:
         return False
+    if SA and len(s) >= 6 and (SA_END.match(l[len(s):]) or SA_COLOUR.match(l[len(s):])):
+        return True
     return bool(REGION.match(l[len(s):]))
 
 
@@ -496,7 +567,11 @@ def facts(r):
     f["esim"] = r["kind"] == "phone" and esim_only(f"{t} / {v}")
     f["phone"], f["five"] = phone_name(t) if r["kind"] == "phone" else ("", "")
     f["station"] = station_name(t) if r["kind"] == "powerstation" else ""
+    if SA and f["brand"] == "Google" and r["kind"] not in ("phone", "watch", "earbuds"):
+        f["brand"] = ""  # "Smart TV with Google Play"
     m = shown_brand(t, CATEGORY.get(r["kind"], ""))
+    if SA and m == "Google" and r["kind"] not in ("phone", "watch", "earbuds"):
+        m = ""
     f["maker"] = FAMILY.get(m, m)
     f["series"] = {x.lower() for x in SERIES.findall(t)} if r["kind"] in ("headphones", "earbuds", "speaker") else set()
     f["bundle"] = bool(re.search(r"\bbundle\b|\bcombo\b(?!.*(?:creator|fly more|keyboard|mouse|gimbal))|study kit", t, re.I))
@@ -532,6 +607,13 @@ def latin(r):
 
 def one_two(r):
     return frozenset(re.findall(r"\b(?:single|double)\b", r["title"].lower())) or None if re.search(r"\b(?:single|double)\b", r["title"], re.I) else ""
+
+
+def sa_same(fa, fb):
+    """The makers' numbers in the shops' own fields agree, or one title only names the series (U9000H in UA98U9000HUXSA)."""
+    if any(same_code(x, y) for x in fa["codes"] for y in fb["codes"] if min(len(x), len(y)) >= 7):
+        return True
+    return any(min(len(x), len(y)) >= 5 and (x in y or y in x) for x in fa["title_codes"] for y in fb["title_codes"])
 
 
 def can_merge(a, b):
@@ -584,7 +666,7 @@ def can_merge(a, b):
     if fa["inch"] and fb["inch"] and min(abs(x - y) for x in fa["inch"] for y in fb["inch"]) > 1:
         return False
     # both titles name a model number and none agree -> different models
-    if fa["title_codes"] and fb["title_codes"] and not any(same_code(x, y) for x in fa["title_codes"] for y in fb["title_codes"]):
+    if fa["title_codes"] and fb["title_codes"] and not any(same_code(x, y) for x in fa["title_codes"] for y in fb["title_codes"]) and not (SA and sa_same(fa, fb)):
         return False
     # MSI monitors: "MAG 274QPF E20" and "MAG 274QPF X30MV" are different screens
     ga, gb_ = MSI.search(a["title"]), MSI.search(b["title"])
@@ -630,7 +712,7 @@ def collapse(rows):
     out = {}
     for r in rows:
         f = r["f"]
-        key = (r["store"], r["url"].split("?")[0], r["price_jod"], f["gb"], tuple(sorted(f["inch"])), tuple(sorted(f["codes"])) if f["kind"] in ("tv", "fridge") else "")
+        key = (r["store"], r["url"].split("?")[0], r["price_jod"], f["gb"], tuple(sorted(f["inch"])), tuple(sorted(f["codes"])) if f["kind"] in ("tv", "fridge") or SA and r["store"] == "Apple" else "")
         o = out.get(key)
         if o is None:
             out[key] = r
@@ -698,15 +780,19 @@ def group(rows):
             by[c].append(i)
     keys = sorted(by)
     for n, c in enumerate(keys):
-        idx = list(by[c])
-        for d in keys[n + 1:n + 8]:       # regional suffixes sort right after the short code
+        idx, near = list(by[c]), {}
+        for d in keys[n + 1:n + (40 if SA else 8)]:       # regional suffixes sort right after the short code
             if not d.startswith(c):
                 break
             if same_code(c, d):
                 idx += by[d]
+                if SA:
+                    near[d] = 1.12 if SA_COLOUR.match(d[len(c):]) else 1.5
         for x in range(len(idx)):
             for y in range(x + 1, len(idx)):
-                if ram_ok(rows[idx[x]], rows[idx[y]]) and words_ok(rows[idx[x]], rows[idx[y]]):
+                if SA and near and hi_lo(rows[idx[x]], rows[idx[y]]) > min([v for k, v in near.items() if (k in rows[idx[x]]["f"]["codes"]) != (k in rows[idx[y]]["f"]["codes"])] or [9]):
+                    continue
+                if ram_ok(rows[idx[x]], rows[idx[y]]) and (words_ok(rows[idx[x]], rows[idx[y]]) or SA and len(c) >= 7 and rows[idx[x]]["f"]["kind"] in ("tablet", "watch")):
                     union(idx[x], idx[y])
     # a2) same barcode, or exactly the same words in the name
     for what in ("ean", "name"):
@@ -1076,6 +1162,9 @@ def main(csv_path, out="site/list.json"):
             p = cctv.secure(r["title"], r["used_cat"], r["price_jod"], r["kind"], r["store"])
             r["kind"] = "" if p == "none" else p or r["kind"]
         r["kind"] = sections.no_beauty(r["kind"], r["title"], r["used_cat"], r["e"])
+    if SA:
+        sa_agree(rows)
+    for r in rows:
         if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
             r["f"] = facts(r)
             keep.append(r)
