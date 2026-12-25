@@ -236,7 +236,7 @@ const chips=a=>{const d=add("ch","");for(const [l,f,go] of a){if(!l)continue;con
 const busy=()=>{const d=add("b h dt","<i></i><i></i><i></i>");return ()=>d.remove()};
 const think=async f=>{const id=run,stop=busy();try{const r=await f();stop();return id===run?r:undefined}catch(e){stop();if(id===run)habib(T("I couldn't load the prices. Try again in a minute.","ما قدرت أحمّل الأسعار. جرّب بعد دقيقة."));return undefined}};
 const url=id=>(MAIN?"#p-":"/#p-")+id;
-const img=p=>safe(p.g)?`<img src="${esc(p.g)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">`:"";
+const img=p=>{const u=safe(p.g),s=u&&window.hdSmall?hdSmall(u):u;return u?`<img src="${esc(s)}" alt="" loading="lazy" referrerpolicy="no-referrer"${s!==u?` data-u="${esc(u)}"`:""} onerror="if(this.dataset.u){this.src=this.dataset.u;delete this.dataset.u}else this.parentNode.remove()">`:""};
 const card=(p,tag,why,w)=>{const a=add("",`<a class="c${w?" w":""}" href="${url(esc(p.i))}">${img(p)?`<div class="im">${img(p)}</div>`:""}<div class="tx">${tag?`<span class="tg">${esc(tag)}</span>`:""}<h4>${esc(p.n)}</h4><strong>${jd(p.p)}</strong>${p.o&&!p.at?`<s>${num(p.o)}</s>`:""}<span class="n">${why||`${T("at","عند")} <bdi>${esc(p.s)}</bdi>${p.k>1?` · ${stores(p.k)}`:""}`}</span></div></a>`);
   a.querySelector("a").addEventListener("click",()=>{hit("habib/product",p.n);if(MAIN&&innerWidth<=560)close()});return a};
 const menu=()=>chips([[T("Help me choose","ساعدني أختار"),choose,1],[T("Compare two products","قارن بين منتجين"),compare],[T("Find me the best deal","لاقيلي أحسن سعر"),deal],here()&&[T("Is this price good?","سعر هالمنتج منيح؟"),()=>isGood(here())]].filter(Boolean));

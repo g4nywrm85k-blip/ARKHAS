@@ -97,6 +97,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .c:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--k)}
 .im{aspect-ratio:1;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
 .im img{width:100%;height:100%;object-fit:contain;padding:8px}
+.im img:not(.ok){background:#f3efe2;animation:pw 1.2s ease-in-out infinite alternate}@keyframes pw{to{background:#fbf9f1}}
 .im svg{width:46%;height:46%;opacity:.55}
 .bd{position:absolute;top:-10px;inset-inline-start:10px;background:var(--o);color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;transform:rotate(-3deg)}
 .c h3,.pp h2{unicode-bidi:plaintext;text-align:start}[dir=rtl] .c h3,[dir=rtl] .pp h2{text-align:right}
@@ -363,7 +364,12 @@ const prep=p=>{if(byId[p.i])return byId[p.i];p._h=nrm(p.n+" "+p.b+" "+p.c+" "+(p
 const SEC={};  // sections already here: slug -> products
 const section=async s=>{if(!SEC[s]&&D.cats[s]){const m=await get(`d/c-${s}.json`);if(m&&!SEC[s]){SEC[s]=m.map(prep);I=Object.values(SEC).flat()}}return SEC[s]};
 
-const pic=p=>{const u=safe(p.g);return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.f" data-f="${esc(ICON[p.c]||ICON.Other)}">`:(ICON[p.c]||ICON.Other)};
+// the small copy of a picture that the shop itself offers (light on phones); no small copy: the full one
+const SMALL=[["media.action.jo",/(media\.action\.jo\/)(?!cdn-cgi)/,"$1cdn-cgi/image/w=300,f=webp,q=70,fit=cover/"],["images.gts.jo",/-1000x700(\.\w+)$/,"-550x400$1"],["os-jo.com",/-1200x1200(\.\w+)$/,"-400x400$1"],["www.shalati.com",/-1200x1200(\.\w+)$/,"-520x520$1"],["www.ikea.com",/_s5\./,"_s4."],["media.ayyadpc.com",/\.(png|jpe?g|webp)$/i,"-640w.webp"],["newtonstores.com","image_1920","image_512"],["lh3.googleusercontent.com",/=s1000$/,"=s400"],["files.cdn-files-a.com","/normal_","/400_"],["static.s123-cdn-static-d.com","/normal_","/400_"],
+  ...[["iservicejo.com",300],["www.youcamjor.com",430],["wetechjo.com",300],["pccircle.com",600],["theoutfit.me",600],["bashitidepot.com",600]].map(([h,n])=>[h,/^(?!.*-\d+x\d+\.\w+$)(.*?)(?:-scaled)?(\.\w+)$/,`$1-${n}x${n}$2`])];
+const small=window.hdSmall=u=>{const r=SMALL.find(x=>u.startsWith("https://"+x[0]+"/"));return r?u.replace(r[1],r[2]):u};
+window.hdPic=e=>{const u=e.dataset.u;if(u){delete e.dataset.u;e.src=u}else e.outerHTML=e.dataset.f};
+const pic=(p,big)=>{const u=safe(p.g),s=u&&!big?small(u):u,f=ICON[p.c]||ICON.Other;return u?`<img src="${esc(s)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.className='ok'" onerror="hdPic(this)"${s!==u?` data-u="${esc(u)}"`:""} data-f="${esc(f)}">`:f};
 const badge=p=>p.q?`<span class="bd" dir="ltr">↓ ${Math.round((p.q-p.p)/p.q*100)}%</span>`:p.win?`<span class="bd">${t("Cheapest")}</span>`:p.o&&p.x?`<span class="bd" dir="ltr">-${Math.round((p.o-p.p)/p.o*100)}%</span>`:p.d>0&&!p.at?`<span class="bd">${T("Save","وفّر")} ${jd(p.d)}</span>`:"";
 const card=p=>`<a class="c" href="#p-${esc(p.i)}">${badge(p)}<div class="im">${pic(p)}</div><h3>${esc(p.n)}</h3>
 <div class="pr"><strong>${jd(p.p)}</strong>${p.q||p.o?`<s>${jd(p.q||p.o)}</s>`:""}</div>
@@ -480,7 +486,7 @@ async function product(id){
   if(location.hash!=="#p-"+id)return;
   if(!p){$("vProd").innerHTML=`<a class="back" href="#" data-back>${t("← Back")}</a><p class="empty">${t("This product isn't in today's prices.")}</p>`;return}
   $("vProd").innerHTML=`<a class="back" href="#" data-back>${t("← Back")}</a>
-<div class="pp"><div class="im">${pic(p)}</div><div>
+<div class="pp"><div class="im">${pic(p,1)}</div><div>
 <div class="st">${esc(t(p.c))}${p.b?` · ${esc(p.b)}`:""}</div><h2>${esc(p.n)}</h2>
 <div class="pr"><strong>${jd(p.p)}</strong>${p.o?`<s>${jd(p.o)}</s>`:""}</div>
 <div class="st">${p.x?`${T("Cheapest at","الأرخص عند")} <b><bdi>${esc(p.s)}</bdi></b>${RTL?"\u200f":""} · ${nStores(p.k)}`:`<span class="oos">${t("Out of stock everywhere right now")}</span>`}</div>
@@ -710,6 +716,6 @@ const s0=d.stores.length,day0=new Date(d.updated+"T12:00").toLocaleDateString(LO
 }).catch(()=>{$("vHome").innerHTML=`<p class="empty">${t("Prices could not load. Please try again in a minute.")}</p>`});
 }
 </script>
-<script src="habib.js?11" defer></script>
+<script src="habib.js?12" defer></script>
 </body>
 </html>

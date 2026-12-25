@@ -21,6 +21,18 @@ MIN_BRAND = 12  # a brand gets its own page only when there is enough on it
 MAX_LIST = 60
 MAX_PAGES = 12000
 E = lambda v: html.escape(str(v or ""), quote=True)
+# the small copy of a picture that the shop itself offers; the same list is in index.html (SMALL)
+SMALL = {"media.action.jo": (r"(media\.action\.jo/)(?!cdn-cgi)", r"\1cdn-cgi/image/w=300,f=webp,q=70,fit=cover/"), "images.gts.jo": (r"-1000x700(\.\w+)$", r"-550x400\1"),
+         "os-jo.com": (r"-1200x1200(\.\w+)$", r"-400x400\1"), "www.shalati.com": (r"-1200x1200(\.\w+)$", r"-520x520\1"), "www.ikea.com": (r"_s5\.", "_s4."),
+         "media.ayyadpc.com": (r"(?i)\.(png|jpe?g|webp)$", "-640w.webp"), "newtonstores.com": ("image_1920", "image_512"), "lh3.googleusercontent.com": ("=s1000$", "=s400"),
+         "files.cdn-files-a.com": ("/normal_", "/400_"), "static.s123-cdn-static-d.com": ("/normal_", "/400_"),
+         **{h: (r"^(?!.*-\d+x\d+\.\w+$)(.*?)(?:-scaled)?(\.\w+)$", rf"\1-{n}x{n}\2") for h, n in
+            {"iservicejo.com": 300, "www.youcamjor.com": 430, "wetechjo.com": 300, "pccircle.com": 600, "theoutfit.me": 600, "bashitidepot.com": 600}.items()}}
+
+
+def small(u):
+    r = SMALL.get(urlsplit(u or "").netloc)
+    return re.sub(r[0], r[1], u, count=1, flags=re.A) if r else u
 
 
 def names():
@@ -91,7 +103,7 @@ def page(path, ar, title, desc, body, ld, img=""):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script></head><body>
 <header><div class="w"><a class="logo" href="/"><img src="/logo.svg" alt="">Habibi Deals</a><form action="/"><input name="q" type="search" aria-label="{'ابحث عن منتج' if ar else 'Search products'}" placeholder="{'ابحث عن أي منتج' if ar else 'Search any product'}"><button>{'بحث' if ar else 'Search'}</button></form><a class="lg" href="/{other}/{path}" hreflang="{other}" lang="{other}">{'English' if ar else 'عربي'}</a></div></header>
 <main class="w">{body}</main>
-<footer><div class="w">{'الأسعار من مواقع المتاجر وبتتحدث كل يوم. تأكد من السعر النهائي عند المتجر قبل ما تشتري.' if ar else 'Prices come from store websites and update every day. Check the final price at the store before you buy.'}</div></footer><script src="/habib.js?11" defer></script></body></html>"""
+<footer><div class="w">{'الأسعار من مواقع المتاجر وبتتحدث كل يوم. تأكد من السعر النهائي عند المتجر قبل ما تشتري.' if ar else 'Prices come from store websites and update every day. Check the final price at the store before you buy.'}</div></footer><script src="/habib.js?12" defer></script></body></html>"""
     f = SITE / lang / path / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(doc, encoding="utf-8")
@@ -132,7 +144,7 @@ def main():
     def card(p, ar):
         lang = "ar" if ar else "en"
         href = f"/{lang}/p/{p['i']}/" if p["i"] in has else f"/#p-{p['i']}"
-        im = f'<img src="{E(p["g"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if (p["g"] or "").startswith("https://") else ""
+        im = f'<img src="{E(small(p["g"]))}" data-u="{E(p["g"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.u){{this.src=this.dataset.u;delete this.dataset.u}}else this.remove()">' if (p["g"] or "").startswith("https://") else ""
         return f'<li><a href="{href}">{im}<span><b>{E(short(p["n"], 90))}</b><strong>{jd(p["p"], ar)}</strong> <span class="m">{"عند" if ar else "at"} <bdi>{E(p["s"])}</bdi>{" · " + stores_word(p["k"], ar) if p["k"] > 1 else ""}</span></span></a></li>'
 
     rank = lambda v: sorted(v, key=lambda p: (-p["k"], -p["d"], p["i"]))
@@ -226,7 +238,7 @@ def main():
         h1 = "لقطات الأسبوع في الأردن" if ar else "Price drops this week in Jordan"
         intro = "منقارن سعر كل متجر مع سعره قبل أسبوع. هاي المنتجات نزل سعرها فعلاً." if ar else "We compare each store's price with its own price a week ago. These products really got cheaper."
         bc, ld = crumbs(ar, [("لقطات الأسبوع" if ar else "Price drops", "price-drops/")])
-        rows = "".join(f'<li><a href="/#p-{p["i"]}">' + (f'<img src="{E(p["g"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if (p["g"] or "").startswith("https://") else "") + f'<span><b>{E(short(p["n"], 90))}</b><strong>{jd(p["p"], ar)}</strong> <s class="m">{jd(p["q"], ar)}</s> <span class="m">{"عند" if ar else "at"} <bdi>{E(p["s"])}</bdi></span></span></a></li>' for p in drops[:120])
+        rows = "".join(f'<li><a href="/#p-{p["i"]}">' + (f'<img src="{E(small(p["g"]))}" data-u="{E(p["g"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.u){{this.src=this.dataset.u;delete this.dataset.u}}else this.remove()">' if (p["g"] or "").startswith("https://") else "") + f'<span><b>{E(short(p["n"], 90))}</b><strong>{jd(p["p"], ar)}</strong> <s class="m">{jd(p["q"], ar)}</s> <span class="m">{"عند" if ar else "at"} <bdi>{E(p["s"])}</bdi></span></span></a></li>' for p in drops[:120])
         body = f"{bc}<h1>{h1}</h1><p>{intro}</p>" + (f'<ul class="g">{rows}</ul>' if rows else f"<p>{'ما في نزول كبير حالياً. ارجع بكرا.' if ar else 'No big drops right now. Check back tomorrow.'}</p>")
         page("price-drops/", ar, f"{h1} | " + ("حبيبي ديلز" if ar else "Habibi Deals"), f"{h1}. {intro}", body, {"@context": "https://schema.org", "@graph": [ld]})
         wed = json.loads((SITE / "d" / "newlyweds.json").read_text(encoding="utf-8"))

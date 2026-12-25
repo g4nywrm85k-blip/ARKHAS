@@ -1069,7 +1069,7 @@ def main(csv_path, out="site/list.json"):
     groups = group(keep)
     by_code = {}  # model number -> a picture
     for r in keep:
-        if r.get("image") and not CLOSED.search(r["image"]):
+        if r.get("image") and not CLOSED.search(r["image"]) and not LATER.search(r["image"]):
             for c in r["f"]["title_codes"]:
                 if len(c) >= 6 and re.search(r"\d", c) and re.search(r"[A-Z]", c):
                     by_code.setdefault((r["kind"], c), r["image"])
@@ -1303,16 +1303,18 @@ def stable_id(g):
     return hashlib.sha1("|".join(key).encode()).hexdigest()[:10]
 
 
-# picture files these shops keep closed to other websites: phones only get an error
-CLOSED = re.compile(r"clean-acabes-gcp|mediatekjo\.com|^https?://[^/]+https?:")
+# picture files that do not open, or only say "no picture"
+CLOSED = re.compile(r"mediatekjo\.com|^https?://[^/]+https?:|placeholder", re.I)
+LATER = re.compile(r"clean-acabes-gcp")  # these did not always open: used when no other shop has a picture
 
 
 def shown_image(offers, by_code, kind):
     """A picture that opens: from any shop that sells it, or of exactly the same model number."""
-    u = next((o["image"] for o in offers if o.get("image") and not CLOSED.search(o["image"])), "")
+    good = [o["image"] for o in offers if o.get("image") and not CLOSED.search(o["image"])]
+    u = next((x for x in good if not LATER.search(x)), "")
     if not u:
         u = next((by_code[(kind, c)] for o in offers for c in sorted(o["f"]["title_codes"], key=len, reverse=True) if (kind, c) in by_code), "")
-    return u
+    return u or next(iter(good), "")
 
 
 def small_image(url):
