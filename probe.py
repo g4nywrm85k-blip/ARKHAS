@@ -10,7 +10,7 @@ def row2(n,u,t):
             if p.get('@type')!='Product': continue
             f=(p.get('offers') or [{}]); f=f[0] if isinstance(f,list) and f else (f or {}); nm=p.get('name'); nm=nm[0] if isinstance(nm,list) and nm else nm
             m=re.search(r'original_price\\":([\d.]+)',t); im=p.get('image') or ['']
-            return dict(store=n,title=html.unescape(str(nm or '')),brand=(p.get('brand') or {}).get('name',''),sku=p.get('sku') or '',mpn=p.get('mpn') or '',gtin='',price=f.get('price') or '',old=m[1] if m else '',cur=f.get('priceCurrency') or '',stock=str(f.get('availability') or '').split('/')[-1],stock2='',image=im[0] if isinstance(im,list) else im,url=u)
+            return dict(store=n,title=html.unescape(str(nm or '')),brand=(p.get('brand') or {}).get('name',''),sku=p.get('sku') or '',mpn=p.get('mpn') or '',gtin='',price=f.get('price') or '',old=m[1] if m else '',cur=f.get('priceCurrency') or '',stock=(lambda q:('InStock' if int(q[1])>0 else 'OutOfStock') if q else 'Unknown')(re.search(r'\\"qty\\":(\d+)',t)),stock2='',image=im[0] if isinstance(im,list) else im,url=u)
 lib_sa.row=row2
 def khun():
     U=[u for u in locs('https://www.alkhunaizan.sa/sitemap_en.xml') if re.search(r'-p-',u)]; random.shuffle(U); return read('Alkhunaizan',U)
@@ -33,7 +33,7 @@ def zag():
         b.close()
     print('Zagzoog products seen',len(R))
     return [dict(store='Zagzoog',title=v[0].replace('\n',' | '),brand='',sku=s,mpn=s,gtin='',price='',old='',cur='SAR',stock='',stock2='',image=v[1],url='https://zagzoog.com/en/product-page/'+s+'/') for s,v in R.items()]
-with T(2) as X: F=[X.submit(khun),X.submit(zag)]
+with T(1) as X: F=[X.submit(khun)]
 R=[]
 for f in F:
     try: R+=f.result()
