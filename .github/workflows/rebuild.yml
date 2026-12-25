@@ -14,7 +14,7 @@ concurrency:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     environment:
       name: github-pages
     steps:
@@ -42,23 +42,30 @@ jobs:
           names = [x.strip() for x in os.environ["NAMES"].split(",") if x.strip()]
           path = sorted(glob.glob("data/prices-*.csv"))[-1]
           good = json.load(open("data/good.json", encoding="utf-8"))
-          for s in STORES:
-              if s["name"] in names:
-                  try:
-                      rows = [r for r in BOTS[s["bot"]](s) if r["price_jod"]]
-                      assert len(rows) >= 5, f"only {len(rows)} products"
-                  except Exception as e:  # the site still goes out with what we have
-                      print("NOT READ", s["name"], e, flush=True)
-                      continue
-                  old = list(csv.DictReader(open(path, encoding="utf-8", newline="")))
-                  now = datetime.datetime.now().isoformat(timespec="seconds")
-                  for r in rows:
-                      r["scraped_at"], r["note"] = now, r.get("note") or s.get("note", "")
-                  with open(path, "w", encoding="utf-8", newline="") as f:
-                      w = csv.DictWriter(f, FIELDS); w.writeheader()
-                      w.writerows([r for r in old if r["store"] != s["name"]] + rows)
-                  good[s["name"]] = [datetime.date.today().isoformat(), len(rows)]
-                  print(s["name"], len(rows))
+          from concurrent.futures import ThreadPoolExecutor
+          todo = [s for s in STORES if s["name"] in names]
+          def read(s):  # each store still gets one slow request after the other
+              try:
+                  rows = [r for r in BOTS[s["bot"]](s) if r["price_jod"]]
+                  assert len(rows) >= (1 if s.get("small") else 5), f"only {len(rows)} products"
+                  return rows
+              except Exception as e:  # the site still goes out with what we have
+                  print("NOT READ", s["name"], repr(e)[:300], flush=True)
+          with ThreadPoolExecutor(len(todo) or 1) as pool:
+              got = {s["name"]: r for s, r in zip(todo, pool.map(read, todo)) if r}
+          old = list(csv.DictReader(open(path, encoding="utf-8", newline="")))
+          now = datetime.datetime.now().isoformat(timespec="seconds")
+          for s in todo:
+              for r in got.get(s["name"], []):
+                  r["scraped_at"], r["note"] = now, r.get("note") or s.get("note", "")
+              if s["name"] in got:
+                  good[s["name"]] = [datetime.date.today().isoformat(), len(got[s["name"]])]
+                  print(s["name"], len(got[s["name"]]))
+          with open(path, "w", encoding="utf-8", newline="") as f:
+              w = csv.DictWriter(f, FIELDS); w.writeheader()
+              w.writerows([r for r in old if r["store"] not in got])
+              for rows in got.values():
+                  w.writerows(rows)
           json.dump(good, open("data/good.json", "w", encoding="utf-8"), ensure_ascii=False)
           PY
       - run: python match.py

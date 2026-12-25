@@ -492,7 +492,7 @@ def facts(r):
     f["bundle"] = bool(re.search(r"\bbundle\b|\bcombo\b(?!.*(?:creator|fly more|keyboard|mouse|gimbal))|study kit", t, re.I))
     f["short"] = short_codes(t) if r["kind"] in SHORT else set()
     f["ean"] = eans(r)
-    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else cctv.name(r["kind"], t, v) if r["kind"] in cctv.SECTION else ac_line(f"{t} {v}") if r["kind"] == "ac" else ""
+    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else cctv.name(r["kind"], t, v) if r["kind"] in cctv.SECTION else ac_line(f"{t} {v}") if r["kind"] == "ac" else heater_line(f"{t} {v}") if r["kind"] == "geyser" else ""
     f["mah"] = mah(t + " " + v) if r["kind"] == "powerbank" else set()
     f["extra"] = r["kind"] in EXTRA
     f["size"] = sizes(t, v) if f["extra"] else ()
@@ -865,6 +865,16 @@ def ac_line(title):
     return ""
 
 
+def heater_line(title):
+    """'ARISTON ... 80L - PRO 1 R 80 H 2K' and 'Ariston 80L Boiler (PRO 1 R 80 H 2K)' are the same water heater."""
+    t = title.lower().translate(DIGITS)
+    l = re.search(r"(\d{2,3})\s*-?(?:l\b|lt|lit|لتر)", t)
+    line = "lydos" if re.search(r"lydos|ليدوس", t) else "eco" if re.search(r"\beco\b|ايكو", t) else "r" if re.search(r"\bpro ?1? ?r\b", t) else ""
+    if not l or not line or not re.search(r"ariston|اريستون|أريستون", t):
+        return ""
+    return f"ariston {line} {l[1]}" + (" h" if re.search(r"\b\d{2,3} ?h\b|horizontal|[أا]فقي", t) else "")
+
+
 def correct(kind, title, cat, price):
     return warm(_correct(kind, title, cat, price), title, price)
 
@@ -872,6 +882,17 @@ def correct(kind, title, cat, price):
 def _correct(kind, title, cat, price):
     """Last check of the section, for the mistakes seen in the audit of 23 Dec 2026."""
     t = title.lower()
+    if kind in ("earbuds", "headphones") and re.search(r"\b(?:wall|stand|table|box|exhaust) fan\b|\bfan\b.*(?:blades|speeds)|مروحة", t):
+        return "fan"
+    if kind == "case":
+        if price >= 90 and re.search(r"\b(?:apple|galaxy) watch\b", t): return "watch"
+        if price >= 40 and re.search(r"spinner|cabin|samsonite|suitcase|luggage|trolley", t): return "luggage"
+    if kind == "cookware" and re.search(r"مقلاة (?:\S+ )?(?:ال)?هوائية|air ?fryer", t): return "airfryer"
+    if kind == "cookware" and re.search(r"plant pot|flower ?pot|storage box|planter", t): return "garden"
+    if kind == "kettle" and re.search(r"\bweber\b|\bgrill\b|charcoal|bbq", t): return "grill"
+    if kind == "heater" and re.search(r"\bhose\b", t): return "plumbing"
+    if kind == "tableware" and re.search(r"suction cup", t): return "handtool"
+    if kind == "dryer" and re.search(r"goblet|glasses|\bset \d", t) and price < 60: return "tableware"
     if kind not in ("phone", "case", "protector") and price >= 60:
         m = PHONE_FIRST.search(title)
         if m and price >= (190 if "iphone" in m[0].lower() else 60 if re.search(r"\d ?gb", t) else 150) and not NOT_PHONE.search(re.split(r"\bwith\b|\+|\|| – | - ", title, maxsplit=1)[0]):
@@ -937,6 +958,8 @@ def main(csv_path, out="site/list.json"):
     for r in rows:
         if r["kind"] and not r["used_cat"].startswith("IKEA:") and not r["kind"].endswith("3d"):
             r["kind"] = correct(r["kind"], r["title"], r["used_cat"], r["price_jod"])
+        elif not r["kind"] and WARM.search(r["title"]):
+            r["kind"] = warm("", r["title"], r["price_jod"])
         shop = SHOP.get(r["store"], "")
         if (not shop or r["kind"] == "camera") and not r["used_cat"].startswith("IKEA:"):
             p = photo.photo(r["title"], r["used_cat"], r["price_jod"], r["store"], r["kind"])

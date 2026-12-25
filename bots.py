@@ -36,46 +36,94 @@ def _img(card, base):
 
 
 # ---------- Shopify (Xmart, Cart, SmartBuy) ----------
-def shopify(store):
-    rows, page = [], 1
+def _shop_page(store, path, page):
+    for go in range(4):  # big shops answer slowly now and then
+        try:
+            r = requests.get(f"{store['base']}{store.get('lang', '')}{path}", params={"limit": 250, "page": page}, headers=HEADERS, timeout=60)
+            if r.status_code not in (429, 430, 500, 502, 503, 504):
+                return r
+        except requests.RequestException:
+            if go == 3:
+                raise
+        time.sleep(20 * (go + 1))
+    return r
+
+
+# read these sections first when a shop has more products than its list shows
+FIRST = re.compile(r"مكيف|تكييف|تبريد|تدفئ|كيزر|سخان|صوب|ثلاج|غسال|جلاي|شاش|تلفزيون|جوال|موبايل|هاتف|لابتوب|كمبيوتر|سماع|كاميرا|الكترون|إلكترون|كهربائي|أجهزة|اجهزة|مكنس|قلاي|قهو|خلاط|مايكرو|فرن"
+                   r"|air.?con|\ba-c\b|\bac\b|heat|cool|keizer|kaiser|fridge|refriger|wash|dish|\btv|televis|phone|mobile|tablet|laptop|computer|electronic|appliance|vacuum|fryer|coffee|blender|microwave|oven|camera|gaming|speaker|watch|power", re.I)
+
+
+def _shop_products(store):
+    """Every product once. Shopify's list stops at page 100 (25,000 products); the rest of a bigger shop is read section by section."""
+    seen, page = set(), 1
     while True:
-        for go in range(4):  # big shops answer slowly now and then
-            try:
-                r = requests.get(f"{store['base']}{store.get('lang', '')}/products.json",
-                                 params={"limit": 250, "page": page}, headers=HEADERS, timeout=60)
-                if r.status_code not in (429, 430, 500, 502, 503, 504):
-                    break
-            except requests.RequestException:
-                if go == 3:
-                    raise
-            time.sleep(20 * (go + 1))
-        if r.status_code == 400:  # Shopify stops at page 100; keep what we have
+        r = _shop_page(store, "/products.json", page)
+        if r.status_code == 400:
             break
         r.raise_for_status()
         products = r.json().get("products", [])
         if not products:
-            break
+            return
         for p in products:
-            if store.get("skip") and re.search(store["skip"], p.get("product_type") or "", re.I):  # novels and so on: we have no place for them
-                continue
-            many = len(p.get("variants", [])) > 1
-            for v in p.get("variants", []):
-                rows.append({
-                    "store": store["name"],
-                    "title": p.get("title", "").strip(),
-                    "variant": "" if v.get("title") == "Default Title" else v.get("title", ""),
-                    "sku": v.get("sku") or "",
-                    "price_jod": _num(v.get("price")),
-                    "old_price_jod": _num(v.get("compare_at_price")),
-                    "in_stock": bool(v.get("available", True)),
-                    # open the page on this exact size/colour, so the shopper sees this price
-                    "url": f"{store['base']}/products/{p.get('handle')}" + (f"?variant={v['id']}" if many and v.get("id") else ""),
-                    "category": p.get("product_type", "") or (", ".join(p.get("tags") or [])[:200] if store.get("section") or store.get("tags") else ""),
-                    "vendor": p.get("vendor") or "",
-                    "image": (p.get("images") or [{}])[0].get("src", ""),
-                })
+            if p.get("id") not in seen:
+                seen.add(p.get("id"))
+                yield p
         page += 1
         time.sleep(PAUSE)
+    cols, left, first = [], store.get("more", 450), len(seen)
+    try:
+        for n in range(1, 20):
+            c = _shop_page(store, "/collections.json", n).json().get("collections", [])
+            time.sleep(PAUSE)
+            if not c:
+                break
+            cols += c
+        cols = {c.get("products_count"): c for c in reversed(cols) if c.get("products_count")}.values()  # the same section often exists two or three times
+        big = sorted((c for c in cols if c["products_count"] > 20000), key=lambda c: -c["products_count"])[:2]
+        rest = sorted((c for c in cols if c not in big), key=lambda c: (not FIRST.search(f"{c.get('handle')} {c.get('title')}"), -c["products_count"]))
+        for c in [*(x for x in rest if FIRST.search(f"{x.get('handle')} {x.get('title')}")), *big, *(x for x in rest if not FIRST.search(f"{x.get('handle')} {x.get('title')}"))]:
+            old, page = 0, 1
+            while left > 0 and page <= 100:
+                r, left = _shop_page(store, f"/collections/{c['handle']}/products.json", page), left - 1
+                time.sleep(PAUSE)
+                products = r.json().get("products", []) if r.status_code == 200 else []
+                new = [p for p in products if p.get("id") not in seen]
+                for p in new:
+                    seen.add(p.get("id"))
+                    yield p
+                old = old + 1 if len(new) < 12 else 0
+                if len(products) < 250 or old >= (6 if c in big else 2):  # nothing new here
+                    break
+                page += 1
+            if left <= 0:
+                break
+    except (requests.RequestException, ValueError) as e:  # what we have is still good
+        print("sections not finished", store["name"], e, flush=True)
+    print(f"{store['name']}: {first} products in the list, {len(seen) - first} more from its sections, {left} pages left", flush=True)
+
+
+def shopify(store):
+    rows = []
+    for p in _shop_products(store):
+        if store.get("skip") and re.search(store["skip"], p.get("product_type") or "", re.I):  # novels and so on: we have no place for them
+            continue
+        many = len(p.get("variants", [])) > 1
+        for v in p.get("variants", []):
+            rows.append({
+                "store": store["name"],
+                "title": p.get("title", "").strip(),
+                "variant": "" if v.get("title") == "Default Title" else v.get("title", ""),
+                "sku": v.get("sku") or "",
+                "price_jod": _num(v.get("price")),
+                "old_price_jod": _num(v.get("compare_at_price")),
+                "in_stock": bool(v.get("available", True)),
+                # open the page on this exact size/colour, so the shopper sees this price
+                "url": f"{store['base']}/products/{p.get('handle')}" + (f"?variant={v['id']}" if many and v.get("id") else ""),
+                "category": p.get("product_type", "") or (", ".join(p.get("tags") or [])[:200] if store.get("section") or store.get("tags") else ""),
+                "vendor": p.get("vendor") or "",
+                "image": (p.get("images") or [{}])[0].get("src", ""),
+            })
     return rows
 
 
@@ -686,6 +734,56 @@ def marji(store):
     return rows
 
 
+def emart(store):
+    """Arabi E-Mart, Arab Bank's marketplace: every section page carries its 24 products as data."""
+    out = {}
+    for sec in store["pages"]:
+        n, last = 0, 1
+        while n < last:
+            for go in range(4):
+                try:
+                    r = requests.get(f"{store['base']}/jo-en/category/{sec}", params={"page": n} if n else {}, headers=HEADERS, timeout=60)
+                    if r.status_code < 429:
+                        break
+                except requests.RequestException:
+                    if go == 3:
+                        raise
+                time.sleep(20 * (go + 1))
+            r.raise_for_status()
+            m = re.search(r'__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
+            d = json.loads(m[1])["props"]["pageProps"] if m else {}
+            for p in d.get("products") or []:
+                if p.get("productStatus") != "PUBLISHED" or p.get("currency") != "JOD" or p.get("productType") != "PHYSICAL" or p.get("productVariantId") in out:
+                    continue
+                now, was = _num(p.get("price")), _num(p.get("originalPrice"))
+                out[p["productVariantId"]] = {"store": store["name"], "title": re.sub(r"\s+", " ", p.get("productLabel") or "").strip(), "variant": "", "sku": str(p.get("sku") or ""), "price_jod": now,
+                                              "old_price_jod": was if was and now and was > now else None, "in_stock": (p.get("quantity") or 0) > 0,
+                                              "url": f"{store['base']}/jo-en/product/{p['productLinkRewrite']}/{p['merchantId']}", "category": p.get("categoryLabel") or "",
+                                              "vendor": p.get("brandLabel") or "", "image": (p.get("imageUrl") or [""])[0]}
+            last = min((d.get("slugs") or {}).get("pagination", {}).get("totalPages") or 0, 700)
+            n += 1
+            time.sleep(store.get("pause", PAUSE))
+    return list(out.values())
+
+
+def solar(store):
+    """Al Najm Al Thaqib: solar water heaters. Its prices are what you pay after the 50% government support, so the name says so."""
+    rows = []
+    for u in _sitemap_urls(store):
+        r = requests.get(u, headers=HEADERS, timeout=30)
+        r.raise_for_status()
+        s = BeautifulSoup(r.text, "html.parser")
+        t = re.sub(r"\s+", " ", s.get_text(" ", strip=True))
+        litre, tubes, price, pic = re.search(r"السعة (\d+) لتر", t), re.search(r"(\d+) أنبوب", t), re.search(r'"price":\s*"?(\d+(?:\.\d+)?)', r.text), s.select_one('meta[property="og:image"]')
+        if not litre or not price:
+            continue
+        help_ = "50%" in r.text and "الدعم" in r.text
+        rows.append({"store": store["name"], "title": f"سخان شمسي {litre[1]} لتر" + (f" {tubes[1]} أنبوب" if tubes else "") + (" بضغط عالي" if "pressurized" in u else "") + "، شامل التركيب" + (" (السعر بعد دعم 50%)" if help_ else ""),
+                     "variant": "", "sku": "", "price_jod": _num(price[1]), "old_price_jod": None, "in_stock": True, "url": u, "category": "solar water heaters", "image": re.sub(r"^https?://[^/]+(?=https?://)", "", pic.get("content", "")) if pic else ""})
+        time.sleep(PAUSE)
+    return rows
+
+
 def by_hand(store):
     """Prices somebody looked up on the shop's website (hand/<name>.tsv). Shown with their date, and only for 7 days."""
     lines = [l for l in (pathlib.Path(__file__).parent / store["file"]).read_text(encoding="utf-8").splitlines() if l and l[0] != "#"]
@@ -699,4 +797,4 @@ def by_hand(store):
     return rows
 
 
-BOTS = {"marji": marji, "by_hand": by_hand, "cards": cards, "ikea": ikea, "magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
+BOTS = {"marji": marji, "emart": emart, "solar": solar, "by_hand": by_hand, "cards": cards, "ikea": ikea, "magento": magento, "sitemap": sitemap, "samsung": samsung, "shopify": shopify, "woocommerce": woocommerce, "nopcommerce": nopcommerce, "browser": browser}
