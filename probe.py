@@ -1,21 +1,15 @@
 import json,time,requests
-from collections import Counter
-from playwright.sync_api import sync_playwright
+from concurrent.futures import ThreadPoolExecutor
 from bots import HEADERS
-V=json.load(open('tools/closed.json')); bad=[]
-with sync_playwright() as pw:
-    b=pw.chromium.launch()
-    for nm,ua in (('named',HEADERS['User-Agent']),('test browser',None)):
-        g=b.new_page(**({'user_agent':ua} if ua else {})); g.goto('https://habibideal.com/',wait_until='domcontentloaded'); g.wait_for_timeout(1500)
-        for h,L in V.items():
-            c=Counter(); w=[]
-            for u in L[:60 if ua else 8]:
-                t=time.time(); r=g.evaluate('u=>new Promise(z=>{const i=new Image();i.referrerPolicy="no-referrer";setTimeout(()=>z("slow"),15000);i.onload=()=>z(i.naturalWidth>2?"ok "+i.naturalWidth:"tiny");i.onerror=()=>z("ERR");i.src=u})',u); c[r.split()[0]]+=1; w.append(r)
-                if r=='ERR' and ua: bad.append(u)
-                time.sleep(.4)
-            print(nm,h,dict(c),w[:5],flush=True)
-    b.close()
-for u in bad[:12]:
-    r=requests.get(u,headers=HEADERS,timeout=20); print(r.status_code,r.headers.get('content-type'),u[:140],r.text[:80].replace('\n',' ') if r.status_code!=200 else '')
-for u in V['clean-acabes'][:12]:
-    r=requests.get(u,headers=HEADERS,timeout=20); print(r.status_code,r.headers.get('content-type'),r.headers.get('last-modified'),len(r.content)//1024,'KB')
+T=json.load(open('tools/small.json'))
+def one(h):
+    s=requests.Session(); s.headers.update(HEADERS); k=[0,0,0]; bad=[]
+    for full,sm in T[h]:
+        try: r=s.get(sm,timeout=25); ok=r.status_code==200 and (h=='arabi' or 'image' in r.headers.get('content-type','')) and len(r.content)>300
+        except Exception as e: ok=False
+        k[0]+=ok; k[1]+=len(r.content)//1024 if ok else 0
+        if not ok: bad.append(sm[-90:])
+        time.sleep(.5)
+    return f'{h}: {k[0]} of {len(T[h])} open, avg {k[1]//max(1,k[0])} KB',bad[:3]
+with ThreadPoolExecutor(8) as p:
+    for r in p.map(one,T): print(*r,flush=True)
