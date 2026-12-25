@@ -204,8 +204,21 @@ def bh():
             R.append(dict(store='BH Store',title=d['t'].split('\n')[0]+(' '+md if md else ''),brand=m[1].strip() if m else '',sku=md,mpn=md,gtin='',price=n_(q[2].strip('.,')),old=n_((q[1] or '').strip('.,')),cur='SAR',stock='OutOfStock' if re.search(r'(?i)out of stock|sold out|notify me',x[:4000]) else 'InStock',stock2='',image=im,url=u,offer=o[0].strip() if o else '')); pg.wait_for_timeout(600)
         b.close()
     print('BH read',len(R),'bad',bad); return R
-ROW.update({'eXtra':r_extra,'Almanea':r_almanea,'Alkhunaizan':r_khun,'Alsaif Gallery':r_alsaif,'Zamil AC':r_zamil,'Abdul Wahed':r_aw})
-SHOPS=dict(extra=extra,jarir=jarir,almanea=almanea,khunaizan=khunaizan,tamkeen=tamkeen,saco=saco,alsaif=alsaif,zamil=zamil,abdulwahed=abdulwahed,redsea=redsea,sony=sony,apple=apple,samsung=samsung,zagzoog=zagzoog,infiniarc=infiniarc,bh=bh)
+def r_hnak(n,u,t):
+    T_=t.replace('\\"','"'); i=T_.find('"productData":{"redirect_code"')
+    if i<0: return
+    x=T_[i:i+90000]; f=lambda p:(re.search(p,x) or ['',''])[1]; c=lambda v:html.unescape(v).replace('\\\\u0026','&').replace('\\u0026','&')
+    m=re.search(r'"regular_price":\{"currency":"SAR","value":([\d.]+)\},"final_price":\{"currency":"SAR","value":([\d.]+)',x)
+    if not m: return
+    md=f(r'"code":"[a-z_]*model_number"[^{}]*?"value":"([^"]+)"')
+    return dict(store=n,title=c(f(r'"name":"((?:[^"\\]|\\.)*)"')),brand=c(f(r'"mpbrand":"([^"]*)"')),sku=f(r'"sku":"([^"]+)"'),mpn=md if re.search(r'\d',md) and re.search('[A-Z]',md) and ' ' not in md else '',gtin=f(r'"code":"barcode"[^{}]*?"value":"(\d{8,14})"'),price=m[2],old=m[1] if float(m[1])>float(m[2]) else '',cur='SAR',stock='InStock' if f(r'"stock_status":"(\w+)"')=='IN_STOCK' else 'OutOfStock',stock2='qty '+f(r'"product_saleable_qty":"?(\d+)'),image=f(r'"thumbnail":\{"label":"[^"]*","url":"([^"?]+)'),url=u)
+def hnak():
+    A=[]
+    for i in ('','_1'): A+=locs(f'https://www.hnak.com/en-sa/media/sitemap/sitemap_extended_en_products{i}.xml'); time.sleep(1.5)
+    K=re.compile(KW.pattern+'|redmi|xiaomi|honor|airfryer',re.I); N=re.compile(NO.pattern+'|case$|skechers|shirt|perfume|dress|sandal|shoe|protector|strap|sticker',re.I)
+    return read('Hnak',mix([u for u in dict.fromkeys(A) if K.search(u) and not N.search(u)]))
+ROW.update({'Hnak':r_hnak,'eXtra':r_extra,'Almanea':r_almanea,'Alkhunaizan':r_khun,'Alsaif Gallery':r_alsaif,'Zamil AC':r_zamil,'Abdul Wahed':r_aw})
+SHOPS=dict(extra=extra,jarir=jarir,almanea=almanea,khunaizan=khunaizan,tamkeen=tamkeen,saco=saco,alsaif=alsaif,zamil=zamil,abdulwahed=abdulwahed,redsea=redsea,sony=sony,apple=apple,samsung=samsung,zagzoog=zagzoog,infiniarc=infiniarc,bh=bh,hnak=hnak)
 if __name__=='__main__':
     s=sys.argv[1]; R=[]
     try: R=SHOPS[s]()

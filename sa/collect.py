@@ -9,7 +9,7 @@ good=J(f'{last}/good.json',{}); prev={}
 P=sorted(glob.glob(f'{last}/prices-sa-*.csv.gz'))
 if P:
     for r in csv.DictReader(gzip.open(P[-1],'rt',encoding='utf8',newline='')): prev.setdefault(r['shop'],[]).append(r)
-ALL='extra jarir almanea khunaizan tamkeen saco alsaif zamil abdulwahed redsea sony apple samsung zagzoog infiniarc bh'.split()
+ALL='extra jarir almanea khunaizan tamkeen saco alsaif zamil abdulwahed redsea sony apple samsung zagzoog infiniarc bh hnak'.split()
 out=[]; H=[f'Saudi prices {day}']; bad=[]
 for s in ALL:
     f=[x for x in glob.glob(f'{new}/**/{s}.csv',recursive=True)]; R=list(csv.DictReader(open(f[0],encoding='utf8',newline=''))) if f else []
