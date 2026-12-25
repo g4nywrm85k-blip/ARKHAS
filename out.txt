@@ -1,0 +1,43 @@
+no /sa-en/shop/buy-airpods 404
+no /sa-en/airpods/ 404
+no /sa-en/shop/buy-homepod 404
+25 ['/sa-en/shop/buy-ipad/ipad', '/sa-en/shop/buy-ipad/ipad-10-2', '/sa-en/shop/buy-ipad/ipad-air', '/sa-en/shop/buy-ipad/ipad-mini', '/sa-en/shop/buy-ipad/ipad-pro', '/sa-en/shop/buy-iphone/iphone-16', '/sa-en/shop/buy-iphone/iphone-17', '/sa-en/shop/buy-iphone/iphone-17e', '/sa-en/shop/buy-iphone/iphone-18-pro', '/sa-en/shop/buy-iphone/iphone-air', '/sa-en/shop/buy-iphone/iphone-duo', '/sa-en/shop/buy-mac/imac', '/sa-en/shop/buy-mac/mac-mini', '/sa-en/shop/buy-mac/mac-studio', '/sa-en/shop/buy-mac/macbook-air', '/sa-en/shop/buy-mac/macbook-neo', '/sa-en/shop/buy-mac/macbook-pro', '/sa-en/shop/buy-mac/macbook-pro-proled-xdr', '/sa-en/shop/buy-mac/studio-display', '/sa-en/shop/buy-mac/studio-display-xdr', '/sa-en/shop/buy-watch/apple-watch', '/sa-en/shop/buy-watch/apple-watch-hermes', '/sa-en/shop/buy-watch/apple-watch-hermes-ultra', '/sa-en/shop/buy-watch/apple-watch-se', '/sa-en/shop/buy-watch/apple-watch-ultra']
+/sa-en/shop/buy-ipad/ipad 24 24 ['/sa-en/shop/buy-ipad/ipad/128gb-blue-wifi', '/sa-en/shop/buy-ipad/ipad/128gb-blue-wifi-cellular']
+/sa-en/shop/buy-ipad/ipad-10-2 0 0 []
+   after 0
+/sa-en/shop/buy-ipad/ipad-air 64 64 ['/sa-en/shop/buy-ipad/ipad-air/11-inch-display-128gb-blue-wifi', '/sa-en/shop/buy-ipad/ipad-air/11-inch-display-128gb-blue-wifi-cellular']
+/sa-en/shop/buy-ipad/ipad-mini 20 20 ['/sa-en/shop/buy-ipad/ipad-mini/128gb-midnight-wifi-cellular-standard-glass', '/sa-en/shop/buy-ipad/ipad-mini/128gb-midnight-wifi-standard-glass']
+/sa-en/shop/buy-ipad/ipad-pro 48 48 ['/sa-en/shop/buy-ipad/ipad-pro/11-inch-display-1tb-silver-wifi-cellular-nano-texture-glass', '/sa-en/shop/buy-ipad/ipad-pro/11-inch-display-1tb-silver-wifi-cellular-standard-glass']
+/sa-en/shop/buy-iphone/iphone-16 5 5 ['/sa-en/shop/buy-iphone/iphone-16/6.1-inch-display-128gb-black', '/sa-en/shop/buy-iphone/iphone-16/6.1-inch-display-128gb-pink']
+/sa-en/shop/buy-iphone/iphone-17 10 10 ['/sa-en/shop/buy-iphone/iphone-17/6.3-inch-display-256gb-black', '/sa-en/shop/buy-iphone/iphone-17/6.3-inch-display-256gb-lavender']
+/sa-en/shop/buy-iphone/iphone-17e 6 6 ['/sa-en/shop/buy-iphone/iphone-17e/6.1-inch-display-256gb-black', '/sa-en/shop/buy-iphone/iphone-17e/6.1-inch-display-256gb-soft-pink']
+/sa-en/shop/buy-iphone/iphone-18-pro 32 32 ['/sa-en/shop/buy-iphone/iphone-18-pro/6.3-inch-display-1tb-black', '/sa-en/shop/buy-iphone/iphone-18-pro/6.3-inch-display-1tb-burgundy']
+/sa-en/shop/buy-iphone/iphone-air 12 12 ['/sa-en/shop/buy-iphone/iphone-air/6.5-inch-display-1tb-cloud-white', '/sa-en/shop/buy-iphone/iphone-air/6.5-inch-display-1tb-light-gold']
+/sa-en/shop/buy-iphone/iphone-duo 8 8 ['/sa-en/shop/buy-iphone/iphone-duo/7.6-inch-display-1tb-night-sky', '/sa-en/shop/buy-iphone/iphone-duo/7.6-inch-display-1tb-star-white']
+/sa-en/shop/buy-mac/imac 0 17 ['/sa-en/shop/buy-mac/imac/24-inch-blue-m6-chip-10-core-cpu-10-core-gpu-16gb-memory-256gb-storage-stand', '/sa-en/shop/buy-mac/imac/24-inch-blue-m6-chip-12-core-cpu-12-core-gpu-16gb-memory-256gb-storage-standard-glass-stand']
+   after 17
+/sa-en/shop/buy-mac/mac-mini 0 4 ['/sa-en/shop/buy-mac/mac-mini/m5-pro-chip-15-core-cpu-16-core-gpu-24gb-memory-512gb-storage', '/sa-en/shop/buy-mac/mac-mini/m6-chip-12-core-cpu-12-core-gpu-16gb-memory-256gb-storage']
+   after 4
+/sa-en/shop/buy-mac/mac-studio 0 2 ['/sa-en/shop/buy-mac/mac-studio/m5-max-chip-18-core-cpu-32-core-gpu-36gb-memory-512gb-storage', '/sa-en/shop/buy-mac/mac-studio/m5-ultra-chip-30-core-cpu-64-core-gpu-96gb-memory-1tb-storage']
+   after 2
+/sa-en/shop/buy-mac/macbook-air 0 24 ['/sa-en/shop/buy-mac/macbook-air/13-inch-midnight-m5-chip-10-core-cpu-10-core-gpu-16gb-memory-1tb-storage', '/sa-en/shop/buy-mac/macbook-air/13-inch-midnight-m5-chip-10-core-cpu-10-core-gpu-24gb-memory-1tb-storage']
+   after 24
+/sa-en/shop/buy-mac/macbook-neo 0 8 ['/sa-en/shop/buy-mac/macbook-neo/blush-256gb', '/sa-en/shop/buy-mac/macbook-neo/blush-512gb']
+   after 8
+/sa-en/shop/buy-mac/macbook-pro 0 14 ['/sa-en/shop/buy-mac/macbook-pro/14-inch-silver-standard-display-apple-m5-max-chip-18-core-cpu-32-core-gpu-36gb-memory-2tb-storage', '/sa-en/shop/buy-mac/macbook-pro/14-inch-silver-standard-display-apple-m5-pro-chip-15-core-cpu-16-core-gpu-24gb-memory-1tb-storage']
+   after 14
+/sa-en/shop/buy-mac/macbook-pro-proled-xdr 0 14 ['/sa-en/shop/buy-mac/macbook-pro-proled-xdr/14-inch-silver-standard-display-apple-m5-max-chip-18-core-cpu-32-core-gpu-36gb-memory-2tb-storage', '/sa-en/shop/buy-mac/macbook-pro-proled-xdr/14-inch-silver-standard-display-apple-m5-pro-chip-15-core-cpu-16-core-gpu-24gb-memory-1tb-storage']
+   after 14
+/sa-en/shop/buy-mac/studio-display 6 6 ['/sa-en/shop/buy-mac/studio-display/nano-texture-glass-tilt-adjustable-stand', '/sa-en/shop/buy-mac/studio-display/nano-texture-glass-tilt-and-height-adjustable-stand']
+/sa-en/shop/buy-mac/studio-display-xdr 4 4 ['/sa-en/shop/buy-mac/studio-display-xdr/nano-texture-glass-tilt-and-height-adjustable-stand', '/sa-en/shop/buy-mac/studio-display-xdr/nano-texture-glass-vesa-mount-adapter']
+/sa-en/shop/buy-watch/apple-watch 0 26 ['/sa-en/shop/buy-watch/apple-watch/42mm-cellular-black-aluminium-navy-blue-braided-solo-loop', '/sa-en/shop/buy-watch/apple-watch/42mm-cellular-dark-bronze-aluminium-wildflower-blue-braided-solo-loop']
+   after 0
+/sa-en/shop/buy-watch/apple-watch-hermes 0 12 ['/sa-en/shop/buy-watch/apple-watch-hermes/42mm-cellular-radiant-gold-titanium-noir-satin-clou-de-selle', '/sa-en/shop/buy-watch/apple-watch-hermes/42mm-cellular-silver-titanium-b%C3%A9ton-kilim-single-tour']
+   after 0
+/sa-en/shop/buy-watch/apple-watch-hermes-ultra 0 9 ['/sa-en/shop/buy-watch/apple-watch-hermes-ultra/49mm-cellular-natural-titanium-argile-en-mer', '/sa-en/shop/buy-watch/apple-watch-hermes-ultra/49mm-cellular-natural-titanium-bleu-de-malte-scub%E2%80%99h-diving']
+   after 0
+/sa-en/shop/buy-watch/apple-watch-se 0 0 []
+   after 0
+/sa-en/shop/buy-watch/apple-watch-ultra 0 20 ['/sa-en/shop/buy-watch/apple-watch-ultra/49mm-cellular-black-titanium-black-titanium-milanese-loop', '/sa-en/shop/buy-watch/apple-watch-ultra/49mm-cellular-black-titanium-burgundy-alpine-loop']
+   after 0
+total 322 [{'store': 'Apple', 'title': 'Apple iPad Wi-Fi 128GB - Blue', 'brand': 'Apple', 'sku': 'MD4A4', 'mpn': 'MD4A4AB/A', 'gtin': '', 'price': '2099.00', 'old': '', 'cur': 'SAR', 'stock': 'InStock', 'stock2': '', 'image': 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-model-unselect-gallery-1-202503_GEO_EMEA?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1739318772447', 'url': 'https://www.apple.com/sa-en/shop/buy-ipad/ipad'}, {'store': 'Apple', 'title': 'Apple iPad Wi-Fi 256GB - Blue', 'brand': 'Apple', 'sku': 'MD4H4', 'mpn': 'MD4H4AB/A', 'gtin': '', 'price': '2549.00', 'old': '', 'cur': 'SAR', 'stock': 'InStock', 'stock2': '', 'image': 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-model-unselect-gallery-1-202503_GEO_EMEA?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1739318772447', 'url': 'https://www.apple.com/sa-en/shop/buy-ipad/ipad'}, {'store': 'Apple', 'title': 'Apple iPad Wi-Fi 512GB - Blue', 'brand': 'Apple', 'sku': 'MD4Y4', 'mpn': 'MD4Y4AB/A', 'gtin': '', 'price': '3449.00', 'old': '', 'cur': 'SAR', 'stock': 'InStock', 'stock2': '', 'image': 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-model-unselect-gallery-1-202503_GEO_EMEA?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1739318772447', 'url': 'https://www.apple.com/sa-en/shop/buy-ipad/ipad'}, {'store': 'Apple', 'title': 'Apple iPad Wi-Fi 128GB - Silver', 'brand': 'Apple', 'sku': 'MD3Y4', 'mpn': 'MD3Y4AB/A', 'gtin': '', 'price': '2099.00', 'old': '', 'cur': 'SAR', 'stock': 'InStock', 'stock2': '', 'image': 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-model-unselect-gallery-1-202503_GEO_EMEA?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1739318772447', 'url': 'https://www.apple.com/sa-en/shop/buy-ipad/ipad'}]
