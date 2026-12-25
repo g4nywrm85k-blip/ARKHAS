@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shop: ${{ fromJSON(inputs.shops || '["extra","jarir","almanea","khunaizan","tamkeen","saco","alsaif","zamil","abdulwahed","redsea","sony","apple","samsung","zagzoog","infiniarc","bh"]') }}
+        shop: ${{ fromJSON(inputs.shops || '["extra","jarir","almanea","khunaizan","tamkeen","saco","alsaif","zamil","abdulwahed","redsea","sony","apple","samsung","zagzoog","infiniarc","bh","hnak"]') }}
     steps:
       - uses: actions/checkout@v4
         with: {ref: saudi}
