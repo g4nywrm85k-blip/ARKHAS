@@ -1,20 +1,10 @@
 from lib_sa import *
-import urllib.robotparser as rp
-print(g('https://www.hnak.com/robots.txt').text[:1800])
-A=[]; M=locs('https://www.hnak.com/media/sitemap/sitemap_extended_en_index.xml'); print(M[:20])
-for m in M:
-    a=locs(m); print(m,len(a),a[:2]); A+=a; time.sleep(1)
-A=list(dict.fromkeys(A)); from collections import Counter
-print(len(A),Counter('/'.join(u.split('/')[3:5]) if u.count('/')>4 else 'root' for u in A).most_common(8)); random.shuffle(A)
-KW=re.compile(r'tv|refriger|iphone|galaxy|washing|split|fryer|laptop',re.I); P=[u for u in A if KW.search(u)][:3]
-for u in P:
-    r=g(u); t=r.text; print('##',r.status_code,len(t),u); q=row('Hnak',u,t); print('row',q)
-    if not q or not q['price']:
-        for s in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>',t,re.S)[:3]: print('LD',s[:600])
-        seen=0
-        for k in re.finditer(r'(?i)(final_price|special_price|"price"|salable|is_in_stock|stock_status|barcode|"sku|model|mpn|cash ?back|coupon)',t):
-            seen+=1
-            if seen%9==1 and seen<90: print('   ',repr(t[max(0,k.start()-60):k.start()+130]))
+A=[]
+for i in ('','_1'): A+=locs(f'https://www.hnak.com/en-sa/media/sitemap/sitemap_extended_en_products{i}.xml'); time.sleep(1)
+KW=re.compile(r'\btv\b|television|smart-tv|led-tv|qled|oled|soundbar|speaker|headphone|earbud|headset|laptop|tablet|ipad|iphone|galaxy|redmi|xiaomi|honor|smartphone|smart-watch|monitor|printer|camera|power-bank|refriger|fridge|freezer|washing-machine|washer|dryer|dishwasher|air-condition|split-ac|window-ac|btu|cooler|heater|fan-|vacuum|coffee-m|espresso|air-?fryer|fryer|blender|mixer|microwave|oven|cooker|kettle|iron-|steam|juicer|toaster|grinder|food-processor|hair-dryer|shaver|trimmer|drill|purifier|playstation|xbox|nintendo|water-dispenser|hob|hood',re.I)
+NO=re.compile(r'cover|case-|case$|bag-|stand-|bracket|mount|cable|filter|spare|glove|tray|book|toy|rug|sheet|bottle|flask|thermos|tablecloth|mat-|lamp|curtain|cup-|mug|plate|bowl|skechers|shirt|perfume|dress|sandal|shoe|protector|strap|sticker',re.I)
+E=[u for u in dict.fromkeys(A) if KW.search(u) and not NO.search(u)]; print(len(A),len(E)); random.shuffle(E)
+for u in [x for x in E if re.search('samsung|lg-|hisense|apple|haier|philips',x)][:4]:
+    t=g(u).text; i=t.find('product_desc_title'); print('##',u); print(t[max(0,i-900):i+2600].replace('\\"','"')); 
+    for k in ('stock_status','"brand','manufacturer','model','salable','only_x_left','barcode','ean'): print(k,[t[m.start()-20:m.start()+90].replace('\\"','"') for m in list(re.finditer(k,t))[:3]])
     time.sleep(1.5)
-for b in ['https://shaker-store.com','https://arrow.sa']:
-    r=g(b); t=r.text; print('=====',b,len(t),sorted(set(re.findall(r'href="([^"#?]+)"',t)))[:40]); q=g(b+'/robots.txt'); print(q.status_code,q.text[:300]); time.sleep(1)
