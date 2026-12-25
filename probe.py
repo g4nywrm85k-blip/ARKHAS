@@ -1,20 +1,16 @@
 from lib_sa import *
 from collections import Counter
-t=g('https://www.jarir.com/robots.txt').text
-i=t.find('DEFAULT FOR ALL OTHER'); print(t[i:i+3000]); print(re.findall(r'(?i)crawl-delay.*',t))
-C=locs('https://www.jarir.com/sa-en/media/sitemap/sitemap_sa_en_category_1.xml')
-print('categories',len(C)); print([c.replace('https://www.jarir.com/sa-en/','') for c in C][:400])
-L=locs('https://www.jarir.com/sa-en/sitemap_sa_en.xml'); A=[]
-for x in L:
-    if 'product' in x: A+=locs(x); time.sleep(1.2)
-print('all',len(A))
-def tail(u):
-    w=u.rsplit('/',1)[-1].replace('.html','').split('-'); return '-'.join(w[-3:-1])
-c=Counter(tail(u) for u in A); print(c.most_common(260))
-W=re.compile(r'smartphone|laptop|tablet|television|smart-tv|-tvs?-|monitor|headphone|earbud|smartwatch|smart-watch|console|printer|camera|speaker|router|ipad|iphone|galaxy|macbook|playstation|xbox|nintendo',re.I)
-E=[u for u in A if W.search(u) and not re.search(r'book|978[0-9]{10}',u.rsplit('/',1)[-1].replace('macbook','').replace('notebook',''))]
-print('electronics',len(E)); random.shuffle(E); print(E[:25])
-for u in E[:4]:
-    r=g(u); print(u,r.status_code,len(r.text)); print('  ',row('Jarir',u,r.text))
-    for k in list(re.finditer(r'(?i)(final_price|"price"|special_price|sku"|gtin|barcode|stock)',r.text))[:12]: print('    ',repr(r.text[max(0,k.start()-60):k.start()+110]))
-    time.sleep(1.5)
+A=[]
+for x in locs('https://www.jarir.com/sa-en/sitemap_sa_en.xml'):
+    if 'product' in x: A+=[html.unescape(u).replace(' ','') for u in locs(x)]; time.sleep(1.2)
+W=re.compile(r'smartphones?-|smart-phones?-|laptops?-|tablet-pc-|smart-tvs?-|-tvs?-|monitors?-|headphones?-|earphones?-|headsets?-|earbuds|smart-watch(?:es)?-|consoles?-|printers?-|cameras?-|speakers?-|soundbars?-|routers?-|projectors?-|air-condition|refriger|washing|vacuum|coffee-m|air-fry|microwave|desktop|all-in-one',re.I)
+N=re.compile(r'accessor|cases?-|cover|sleeve|bands?-|protect|strap|bags?-|cable|charger|ink|toner|cartridge|/[^/]*(?:97[89][0-9]{10})|renewed|gift|toy|book-|books-|ebook|stand|mount|skin',re.I)
+E=[u for u in dict.fromkeys(A) if W.search(u.rsplit('/',1)[-1]) and not N.search(u)]
+print('all',len(A),'wanted',len(E)); print(Counter('-'.join(u.rsplit('/',1)[-1].replace('.html','').split('-')[-3:-1]) for u in E).most_common(60))
+P=re.compile(r'smartphone|smart-phone|laptop|tablet-pc|smart-tv|-tvs?-|console',re.I)
+a=[u for u in E if P.search(u)]; b=[u for u in E if u not in set(a)]; random.shuffle(a); random.shuffle(b)
+R=read('Jarir',a+b)
+os.makedirs('data',exist_ok=True)
+with open('data/prices-sa-jarir.csv','w',newline='') as f:
+    w=csv.DictWriter(f,'store title brand sku mpn gtin price old cur stock stock2 image url'.split()); w.writeheader(); w.writerows(R)
+print('total',len(R))
