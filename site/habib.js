@@ -68,6 +68,8 @@ function understand(text){
   if(m&&+m[2]>+m[1]){lo=+m[1];hi=+m[2];s=s.replace(m[0]," ")}
   let ram="";s=s.replace(/(\d{1,3})\s*(?:gb|جيجا|جيغا|giga)?\s*(?:ram|رام|memory|ذاكره)(?=\s)|(?:ram|رام)\s*(\d{1,3})\s*(?:gb|جيجا|جيغا)?(?=\s)/,(_, a,b)=>{ram=`(?:^|\\D)${a||b}\\s?gb`;return " "});
   s=s.replace(/(\d{1,4})\s*(?:gb|جيجا|جيغا|غيغا|giga|gig)(?=\s)/,(_, n)=>{gb=+n;return " "}).replace(/([12])\s*(?:tb|تيرا|تيرابايت|tera)(?=\s)/,(_, n)=>{gb=n*1024;return " "});
+  // "سماعة" is a headphone and a speaker: JBL's Flip, Clip, Charge and Go are speakers
+  if(/jbl/.test(s)&&/ (?:flip|clip|charge|xtreme|boombox|partybox|party box|grip|go \d) ?/.test(s))s=s.replace(/ (?:ال)?(?:سماعه|سماعات|سماعة|headphones?|speakers?|سبيكر)(?= )/g," speaker ");
   // "17 pro max 256": 256 GB, not "at most 256 dinars"
   s=s.replace(/(pro max|برو ماكس|pro|ultra|plus|air|fold ?\d?|flip ?\d?|برو|الترا|بلس)\s+(128|256|512|1024)(?=\s)/,(_, a,n)=>{gb=+n;return a+" "}).replace(/pro max/g,"pro m§x").replace(/pro m§x\s+(\d{3,4})(?=\s)/,(_, n)=>{hi=+n;return "pro m§x "});
   const eat=(re,f)=>{s=s.replace(re,(_, n)=>{f(+n);return " "})};

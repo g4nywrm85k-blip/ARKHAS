@@ -962,6 +962,7 @@ def _correct(kind, title, cat, price):
     if kind == "laptop" and re.search(r"freesync|\bcurved\b|\b(?:165|180|240|280) ?hz\b.*display ?port|\baoc\b", t) and not re.search(r"laptop|notebook|ideapad|\bcore\b|ryzen|\brtx", t): return "monitor"
     if kind in ("earbuds", "headphones") and re.search(r"\b(?:wall|stand|table|box|exhaust) fan\b|\bfan\b.*(?:blades|speeds)|مروحة", t):
         return "fan"
+    if kind in ("earbuds", "headphones") and re.search(r"jbl|جي بي إل", t) and re.search(r"\b(?:flip|clip|charge|xtreme) ?\d\b|\bgo (?:essential|\d)\b|boombox|party ?box|\bgrip\b", t): return "speaker"  # "سماعة" is both
     if kind == "watch" and price < 130 and re.search(r"\b(?:huawei|xiaomi|mi|redmi|honor)\b(?: smart)? band ?\d|smart ?band \d", t) and not re.search(r"strap|for (?:huawei|xiaomi|mi)", t): return "tracker"
     if kind == "case":
         if price >= 90 and re.search(r"\b(?:apple|galaxy) watch\b", t): return "watch"
