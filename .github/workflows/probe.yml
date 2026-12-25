@@ -1,10 +1,20 @@
-name: Test one store (temporary)
-on: {push: {branches: ["probe-retry"]}}
-permissions: {contents: read}
+name: Probe stores
+on:
+  push:
+    branches: ["probe-**"]
+permissions: {contents: write}
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests beautifulsoup4 && python -u probe.py
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt pillow
+      - run: python -u probe.py > /tmp/out.txt 2>&1 || true
+      - run: |
+          mkdir /tmp/o; cp /tmp/out.txt /tmp/o/
+          if ls data/prices-*.csv 2>/dev/null; then gzip -9c data/prices-*.csv > /tmp/o/new.csv.gz; fi
+          cd /tmp/o; git init -q -b t; git add .; git -c user.name=b -c user.email=b@x.y commit -qm t
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" t:test-img
