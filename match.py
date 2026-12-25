@@ -492,7 +492,7 @@ def facts(r):
     f["bundle"] = bool(re.search(r"\bbundle\b|\bcombo\b(?!.*(?:creator|fly more|keyboard|mouse|gimbal))|study kit", t, re.I))
     f["short"] = short_codes(t) if r["kind"] in SHORT else set()
     f["ean"] = eans(r)
-    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else cctv.name(r["kind"], t, v) if r["kind"] in cctv.SECTION else ac_line(f"{t} {v}") if r["kind"] == "ac" else heater_line(f"{t} {v}") if r["kind"] == "geyser" else ""
+    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else cctv.name(r["kind"], t, v) if r["kind"] in cctv.SECTION else ac_line(f"{t} {v}") if r["kind"] == "ac" else heater_line(f"{t} {v}") if r["kind"] == "geyser" else name_line(f"{t} {v}", r["price_jod"]) if r["kind"] in ("earbuds", "headphones", "console") else ""
     f["mah"] = mah(t + " " + v) if r["kind"] == "powerbank" else set()
     f["extra"] = r["kind"] in EXTRA
     f["size"] = sizes(t, v) if f["extra"] else ()
@@ -720,10 +720,11 @@ def group(rows):
         for i in idx:
             per[rows[i]["store"]].add(rows[i]["price_jod"])
         # a marketplace has the same unit from several sellers, each with a price: the cheapest one is shown
-        idx = [i for i in idx if len(per[rows[i]["store"]]) == 1 or rows[i]["store"] == "Arabi E-Mart" and rows[i]["kind"] in ("ac", "geyser")]
+        idx = [i for i in idx if len(per[rows[i]["store"]]) == 1 or rows[i]["store"] == "Arabi E-Mart" and rows[i]["kind"] in ("ac", "geyser", "earbuds", "headphones", "console")]
         for x in range(len(idx)):
             for y in range(x + 1, len(idx)):
-                union(idx[x], idx[y])
+                if rows[idx[x]]["kind"] not in ("earbuds", "headphones", "console") or hi_lo(rows[idx[x]], rows[idx[y]]) <= 1.6:
+                    union(idx[x], idx[y])
     groups = collections.defaultdict(list)
     for i in range(len(rows)):
         groups[find(i)].append(rows[i])
@@ -866,6 +867,36 @@ def ac_line(title):
     return ""
 
 
+FAKE = re.compile(r"\b(?:for|fits?|compatible|copy|style|like|yesido|joyroom|wiwu|green ?lion|case for|cover|skin|strap|tips?|hook|charging case only|used|refurb\w*|renewed|open ?box|left|right|single|replacement)\b(?!.*\bapple\b.*\bfor iphone)|مستعمل|تقليد|كفر|غطاء", re.I)
+
+
+def name_line(title, price):
+    """Well-known products the shops write without a model number: AirPods, Galaxy Buds, Nintendo Switch 2."""
+    t = re.sub(r"\s+", " ", title.lower().translate(DIGITS))
+    head = re.split(r"[|,–]| - |\bwith\b", t.replace("with active noise", "active noise"), maxsplit=1)[0]
+    if FAKE.search(head):
+        return ""
+    if re.search(r"air ?pods", head):
+        if re.search(r"\bmax\s*\(?2(?:nd)?\b", head): return "airpods max 2" if price >= 380 else ""
+        if price < 95 or re.search(r"\bmax\b", head): return ""
+        if re.search(r"air ?pods\s*\(?5(?:th)?\b", head):
+            return "airpods 5 wireless case" if re.search(r"wireless charging|magsafe", t) else "airpods 5" if price < 148 else ""
+        if re.search(r"pro (?:\()?(?:3|3rd|third)\b", head): return "airpods pro 3" if price >= 180 else ""
+        if re.search(r"pro.{0,14}(?:\b2\b|\b2nd|second)", head):
+            return "airpods pro 2" + (" lightning" if "lightning" in t else "") if price >= 130 else ""
+        if re.search(r"air ?pods\s*\(?4(?:th)?\b", head):
+            plain = re.search(r"without|non[ -]?anc|no anc|not anc", t)
+            anc = not plain and re.search(r"\banc\b|\bnc\b|noise", t)
+            return ("airpods 4 anc" if price >= 115 else "") if anc else "airpods 4"
+        return ""
+    m = re.search(r"galaxy buds ?(core|live|fe|\d)\b ?(pro|fe)?", head)
+    if m and price >= 40:
+        return f"galaxy buds {m[1]} {m[2] or ''}".strip()
+    if re.search(r"nintendo switch 2\b", head) and price >= 300 and not re.search(r"bundle|mario|pok[eé]mon|zelda|donkey|edition|\bgame\b(?! console)|\+", t):
+        return "nintendo switch 2"
+    return ""
+
+
 def heater_line(title):
     """'ARISTON ... 80L - PRO 1 R 80 H 2K' and 'Ariston 80L Boiler (PRO 1 R 80 H 2K)' are the same water heater."""
     t = title.lower().translate(DIGITS)
@@ -883,6 +914,7 @@ def correct(kind, title, cat, price):
 def _correct(kind, title, cat, price):
     """Last check of the section, for the mistakes seen in the audit of 23 Dec 2026."""
     t = title.lower()
+    if kind == "laptop" and re.search(r"freesync|\bcurved\b|\b(?:165|180|240|280) ?hz\b.*display ?port|\baoc\b", t) and not re.search(r"laptop|notebook|ideapad|\bcore\b|ryzen|\brtx", t): return "monitor"
     if kind in ("earbuds", "headphones") and re.search(r"\b(?:wall|stand|table|box|exhaust) fan\b|\bfan\b.*(?:blades|speeds)|مروحة", t):
         return "fan"
     if kind == "case":
