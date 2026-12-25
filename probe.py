@@ -2,9 +2,9 @@ from lib_sa import *
 import bots
 from collections import Counter
 # prices here are in riyals, written before or after the number
-bots.SAMSUNG_JS=bots.SAMSUNG_JS.replace(r"p = (el.innerText || '').match(/([\d,]+(?:\.\d+)?)\s*(?:JD|JOD)(?!\s*\/)/);", r"p = (el.innerText || '').match(/(?:SAR|SR)\s*([\d,]+(?:\.\d+)?)(?!\s*\/)/) || (el.innerText || '').match(/([\d,]+(?:\.\d+)?)\s*(?:SAR|SR)(?!\s*\/)/);")
-assert 'SAR' in bots.SAMSUNG_JS
-bots.SAMSUNG_JS=bots.SAMSUNG_JS.replace('JD|JOD','SAR|SR')
+_a=r"match(/([\d,]+(?:\.\d+)?)\s*(?:JD|JOD)(?!\s*\/)/)"; _b=r"match(/([\d,]+(?:\.\d+)?)\s*(?:JD|JOD)\s*Save/i)"
+assert _a in bots.SAMSUNG_JS and _b in bots.SAMSUNG_JS
+bots.SAMSUNG_JS=bots.SAMSUNG_JS.replace(_a,r"match(/(?:\u20c1|SAR)\s*([\d,]+(?:\.\d+)?)(?!\s*\/)/)").replace(_b,r"match(/Regular Price:\s*(?:\u20c1|SAR)\s*([\d,]+(?:\.\d+)?)/i)")
 def sams():
     paths=['/smartphones/all-smartphones/','/tablets/all-tablets/','/watches/all-watches/','/audio-sound/all-audio-sound/','/tvs/all-tvs/','/audio-devices/all-audio-devices/','/refrigerators/all-refrigerators/','/washers-and-dryers/all-washers-and-dryers/','/air-conditioners/all-air-conditioners/','/vacuum-cleaners/all-vacuum-cleaners/','/monitors/all-monitors/','/microwave-ovens/all-microwave-ovens/','/dishwashers/all-dishwashers/','/cooking-appliances/all-cooking-appliances/']
     R=bots.samsung({'name':'Samsung','base':'https://www.samsung.com/sa_en','pages':paths}); print('Samsung',len(R),R[:1],Counter(x['category'] for x in R))
