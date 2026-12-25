@@ -138,7 +138,7 @@ def zagzoog():
             except Exception as e: print('Zagzoog',u,type(e).__name__); continue
             for _ in range(14): pg.mouse.wheel(0,2500); pg.wait_for_timeout(450)
             for h,im in pg.evaluate('''()=>[...document.querySelectorAll('a[href*="/product-page/"]')].map(a=>[a.getAttribute('href'),(a.querySelector('img')||{}).src||''])'''): 
-                s=h.rstrip('/').split('/')[-1]; P[s]=im or P.get(s,'')
+                s=h.rstrip('/').split('/')[-1]; P[s]=im if im and '/web/default/' not in im else P.get(s,'')
             time.sleep(1)
         b.close(); b,pg=browser(pw); print('Zagzoog seen',len(P),flush=True)
         for s,im in list(P.items())[:LIMIT or None]:
@@ -154,11 +154,15 @@ def zagzoog():
         b.close()
     print('Zagzoog read',len(R),'bad',bad); return R
 def zag_row(s,im,u,x):
-    st=re.search(r'(?im)^\s*(add to cart|out of stock|notify me)\s*$',x)
-    if not st: return
-    head=x[:st.start()]; k=[m for m in re.finditer(r'(?m)^\s*(?:SAR|\u20c1)?\s*([\d,]+(?:\.\d+)?)\s*(?:SAR|\u20c1)?\s*$',head) if 20<=n_(m[1])<200000]
-    L=[l.strip() for l in x.split('\n') if l.strip()]; tt=[l for l in L[:60] if len(l)>14 and re.search('[A-Za-z]{3}',l)]
-    return dict(store='Zagzoog',title=(max(tt,key=len) if tt else '')+' '+s,brand='',sku=s,mpn=s,gtin='',price=n_(k[-1][1]) if k else '',old='',cur='SAR',stock='InStock' if st[1].lower()=='add to cart' else 'OutOfStock',stock2=repr([m[1] for m in k][:6]),image=im,url=u)
+    st=re.search(r'(?im)^\s*(add to cart|out of stock|notify me)\s*$',x); L=[l.strip() for l in x.split('\n') if l.strip()]
+    i=next((i for i,l in enumerate(L) if l.startswith('SKU:')),None)
+    if not st or not i: return
+    # under the SKU: "34% Off", the price, "Incl. VAT", the price before the discount, "Save", the difference
+    a=[]
+    for l in L[i+1:i+8]:
+        if re.match(r'(?i)save',l): break
+        if re.fullmatch(r'(?:SAR|\u20c1)?\s*[\d,]+(?:\.\d+)?\s*(?:SAR|\u20c1)?',l): a.append(n_(re.search(r'[\d,.]+',l)[0]))
+    return dict(store='Zagzoog',title=L[i-1].rstrip('.')+' '+s,brand='',sku=s,mpn=s,gtin='',price=min(a[:2]) if a else '',old=max(a[:2]) if len(a)>1 and a[0]!=a[1] else '',cur='SAR',stock='InStock' if st[1].lower()=='add to cart' else 'OutOfStock',stock2='',image='' if '/web/default/' in im else im,url=u)
 def infiniarc():
     from playwright.sync_api import sync_playwright
     R=read('Infiniarc',mix([u for u in locs('https://www.infiniarc.com/sitemap.xml') if '/ar/' not in u and '/shop/' in u and u.count('/')>4])); 
