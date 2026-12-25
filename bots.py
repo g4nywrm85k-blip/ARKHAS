@@ -36,44 +36,94 @@ def _img(card, base):
 
 
 # ---------- Shopify (Xmart, Cart, SmartBuy) ----------
-def shopify(store):
-    rows, page = [], 1
+def _shop_page(store, path, page):
+    for go in range(4):  # big shops answer slowly now and then
+        try:
+            r = requests.get(f"{store['base']}{store.get('lang', '')}{path}", params={"limit": 250, "page": page}, headers=HEADERS, timeout=60)
+            if r.status_code not in (429, 430, 500, 502, 503, 504):
+                return r
+        except requests.RequestException:
+            if go == 3:
+                raise
+        time.sleep(20 * (go + 1))
+    return r
+
+
+# read these sections first when a shop has more products than its list shows
+FIRST = re.compile(r"مكيف|تكييف|تبريد|تدفئ|كيزر|سخان|صوب|ثلاج|غسال|جلاي|شاش|تلفزيون|جوال|موبايل|هاتف|لابتوب|كمبيوتر|سماع|كاميرا|الكترون|إلكترون|كهربائي|أجهزة|اجهزة|مكنس|قلاي|قهو|خلاط|مايكرو|فرن"
+                   r"|air.?con|\ba-c\b|\bac\b|heat|cool|keizer|kaiser|fridge|refriger|wash|dish|\btv|televis|phone|mobile|tablet|laptop|computer|electronic|appliance|vacuum|fryer|coffee|blender|microwave|oven|camera|gaming|speaker|watch|power", re.I)
+
+
+def _shop_products(store):
+    """Every product once. Shopify's list stops at page 100 (25,000 products); the rest of a bigger shop is read section by section."""
+    seen, page = set(), 1
     while True:
-        for go in range(4):  # big shops answer slowly now and then
-            try:
-                r = requests.get(f"{store['base']}{store.get('lang', '')}/products.json",
-                                 params={"limit": 250, "page": page}, headers=HEADERS, timeout=60)
-                if r.status_code not in (429, 430, 500, 502, 503, 504):
-                    break
-            except requests.RequestException:
-                if go == 3:
-                    raise
-            time.sleep(20 * (go + 1))
-        if r.status_code == 400:  # Shopify stops at page 100; keep what we have
+        r = _shop_page(store, "/products.json", page)
+        if r.status_code == 400:
             break
         r.raise_for_status()
         products = r.json().get("products", [])
         if not products:
-            break
+            return
         for p in products:
-            many = len(p.get("variants", [])) > 1
-            for v in p.get("variants", []):
-                rows.append({
-                    "store": store["name"],
-                    "title": p.get("title", "").strip(),
-                    "variant": "" if v.get("title") == "Default Title" else v.get("title", ""),
-                    "sku": v.get("sku") or "",
-                    "price_jod": _num(v.get("price")),
-                    "old_price_jod": _num(v.get("compare_at_price")),
-                    "in_stock": bool(v.get("available", True)),
-                    # open the page on this exact size/colour, so the shopper sees this price
-                    "url": f"{store['base']}/products/{p.get('handle')}" + (f"?variant={v['id']}" if many and v.get("id") else ""),
-                    "category": p.get("product_type", "") or (", ".join(p.get("tags") or [])[:200] if store.get("section") or store.get("tags") else ""),
-                    "vendor": p.get("vendor") or "",
-                    "image": (p.get("images") or [{}])[0].get("src", ""),
-                })
+            if p.get("id") not in seen:
+                seen.add(p.get("id"))
+                yield p
         page += 1
         time.sleep(PAUSE)
+    cols, left, first = [], store.get("more", 450), len(seen)
+    try:
+        for n in range(1, 20):
+            c = _shop_page(store, "/collections.json", n).json().get("collections", [])
+            time.sleep(PAUSE)
+            if not c:
+                break
+            cols += c
+        cols = {c.get("products_count"): c for c in reversed(cols) if c.get("products_count")}.values()  # the same section often exists two or three times
+        big = sorted((c for c in cols if c["products_count"] > 20000), key=lambda c: -c["products_count"])[:2]
+        rest = sorted((c for c in cols if c not in big), key=lambda c: (not FIRST.search(f"{c.get('handle')} {c.get('title')}"), -c["products_count"]))
+        for c in [*(x for x in rest if FIRST.search(f"{x.get('handle')} {x.get('title')}")), *big, *(x for x in rest if not FIRST.search(f"{x.get('handle')} {x.get('title')}"))]:
+            old, page = 0, 1
+            while left > 0 and page <= 100:
+                r, left = _shop_page(store, f"/collections/{c['handle']}/products.json", page), left - 1
+                time.sleep(PAUSE)
+                products = r.json().get("products", []) if r.status_code == 200 else []
+                new = [p for p in products if p.get("id") not in seen]
+                for p in new:
+                    seen.add(p.get("id"))
+                    yield p
+                old = old + 1 if len(new) < 12 else 0
+                if len(products) < 250 or old >= (6 if c in big else 2):  # nothing new here
+                    break
+                page += 1
+            if left <= 0:
+                break
+    except (requests.RequestException, ValueError) as e:  # what we have is still good
+        print("sections not finished", store["name"], e, flush=True)
+    print(f"{store['name']}: {first} products in the list, {len(seen) - first} more from its sections, {left} pages left", flush=True)
+
+
+def shopify(store):
+    rows = []
+    for p in _shop_products(store):
+        if store.get("skip") and re.search(store["skip"], p.get("product_type") or "", re.I):  # novels and so on: we have no place for them
+            continue
+        many = len(p.get("variants", [])) > 1
+        for v in p.get("variants", []):
+            rows.append({
+                "store": store["name"],
+                "title": p.get("title", "").strip(),
+                "variant": "" if v.get("title") == "Default Title" else v.get("title", ""),
+                "sku": v.get("sku") or "",
+                "price_jod": _num(v.get("price")),
+                "old_price_jod": _num(v.get("compare_at_price")),
+                "in_stock": bool(v.get("available", True)),
+                # open the page on this exact size/colour, so the shopper sees this price
+                "url": f"{store['base']}/products/{p.get('handle')}" + (f"?variant={v['id']}" if many and v.get("id") else ""),
+                "category": p.get("product_type", "") or (", ".join(p.get("tags") or [])[:200] if store.get("section") or store.get("tags") else ""),
+                "vendor": p.get("vendor") or "",
+                "image": (p.get("images") or [{}])[0].get("src", ""),
+            })
     return rows
 
 
@@ -443,7 +493,7 @@ def _page_row(store, page, html):
             "gtin": ean if re.fullmatch(r"\d{12,14}", ean) else "", "vendor": (lambda b: (b.get("name") if isinstance(b, dict) else b) or "")(found[0].get("brand")) if found and not store.get("own_brand") else "",
             "variant": BeautifulSoup(str(found[0].get("name", "")), "html.parser").get_text().strip() if store.get("alt") and found[0].get("alternateName") else "", "sku": "" if store.get("own_brand") else str(sku).strip(), "price_jod": price, "old_price_jod": None, "in_stock": not gone,
             "url": page, "category": BeautifulSoup(str(cat), "html.parser").get_text() if isinstance(cat, str) else "",
-            "image": (store["base"] + img) if str(img).startswith("/") else str(img)}
+            "image": ((store["base"] + img) if str(img).startswith("/") else str(img)).replace(" ", "%20")}
 
 
 def sitemap(store):
@@ -533,6 +583,17 @@ def cards(store):
         _shut(store)
 
 
+def _plain(t):
+    """Rokon Baghdad's names come from page addresses: "Trisa Water Heater 2200W 1 7L A Plus Plus Black 7640306326904"."""
+    t = re.sub(r"\bA((?: Plus){1,4})\b", lambda m: "A" + "+" * m[1].count("Plus"), t)
+    t = re.sub(r"\b(\d{1,2}) (\d) ?L\b", r"\1.\2L", t)
+    size = re.search(r"([\d.]+) ?L\b", t)
+    if re.search(r"\bWater Heater\b", t) and not (size and float(size[1]) >= 8):
+        t = t.replace("Water Heater", "Electric Kettle")
+    # an air conditioner with no size and no model says nothing to a shopper
+    return "" if re.fullmatch(r"\w+ Air Conditioner(?: A\+*)?(?: (?:Black|White|Gold|Silver|Gr[ae]y))?(?: \d{5,})?", t, re.I) else t
+
+
 def _cards(store):
     out, base = {}, store["base"]
     for start in store["pages"]:
@@ -555,12 +616,16 @@ def _cards(store):
                 url = url if url.startswith("http") else base + url
                 if url in out:
                     continue
+                name = a.get("title") or a.get_text(" ", strip=True)
+                if store.get("tidy") and not (name := _plain(name)):
+                    new += 1
+                    continue
                 now = pr.select_one(store.get("now_at", ".price-new")) or pr
                 was = pr.select_one(store.get("was_at", ".price-old"))
                 price, old, text = _num(now.get_text(" ", strip=True)), _num(was.get_text(" ", strip=True)) if was else None, c.get_text(" ", strip=True)
                 i = next((x for x in c.select("img") if re.search(store.get("img", r"/image/"), x.get("data-src") or x.get("src") or "")), None)
                 new += 1
-                out[url] = {"store": store["name"], "title": a.get("title") or a.get_text(" ", strip=True), "variant": "", "sku": "", "price_jod": price,
+                out[url] = {"store": store["name"], "title": name, "variant": "", "sku": "", "price_jod": price,
                             "gtin": code.get_text(strip=True) if (code := store.get("code_at") and c.select_one(store["code_at"])) else "",
                             "old_price_jod": old if old and price and old > price else None,
                             "in_stock": not re.search(r"out of stock|sold out|available:\s*(?:0\b|out)", text, re.I), "url": url,
@@ -647,7 +712,7 @@ def marji(store):
         h, tag, box = s.select_one("h1"), s.select_one("#priceCurrent"), s.select_one("#product-variants")
         if not h or not tag:
             continue
-        name = re.sub(r"\s+", " ", h.get_text(" ", strip=True)).replace(" — ", " - ")
+        name = re.sub(r"\s+", " ", h.get_text(" ", strip=True)).replace(" — ", " - ").replace("Wall-Mounted AC - with Artificial Intelligence Technology", "AI Inverter Split Air Conditioner").replace("Wall-Mounted AC – Intelligent Comfort, Year-Round Efficiency", "Inverter Split Air Conditioner")
         opt = {int(b["data-option-id"]): (b["data-option-value"], "swatch" in (b.get("class") or [])) for b in s.select("[data-option-id][data-option-value]")}
         pic = s.select_one("#mainProductImage")
         base = {"store": store["name"], "sku": "", "url": u, "category": "air conditioners" if re.search(r"\bAC\b", name) else "", "variant": ""}

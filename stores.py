@@ -103,11 +103,12 @@ STORES = [
      "section": "beauty", "status": "off"},
     {"name": "Health Boutique", "bot": "shopify", "base": "https://healthboutiquejo.com", "section": "beauty", "status": "off"},
     # Air conditioners, heating and appliances (added 25 Dec 2026: prices in JOD, address or phone in Jordan, robots.txt allows reading)
-    {"name": "Amman Cart", "bot": "shopify", "base": "https://www.ammancart.com", "status": "ready"},
-    {"name": "Izzat Marji", "bot": "marji", "base": "https://store.marji.jo", "product": r"/en/product/", "section": "appliances", "status": "ready"},   # the Gree agent, King Abdullah II St
-    {"name": "AUX Jordan", "bot": "woocommerce", "base": "https://auxjo.com", "sizes": "AUX {name} {size} Inverter Split Air Conditioner", "section": "appliances", "status": "ready"},  # Kingdom Jewel; price includes installation
-    {"name": "Kettaneh", "bot": "sitemap", "base": "https://kettaneh.com.jo", "product": r"/en/categories/commercial-industrial-air-conditioning-solutions/[^/]+/[^/]+$", "own_brand": True, "section": "appliances", "status": "ready"},  # the Midea agent
-    {"name": "Rokon Baghdad", "bot": "cards", "base": "https://rokonbaghdad-jo.com", "status": "ready", "card": ".aiz-card-box", "name_at": "h3 a", "price_at": ".fs-14 .fw-700, .text-primary", "now_at": ".fw-700", "was_at": "del", "img": r"/uploads/",
+    {"name": "Amman Cart", "bot": "shopify", "base": "https://www.ammancart.com", "skip": r"رواي|\bbooks?\b", "status": "ready"},
+    {"name": "Tahboub", "bot": "shopify", "base": "https://tahboubonline.com", "status": "ready"},   # Tahboub Appliances, since 1982: Bosch, Siemens, Whirlpool, Schubert
+    {"name": "Izzat Marji", "bot": "marji", "base": "https://store.marji.jo", "product": r"/en/product/", "status": "ready"},   # the Gree agent, King Abdullah II St
+    {"name": "AUX Jordan", "bot": "woocommerce", "base": "https://auxjo.com", "sizes": "AUX {name} {size} Inverter Split Air Conditioner", "status": "ready"},  # Kingdom Jewel; price includes installation
+    {"name": "Kettaneh", "bot": "sitemap", "base": "https://kettaneh.com.jo", "product": r"/en/categories/commercial-industrial-air-conditioning-solutions/[^/]+/[^/]+$", "own_brand": True, "status": "off"},  # the Midea agent. Let us in once, then answered 403 (25 Dec 2026): off until it agrees
+    {"name": "Rokon Baghdad", "bot": "cards", "base": "https://rokonbaghdad-jo.com", "status": "ready", "tidy": True, "card": ".aiz-card-box", "name_at": "h3 a", "price_at": ".fs-14 .fw-700, .text-primary", "now_at": ".fw-700", "was_at": "del", "img": r"/uploads/",
      "pages": ["/en/category/" + x for x in ("air-conditioning-and-heating", "heaters-heating", "large-appliances", "home-appliances", "small-kitchen-appliances", "personal-care", "screen-tvs", "audio-video-devices")]},
     # Sports
     {"name": "Brothers Sport", "bot": "shopify", "base": "https://brotherssportjo.com", "section": "sports", "status": "ready"},
