@@ -1,0 +1,75 @@
+"""Saudi draft page: takes site/index.html and writes the Saudi version to the folder given. Not public."""
+import re,sys,shutil,pathlib,json
+out=pathlib.Path(sys.argv[1]); s=open('site/index.html',encoding='utf8').read()
+def rep(a,b,n=1):
+    global s
+    assert a in s,a[:80]; s=s.replace(a,b) if n==0 else s.replace(a,b,n)
+# 1. Saudi Arabic instead of the Jordanian wording (to be checked by a Saudi reader)
+AR={
+"Find the cheapest price in Jordan.":"اعرف أرخص سعر في السعودية.","Comparing Jordanian stores, updated every morning.":"نقارن أسعار المحلات السعودية، ونحدّثها كل صباح.",
+"Best offers":"أفضل العروض","Weekly deals":"عروض الأسبوع","Contact us":"تواصل معنا","Price drops":"نزل سعرها","Stores":"المحلات","Price drops this week":"نزل سعرها هذا الأسبوع","Cheapest":"الأرخص","Visit store":"زيارة المحل","Write a review":"اكتب تقييم","No reviews yet. Bought from this store? Be the first.":"ما فيه تقييمات للحين. اشتريت من هذا المحل؟ كن أول واحد.","This store is not on the site today.":"هذا المحل غير موجود في الموقع اليوم.",
+"We compare each store's price with its own price a week ago. No big drops right now, so check back tomorrow morning.":"نقارن سعر كل محل بسعره قبل أسبوع. ما فيه نزول كبير الحين، ارجع بكرة الصباح.",
+"Where it is cheapest":"وين تلقاه أرخص","Most stores":"أكثر المحلات","Lowest price":"الأقل سعراً","Show more":"عرض المزيد","Filters":"تصفية",
+"Stores we compare.":"المحلات اللي نقارنها.","Known Jordanian stores with their own websites. Check the warranty with the store before you buy.":"محلات معروفة في السعودية ولها مواقعها الخاصة. تأكد من الضمان مع المحل قبل ما تشتري.",
+"Prices come from store websites and update every morning. Always check the final price at the store before you buy. We count visits and store clicks without cookies.":"الأسعار من مواقع المحلات وشاملة الضريبة، وتتحدّث كل صباح. تأكد دايماً من السعر النهائي عند المحل قبل ما تشتري.",
+"Phones":"جوالات","Laptops":"لابتوبات وكمبيوتر","TV & audio":"شاشات وصوتيات","Search phones, TVs, tools, toys…":"ابحث عن جوال، شاشة، مكيف…","Search products":"ابحث عن منتج",
+"Best offers in Jordan today":"أفضل العروض في السعودية اليوم","In 2+ stores":"في أكثر من محل","Store":"المحل","Price from (JOD)":"السعر من (ريال)","Price to (JOD)":"السعر إلى (ريال)",
+"No prices yet. Check back tomorrow morning.":"ما فيه أسعار الحين. ارجع بكرة الصباح.","No products match these filters. Clear one and try again.":"ما فيه منتجات بهذي التصفية. شيل وحدة وجرّب مرة ثانية.","Nothing found. Try another word, like \\\"iphone 16\\\" or \\\"washing machine\\\".":"ما لقينا شي. جرّب كلمة ثانية، مثل \\\"iphone 16\\\" أو \\\"غسالة\\\".","Prices could not load. Please try again in a minute.":"ما قدرنا نحمّل الأسعار. جرّب بعد دقيقة.",
+"This product isn't in today's prices.":"هذا المنتج غير موجود في أسعار اليوم.","Out of stock everywhere right now":"غير متوفر الحين في أي محل","Loading store prices…":"جاري تحميل أسعار المحلات…","Go to store":"للمحل","No store details.":"ما فيه تفاصيل.",
+"No in-stock price recorded yet. We check every morning.":"ما فيه سعر مسجل للحين. نفحص كل صباح.","Tracking started today":"بدأنا نتابع السعر اليوم","↓ Lowest price so far":"↓ أقل سعر حتى الآن",
+"The cheapest in-stock price in Jordan. We check every morning, so this chart grows day by day.":"أرخص سعر متوفر في السعودية. نفحص كل صباح، والرسم يكبر يوم بعد يوم.","The cheapest in-stock price in Jordan, checked every morning.":"أرخص سعر متوفر في السعودية، نفحصه كل صباح.",
+"Dishwashers":"غسالات صحون","Clothes dryers":"نشافات ملابس","Heaters":"دفايات","Water coolers":"برادات مي","Chargers":"شواحن","Rice & pressure cookers":"قدور كهربائية","Pots & pans":"قدور ومقالي"}
+miss=[]
+for k,v in AR.items():
+    a='"'+k+'":"'
+    if a not in s: miss.append(k); continue
+    i=s.index(a)+len(a); j=re.compile(r'(?<!\\)"').search(s,i).start(); s=s[:i]+v+s[j:]
+print('not found:',miss)
+# 2. words
+s=s.replace('LOC=RTL?"ar-JO-u-nu-latn"','LOC=RTL?"ar-SA-u-ca-gregory-nu-latn"').replace('" JOD"," د.أ"','" SAR"," ر.س"').replace('منقارن ${n} منتج من ${s0} متجر','نقارن ${n} منتج من ${s0} محل').replace('قارن الأسعار بالأردن','قارن الأسعار في السعودية')
+s=s.replace('k===1?"متجر واحد":k===2?"متجرين":k<=10?`${k} متاجر`:`${k} متجر`','k===1?"محل واحد":k===2?"محلين":k<=10?`${k} محلات`:`${k} محل`')
+i=s.index('const AR={'); body=s[:i]; js=s[i:]; k0=js.index('};\nconst RTL'); ar,js=js[:k0],js[k0:]
+en=lambda x:x.replace('Jordanian stores','Saudi stores').replace('in Jordan','in Saudi Arabia').replace('(JOD)','(SAR)').replace(' JOD',' SAR').replace('Jordan ','Saudi ').replace('الأردن','السعودية')
+keys=lambda x:re.sub(r'"((?:[^"\\]|\\.)*)":"',lambda m:'"'+en(m[1])+'":"',x)
+s=en(body)+keys(ar)+en(js)
+# 3. parts that are only for Jordan stay out of the draft
+s=s.replace('const COUNTER="habibideal"','const COUNTER=""').replace('const SOON=[["Dumyah","https://www.dumyah.com/"]]','const SOON=[]')
+s=re.sub(r'const AD=\[[^\]]*\]','const AD=[]',s)
+s=s.replace('<a href="#newlyweds" data-t>Newlyweds</a>','').replace('<a href="#weekly" data-t>Weekly deals</a>','').replace('<a href="#contact" data-t>Contact us</a>','')
+s=re.sub(r'<section class="wk band" id="weekly">.*?</section>','',s,flags=re.S); s=re.sub(r'<section class="ct band" id="contact">.*?</section>','',s,flags=re.S)
+s=re.sub(r'<a class="sellb"[^>]*>.*?</a>','',s); s=re.sub(r'<div class="wrap" style="margin-top:12px"><a href="#sell".*?</div>','',s,flags=re.S)
+s=re.sub(r'<script src="habib\.js[^>]*></script>','',s); s=s.replace('svDraw();svHome();insDraw();','svDraw();svHome();')
+s=re.sub(r'<link rel="canonical"[^>]*>|<meta name="google-site-verification"[^>]*>|<script type="application/ld\+json">.*?</script>|<link rel="manifest"[^>]*>|<meta property="og:[^>]*>|<meta name="claude:search"[^>]*>','',s,flags=re.S)
+s=s.replace('</title>','</title><meta name="claude:search" content="Private draft of the Saudi version of a price comparison site: choose country and language, search products, browse sections and see each store price in riyals, cheapest first.">',1)
+s=s.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',1)
+s=re.sub(r'<title>.*?</title>','<title>Habibi Deals KSA (draft)</title>',s,1); s=re.sub(r'<meta name="description"[^>]*>','',s,1)
+s=s.replace('hd-lang','hd-lang-sa'); s=re.sub(r'T\("JOD or less","[^"]*"\)','T("SAR or less","ريال أو أقل")',s)
+# 4. country first, then language
+s=s.replace('<h2 id="lph">','<h2><span lang="ar" dir="rtl">وين تتسوّق؟</span><span lang="en" dir="ltr">Where do you shop?</span></h2><p class="ctry"><b aria-current="true">🇸🇦 السعودية</b><a href="https://habibideal.com/">🇯🇴 الأردن</a></p><h2 id="lph">',1)
+s=s.replace('</head>','<style>.ctry{display:flex;gap:10px;justify-content:center;margin:12px 0 22px}.ctry>*{flex:1;min-height:56px;display:grid;place-items:center;border-radius:14px;border:3px solid var(--k);font-weight:800;font-size:18px;text-decoration:none;background:#fff;color:#141109}.ctry b{background:var(--y)}.draft{background:#ff5a1f;color:#141109;text-align:center;font-weight:800;padding:8px 12px;font-size:15px}</style></head>',1)
+s=s.replace('<header class="top">','<div class="draft">Saudi draft, not public · 🇸🇦 نسخة تجريبية</div><header class="top">',1)
+for a,b in [('المتاجر','المحلات'),('متاجر','محلات'),('المتجر','المحل'),('متجر','محل'),('منقارن','نقارن'),('عم نعرض','نعرض'),('لتلاقي','عشان تلقى'),('هون','هنا'),('هلأ','الحين'),('بهالمحل','في هذا المحل'),('هالمحل','هذا المحل'),('بدك','تبي'),('بكرا الصبح','بكرة الصباح')]: s=s.replace(a,b)
+left=sorted(set(re.findall(r'.{25}(?:Jordan|JOD|أردن|دينار).{15}',s))); print('left',len(left),left[:12])
+out.mkdir(parents=True,exist_ok=True); (out/'index.html').write_text(s,encoding='utf8')
+for f in ('logo.svg','logo.png','app-180.png'): shutil.copy('site/'+f,out/f)
+if (out/'d').exists(): shutil.rmtree(out/'d')
+data={str(f.relative_to('site')):f.read_text(encoding='utf8') for f in pathlib.Path('site/d').rglob('*.json')}
+if len(sys.argv)>2:
+    # preview: everything in a few files, because it cannot hold 1,300 small ones or load outside pictures
+    img=json.load(open(sys.argv[2])); (out/'img.json').write_text(json.dumps(img))
+    core={k:data.pop(k) for k in ('d/top.json',)}; (out/'top.json').write_text(core['d/top.json'],encoding='utf8')
+    data.pop('d/newlyweds.json',None)
+    (out/'all.json').write_text('{'+',\n'.join(json.dumps(k)+':'+v.replace('\n',' ') for k,v in data.items())+'}',encoding='utf8')
+    s=s.replace('<script>\n{\nconst AR=','''<script>
+{const F=window.fetch.bind(window),T0=F("top.json").then(r=>r.json()),A=T0.then(()=>F("all.json")).then(r=>r.json()),P=F("img.json").then(r=>r.json());
+window.fetch=(u,o)=>{const k=String(u).split("?")[0].replace(/^\\//,"");if(k==="d/top.json")return T0.then(t=>({ok:true,json:()=>Promise.resolve(t)}));return k.startsWith("d/")?A.then(a=>({ok:k in a,json:()=>Promise.resolve(structuredClone(a[k]))})):F(u,o)};
+window.IMGP=P.then(p=>window.IMG=p)}
+</script>
+<script>
+{
+const AR=''',1)
+    s=s.replace('const pic=p=>{const u=safe(p.g);return u?`<img src="${esc(u)}"','const pic=p=>{const u=window.IMG&&IMG[p.i];return u?`<img src="data:image/webp;base64,${u}"',1).replace('fetch("d/top.json",{cache:"no-cache"}).then(r=>r.json())','IMGP.then(()=>fetch("d/top.json")).then(r=>r.json())',1)
+    assert 'IMG[p.i]' in s and 'IMGP.then(()=>' in s
+    (out/'index.html').write_text(s,encoding='utf8')
+else: shutil.copytree('site/d',out/'d')
+print(sum(f.stat().st_size for f in out.rglob('*') if f.is_file())//1024,'KB',sum(1 for f in out.rglob('*') if f.is_file()),'files')

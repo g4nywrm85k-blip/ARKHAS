@@ -27,7 +27,13 @@ import photo
 import cctv
 import wedding
 import sections
-from stores import STORES as ALL_STORES
+import os
+SA = os.environ.get('COUNTRY') == 'sa'  # Saudi draft: prices are matched in dinars and shown in riyals
+RATE = 5.29
+if SA:
+    from stores_sa import STORES as ALL_STORES
+else:
+    from stores import STORES as ALL_STORES
 
 SHOP = {s["name"]: s.get("section", "") for s in ALL_STORES}
 OFF = {s["name"] for s in ALL_STORES if s.get("status") == "off"}  # their saved prices are not shown either
@@ -663,6 +669,24 @@ def group(rows):
             parent[b] = a
             members[a] += members.pop(b)
 
+    if SA:  # Saudi stores give the maker's own barcode and full model number: exactly the same one is the same product
+        by = collections.defaultdict(list)
+        for i, r in enumerate(rows):
+            e = re.sub(r"\D", "", r.get("gtin") or "").lstrip("0")
+            if 8 <= len(e) <= 14:
+                by["G" + e].append(i)
+            m = re.sub(r"[^A-Z0-9]", "", re.split(r"[./( ]", (r.get("sku") or "").upper().strip())[0])
+            if len(m) >= 6 and re.search("[A-Z]", m) and re.search(r"\d", m):
+                by["M" + m].append(i)
+        for idx in by.values():
+            for x in idx:
+                for y in idx:
+                    a, b = find(x), find(y)
+                    fa, fb = rows[x]["f"], rows[y]["f"]
+                    if x < y and a != b and rows[x]["store"] != rows[y]["store"] and hi_lo(rows[x], rows[y]) <= 1.75 and not (fa["gb"] and fb["gb"] and fa["gb"] != fb["gb"]):
+                        parent[b] = a
+                        members[a] += members.pop(b)
+
     # a) same model number
     by = collections.defaultdict(list)
     for i, r in enumerate(rows):
@@ -1052,7 +1076,7 @@ def main(csv_path, out="site/list.json"):
             r["f"] = facts(r)
             keep.append(r)
 
-    from stores import STORES
+    STORES = ALL_STORES
     today = datetime.date.today()
     site = pathlib.Path(out).parent
     site.mkdir(parents=True, exist_ok=True)
@@ -1067,6 +1091,10 @@ def main(csv_path, out="site/list.json"):
     order = {s["name"]: n for n, s in enumerate(shops)}
     items, offers_by_id, new_hist, full = [], {}, {}, {}
     groups = group(keep)
+    if SA:
+        for r in {id(o): o for g in groups for o in g}.values():
+            for k in ('price_jod', 'old_price_jod'):
+                r[k] = round(r[k] * RATE, 2) if r[k] else r[k]
     by_code = {}  # model number -> a picture
     for r in keep:
         if r.get("image") and not CLOSED.search(r["image"]):
