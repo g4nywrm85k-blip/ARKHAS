@@ -1,0 +1,252 @@
+## extra robots 200 1606 https://www.extra.com/robots.txt
+# -------------------------------
+# General Rules for All Bots
+# -------------------------------
+User-agent: *
+
+Allow: /*/cart/cartLoginDetails
+
+# Disallow general sensitive or non-product pages
+Disallow: /*?*
+Disallow: /cart
+Disallow: /checkout
+Disallow: /my-account
+Disallow: /*/cart
+Disallow: /*/checkout
+Disallow: /*/my-account
+Disallow: /search
+Disallow: /*/search
+Disallow: /*/apple-2026/c/8418
+Disallow: /*/apple-2026/c/8330
+Disallow: /*/apple-2026/cp/8418
+Disallow: /*/apple-2026/cp/8330
+# Block faceted navigation URLs
+
+Disallow: /*/facet/*/c/
+Disallow: /*/facet/*/facet/
+
+# Disallow specific warranty/service pages across all locales
+Disallow: /*/mri/forc247-mri/
+Disallow: /*/mri/accidental-warranty-services/
+Disallow: /*/c/extra-safeguard-cover-for-those-little-mishaps/p/00116840
+
+User-agent: Bingbot
+User-agent: YandexBot
+User-agent: Baiduspider
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: YouBot
+User-agent: Applebot-Extended
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: WhatsApp
+User-agent: OnCrawl
+Allow: /
+
+# -------------------------------
+# Sitemaps
+# -------------------------------
+Sitemap: https://www.extra.com/en-sa/sitemap.xml
+Sitemap: https://www.extra.com/ar-sa/sitemap.xml
+Sitemap: https://www.extra.com/en-bh/sitemap.xml
+Sitemap: https://www.extra.com/ar-bh/sitemap.xml
+Sitemap: https://www.extra.com/en-om/sitemap.xml
+Sitemap: https://www.extra.com/ar-om/sitemap.xml
+## extra list 200 783142 https://www.extra.com/en-sa/electronics/television/c/1-109
+    "priceData" 0
+    modelNumber|"model"|"sku"|"code":"1\d{8}" 1
+        '\tACC.config.brandName="";\n\t\t\tACC.config.modelNumber="";\n\t\t\tACC.config.flixInpage="";\n\t\t\tACC.config.flixButtonImage="";\n\t\t\tACC.config.fallbackLanguage="";\n\t\t\tACC.config.flixPrice="";\n\t\t\tACC.config.flixBaseUrl="";\n\t\t\tACC.config.augmentedRealityId="f09a3925-b761-44e5-9af3-bef6b0470be8";\n\t\t\tACC.config.categoryCode = "";\n\t\t\tACC.config.categoryName = "";\n\t\t\tACC.config.clickedBannerName=\'\';\n\t\t\t\n\t\t\t\tACC.config.joodMegaSaleTag = " ";\n\t\t\t\n\t\t\t\tACC.config.megaSaleComponentId = "extraPDPAmplienceBannerComponent";\n\t\t\t\n\t\t\t    ACC.config.pageLabels={'
+    selectedPageSize 1
+        '"24","48","96"],"displayFacetCount":20,"selectedPageSize":"100","sorts":[{"code":"relevance","name":"Relevance","defaultSort":true,"priority":1,"nameEn":"Relevance"},{"code":"price-asc","sortSuffix":"price asc","name":"Price (Low to High)","defaultSort":false,"priority":2,"nameEn":"Price (Low to High)"},{"code":"price-desc","sortSuffix":"price desc","name":"Price (High to Low)","defaultSort":false,"priority":3,"nameEn":"Price (High to Low)"},{"code":"priceValueDiscount-asc","sortSuffix":"priceValueDiscountPercentage asc","name":"Offer'
+    unbxd|algolia|"totalNumberOfResults"|numberOfPages 71
+        'el="preconnect" href="https://libraries.unbxdapi.com" crossorigin>\n\t\t<link rel="dns-prefetch" href="https://recs.richrelevance.com/rrserver">\n\t\t<link rel="dns-prefetch" href="https://c1.adis.ws">\n\t\t<link rel="dns-prefetch" href="https://cdn.mxpnl.com">\n\t\t<link rel="dns-prefetch" href="https://assets.emarsys.net">\n\t\t<link rel="dns-prefetch" href="https://www.googletagmanager.com">\n\t\t<link rel="dns-prefetch" href="https://www.google-analytics.com">\n\t\t<meta name="theme-color" content="#0065A4"/>\n\t<meta http-equiv="Content-Type" content="'
+        'or":null,"backgroundColor":null},"extra.unbxd.items.text":{"label":"Items","labelColor":null,"backgroundColor":null},"extra.giftcard.delivery.time.info":{"label":"<span class=\\"\\">{0}</span>","labelColor":null,"backgroundColor":null},"text.account.quote.status.display.SELLER_DRAFT":{"label":"Draft","labelColor":null,"backgroundColor":null},"text.account.order.shipping":{"label":"Shipping:","labelColor":null,"backgroundColor":null},"account.store.openuntil.pm":{"label":"Open until {0} pm","labelColor":null,"backgroundColor":null},"forg'
+        'or":null,"backgroundColor":null},"extra.unbxd.suggested.searches.text":{"label":"Suggested Searches","labelColor":null,"backgroundColor":null},"extra.navigation.smartbanner.title":{"label":"eXtra works better on the app","labelColor":null,"backgroundColor":null},"login.register.reset.confirm.password":{"label":"Confirm new password","labelColor":null,"backgroundColor":null},"review.general.error":{"label":"Please fill all mandatory review fields","labelColor":null,"backgroundColor":null},"extra.blue.membership":{"label":"Blue membersh'
+    productsInStock|inStockFlag 0
+   products 2
+## extra list 200 783249 https://www.extra.com/en-sa/electronics/television/c/1-109?pageSize=96
+    "priceData" 0
+    modelNumber|"model"|"sku"|"code":"1\d{8}" 1
+        '\tACC.config.brandName="";\n\t\t\tACC.config.modelNumber="";\n\t\t\tACC.config.flixInpage="";\n\t\t\tACC.config.flixButtonImage="";\n\t\t\tACC.config.fallbackLanguage="";\n\t\t\tACC.config.flixPrice="";\n\t\t\tACC.config.flixBaseUrl="";\n\t\t\tACC.config.augmentedRealityId="f09a3925-b761-44e5-9af3-bef6b0470be8";\n\t\t\tACC.config.categoryCode = "";\n\t\t\tACC.config.categoryName = "";\n\t\t\tACC.config.clickedBannerName=\'\';\n\t\t\t\n\t\t\t\tACC.config.joodMegaSaleTag = " ";\n\t\t\t\n\t\t\t\tACC.config.megaSaleComponentId = "extraPDPAmplienceBannerComponent";\n\t\t\t\n\t\t\t    ACC.config.pageLabels={'
+    selectedPageSize 1
+        '"24","48","96"],"displayFacetCount":20,"selectedPageSize":"100","sorts":[{"code":"relevance","name":"Relevance","defaultSort":true,"priority":1,"nameEn":"Relevance"},{"code":"price-asc","sortSuffix":"price asc","name":"Price (Low to High)","defaultSort":false,"priority":2,"nameEn":"Price (Low to High)"},{"code":"price-desc","sortSuffix":"price desc","name":"Price (High to Low)","defaultSort":false,"priority":3,"nameEn":"Price (High to Low)"},{"code":"priceValueDiscount-asc","sortSuffix":"priceValueDiscountPercentage asc","name":"Offer'
+    unbxd|algolia|"totalNumberOfResults"|numberOfPages 71
+        'el="preconnect" href="https://libraries.unbxdapi.com" crossorigin>\n\t\t<link rel="dns-prefetch" href="https://recs.richrelevance.com/rrserver">\n\t\t<link rel="dns-prefetch" href="https://c1.adis.ws">\n\t\t<link rel="dns-prefetch" href="https://cdn.mxpnl.com">\n\t\t<link rel="dns-prefetch" href="https://assets.emarsys.net">\n\t\t<link rel="dns-prefetch" href="https://www.googletagmanager.com">\n\t\t<link rel="dns-prefetch" href="https://www.google-analytics.com">\n\t\t<meta name="theme-color" content="#0065A4"/>\n\t<meta http-equiv="Content-Type" content="'
+        'or":null,"backgroundColor":null},"extra.unbxd.items.text":{"label":"Items","labelColor":null,"backgroundColor":null},"extra.giftcard.delivery.time.info":{"label":"<span class=\\"\\">{0}</span>","labelColor":null,"backgroundColor":null},"text.account.quote.status.display.SELLER_DRAFT":{"label":"Draft","labelColor":null,"backgroundColor":null},"text.account.order.shipping":{"label":"Shipping:","labelColor":null,"backgroundColor":null},"account.store.openuntil.pm":{"label":"Open until {0} pm","labelColor":null,"backgroundColor":null},"forg'
+        'or":null,"backgroundColor":null},"extra.unbxd.suggested.searches.text":{"label":"Suggested Searches","labelColor":null,"backgroundColor":null},"extra.navigation.smartbanner.title":{"label":"eXtra works better on the app","labelColor":null,"backgroundColor":null},"login.register.reset.confirm.password":{"label":"Confirm new password","labelColor":null,"backgroundColor":null},"review.general.error":{"label":"Please fill all mandatory review fields","labelColor":null,"backgroundColor":null},"extra.blue.membership":{"label":"Blue membersh'
+    productsInStock|inStockFlag 0
+   products 2
+## extra list 200 783267 https://www.extra.com/en-sa/electronics/television/c/1-109?q=:relevance&pageSize=96&pg=2
+    "priceData" 0
+    modelNumber|"model"|"sku"|"code":"1\d{8}" 1
+        '\tACC.config.brandName="";\n\t\t\tACC.config.modelNumber="";\n\t\t\tACC.config.flixInpage="";\n\t\t\tACC.config.flixButtonImage="";\n\t\t\tACC.config.fallbackLanguage="";\n\t\t\tACC.config.flixPrice="";\n\t\t\tACC.config.flixBaseUrl="";\n\t\t\tACC.config.augmentedRealityId="f09a3925-b761-44e5-9af3-bef6b0470be8";\n\t\t\tACC.config.categoryCode = "";\n\t\t\tACC.config.categoryName = "";\n\t\t\tACC.config.clickedBannerName=\'\';\n\t\t\t\n\t\t\t\tACC.config.joodMegaSaleTag = " ";\n\t\t\t\n\t\t\t\tACC.config.megaSaleComponentId = "extraPDPAmplienceBannerComponent";\n\t\t\t\n\t\t\t    ACC.config.pageLabels={'
+    selectedPageSize 1
+        '"24","48","96"],"displayFacetCount":20,"selectedPageSize":"100","sorts":[{"code":"relevance","name":"Relevance","defaultSort":true,"priority":1,"nameEn":"Relevance"},{"code":"price-asc","sortSuffix":"price asc","name":"Price (Low to High)","defaultSort":false,"priority":2,"nameEn":"Price (Low to High)"},{"code":"price-desc","sortSuffix":"price desc","name":"Price (High to Low)","defaultSort":false,"priority":3,"nameEn":"Price (High to Low)"},{"code":"priceValueDiscount-asc","sortSuffix":"priceValueDiscountPercentage asc","name":"Offer'
+    unbxd|algolia|"totalNumberOfResults"|numberOfPages 71
+        'el="preconnect" href="https://libraries.unbxdapi.com" crossorigin>\n\t\t<link rel="dns-prefetch" href="https://recs.richrelevance.com/rrserver">\n\t\t<link rel="dns-prefetch" href="https://c1.adis.ws">\n\t\t<link rel="dns-prefetch" href="https://cdn.mxpnl.com">\n\t\t<link rel="dns-prefetch" href="https://assets.emarsys.net">\n\t\t<link rel="dns-prefetch" href="https://www.googletagmanager.com">\n\t\t<link rel="dns-prefetch" href="https://www.google-analytics.com">\n\t\t<meta name="theme-color" content="#0065A4"/>\n\t<meta http-equiv="Content-Type" content="'
+        'or":null,"backgroundColor":null},"extra.unbxd.items.text":{"label":"Items","labelColor":null,"backgroundColor":null},"extra.giftcard.delivery.time.info":{"label":"<span class=\\"\\">{0}</span>","labelColor":null,"backgroundColor":null},"text.account.quote.status.display.SELLER_DRAFT":{"label":"Draft","labelColor":null,"backgroundColor":null},"text.account.order.shipping":{"label":"Shipping:","labelColor":null,"backgroundColor":null},"account.store.openuntil.pm":{"label":"Open until {0} pm","labelColor":null,"backgroundColor":null},"forg'
+        'or":null,"backgroundColor":null},"extra.unbxd.suggested.searches.text":{"label":"Suggested Searches","labelColor":null,"backgroundColor":null},"extra.navigation.smartbanner.title":{"label":"eXtra works better on the app","labelColor":null,"backgroundColor":null},"login.register.reset.confirm.password":{"label":"Confirm new password","labelColor":null,"backgroundColor":null},"review.general.error":{"label":"Please fill all mandatory review fields","labelColor":null,"backgroundColor":null},"extra.blue.membership":{"label":"Blue membersh'
+    productsInStock|inStockFlag 0
+   products 2
+## lulu 200 1808 https://gcc.luluhypermarket.com/robots.txt
+User-Agent: BadBot
+User-Agent: Bytespider
+User-Agent: meta-externalagent
+User-Agent: CCBot
+User-Agent: AhrefsBot
+User-Agent: SemrushBot
+User-Agent: DotBot
+User-Agent: MJ12bot
+User-Agent: PetalBot
+User-Agent: Sogou
+User-Agent: BLEXBot
+Disallow: /
+
+User-Agent: bingbot
+Disallow: /admin/
+Disallow: /login/
+Disallow: /account/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /wishlist/
+Disallow: /compare/
+Disallow: /search/
+Disallow: /*/admin/
+Disallow: /*/login/
+Disallow: /*/account/
+Disallow: /*/cart/
+Disallow: /*/checkout/
+Disallow: /*/wishlist/
+Disallow: /*/compare/
+Disallow: /*/search/
+Disallow: /*/baskets/
+Disallow: /*/users/
+Disallow: /*/auth/
+Disallow: /api/
+Crawl-delay: 1
+
+User-Agent: *
+Disallow: /admin/
+Disallow: /login/
+Disallow: /account/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /wishlist/
+Disallow: /compare/
+Disallow: /search/
+Disallow: /*/admin/
+Disallow: /*/login/
+Disallow: /*/account/
+Disallow: /*/cart/
+Disallow: /*/checkout/
+Disallow: /*/wishlist/
+Disallow: /*/compare/
+Disallow: /*/search/
+Disallow: /*/baskets/
+Disallow: /*/users/
+Disallow: /*/auth/
+Disallow: /api/
+
+Sitemap: https://gcc.luluhypermarket.com/en-ae/sitemap.xml
+Sitemap: https://gcc.luluhypermarket.com/ar-ae/sitemap.xml
+Sitemap: https://gcc.luluhypermarket.com/en-qa/sitemap.xml
+Sitemap: https://gcc.luluhypermarket.com/ar-qa/sitemap.xml
+Sitemap: https://gcc.luluhypermarket.com/en-sa/sitemap.xml
+Sitemap: https://gcc.luluhypermarket.com/ar-sa/sitemap.xml
+Sitemap: https://gcc.luluhypermarket.com/en-om
+[]
+## lulu 200 696 https://gcc.luluhypermarket.com/en-sa/sitemap.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap><loc>https://gcc.luluhypermarket.com/en-sa/sitemap/categories-1</loc><lastmod>2026-12-25T10:13:56+00:00</lastmod></sitemap><sitemap><loc>https://gcc.luluhypermarket.com/en-sa/sitemap/flatpages-1</loc><lastmod>2026-12-24T13:29:49+00:00</lastmod></sitemap><sitemap><loc>https://gcc.luluhypermarket.com/en-sa/sitemap/landingpages-1</loc></sitemap><sitemap><loc>https://gcc.luluhypermarket.com/en-sa/sitemap/products-1</loc><lastmod>2026-12-25T11:59:58+00:00</lastmod></sitemap><sitemap><loc>https://gcc.luluhypermarket.com/en-sa/sitemap/specialpages-1</loc></sitemap>
+</sitemapindex>
+
+['https://gcc.luluhypermarket.com/en-sa/sitemap/categories-1', 'https://gcc.luluhypermarket.com/en-sa/sitemap/flatpages-1', 'https://gcc.luluhypermarket.com/en-sa/sitemap/landingpages-1', 'https://gcc.luluhypermarket.com/en-sa/sitemap/products-1', 'https://gcc.luluhypermarket.com/en-sa/sitemap/specialpages-1']
+## lulu 200 696 https://gcc.luluhypermarket.com/en-ae/sitemap.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap><loc>https://gcc.luluhypermarket.com/en-ae/sitemap/categories-1</loc><lastmod>2026-12-25T10:13:56+00:00</lastmod></sitemap><sitemap><loc>https://gcc.luluhypermarket.com/en-ae/sitemap/flatpages-1</loc><lastmod>2026-12-24T13:29:49+00:00</lastmod></sitemap><sitemap><loc>https://gcc.luluhypermarket.com/en-ae/sitemap/landingpages-1</loc></sitemap><sitemap><loc>https://gcc.luluhypermarket.com/en-ae/sitemap/products-1</loc><lastmod>2026-12-25T11:59:58+00:00</lastmod></sitemap><sitemap><loc>https://gcc.luluhypermarket.com/en-ae/sitemap/specialpages-1</loc></sitemap>
+</sitemapindex>
+
+[]
+## lulu 522 7286 https://www.luluhypermarket.com/robots.txt
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+
+<title>luluhypermarket.com | 522: Connection timed out</title>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" id="cf_styles-css" href="/cdn-cgi/styles/main.css" />
+</head>
+<body>
+<div id="cf-wrapper">
+    <div id="cf-error-details" class="p-0">
+        <header class="mx-auto pt-10 lg:pt-6 lg:px-8 w-240 lg:w-full mb-8">
+            <h1 class="inline-block sm:block sm:mb-2 font-light text-60 lg:text-4xl text-black-dark leading-tight mr-2">
+                <span class="inline-block">Connection timed out</span>
+                <span class="code-label">Error code 522</span>
+            </h1>
+            <div>
+                Visit <a href="https://www.cloudflare.com/5xx-error-landing?utm_source=errorcode_522&utm_campaign=www.luluhypermarket.com" target="_blank" rel="noopener noreferrer">cloudflare.com</a> for more information.
+            </div>
+            <div class="mt-3">2026-12-25 14:49:54 UTC</div>
+        </header
+[]
+## lulu 200 529322 https://gcc.luluhypermarket.com/en-sa/electronics/
+<!DOCTYPE html><html lang="en" class="__variable_4eeef7 scheduled" data-app-layout=""><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no"/><link rel="preload" as="image" imageSrcSet="/lulu-label.png 1x, /lulu-label.png 2x" fetchPriority="high"/><link rel="preload" as="image" href="/user-avatar-v2.svg"/><link rel="preload" as="image" href="/cart-v2.svg"/><link rel="preload" as="image" imageSrcSet="/akn-logo-mark.svg 1x, /akn-logo-mark.svg 2x" fetchPriority="high"/><link rel="preload" as="image" imageSrcSet="/countries/akn-country-SaudiArabia.svg 1x, /countries/akn-country-SaudiArabia.svg 2x" fetchPriority="high"/><link rel="preload" as="image" href="https://bf1af2.akinoncloudcdn.com/cms/2026/12/10/c2015725-9573-4a34-bd1d-0340c4670748.png"/><link rel="preload" as="image" href="https://bf1af2.akinoncloudcdn.com/cms/2026/12/10/4f769454-7e91-4ab8-a802-a5eb6491f1d2.png"/><link rel="preload" as="image" href="https://bf1af2.akinoncloudcdn.com/cms/2026/12/10/63bde78b-1fed-4ba7-b464-a5a78418adf4.png"/><link rel="preload" as="image" href="https://bf1af2.akinoncloudcdn.com/cms/2026/12/10/fde369ae-283b-4438-95e5-e1a0a395f601.png"/><link rel="stylesheet" href="/_next/static/css/f41adbfecf2b95a7.css" data-precedence="next"/><link rel="stylesheet" href="/_next/static/css/703d3f4b00f48f6a.css" data-precedence="next"/><link rel="stylesheet" href="/_next/static/css/a41ea1361109efa0.css" data-pr
+[]
+## mi 200 145 https://www.mi.com/robots.txt
+    (?i)SAR|ر\.س 0
+'# 2022/1/17\r\n\r\nUser-agent: *\r\nDisallow:/*/cart\r\nDisallow:/*/site/\r\nDisallow:/*/user/\r\nDisallow:/*/misc/\r\nDisallow:/*/search_\r\nDisallow:/*/search/'
+[]
+## mi 200 371521 https://www.mi.com/sa-ar/
+    (?i)SAR|ر\.س 1
+        'tps://i02.appmifile.com/i18n/fonts/MiSansArabic/index.css"><link rel="canonical" href="https://www.mi.com/sa-ar/"> <link rel="alternate" hreflang="en" href="https://www.mi.com/ae-en/"><link rel="alternate" hreflang="ar" href="https://www.mi.com/ae-ar/"><link rel="alternate" hreflang="en" h'
+'<!DOCTYPE html>    <html xml:lang="ar-SA" lang="ar-SA" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no"><script>!function(){try{var e=window;e.__LOCAL_CONFIG__;if(!e.fetch)return;var t=e.location.pathname,a=(0===t.indexOf("/sa-ar/")?t.slice("/sa-ar".length):"/sa-ar"===t?"":t)||"/";if(!("/"===a||"/index"===a||"/index.html"===a||"/web/index"===a||"/store"===a)){var i="https://i02.appmifile.com/cwms-translate-language/mi-store-global-v4_ar-SA.json",r=document.createElement("link");r.rel="prelo'
+['//www.mi.com/sa-ar/', '//www.mi.com/sa-ar/life-style/', '//www.mi.com/sa-ar/mobile/', '//www.mi.com/sa-ar/product/xiaomi-18-pro-max/', '//www.mi.com/sa-ar/product/xiaomi-robot-vacuum-6-pro/', '//www.mi.com/sa-ar/product/xiaomi-robot-vacuum-6-pro/?skupanel=1', '//www.mi.com/sa-ar/product/xiaomi-tv-x-mini-led-75/', '//www.mi.com/sa-ar/product/xiaomi-tv-x-mini-led-75/?skupanel=1', '//www.mi.com/sa-ar/select-location/', '//www.mi.com/sa-ar/sitemap/', '//www.mi.com/sa-ar/smart-home/', '//www.mi.com/sa-ar/store/', '//www.mi.com/sa-ar/user', '//www.mi.com/sa-ar/wearables/', 'https://www.instagram.com/xiaomi.ksa/', 'https://www.mi.com/sa-ar/', 'https://www.mi.com/sa-ar/about/', 'https://www.mi.com/sa-ar/about/founder/', 'https://www.mi.com/sa-ar/appdownload/', 'https://www.mi.com/sa-ar/discover/article/?id=6338', 'https://www.mi.com/sa-ar/discover/article/?id=6366', 'https://www.mi.com/sa-ar/event/2026/xiaomi-leica-global-imaging-cooperation/', 'https://www.mi.com/sa-ar/event/tv-stand-wallmount-installation/', 'https://www.mi.com/sa-ar/event/year-end-sale/', 'https://www.mi.com/sa-ar/hyperos/', 'https://www.mi.com/sa-ar/launch/xiaomi-18-pro-series/', 'https://www.mi.com/sa-ar/life-style/', 'https://www.mi.com/sa-ar/manifest.json?xm-v=0.56.71', 'https://www.mi.com/sa-ar/product-list/phone/poco/', 'https://www.mi.com/sa-ar/product-list/phone/redmi/', 'https://www.mi.com/sa-ar/product-list/phone/xiaomi/', 'https://www.mi.com/sa-ar/smart-home/', 'https://www.mi.com/sa-ar/support/', 'https://www.mi.com/sa-ar/support//', 'https://www.mi.com/sa-ar/support/faq/', 'https://www.mi.com/sa-ar/support/policy/cookie-policy/', 'https://www.mi.com/sa-ar/support/policy/privacy/', 'https://www.mi.com/sa-ar/support/policy/return-policy/', 'https://www.mi.com/sa-ar/support/safety-notice/', 'https://www.mi.com/sa-ar/support/terms/birthday/', 'https://www.mi.com/sa-ar/support/terms/terms-and-conditions/', 'https://www.mi.com/sa-ar/support/user-guide/', 'https://www.mi.com/sa-ar/support/warranty/', 'https://www.mi.com/sa-ar/wearables/', 'https://www.mi.com/sa-en/', 'https://www.mi.com/sgp/spps_files/store/0.56.71/css/sa-ar/index.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/32838.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/57477.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/81921.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/93963.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/Editable.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/carousel-banner.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/exclusive-offers.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/explore-xiaomi.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/featured-tabs.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/support-web-home.chunk.css']
+## mi 200 371521 https://www.mi.com/sa-ar/
+    (?i)SAR|ر\.س 1
+        'tps://i02.appmifile.com/i18n/fonts/MiSansArabic/index.css"><link rel="canonical" href="https://www.mi.com/sa-ar/"> <link rel="alternate" hreflang="en" href="https://www.mi.com/ae-en/"><link rel="alternate" hreflang="ar" href="https://www.mi.com/ae-ar/"><link rel="alternate" hreflang="en" h'
+'<!DOCTYPE html>    <html xml:lang="ar-SA" lang="ar-SA" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no"><script>!function(){try{var e=window;e.__LOCAL_CONFIG__;if(!e.fetch)return;var t=e.location.pathname,a=(0===t.indexOf("/sa-ar/")?t.slice("/sa-ar".length):"/sa-ar"===t?"":t)||"/";if(!("/"===a||"/index"===a||"/index.html"===a||"/web/index"===a||"/store"===a)){var i="https://i02.appmifile.com/cwms-translate-language/mi-store-global-v4_ar-SA.json",r=document.createElement("link");r.rel="prelo'
+['//www.mi.com/sa-ar/', '//www.mi.com/sa-ar/life-style/', '//www.mi.com/sa-ar/mobile/', '//www.mi.com/sa-ar/product/xiaomi-18-pro-max/', '//www.mi.com/sa-ar/product/xiaomi-robot-vacuum-6-pro/', '//www.mi.com/sa-ar/product/xiaomi-robot-vacuum-6-pro/?skupanel=1', '//www.mi.com/sa-ar/product/xiaomi-tv-x-mini-led-75/', '//www.mi.com/sa-ar/product/xiaomi-tv-x-mini-led-75/?skupanel=1', '//www.mi.com/sa-ar/select-location/', '//www.mi.com/sa-ar/sitemap/', '//www.mi.com/sa-ar/smart-home/', '//www.mi.com/sa-ar/store/', '//www.mi.com/sa-ar/user', '//www.mi.com/sa-ar/wearables/', 'https://www.instagram.com/xiaomi.ksa/', 'https://www.mi.com/sa-ar/', 'https://www.mi.com/sa-ar/about/', 'https://www.mi.com/sa-ar/about/founder/', 'https://www.mi.com/sa-ar/appdownload/', 'https://www.mi.com/sa-ar/discover/article/?id=6338', 'https://www.mi.com/sa-ar/discover/article/?id=6366', 'https://www.mi.com/sa-ar/event/2026/xiaomi-leica-global-imaging-cooperation/', 'https://www.mi.com/sa-ar/event/tv-stand-wallmount-installation/', 'https://www.mi.com/sa-ar/event/year-end-sale/', 'https://www.mi.com/sa-ar/hyperos/', 'https://www.mi.com/sa-ar/launch/xiaomi-18-pro-series/', 'https://www.mi.com/sa-ar/life-style/', 'https://www.mi.com/sa-ar/manifest.json?xm-v=0.56.71', 'https://www.mi.com/sa-ar/product-list/phone/poco/', 'https://www.mi.com/sa-ar/product-list/phone/redmi/', 'https://www.mi.com/sa-ar/product-list/phone/xiaomi/', 'https://www.mi.com/sa-ar/smart-home/', 'https://www.mi.com/sa-ar/support/', 'https://www.mi.com/sa-ar/support//', 'https://www.mi.com/sa-ar/support/faq/', 'https://www.mi.com/sa-ar/support/policy/cookie-policy/', 'https://www.mi.com/sa-ar/support/policy/privacy/', 'https://www.mi.com/sa-ar/support/policy/return-policy/', 'https://www.mi.com/sa-ar/support/safety-notice/', 'https://www.mi.com/sa-ar/support/terms/birthday/', 'https://www.mi.com/sa-ar/support/terms/terms-and-conditions/', 'https://www.mi.com/sa-ar/support/user-guide/', 'https://www.mi.com/sa-ar/support/warranty/', 'https://www.mi.com/sa-ar/wearables/', 'https://www.mi.com/sa-en/', 'https://www.mi.com/sgp/spps_files/store/0.56.71/css/sa-ar/index.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/32838.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/57477.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/81921.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/93963.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/Editable.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/carousel-banner.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/exclusive-offers.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/explore-xiaomi.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/featured-tabs.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.71/js/sa-ar/../../css/support-web-home.chunk.css']
+## mi 200 49741 https://www.mi.com/sa-ar/errors/404
+    (?i)SAR|ر\.س 1
+        'tps://i02.appmifile.com/i18n/fonts/MiSansArabic/index.css"><link rel="canonical" href="https://www.mi.com/sa/errors/404/"> <link rel="alternate" hreflang="x-default" href="https://www.mi.com/sa/errors/404/"><link rel="alternate" hreflang="ar" href="https://www.mi.com/sa/errors/404/"><link '
+'<!DOCTYPE html>    <html xml:lang="ar-SA" lang="ar-SA" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no"><script>!function(){try{var e=window;e.__LOCAL_CONFIG__;if(!e.fetch)return;var t=e.location.pathname,a=(0===t.indexOf("/sa-ar/")?t.slice("/sa-ar".length):"/sa-ar"===t?"":t)||"/";if(!("/"===a||"/index"===a||"/index.html"===a||"/web/index"===a||"/store"===a)){var i="https://i02.appmifile.com/cwms-translate-language/mi-store-global-v4_ar-SA.json",r=document.createElement("link");r.rel="prelo'
+['//www.mi.com/sa-ar', '//www.mi.com/sa-ar/', '//www.mi.com/sa-ar/life-style/', '//www.mi.com/sa-ar/mobile/', '//www.mi.com/sa-ar/select-location/', '//www.mi.com/sa-ar/sitemap/', '//www.mi.com/sa-ar/smart-home/', '//www.mi.com/sa-ar/store/', '//www.mi.com/sa-ar/user', '//www.mi.com/sa-ar/wearables/', 'https://www.instagram.com/xiaomi.ksa/', 'https://www.mi.com/sa-ar/about/', 'https://www.mi.com/sa-ar/about/founder/', 'https://www.mi.com/sa-ar/appdownload/', 'https://www.mi.com/sa-ar/event/tv-stand-wallmount-installation/', 'https://www.mi.com/sa-ar/hyperos/', 'https://www.mi.com/sa-ar/life-style/', 'https://www.mi.com/sa-ar/manifest.json?xm-v=0.56.42', 'https://www.mi.com/sa-ar/product-list/phone/poco/', 'https://www.mi.com/sa-ar/product-list/phone/redmi/', 'https://www.mi.com/sa-ar/product-list/phone/xiaomi/', 'https://www.mi.com/sa-ar/smart-home/', 'https://www.mi.com/sa-ar/support/', 'https://www.mi.com/sa-ar/support/policy/cookie-policy/', 'https://www.mi.com/sa-ar/support/policy/privacy/', 'https://www.mi.com/sa-ar/support/policy/return-policy/', 'https://www.mi.com/sa-ar/support/safety-notice/', 'https://www.mi.com/sa-ar/support/terms/birthday/', 'https://www.mi.com/sa-ar/support/terms/terms-and-conditions/', 'https://www.mi.com/sa-ar/wearables/', 'https://www.mi.com/sa/errors/404/', 'https://www.mi.com/sgp/spps_files/store/0.56.42/css/sa-ar/index.css', 'https://www.mi.com/sgp/spps_files/store/0.56.42/js/sa-ar/../../css/32838.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.42/js/sa-ar/../../css/79306.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.42/js/sa-ar/../../css/81921.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.42/js/sa-ar/../../css/93963.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.42/js/sa-ar/../../css/Page404.chunk.css']
+## mi 200 391902 https://www.mi.com/sa-ar/store/
+    (?i)SAR|ر\.س 1
+        'tps://i02.appmifile.com/i18n/fonts/MiSansArabic/index.css"><link rel="canonical" href="https://www.mi.com/sa-ar/store/"> <link rel="alternate" hreflang="x-default" href="https://www.mi.com/sa-ar/store/"><link rel="alternate" hreflang="ar" href="https://www.mi.com/sa-ar/store/"><link rel="s'
+'<!DOCTYPE html>    <html xml:lang="ar-SA" lang="ar-SA" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no"><script>!function(){try{var e=window;e.__LOCAL_CONFIG__;if(!e.fetch)return;var t=e.location.pathname,a=(0===t.indexOf("/sa-ar/")?t.slice("/sa-ar".length):"/sa-ar"===t?"":t)||"/";if(!("/"===a||"/index"===a||"/index.html"===a||"/web/index"===a||"/store"===a)){var i="https://i02.appmifile.com/cwms-translate-language/mi-store-global-v4_ar-SA.json",r=document.createElement("link");r.rel="prelo'
+['//www.mi.com/sa-ar/', '//www.mi.com/sa-ar/life-style/', '//www.mi.com/sa-ar/mobile/', '//www.mi.com/sa-ar/product/mijia-front-load-washer-dryer-9-kg/', '//www.mi.com/sa-ar/product/mijia-front-load-washer-dryer-9-kg/?skupanel=1', '//www.mi.com/sa-ar/product/xiaomi-robot-vacuum-s60-plus/', '//www.mi.com/sa-ar/product/xiaomi-robot-vacuum-s60-plus/?skupanel=1', '//www.mi.com/sa-ar/product/xiaomi-tv-s-mini-led-75-2026/', '//www.mi.com/sa-ar/product/xiaomi-tv-s-mini-led-75-2026/?skupanel=1', '//www.mi.com/sa-ar/select-location/', '//www.mi.com/sa-ar/sitemap/', '//www.mi.com/sa-ar/smart-home/', '//www.mi.com/sa-ar/store/', '//www.mi.com/sa-ar/user', '//www.mi.com/sa-ar/wearables/', '/support/after-sales', 'https://ams.buy.mi.com/sa-ar/user/points-center/', 'https://www.instagram.com/xiaomi.ksa/', 'https://www.mi.com/sa-ar/about/', 'https://www.mi.com/sa-ar/about/founder/', 'https://www.mi.com/sa-ar/appdownload/', 'https://www.mi.com/sa-ar/event/tv-stand-wallmount-installation/', 'https://www.mi.com/sa-ar/event/year-end-sale/', 'https://www.mi.com/sa-ar/hyperos/', 'https://www.mi.com/sa-ar/launch/xiaomi-18-pro-series/', 'https://www.mi.com/sa-ar/life-style/', 'https://www.mi.com/sa-ar/manifest.json?xm-v=0.56.75', 'https://www.mi.com/sa-ar/product-list/phone/poco/', 'https://www.mi.com/sa-ar/product-list/phone/redmi/', 'https://www.mi.com/sa-ar/product-list/phone/xiaomi/', 'https://www.mi.com/sa-ar/smart-home/', 'https://www.mi.com/sa-ar/store/', 'https://www.mi.com/sa-ar/support/', 'https://www.mi.com/sa-ar/support/policy/cookie-policy/', 'https://www.mi.com/sa-ar/support/policy/privacy/', 'https://www.mi.com/sa-ar/support/policy/return-policy/', 'https://www.mi.com/sa-ar/support/safety-notice/', 'https://www.mi.com/sa-ar/support/terms/birthday/', 'https://www.mi.com/sa-ar/support/terms/terms-and-conditions/', 'https://www.mi.com/sa-ar/wearables/', 'https://www.mi.com/sgp/spps_files/store/0.56.75/css/sa-ar/index.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/14203.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/32838.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/4251.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/57477.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/81921.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/93963.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/EditableEvent.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/carousel-banner.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/discount-programs.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/event-mini-banner.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/official-intro-steps.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/product-by-category.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/store-daily-pick.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/store-goods.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/store-menu.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/store-new-product.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/store-quick-link.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.75/js/sa-ar/../../css/store-recommends.chunk.css']
+## mi 200 49741 https://www.mi.com/sa-ar/errors/404
+    (?i)SAR|ر\.س 1
+        'tps://i02.appmifile.com/i18n/fonts/MiSansArabic/index.css"><link rel="canonical" href="https://www.mi.com/sa/errors/404/"> <link rel="alternate" hreflang="x-default" href="https://www.mi.com/sa/errors/404/"><link rel="alternate" hreflang="ar" href="https://www.mi.com/sa/errors/404/"><link '
+'<!DOCTYPE html>    <html xml:lang="ar-SA" lang="ar-SA" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no"><script>!function(){try{var e=window;e.__LOCAL_CONFIG__;if(!e.fetch)return;var t=e.location.pathname,a=(0===t.indexOf("/sa-ar/")?t.slice("/sa-ar".length):"/sa-ar"===t?"":t)||"/";if(!("/"===a||"/index"===a||"/index.html"===a||"/web/index"===a||"/store"===a)){var i="https://i02.appmifile.com/cwms-translate-language/mi-store-global-v4_ar-SA.json",r=document.createElement("link");r.rel="prelo'
+['//www.mi.com/sa-ar', '//www.mi.com/sa-ar/', '//www.mi.com/sa-ar/life-style/', '//www.mi.com/sa-ar/mobile/', '//www.mi.com/sa-ar/select-location/', '//www.mi.com/sa-ar/sitemap/', '//www.mi.com/sa-ar/smart-home/', '//www.mi.com/sa-ar/store/', '//www.mi.com/sa-ar/user', '//www.mi.com/sa-ar/wearables/', 'https://www.instagram.com/xiaomi.ksa/', 'https://www.mi.com/sa-ar/about/', 'https://www.mi.com/sa-ar/about/founder/', 'https://www.mi.com/sa-ar/appdownload/', 'https://www.mi.com/sa-ar/event/tv-stand-wallmount-installation/', 'https://www.mi.com/sa-ar/hyperos/', 'https://www.mi.com/sa-ar/life-style/', 'https://www.mi.com/sa-ar/manifest.json?xm-v=0.56.42', 'https://www.mi.com/sa-ar/product-list/phone/poco/', 'https://www.mi.com/sa-ar/product-list/phone/redmi/', 'https://www.mi.com/sa-ar/product-list/phone/xiaomi/', 'https://www.mi.com/sa-ar/smart-home/', 'https://www.mi.com/sa-ar/support/', 'https://www.mi.com/sa-ar/support/policy/cookie-policy/', 'https://www.mi.com/sa-ar/support/policy/privacy/', 'https://www.mi.com/sa-ar/support/policy/return-policy/', 'https://www.mi.com/sa-ar/support/safety-notice/', 'https://www.mi.com/sa-ar/support/terms/birthday/', 'https://www.mi.com/sa-ar/support/terms/terms-and-conditions/', 'https://www.mi.com/sa-ar/wearables/', 'https://www.mi.com/sa/errors/404/', 'https://www.mi.com/sgp/spps_files/store/0.56.42/css/sa-ar/index.css', 'https://www.mi.com/sgp/spps_files/store/0.56.42/js/sa-ar/../../css/32838.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.42/js/sa-ar/../../css/79306.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.42/js/sa-ar/../../css/81921.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.42/js/sa-ar/../../css/93963.chunk.css', 'https://www.mi.com/sgp/spps_files/store/0.56.42/js/sa-ar/../../css/Page404.chunk.css']
+## ikea 200 1062660 https://www.ikea.com/sa/en/
+'<!DOCTYPE html><html lang="en-SA" dir="ltr"><head><meta charSet="utf-8"/><title>Furnitures in KSA | IKEA sale Up to 70% Off - IKEA</title><meta name="description" content="Shop furniture, home decor and kitchen essentials at IKEA Saudi Arabia. IKEA sale is on: save 20% to 70% on selected products."/><link rel="canonical" href="https://www.ikea.com/sa/en/"/><meta property="og:title" content="Furnitures in KSA | IKEA sale Up to 70% Off"/><meta property="og:description" content="Shop furniture, home decor and kitchen essentials at IKEA Saudi Arabia. IKEA sale is on: save 20% to 70% on selected products."/><meta property="og:type" content="article"/><meta property="og:url" content="https://www.ikea.com/sa/en/"/><meta property="og:image" content="https://www.ikea.com/images/l1-b14e3f7c9e8e9f43403fab493db23f56.jpg?f=xl"/><meta property="og:image:width" content="4500"/><meta property="og:image:'
+[]
+## ikea 200 180527 https://sik.search.blue.cdtapps.com/sa/en/product-list-page/more-products?category=st004&start=0&end=24
+'{"usergroup":"[]","testActivationTriggers":{},"moreProducts":{"productWindow":[{"name":"STORKLINTA","typeName":"Chest of 6 drawers","itemMeasureReferenceText":"140x50x75 cm","mainImageUrl":"https://www.ikea.com/sa/en/images/products/storklinta-chest-of-6-drawers-white__1590235_pe1038874_s5.jpg","pipUrl":"https://www.ikea.com/sa/en/p/storklinta-chest-of-6-drawers-white-70627550/","filterClass":"chest of drawers","allProductImage":[{"altText":"Modern white chest of 6 drawers, under window, beside mirror.","type":"CONTEXT_PRODUCT_IMAGE","url":"https://www.ikea.com/sa/en/images/products/storklinta-chest-of-6-drawers-white__1344049_pe949711_s5.jpg"},{"altText":"White STORKLINTA chest with 6 drawers, sleek design, integrated handles.","type":"MAIN_PRODUCT_IMAGE","url":"https://www.ikea.com/sa/en/images/products/storklinta-chest-of-6-drawers-white__1590235_pe1038874_s5.jpg"},{"altText":"STORKLI'
+[]
+## ikea 200 4089 https://www.ikea.com/robots.txt
+'# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n# @@@@@@@@@@@@@@:                    :@@@@@@@@@@@@@@\n# @@@@@@@@@#                              #@@@@@@@@@\n# @@@@@@+                                    =@@@@@@\n# @@@@                                          @@@@\n# @@+    @@@@@ @@@@ @@@@  @@@@@@@@   @@@@@@      -@@\n# @+     @@@@@ @@@@.@@@@  @@@@@@@@  -@@@@@@-      :@\n# @      @@@@@ @@@@@@@@   @@@@      @@@@@@@@       @\n# @      @@@@@ @@@@@@@@   @@@@@@@   @@@:@@@@.      @\n# @      @@@@@ @@@@@@@@@  @@@@     .@@@@@@@@@      @\n# @+     @@@@@ @@@@.@@@@- @@@@@@@@ @@@@ =@@@@.    :@\n# @@+    @@@@@ @@@@ @@@@@ @@@@@@@@ @@@:  @@@@@   -@@\n# @@@@                                          @@@@\n# @@@@@@+                                    -@@@@@@\n# @@@@@@@@@*                              +@@@@@@@@@\n# @@@@@@@@@@@@@@:                    :@@@@@@@@@@@@@@\n# @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@'
+[]
+## ikea 200 131666 https://www.ikea.com/sitemaps/sitemap.xml
+'<?xml version="1.0" encoding="UTF-8"?>\n\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><sitemap><loc>https://www.ikea.com/sitemaps/prod-et-EE_1.xml</loc></sitemap><sitemap><loc>https://www.ikea.com/sitemaps/prod-et-EE_2.xml</loc></sitemap><sitemap><loc>https://www.ikea.com/sitemaps/prod-et-EE_3.xml</loc></sitemap><sitemap><loc>https://www.ikea.com/sitemaps/prod-et-EE_4.xml</loc></sitemap><sitemap><loc>https://www.ikea.com/sitemaps/prod-et-EE_5.xml</loc></sitemap><sitemap><loc>https://www.ikea.com/sitemaps/prod-et-EE_6.xml</loc></sitemap><sitemap><loc>https://www.ikea.com/sitemaps/prod-en-EE_1.xml</loc></sitemap><sitemap><loc>https://www.ikea.com/sitemaps/prod-en-EE_2.xml</loc></sitemap><sitemap><loc>https://www.ikea.com/sitemaps/prod-en-EE_3.xml</loc></sitemap><sitemap><loc>https://www.ikea.com/sitemaps/prod-en-EE_4'
+['https://www.ikea.com/sitemaps/prod-en-SA_1.xml', 'https://www.ikea.com/sitemaps/prod-en-SA_2.xml', 'https://www.ikea.com/sitemaps/prod-en-SA_3.xml', 'https://www.ikea.com/sitemaps/prod-en-SA_4.xml', 'https://www.ikea.com/sitemaps/prod-en-SA_5.xml', 'https://www.ikea.com/sitemaps/cat-en-SA_1.xml', 'https://www.ikea.com/sitemaps/series-en-SA_1.xml', 'https://www.ikea.com/sitemaps/collection-en-SA_1.xml', 'https://www.ikea.com/sitemaps/edit-en-SA_1.xml', 'https://www.ikea.com/sitemaps/planner-en-SA_1.xml']
