@@ -1,12 +1,30 @@
-import re,requests
+import re,html,requests,collections
+from concurrent.futures import ThreadPoolExecutor as T
 from bots import HEADERS
-t=requests.get("https://arabiemart.com/jo-en/category/electronics",headers=HEADERS,timeout=60).text
-print(sorted(set(re.findall(r'(?:src|srcSet|srcset)="([^"]{5,260})',t)))[:14])
-import html
-for m in re.findall(r'<img[^>]+>',t)[:6]:print(html.unescape(m)[:600])
-F="https://storage.googleapis.com/clean-acabes-gcp-pro-cdn-emart-gcs01/JO_Image-991f96f0-5d57-4b8e-8fea-b8f601be10b120260316133928.jpeg_GyrToi.jpeg"
-from urllib.parse import quote
-for w in(384,640,828):
-    u=f"https://arabiemart.com/_next/image?url={quote(F,safe='')}&w={w}&q=75"
-    r=requests.get(u,headers=HEADERS,timeout=60);print(w,r.status_code,r.headers.get("content-type"),len(r.content),r.headers.get("cache-control"),r.text[:80] if r.status_code!=200 else "")
-r=requests.get("https://theoutfit.me/wp-content/uploads/196012513628.jpg",headers={"User-Agent":HEADERS["User-Agent"]},timeout=40);print(r.status_code,r.headers.get("content-type"))
+from stores import STORES
+from urllib.parse import urlsplit
+BAD={'p','reel','reels','explore','stories','tv','accounts','share','sharer','about','legal','developer','web','embed.js','static'}
+def find(t):
+    t=html.unescape(t).replace('\\/','/').replace('%2F','/')
+    c=collections.Counter(m.lower().strip('.') for m in re.findall(r'instagram\.com/(?:#!/|_u/)?([A-Za-z0-9_.]{2,30})',t))
+    return [(k,n) for k,n in c.most_common(5) if k not in BAD]
+def one(s):
+    if s.get('status')!='ready':return s['name'],s.get('status'),None,''
+    b=s.get('base') or s.get('url') or ''
+    u=urlsplit(b);u=f'{u.scheme}://{u.netloc}/' if u.netloc else b
+    try:
+        r=requests.get(u,headers=HEADERS,timeout=40);return s['name'],r.status_code,find(r.text),u
+    except Exception as e:return s['name'],type(e).__name__,[],u
+with T(12) as p:R=list(p.map(one,STORES))
+miss=[x for x in R if x[2]==[] and x[3]]
+from playwright.sync_api import sync_playwright as P
+got={}
+with P() as p:
+    b=p.chromium.launch()
+    for n,c,_,u in miss:
+        try:
+            g=b.new_page(user_agent=HEADERS['User-Agent'],locale='en-US');g.goto(u,timeout=45000,wait_until='domcontentloaded');g.wait_for_timeout(4000)
+            for _ in range(4):g.mouse.wheel(0,6000);g.wait_for_timeout(500)
+            got[n]=find(g.content());g.close()
+        except Exception as e:got[n]=[('ERR '+type(e).__name__,0)]
+for n,c,h,u in R:print(n,'|',c,'|',h or got.get(n),'|',u)

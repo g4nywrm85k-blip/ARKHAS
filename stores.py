@@ -106,8 +106,8 @@ STORES = [
     {"name": "Amman Cart", "bot": "shopify", "base": "https://www.ammancart.com", "skip": r"رواي|\bbooks?\b", "status": "ready"},
     {"name": "Tahboub", "bot": "shopify", "base": "https://tahboubonline.com", "status": "ready"},   # Tahboub Appliances, since 1982: Bosch, Siemens, Whirlpool, Schubert
     {"name": "Arabi E-Mart", "bot": "emart", "base": "https://arabiemart.com", "pages": ["electronics", "home", "Equipments", "kids", "Entertainment", "Cars", "esg"], "pause": 1, "status": "ready"},   # Arab Bank's marketplace, 200+ Jordanian shops
-    {"name": "ElectroBuzz", "bot": "shopify", "base": "https://electro-buzz.com", "status": "ready"},
-    {"name": "Al Najm Al Thaqib", "bot": "solar", "base": "https://www.alnajmalthaaqib.com", "product": r"/products/tube", "status": "ready", "small": True, "note": "Price after the 50% government support, installation included"},
+    {"name": "ElectroBuzz", "bot": "shopify", "base": "https://electro-buzz.com", "skip": r"\bbooks?\b", "status": "ready"},
+    {"name": "Al Najm Al Thaqib", "bot": "solar", "base": "https://www.alnajmalthaaqib.com", "product": r"/products/tube", "status": "ready", "small": True, "note": "Installation included"},
     {"name": "Izzat Marji", "bot": "marji", "base": "https://store.marji.jo", "product": r"/en/product/", "status": "ready"},   # the Gree agent, King Abdullah II St
     {"name": "AUX Jordan", "bot": "woocommerce", "base": "https://auxjo.com", "sizes": "AUX {name} {size} Inverter Split Air Conditioner", "status": "ready"},  # Kingdom Jewel; price includes installation
     {"name": "Kettaneh", "bot": "sitemap", "base": "https://kettaneh.com.jo", "product": r"/en/categories/commercial-industrial-air-conditioning-solutions/[^/]+/[^/]+$", "own_brand": True, "status": "off"},  # the Midea agent. Let us in once, then answered 403 (25 Dec 2026): off until it agrees

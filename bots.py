@@ -779,7 +779,7 @@ def solar(store):
             continue
         help_ = "50%" in r.text and "الدعم" in r.text
         rows.append({"store": store["name"], "title": f"سخان شمسي {litre[1]} لتر" + (f" {tubes[1]} أنبوب" if tubes else "") + (" بضغط عالي" if "pressurized" in u else "") + "، شامل التركيب" + (" (السعر بعد دعم 50%)" if help_ else ""),
-                     "variant": "", "sku": "", "price_jod": _num(price[1]), "old_price_jod": None, "in_stock": True, "url": u, "category": "solar water heaters", "image": pic.get("content", "") if pic else ""})
+                     "variant": "", "sku": "", "price_jod": _num(price[1]), "old_price_jod": None, "in_stock": True, "url": u, "category": "solar water heaters", "image": re.sub(r"^https?://[^/]+(?=https?://)", "", pic.get("content", "")) if pic else ""})
         time.sleep(PAUSE)
     return rows
 

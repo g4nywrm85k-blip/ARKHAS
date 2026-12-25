@@ -12,6 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q -r requirements.txt
+      - run: python -m playwright install --with-deps chromium >/dev/null 2>&1
       - run: python -u probe.py > /tmp/out.txt 2>&1 || true
       - run: |
           mkdir /tmp/o; cp /tmp/out.txt /tmp/o/
