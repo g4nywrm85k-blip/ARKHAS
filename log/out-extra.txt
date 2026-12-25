@@ -1,0 +1,5 @@
+eXtra wanted 8486
+eXtra to read 12
+eXtra read 12 no data 0 bad {} 48 s
+extra saved 12 Counter({'OutOfStock': 7, 'InStock': 5}) with offer 2 [('Use code extra12', 2)]
+[{"store": "eXtra", "title": "Galaxy M34, 5G 128 GB , Blue", "brand": "SAMSUNG", "sku": "100354231", "mpn": "SM-M346BZBPMEA", "gtin": "", "price": "999", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "qty 0", "image": "https://media.extra.com/s/aurora/100354231_800/Galaxy-M34%2C-5G-128-GB-%2C-Blue?locale=en-GB,en-*,*&$Listing-Product-2x$", "url": "https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/galaxy-m34-5g-128-gb-blue/p/100354231", "offer": ""}, {"store": "eXtra", "title": "Samsung Galaxy A15, 4G, 256GB, Black .", "brand": "SAMSUNG", "sku": "100354794", "mpn": "SM-A155FZKIMEA", "gtin": "", "price": "799", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "qty 0", "image": "https://media.extra.com/s/aurora/100354794_800/Samsung-Galaxy-A15%2C-4G%2C-256GB%2C-Black-?locale=en-GB,en-*,*&$Listing-Product-2x$", "url": "https://www.extra.com/en-sa/mobiles-tab

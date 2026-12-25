@@ -1,0 +1,4 @@
+Jarir to read 12
+Jarir read 12 no data 0 bad {} 61 s
+jarir saved 12 Counter({'InStock': 12}) with offer 0 []
+[{"store": "Jarir", "title": "JBL  Portable Speaker Bluetooth Blue - Jarir Bookstore KSA", "brand": "JBL", "sku": "563073", "mpn": "XTREME3BLU", "gtin": "", "price": "999.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ak-asset.jarir.com/akeneo-prod/asset/m1/delta/563073.jpg", "url": "https://www.jarir.com/sa-en/jbl-speaker-563073.html"}, {"store": "Jarir", "title": "Apple iPad Pro 13 M5 Tablet - 5G 13\" Space Black - Jarir Bookstore KSA", "brand": "Apple", "sku": "669028", "mpn": "ME7Y4ABA", "gtin": "", "price": "8799.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ak-asset.jarir.com/akeneo-prod/asset/4/1/7/2/41720b5490b309d3469acf0382faea0d6a74b540_669028.jpg", "url": "https://www.jarir.com/sa-en/apple-ipad-pro-13-m5-tablet-pc-669028.html"}]
