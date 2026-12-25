@@ -1,23 +1,33 @@
-import json,re,io,os,time,base64
+import json,random,re,time
+from collections import defaultdict,Counter
 from playwright.sync_api import sync_playwright
-from bots import HEADERS
-from PIL import Image
-L=json.load(open('tools/verify.json')); ok=0; S=[]
+B='https://habibideal.com/'
+UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1'
+random.seed(2)
 with sync_playwright() as pw:
-    b=pw.chromium.launch(); pg=b.new_page(user_agent=HEADERS['User-Agent'],locale='en-US',viewport={'width':1000,'height':900})
-    for s,p,t,u in L:
+    b=pw.chromium.launch(); c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=3,is_mobile=True,has_touch=True); g=c.new_page()
+    g.add_init_script("window.goatcounter={no_onload:true}"); g.goto(B,wait_until='domcontentloaded'); g.wait_for_timeout(3000)
+    D=g.evaluate('fetch("/d/top.json").then(r=>r.json())'); print('top keys',list(D)[:20])
+    P={p['i']:p for p in D['items']}; T=set(P)
+    for s in ['phones','tablets-watches','laptops','tv-audio','home-appliances','gaming','accessories','cameras','security','tools','kids','beauty','kitchen','sports','stationery','power','bags','car','toys']:
         try:
-            r=pg.goto(u,wait_until='domcontentloaded',timeout=60000); pg.wait_for_timeout(6000); x=pg.evaluate('document.body.innerText')
-        except Exception as e: print('ERR',s,p,type(e).__name__,u); continue
-        v=float(p); f={f'{v:,.0f}',f'{v:.0f}',f'{v:,.2f}',f'{v:.2f}'}; n=re.sub(r'[\u00a0\u202f]',' ',x)
-        hit=[k for k in f if re.search(r'(?<![\d,.])'+re.escape(k)+r'(?![\d,]|\.\d)',n)]; ok+=bool(hit)
-        c=re.findall(r'[^\n]*(?:SAR|SR|⃁|ر\.س)[^\n]*|\n[\d,]{3,7}(?:\.\d\d)?(?=\n)',n)[:8]
-        out=re.search(r'(?im)^\s*(out of stock|sold out|notify me.*|unavailable)\s*$',n); add=re.search(r'(?i)add to (?:cart|bag)|buy now|اضف',n); print('SOLD?' if out and not add else 'stock',end=' '); print('OK ' if hit else 'NO ',s,p,'|',t,'|',r.status if r else '','' if hit else (u,c,n[:200].replace('\n',' / ')),flush=True)
-        try: S.append(Image.open(io.BytesIO(pg.screenshot(type='jpeg',quality=60))).resize((330,297)))
-        except Exception: pass
+            x=g.evaluate('s=>fetch(`/d/c-${s}.json`).then(r=>r.ok?r.json():null)',s); L=x.get('items',x) if isinstance(x,dict) else x
+            print(s,len(L) if L else None)
+            for p in L or []: P[p['i']]=p
+        except Exception as e: print(s,repr(e)[:80])
+    print('sections',len(P),'no picture',sum(not p.get('g') for p in P.values()),'http',sum(str(p.get('g')).startswith('http:') for p in P.values()))
+    H=defaultdict(list)
+    for p in P.values():
+        if str(p.get('g')).startswith('https:'): H[p['g'].split('/')[2]].append(p['g'])
+    J='''us=>Promise.all(us.map(u=>new Promise(z=>{const t=performance.now(),i=new Image();let d=0;const f=k=>{if(!d){d=1;z([u,k,Math.round(performance.now()-t),i.naturalWidth,i.naturalHeight])}};i.referrerPolicy="no-referrer";i.onload=()=>f("ok");i.onerror=()=>f("ERR");setTimeout(()=>f("SLOW"),20000);i.src=u})))'''
+    size={}; g.on('response',lambda r:size.__setitem__(r.url,(r.status,r.headers.get('content-length'),r.headers.get('content-type'))) if r.request.resource_type=='image' else None)
+    for h,L in sorted(H.items(),key=lambda x:-len(x[1])):
+        S=random.sample(L,min(48,len(L))); R=[]
+        for i in range(0,len(S),8): R+=g.evaluate(J,S[i:i+8])
+        ms=sorted(r[2] for r in R); kb=[int(size[r[0]][1])//1024 for r in R if r[0] in size and size[r[0]][1]]; tiny=[r[0] for r in R if r[1]=='ok' and r[3]<60]
+        print(f'{h:34} products {len(L):6} tested {len(S):3}',dict(Counter(r[1] for r in R)),'typical ms',ms[len(ms)//2],'slowest',ms[-1],'KB avg/max',(sum(kb)//len(kb),max(kb)) if kb else '','tiny',len(tiny),flush=True)
+        for r in [r for r in R if r[1]!='ok'][:3]: print('      ',r[1],size.get(r[0]),r[0][:170])
+    top=[P[i]['g'] for i in T if P[i].get('g')]; R=[]
+    for i in range(0,len(top),10): R+=g.evaluate(J,top[i:i+10])
+    print('FRONT PAGE items',len(T),'with picture',len(top),Counter(r[1] for r in R)); [print('   ',r[1],size.get(r[0]),r[0][:170]) for r in R if r[1]!='ok'][:20]
     b.close()
-print('match',ok,'of',len(L))
-if S:
-    o=Image.new('RGB',(6*336,(len(S)+5)//6*303),'white')
-    for i,m in enumerate(S): o.paste(m,(i%6*336,i//6*303))
-    q=io.BytesIO(); o.save(q,'JPEG',quality=70); os.makedirs('data',exist_ok=True); open('data/prices-shot.csv','w').write(base64.b64encode(q.getvalue()).decode())
