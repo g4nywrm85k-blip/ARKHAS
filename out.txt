@@ -1,0 +1,2 @@
+Infiniarc Counter({'in stock': 242, 'out of stock': 39, '': 1}) price seen 282 of 282
+Zagzoog Counter({'add to cart': 157, 'out of stock': 31}) price seen 188 of 188
