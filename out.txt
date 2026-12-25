@@ -1,0 +1,48 @@
+stock OK  eXtra 3389.0 | LG, Dual Inverter Heatpump Dryer,10kg, ThinQ, Auto Condensing Care, Ma | 200 
+stock OK  Alkhunaizan 3999.0 | LG Dryer Condenser 10 kg Equipped With AI Dry And TurboDry Black Effic | 200 
+stock OK  Almanea 3129.0 | Acer Aspire Lite, Core i7-1355U, 512GB SSD, 16GB RAM, 15.6 Inch Displa | 200 
+stock OK  eXtra 6499.0 | Samsung Bespoke AI, Front Load Washer/Dryer, 21/12kg, Direct Drive, Da | 200 
+stock OK  Almanea 6999.0 | Samsung Washing Machine, Front Load, With Dryer, 21 KG Wash / 12 KG Dr | 200 
+stock OK  Redsea 2092.0 | Beko Built-In Electric Oven 90cm 8 Functions Stainless Steel Stainless | 200 
+stock OK  Alkhunaizan 3569.0 | BEKO Built-In Oven Electric 90 cm 8 Programs Heat Distribution Fan Sta | 200 
+stock OK  eXtra 9589.0 | LG SBS Refrigerator (Total 27.3 C.F.) REF 18 C.F. Freezer 9.3 C.F. Inv | 200 
+stock NO  LG 11999.0 | 27.3 cu.ft inverter linear ThinQ LM344VBNLF | 403 ('https://www.lg.com/sa_en/refrigerators/multi-doors/lm344vbnlf/', [], 'Access Denied / You don\'t have permission to access "http://www.lg.com/sa_en/refrigerators/multi-doors/lm344vbnlf/" on this server. /  / Reference #18.d5643017.1798220767.e4f3e525 /  / https://errors.edgesuite.')
+stock OK  Samsung 3799.0 | Samsung 34" Odyssey OLED G8 G85SD Ultra WQHD 175Hz Gaming Monitor | 200 
+stock OK  Redsea 4485.0 | Samsung 34 Inch Odyssey OLED G8 G85SD Ultra WQHD 175Hz Gaming Monitor | 200 
+stock OK  Alkhunaizan 1699.0 | SAMSUNG Sound Bar 5.1.2 Channel, Dolby Atmos Wireless, Q-Symphony | 200 
+stock OK  Alkhunaizan 3699.0 | HITACHI Refrigerator TMF 21.2 Cu.ft. 600 L White Efficiency C | 200 
+stock OK  eXtra 6100.0 | Hitachi Refrigerator (Total 21.2 C.F.) REF 15.7 C.F. Freezer 5.5 C.F.  | 200 
+stock OK  Alsaif Gallery 7899.0 | TCL 85Q7DPro 85-inch Frameless Smart TV, 4K UHD, SQD-MiniLED Display,  | 200 
+stock OK  Alsaif Gallery 3509.0 | ثلاجة نوفروست سامسونج، 585 لتر، 20.7 قدم مكعب، فريزر علوي، RT58K7050SL | 200 
+stock OK  Alkhunaizan 3899.0 | SAMSUNG Refrigerator TMF 20.7 Cu.ft 585 L Smart Conversion Feature, An | 200 
+stock OK  eXtra 1799.0 | LG, Front Load Washing Machine,7kg, 6Motion DD, 1400rpm, Steam, Middle | 200 
+stock OK  Alkhunaizan 2199.0 | LG Washing Machine Automatic Front Load Drying 75% 7 kg Multiple Wash  | 200 
+stock OK  Almanea 2499.0 | Lenovo IdeaPad Slim 3 15AMN8 Laptop,  AMD Ryzen 5 5500U, 512GB SSD NVM | 200 
+stock OK  eXtra 6999.0 | APPLE MacBook Air, M5, 16GB, 1TB SSD, 13 Inch IPS, 10 Core GPU, Midnig | 200 
+stock OK  Apple 7499.0 | Apple 13-inch MacBook Air - Midnight | 200 
+stock OK  eXtra 1389.0 | Apple Watch Series 11 GPS 46mm Space Grey Aluminium Case with Black Sp | 200 
+stock OK  Redsea 1929.0 | Apple Watch Series 11 GPS 46mm Space Grey Aluminium Case with Black Sp | 200 
+stock OK  Alsaif Gallery 3779.0 | TCL TAC-24CSU/JETS Split Air Conditioner, 24000 BTU, Cooling Only, Inv | 200 
+stock OK  Alkhunaizan 4399.0 | TCL Air Conditioner Split Cold Only 24000 BTU Inverter Fox N-Jet Max+  | 200 
+stock OK  BH Store 2359.0 | Samsung Top Freezer Refrigerator Ref Capacity 11.1 Ft, Freezer Capacit | 200 
+stock OK  Almanea 2799.0 | Samsung Top Freezer Refrigerator, 14.5 Cu.ft (11.1 Cu.ft Refrigerator, | 200 
+stock OK  eXtra 3399.0 | Samsung, 75 inch, Mini LED 4K Upscaling, 120Hz DLG | 200 
+stock OK  Tamkeen 3499.0 | Samsung Electric Cooker, 6.3 Cu. Ft, 5 Burner Ceramic, Premium Stainle | 200 
+stock OK  eXtra 3899.0 | Samsung Electric Range, 4 Black Ceramic Hobs 1 Warming Zone, WiFi, Sta | 200 
+stock OK  Tamkeen 4199.0 | LG Washing Machine Automatic Front Load 15kg, Steam, Inverter DD, Dark | 200 
+stock OK  Alkhunaizan 4699.0 | LG Washing Machine Automatic Front Load Drying 75% Wifi 15 kg 6 Motion | 200 
+stock OK  eXtra 3909.0 | LG, Front Load washer, 15 kg, White | 200 
+stock OK  Alkhunaizan 4599.0 | LG Washing Machine Automatic Front Load Drying 75% Wifi 15 kg 6 Motion | 200 
+stock NO  LG 6999.0 | 65 inch LG OLED evo AI C6E 4K Smart TV 2026 OLED65C6ELB | 403 ('https://www.lg.com/sa_en/tv-soundbars/oled-evo/oled65c6elb/', [], 'Access Denied / You don\'t have permission to access "http://www.lg.com/sa_en/tv-soundbars/oled-evo/oled65c6elb/" on this server. /  / Reference #18.6dc83017.1798220955.b9e3dd34 /  / https://errors.edgesuite.net')
+stock NO  LG 8999.0 | 65 inch LG OLED evo AI G6 4K Smart TV 2026 OLED65G66LW | 403 ('https://www.lg.com/sa_en/tv-soundbars/oled-evo/oled65g66lw/', [], 'Access Denied / You don\'t have permission to access "http://www.lg.com/sa_en/tv-soundbars/oled-evo/oled65g66lw/" on this server. /  / Reference #18.6dc83017.1798220961.b9e438b3 /  / https://errors.edgesuite.net')
+stock NO  LG 1099.0 | LG UltraGear™ 32-inch QHD 180Hz 1ms GtG Curved Gaming Monitor 32G600A- | 403 ('https://www.lg.com/sa_en/monitors/gaming/32g600a-b/', [], 'Access Denied / You don\'t have permission to access "http://www.lg.com/sa_en/monitors/gaming/32g600a-b/" on this server. /  / Reference #18.6dc83017.1798220967.b9e499cd /  / https://errors.edgesuite.net/18.6dc8')
+stock NO  LG 2629.0 | 75 inch LG NANO 4K UHD AI NU8E Smart TV 2026 75NU8E0B6LA | 403 ('https://www.lg.com/sa_en/tv-soundbars/nanocell/75nu8e0b6la/', [], 'Access Denied / You don\'t have permission to access "http://www.lg.com/sa_en/tv-soundbars/nanocell/75nu8e0b6la/" on this server. /  / Reference #18.6dc83017.1798220973.b9e4f66d /  / https://errors.edgesuite.net')
+stock NO  LG 2049.0 | 13 Place Setting Dishwasher DFC811FL | 403 ('https://www.lg.com/sa_en/dishwashers/dfc811fl/', [], 'Access Denied / You don\'t have permission to access "http://www.lg.com/sa_en/dishwashers/dfc811fl/" on this server. /  / Reference #18.6dc83017.1798220980.b9e553af /  / https://errors.edgesuite.net/18.6dc83017.')
+stock NO  LG 3231.99 | LG 31.5-inch 4K UHD IPS Smart Monitor Swing with Touchscreen, Rolling  | 403 ('https://www.lg.com/sa_en/monitors/smart-monitors/32u889sa-w/', [], 'Access Denied / You don\'t have permission to access "http://www.lg.com/sa_en/monitors/smart-monitors/32u889sa-w/" on this server. /  / Reference #18.6dc83017.1798220986.b9e5b442 /  / https://errors.edgesuite.ne')
+stock OK  eXtra 3299.0 | APPLE MacBook Neo, A18 Pro, 8GB, 256GB SSD, 13 Inch, Blush | 200 
+stock OK  eXtra 1250.0 | Midea Chest Freezer 5 Cu.Ft/142 L,With Lock, Key And Handle, White | 200 
+stock OK  eXtra 5699.0 | Apple iPhone 17 Pro Max, 5G, 6.9 inch 512GB, Cosmic Orange | 200 
+stock OK  eXtra 1099.0 | TCL, Twin Tub Washing Machine, 8.5 kg, White | 200 
+stock OK  eXtra 1199.0 | XIAOMI Redmi Note 15 Pro, 5G, 8+256 GB, Glacier Blue | 200 
+stock OK  eXtra 4499.0 | LG, 75 Inch, QNED evo Mini LED, 4K Smart TV 2026, Motion Booster 288 | 200 
+match 40 of 47
