@@ -521,7 +521,7 @@ function savedPage(){
   svLoad().then(()=>{if(location.hash==="#saved")draw()})}
 function svHome(){const b=$("svh");if(!b)return;const n=SV.filter(svHit).length;b.innerHTML=n?`<a class="svh" href="#saved"><span><b>${T(n===1?"A price you watch went down!":`${n} prices you watch went down!`,n===1?"نزل سعر منتج حفظته!":n===2?"نزل سعر منتجين حفظتهم!":n<=10?`نزل سعر ${n} منتجات حفظتها!`:`نزل سعر ${n} منتج حفظته!`)}</b></span><i>${T("Show me","فرجيني")}</i></a>`:""}
 // put Habibi Deals on the phone's home screen, like an app
-const APP=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),INAPP=/Instagram|FBAN|FBAV|TikTok|Snapchat/i.test(navigator.userAgent);
+const APP=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),INAPP=/Instagram|FBAN|FBAV|TikTok|Snapchat/i.test(navigator.userAgent);
 let ASK=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ASK=e;insDraw()});
 addEventListener("appinstalled",()=>{hit("app-installed","",true);ASK=null;insOff()});
 const insOff=()=>{try{localStorage.setItem("hd-ins",String(Date.now()))}catch(e){}insDraw()};
