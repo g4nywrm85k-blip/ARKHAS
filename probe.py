@@ -1,24 +1,42 @@
-import re,requests,urllib.robotparser as rp,json
-from concurrent.futures import ThreadPoolExecutor as T
-from bots import HEADERS
-C='''bhstore.com.sa eddy.com.sa eddy.sa mestores.com binmomen.com.sa shaker.com.sa lg.com/sa_en sonyworld.sa sony.sa apple.com/sa consumer.huawei.com/sa-en honor.com/sa-en ankersaudi.com anker.sa sa.jbl.com jbl.com.sa dyson.sa dyson.com.sa delonghi.com/en-sa lenovo.com/sa/en hp.com/sa-en microless.com/saudi saudi.microless.com gear-up.me pcd.com.sa ezpc.sa pcgaming.sa pcgaming.com.sa gamestore.sa geekay.com/sa store.stc.com.sa stcstore.com.sa virginmegastore.sa virginmegastore.com.sa homecentre.com/sa danubehome.com/sa carrefourksa.com hommer.sa homer.com.sa midea.com/sa hisense.sa tcl.com/sa alandalus.com.sa alhasanstore.com alfuhod.com fouzan.com aleph.sa istyle.sa istore.sa axiomtelecom.com/sa cellucity.sa techno-store.sa dr-phone.sa ubuy.com.sa xcite.com.sa najma.sa sharafdg.com/sa bosch-home.com.sa philips.sa smeg.sa kitchenaid.sa ninjakitchen.sa ninja.sa nespresso.sa braun.sa alsaif1.com alsaifhome.com nice.sa basicelectronics.sa alfaisaliah.com modern-electronics.com meco.com.sa aljazeera.sa aljedaie.com gree.com.sa zamilac.com'''.split()
-def go(d):
-    base='https://'+(d if '/' in d or d.count('.')>2 or d.startswith('sa.') or d.startswith('store') or d.startswith('consumer') or d.startswith('saudi') else d); host=base.split('/')[2]
-    o=[d]
-    try:
-        r=requests.get(base,headers=HEADERS,timeout=25); t=r.text
-        o+=[r.status_code,r.url[:70],len(t),(re.findall(r'<title[^>]*>\s*(.*?)\s*</title>',t,re.S) or [''])[0][:70].replace('\n',' '),'SAR%d'%len(re.findall(r'SAR|ر\.س|ريال',t))]
-        plat=[k for k in('cdn.shopify','salla','zid.store','woocommerce','Magento','mage/','vtex','__NEXT_DATA__','shopware','hybris') if k in t]; o.append(plat)
-        H='https://'+r.url.split('/')[2]
-        q=requests.get(H+'/robots.txt',headers=HEADERS,timeout=20)
-        if q.status_code==200 and '<html' not in q.text[:300].lower():
-            p=rp.RobotFileParser(); p.parse(q.text.splitlines()); o.append('robots '+('ok' if p.can_fetch('HabibiDealsPriceBot',H+'/x') else 'NO')); o.append(re.findall(r'(?i)sitemap:\s*(\S+)',q.text)[:3])
-        else: o.append('robots %s'%q.status_code)
-        if 'cdn.shopify' in t:
-            j=requests.get(H+'/products.json?limit=250',headers=HEADERS,timeout=25); 
-            if j.status_code==200:
-                P=j.json()['products']; o.append(('shopify',len(P),[(x['title'][:40],x['variants'][0]['price']) for x in P[:3]]))
-    except Exception as e: o.append(type(e).__name__)
-    return o
-with T(12) as x:
-    for o in x.map(go,C): print('##',*o,flush=True)
+from lib_sa import *
+import lib_sa
+R=[]
+for i in range(1,30):
+    r=g(f'https://sonyworld.sa/en/products.json?limit=250&page={i}')
+    P=r.json()['products'] if r is not None and r.status_code==200 else []
+    if not P: print('Sony stop',i,r.status_code if r is not None else None); break
+    for q in P:
+        for v in q['variants']: R.append(dict(store='Sony World',title=q['title']+('' if v['title']=='Default Title' else ' '+v['title']),brand=q['vendor'],sku=v.get('sku') or '',mpn=v.get('sku') or '',gtin=v.get('barcode') or '',price=v['price'],old=v.get('compare_at_price') or '',cur='SAR',stock='InStock' if v.get('available') else 'OutOfStock',stock2='',image=(q.get('images') or [{}])[0].get('src',''),url='https://sonyworld.sa/en/products/'+q['handle']))
+    time.sleep(1.5)
+print('Sony World',len(R),R[:3])
+os.makedirs('data',exist_ok=True)
+with open('data/prices-sony.csv','w',newline='') as f:
+    w=csv.DictWriter(f,'store title brand sku mpn gtin price old cur stock stock2 image url'.split()); w.writeheader(); w.writerows(R)
+def look(n,u,pat='',links=''):
+    r=g(u)
+    if r is None: print('##',n,u,'NONE'); return ''
+    t=r.text; print('##',n,r.status_code,len(t),r.url,flush=True)
+    for s in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>',t,re.S):
+        if 'Product' in s: print('   LD',s[:500].replace('\n',' '))
+    for p in [pat] if pat else []:
+        k=list(re.finditer(p,t)); print('   ',p,len(k)); [print('       ',repr(t[max(0,x.start()-120):x.start()+160])) for x in k[:4]]
+    if links: print('   links',len(set(re.findall(links,t))),sorted(set(re.findall(links,t)))[:12])
+    time.sleep(1.3); return t
+def sm(n,u,filt):
+    try: L=tree(u)
+    except Exception as e: L=[]; print(n,repr(e))
+    M=[x for x in L if re.search(filt,x)]; print('SM',n,len(L),len(M),M[:5],L[:3],flush=True); return M
+for n,u,f in [('dyson','https://www.dyson.sa/media/sa/sitemap_en.xml','.'),('zamil','https://zamilac.com/sitemap-en.xml','product'),('honor','https://www.honor.com/honor-all-sitemap.xml','/sa-en/')]:
+    M=sm(n,u,f)
+    for x in M[len(M)//2:len(M)//2+2]: look(n,x,r'SAR|"price"')
+look('lg','https://www.lg.com/sa_en/tv-soundbars/all-tvs/',r'SAR|"price"|obsSellingPrice',r'href="(/sa_en/[^"]+)"')
+look('lg2','https://www.lg.com/sa_en/laundry/washing-machines/',r'SAR|"price"|obsSellingPrice',r'href="(/sa_en/[^"]+)"')
+t=g('https://www.lg.com/robots.txt').text; print('LG robots',t[:900])
+look('huawei','https://consumer.huawei.com/sa-en/shop/',r'SAR|"price"',r'href="([^"]*sa-en/shop[^"]+)"')
+look('huawei2','https://consumer.huawei.com/sa-en/phones/',r'SAR|"price"')
+look('apple','https://www.apple.com/sa/shop/buy-iphone',r'SAR|"price"|ر\.س',r'href="([^"]*/sa/shop/buy-iphone[^"]*)"'); print('APPLE robots',g('https://www.apple.com/robots.txt').text[:1500])
+look('honor','https://www.honor.com/sa-en/shop/',r'SAR|"price"')
+look('philips','https://www.philips.sa/en/c-m-ho/cooking/airfryer/latest',r'SAR|"price"')
+look('hp','https://www.hp.com/sa-en/shop/laptops.html',r'SAR|"price"')
+look('delonghi','https://www.delonghi.com/en-sa/c/coffee',r'SAR|"price"',r'href="([^"]*/en-sa/p[^"]*)"')
+for u in ['https://www.samsung.com/robots.txt','https://bhstore.com.sa/robots.txt','https://bhstore.com.sa/sa-en','https://bhstore.com.sa/sitemap.xml','https://api.bhstore.com.sa/']: print('##',u,(lambda r:(r.status_code,r.text[:900]) if r is not None else None)(g(u)))
