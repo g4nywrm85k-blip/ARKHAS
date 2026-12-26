@@ -1,0 +1,9 @@
+eXtra rest 10427
+eXtra to read 60
+eXtra read 60 no data 0 bad {} 175 s
+/home/runner/work/ARKHAS/ARKHAS/sa/more.py:52: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  R=[r for r in R if r.get('price') and r.get('title')]; os.makedirs('out',exist_ok=True); day=(datetime.datetime.utcnow()+datetime.timedelta(hours=3)).date().isoformat()
+extra 0 saved 60 Counter({'InStock': 35, 'OutOfStock': 25})
+   {"store": "eXtra", "title": "Betty Crocker Non-Stick Wok, Black", "brand": "BETTY CROCKER", "sku": "100346319", "mpn": "BC2052", "gtin": "", "price": "189", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "qty 0", "image": "https://media.extra.com/s/aurora/100346319_800/Betty-Crocker-Non-Stick-Wok%2C-Black?locale=en-GB,en-*,*&$Listing-Product-2x$", "url": "https://www.extra.com/en-sa/small-appliances/kitche
+   {"store": "eXtra", "title": "B&D 530W Diy Single Speed Blower", "brand": "BLACK+DECKER", "sku": "00191157", "mpn": "BDB530-B5.", "gtin": "", "price": "129", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "qty 3", "image": "https://media.extra.com/s/aurora/00191157_800/B%26D-530W-Diy-Single-Speed-Blower?locale=en-GB,en-*,*&$Listing-Product-2x$", "url": "https://www.extra.com/en-sa/accessories/diy/blowers/b-d-5
+   {"store": "eXtra", "title": "Ttec RECHARGER LCD 10,000MAH PD 20W Powerbank w BUILT-IN C-Cable", "brand": "TTEC", "sku": "100515826", "mpn": "ACTTC2BB242S", "gtin": "", "price": "89", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "qty 58", "image": "https://media.extra.com/s/aurora/100515826_800/Ttec-RECHARGER-LCD-10%2C000MAH-PD-20W-Powerbank-w-BUILT-IN-C-Cable?locale=en-GB,en-*,*&$Listing-Product-2x$", "url"
