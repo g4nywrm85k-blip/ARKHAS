@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q -r requirements.txt
-      - run: P=${PARTIN:-$(( $(date +%s) / 86400 % 3 ))}; python -u sa/more.py ${{ matrix.shop }} $P 2>&1 | tee out-${{ matrix.shop }}-$P.txt; mkdir -p out; mv out-*.txt out/
+      - run: P=${PARTIN:-$(( ($(date +%s) / 86400 + 2) % 3 ))}; python -u sa/more.py ${{ matrix.shop }} $P 2>&1 | tee out-${{ matrix.shop }}-$P.txt; mkdir -p out; mv out-*.txt out/
       - uses: actions/upload-artifact@v4
         with: {name: "m-${{ matrix.shop }}", path: out, retention-days: 3}
   save:
