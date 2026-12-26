@@ -23,6 +23,14 @@ KNOWN={}
 # clothes, shoes and beds are not on the site
 WEAR=re.compile(r"(?i)\b(?:t-?shirts?|shirts?|shorts|trousers|pants|joggers|leggings?|tights|bottoms|tank tops?|crop tops?|polo|hoodie|sweatshirt|jersey|fleece|jackets?|gilet|vest|coat|poncho|briefs|boxers?(?! ?ing)|bras?\b|underwear|socks?|shoes?|trainers|sneakers?|flip-?flops|sandals?|boots?(?! ?(?:bag|dryer|jack))|swimsuits?|bikinis?|jammers?|briefs|burkini|wetsuits?|rash ?guards?|neck warmer|headband|beanie|caps?(?= -|$)|gloves(?=.*(?:running|hiking|ski|cycling))|dress|skirt|skort|abaya|hijab|pyjamas?|dressing gown|one-piece|leotard|base layer|skechers)\b")
 BED=re.compile(r"(?i)\b(?:iron|metal|wooden|steel)(?: frame)? (?:bunk )?bed\b|\bbed frame|\bbunk bed|\bmattress(?! (?:cleaner|vacuum|pump))|\bsofas?\b|\bwardrobe\b")
+# things with no place on the site, and spare parts nobody else sells
+PETS=re.compile(r'(?i)\b(?:cat|dog|pet|kitten|puppy|aquarium|bird|hamster)s? (?:food|litter|collar|leash|bed|bowl|toy|treats?|cage|carrier|shampoo|tree|scratch\w*)\b|للقطط|للكلاب|أحواض السمك|حوض سمك|رمل قطط')
+MAKEUP=re.compile(r'(?i)\b(?:brow|eyebrow|lip|eyeliner) (?:pencil|liner|pen)\b|\beyeliner\b|\bhair removal (?:cream|wax|sugar)|إزالة الشعر|تنظيف الوجه|أظافر|رموش|حواجب')
+SPARE=re.compile(r'(?i)\b(?:gasket|thermocouple|evaporator|condenser fan|thermostat|solenoid|relay|contactor|capacitor|o-?ring|bearing|bushing|seal kit|burner valve|gas valve|valve kit|heating element|element|circuit board|pcb|control board|motor|timer|knob|spring|hinge|switch|sensor|probe|igniter|pilot|fuse|compressor|spare|replacement|repair kit|screw|washer|shaft|gear|impeller|nozzle|belt)\b')
+CARPART=re.compile(r'مساعد|سست|بوشات|بوش |أذرعة|أذرع تحكم|شيال|صدام|دعامية|دفرنس|دفنس|ونش|سنوركل|تعليق|مقصات|سلندر|رديتر|(?i:shock absorber|suspension|leaf spring|coil spring|bull ?bar|control arm)')
+def drop(r,t):
+    s=r['store']
+    return s in ('Cat Shoo','Aleef Secret') or bool(PETS.search(t)) or '/pet-supplies/' in r['url'] or s in('Home Utensils','Nahdi','Miniso') and bool(MAKEUP.search(t)) or s=='Ekuep' and bool(SPARE.search(t)) and not re.search(r'(?i)grinder|coffee|kitchen timer|digital timer|oven|fryer|refrigerator|mixer|blender',t) or s=='Alrimaya' and bool(CARPART.search(t))
 def learn(paths):
     for p in paths:
         for r in csv.DictReader(open(p,encoding='utf8')):
@@ -46,7 +54,14 @@ def hidden(r):
             x=''.join(k[i:i+n])
             if len(x)>len(best) and KNOWN.get(x,set())-{r['store']}: best=x
     return best
+gone={}
 num=lambda x: float(re.sub(r'[^\d.]','',str(x)) or 0)
+# a barcode that one shop puts on several different products is wrong for all but one of them: not used
+import collections; GT=collections.defaultdict(set)
+for p in sys.argv[2:]:
+    for r in csv.DictReader(open(p,encoding='utf8')):
+        if r.get('gtin'): GT[(r['store'],r['gtin'])].add(re.sub(r'(?i)[- _/]*(?:bk|blk|black|wh|wt|white|gy|gry|grey|gray|bl|blue|rd|red|gd|gold|pk|gn|sl)$','',(r['mpn'] or r['sku'] or '').strip()).upper())
+SHARED={k for k,v in GT.items() if len(v)>1}; print('barcodes used twice in one shop',len(SHARED))
 learn(sys.argv[2:]); found=0; sets=0
 with open(sys.argv[1],'w',newline='',encoding='utf8') as f:
     w=csv.DictWriter(f,FIELDS); w.writeheader()
@@ -57,7 +72,8 @@ with open(sys.argv[1],'w',newline='',encoding='utf8') as f:
             seen.add((r['url'],r['mpn'] if r['store']=='Apple' else '')) if r['store']!='Redsea' else None
             t=re.sub(r'(?i)\s*-\s*Jarir Bookstore( KSA)?$','',r['title']).strip().replace(' | ',' '); m=(r['mpn'] or (r['sku'] if r['store'] in('Redsea','Samsung') else '')).strip()
             if r['store']=='Jarir' and not (re.search(r'\d ?(GB|TB)\b',t) and not re.search('laptop|drive|ssd',t,re.I)) and m and m.lower() not in t.lower() and re.search('[A-Za-z]',m) and re.search(r'\d',m) and len(m)>5: t+=' '+m
-            t=re.sub(r'(?i)[ ,&-]*(?:and |is )?(?:microwave|dishwasher|freezer|oven|fridge)(?:[ ,&/-]*(?:and )?(?:microwave|dishwasher|freezer|oven|fridge))*[ -](?:safe|proof|friendly|resistant)\b(?! glove)',' ',t).strip(' ,-'); t=re.sub(r'\s+',' ',t)
+            t=re.sub(r'(?i)[ ,&-]*(?:and |is )?(?:microwave|dishwasher|freezer|oven|fridge)(?:[ ,&/-]*(?:and )?(?:microwave|dishwasher|freezer|oven|fridge))*[ -](?:safe|proof|friendly|resistant)\b(?! glove)',' ',t).strip(' ,-'); t=re.sub(r'\s+',' ',t); t=re.sub(r'(?i)\(total (?=[\d.]+ ?(?:c\.?f|cu))','(',t)
+            if drop(r,t): gone[r['store']]=gone.get(r['store'],0)+1; continue
             if WEAR.search(t) and (r['store']=='Decathlon' or not re.search(r'(?i)toy|doll|lego|barbie',t)) or BED.search(t): continue
             # two products sold as one set: no other shop has the same set, and its model numbers would confuse the rest
             if r['store']=='Alsaif Gallery' and any(sum(len(x)>16 and w in x for x in re.split(r' [-+] ',t))>1 for w in ('Philips','فيليبس','Braun','براون','Kenwood','كينوود','Tornado','تورنيدو','Tefal','تيفال','Black','Kion','كيون','Kumtel','كومتيل','Edison','اديسون','Rebune','ريبون')): sets+=1; continue
@@ -68,5 +84,7 @@ with open(sys.argv[1],'w',newline='',encoding='utf8') as f:
             ok=('InStock' in r['stock'] or 'Limited' in r['stock']) and not re.search('out',r['stock2'],re.I)
             if r['store'] in ('Zagzoog','Infiniarc') and STK and not r.get('shop'): ok=STK.get(r['url'],'') in ('add to cart','in stock')
             if r['store']=='eXtra' and not r['stock2'].startswith('qty'): continue  # old reading without real stock
-            w.writerow(dict(store=r['store'],title=t,variant='',sku=m,price_jod=a/RATE,old_price_jod=o/RATE if o>a else '',in_stock=ok,url=r['url'],image=r['image'],category='IKEA: '+t if r['store']=='IKEA' else cat(t,r['url']) or more(r),note=offer(r),scraped_at=r.get('read_on') or DAY,vendor=r['brand'],gtin=r['gtin'])); n+=1
+            w.writerow(dict(store=r['store'],title=t,variant='',sku=m,price_jod=a/RATE,old_price_jod=o/RATE if o>a else '',in_stock=ok,url=r['url'],image=r['image'],category='IKEA: '+t if r['store']=='IKEA' else cat(t,r['url']) or more(r),note=offer(r),scraped_at=r.get('read_on') or DAY,vendor=r['brand'],gtin='' if (r['store'],r['gtin']) in SHARED else r['gtin'])); n+=1
 print(n,'model number found in the address or picture:',found,'sets left out',sets)
+
+print('left out',sorted(gone.items(),key=lambda x:-x[1]))
