@@ -126,7 +126,7 @@ PAGES={'masdar':('Masdar',lambda:maps('https://www.masdaronline.com/sitemap.xml'
  'aletawi':('Aletawi',lambda:maps('https://aletawiksa.com/sitemap.xml','products'),r'/products/'),
  'jadeer':('Jadeer',lambda:maps('https://jadeerstore.com/sitemap.xml','products'),r'/products/'),
  'toyzer':('Toyzer',lambda:maps('https://toyzer.sa/sitemap.xml','sitemap-'),r'/p\d{6,}'),
- 'alassly':('Al Assly',lambda:maps('https://alassly.com/sitemap.xml','sitemap-'),r'/p\d{6,}'),
+ 'alassly':('Al Assly',lambda:maps('https://alassly.com/sitemap_index.xml','product-sitemap'),r'/product/'),
  'aleef':('Aleef Secret',lambda:maps('https://aleefksa.com/sitemap.xml','products'),r'/products/'),
  'gamerzone':('Gamerzone',lambda:maps('https://gamerzone.sa/sitemap.xml','products'),r'/products/'),
  'miniso':('Miniso',lambda:maps('https://miniso.sa/sitemap.xml','sitemap-'),r'/p\d{6,}')}
