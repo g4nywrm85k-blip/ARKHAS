@@ -5,11 +5,12 @@ on:
     inputs:
       part: {description: "0, 1 or 2 (empty = today's)", default: ""}
       shops: {description: "Shops as a list, or empty for all", default: ""}
+      lane: {description: "Runs in different lanes do not wait for each other", default: "a"}
       limit: {description: "Only this many products per shop (0 = all)", default: "0"}
   schedule:
     - cron: "20 5 * * *"   # 08:20 Amman, well away from the night runs
 permissions: {contents: write}
-concurrency: {group: saudi-more-fast, cancel-in-progress: false}
+concurrency: {group: "saudi-more-${{ inputs.lane || 'a' }}", cancel-in-progress: false}
 jobs:
   read:
     runs-on: ubuntu-latest
@@ -18,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 14
       matrix:
-        shop: ${{ fromJSON(inputs.shops || '["saco","alsaif","extra","extramp","jarir","mumz","decathlon","samsonite","pcpalace","ikea","gccgamers","mamas","masdar","nice","tavola","ekuep","alrimaya","pccity","s7abh","mahd","elburoj","tamam","koolen","narsom","miniso","homeutensils","mallofsa","kykbs","wheels","alqudra","missions","bostan","catshoo"]') }}
+        shop: ${{ fromJSON(inputs.shops || '["saco","alsaif","extra","extramp","jarir","mumz","decathlon","samsonite","pcpalace","ikea","gccgamers","mamas","masdar","nice","tavola","ekuep","alrimaya","pccity","s7abh","mahd","elburoj","tamam","koolen","narsom","miniso","aletawi","jadeer","toyzer","alassly","aleef","gamerzone","nahdi","homeutensils","mallofsa","kykbs","wheels","alqudra","missions","bostan","catshoo"]') }}
     env: {LIMIT: "${{ inputs.limit || '0' }}", MINUTES: "320", PARTIN: "${{ inputs.part }}", FAST: "5"}
     steps:
       - uses: actions/checkout@v4
