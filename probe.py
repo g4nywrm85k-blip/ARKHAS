@@ -1,20 +1,14 @@
-import json,random,requests,time
-from collections import Counter,defaultdict
+import re,time
 from playwright.sync_api import sync_playwright
 from bots import HEADERS
-random.seed(8); s=requests.Session(); s.headers.update(HEADERS); B='https://habibideal.com/'
-top=s.get(B+'d/top.json').json(); P=[]
-for k in top['cats']: P+=s.get(B+f'd/c-{k}.json').json()
-print('updated',top['updated'],'products',len(P),'no picture',sum(not p['g'] for p in P)); H=defaultdict(list)
-for p in P:
-    if p['g'].startswith('https'): H[p['g'].split('/')[2]].append(p)
 with sync_playwright() as pw:
-    b=pw.chromium.launch(); g=b.new_page(user_agent=HEADERS['User-Agent']); g.add_init_script("window.goatcounter={no_onload:true}"); g.goto(B,wait_until='domcontentloaded'); g.wait_for_timeout(2500); tot=Counter(); ok_all=0; w=0
-    for h,L in sorted(H.items(),key=lambda x:-len(x[1])):
-        c=Counter()
-        for p in random.sample(L,min(12,len(L))):
-            c[g.evaluate('''async u=>{const t=v=>new Promise(z=>{const i=new Image();i.referrerPolicy="no-referrer";setTimeout(()=>z(0),15000);i.onload=()=>z(1);i.onerror=()=>z(0);i.src=v});const s=hdSmall(u);if(await t(s))return "ok";return s!==u&&await t(u)?"ok, full":"FAIL"}''',p['g'])]+=1; time.sleep(.15)
-        f=c['FAIL']/sum(c.values()); w+=f*len(L); tot+=c
-        if c['FAIL']: print(h,len(L),dict(c),flush=True)
-    print(dict(tot),'| about',round(w),'of',len(P),'products would still show the drawing because the shop picture fails')
+    b=pw.chromium.launch(); c=b.new_context(user_agent=HEADERS['User-Agent'],viewport={'width':390,'height':844}); g=c.new_page(); g.add_init_script("window.goatcounter={no_onload:true};localStorage.setItem('hd-lang','ar')")
+    cd=c.new_cdp_session(g); cd.send('Network.enable'); cd.send('Network.emulateNetworkConditions',{'offline':False,'latency':120,'downloadThroughput':4e6/8,'uploadThroughput':1e6/8})
+    V="[...document.querySelectorAll('#grid a[href^=\"#p-\"]')].some(e=>e.getBoundingClientRect().width>60)"
+    for s in ('c-tools','c-accessories','c-appliances','c-toys','c-kitchen','c-phones'):
+        p=c.new_page(); p.add_init_script("window.goatcounter={no_onload:true};localStorage.setItem('hd-lang','ar')"); k=c.new_cdp_session(p); k.send('Network.enable'); k.send('Network.emulateNetworkConditions',{'offline':False,'latency':120,'downloadThroughput':4e6/8,'uploadThroughput':1e6/8})
+        t=time.time(); p.goto('https://habibideal.com/#'+s,wait_until='commit'); p.wait_for_function(V,timeout=60000); a=time.time()-t; p.wait_for_function("!sortl.hidden&&!fbtn.hidden",timeout=90000); print(s,'first products',round(a,1),'s, everything',round(time.time()-t,1),'s',flush=True); p.close()
+    g.goto('https://habibideal.com/'); g.wait_for_timeout(4000)
+    print([x.evaluate('e=>e.outerHTML.slice(0,160)') for x in g.query_selector_all('input')][:8])
+    print(g.evaluate("[...document.querySelectorAll('*')].filter(e=>e.shadowRoot).map(e=>e.id+' '+e.tagName)"))
     b.close()
