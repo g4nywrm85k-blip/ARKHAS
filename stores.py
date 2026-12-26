@@ -123,6 +123,25 @@ STORES = [
     # Not added: OfficeJo, Maysaloon, Umniat, Al Baraka Sooq (block our reader), Markat (robots.txt says no),
     # Catchy and Amman Hardware (no shop address on their site), TechWave and AmmanZone (site down on 2026-12-23).
 
+    # ---- added 26 Dec 2026: shops also listed on another Jordan comparison site; each let our reader in, prices in JOD, robots.txt allows reading
+    {"name": "Yellow Store", "bot": "woocommerce", "base": "https://yellowstore.jo", "status": "ready"},        # Irbid, Anker reseller
+    {"name": "Al-Aryan Mobile", "bot": "woocommerce", "base": "https://alaryanmobile.com", "status": "ready"},
+    {"name": "Al Mohanad Tech", "bot": "woocommerce", "base": "https://almohanadtech.com", "status": "ready"},  # Al Gardens
+    {"name": "Pro4Card", "bot": "woocommerce", "base": "https://pro4card.com", "status": "ready"},              # Jabal Al Zohour
+    {"name": "Abulawi", "bot": "woocommerce", "base": "https://abulawi.com", "ask": {"lang": None}, "status": "ready"},
+    {"name": "Jarir Store Jordan", "bot": "shopify", "base": "https://jarirstore.com", "max_price": 20000, "status": "ready"},  # one webcam is listed there at 74,990
+    {"name": "BMS", "bot": "shopify", "base": "https://bmsmena.com", "status": "ready"},                        # Abdoun Square
+    {"name": "NaserTech", "bot": "shopify", "base": "https://nasertech.com", "status": "ready"},
+    {"name": "Macfront", "bot": "shopify", "base": "https://www.macfront.com", "status": "ready"},
+    {"name": "Platinum", "bot": "sitemap", "base": "https://www.platinum-jo.com", "product": r"platinum-jo\.com/items/", "status": "ready"},
+    {"name": "Compu Jordan", "bot": "sitemap", "base": "https://compujordan.com", "product": r"compujordan\.com/[^/?]{12,}$", "status": "ready"},  # Gardens
+    {"name": "GDS", "bot": "sitemap", "base": "https://gds.jo", "product": r"gds\.jo/[^/?]{12,}$", "status": "ready"},        # Wasfi Al Tal St
+    {"name": "CSE", "bot": "sitemap", "base": "https://cse.jo", "product": r"cse\.jo/[^/?]{12,}$", "status": "ready"},        # Al-Waha Circle
+    {"name": "White Angel", "bot": "sitemap", "base": "https://whiteangeljo.com", "product": r"whiteangeljo\.com/shop-categories/[^/?]+/?$", "status": "ready"},  # Al Bayader
+    {"name": "Midas", "bot": "sitemap", "base": "https://mcc-jo.com", "child": "sitemap_products", "product": r"mcc-jo\.com/(?!sitemap)", "status": "ready"},       # Gardens
+    {"name": "Ammar Mobile", "bot": "sitemap", "base": "https://ammarmobile.com", "child": "sitemap-products", "product": r"ammarmobile\.com/[^?]{8,}$", "status": "ready"},
+    # Gamers JO shows no prices to a plain reader; Al-Ruwwad answers 403.
+
     # Golden Connector: exclusive Anker agent ("Anker Jordan"), Mobile Street, 7th Circle
     {"name": "Anker Jordan", "bot": "shopify", "base": "https://www.goldjo.com", "status": "ready"},
 
