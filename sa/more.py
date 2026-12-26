@@ -2,7 +2,7 @@
 python sa/more.py <shop> <part 0-2>   writes out/<shop>-<part>.csv"""
 from read import *
 import zlib
-SHOP,PART=sys.argv[1],int(sys.argv[2]); PARTS=3
+SHOP,PART=sys.argv[1],int(sys.argv[2]); PARTS=int(os.environ.get('PARTS') or 3)
 mine=lambda u: zlib.crc32(u.encode())%PARTS==PART
 SKIP=re.compile(r'dress|perfume|parfum|fragrance|make-?up|cosmetic|lipstick|mascara|eyeliner|shampoo|lotion|skin-?care|vitamin|supplement|capsule|tablets-\d|underwear|bra-|lingerie|abaya|t-?shirt|trouser|jeans|sandal|shoes?-|slipper|sneaker|gift-?card|swimsuit|bikini|burkini',re.I)
 def saco():
@@ -23,27 +23,49 @@ def jarir():
     A=list(dict.fromkeys(A)); print('Jarir without books',len(A),random.sample(A,20) if len(A)>20 else A,flush=True)
     W=re.compile(r'toy|game|lego|puzzle|doll|barbie|hot-wheels|nerf|board|pen-|pens|pencil|marker|notebook|paper|school|backpack|bag|calculator|craft|paint|colou?r|office|chair|desk|stapler|glue|scissor|ruler|folder|file|binder|label|envelope|charger|cable|case|cover|protector|power-?bank|mouse|keyboard|hub|adapter|memory|flash|hard-?drive|ssd|router|ink|toner|cartridge|stand|mount|strap|microphone|tripod|lunch|bottle|globe|telescope|smart|camera',re.I)
     B=[u for u in A if W.search(u) and not SKIP.search(u)]; print('Jarir wanted',len(B),flush=True); return read('Jarir',mix([u for u in B if mine(u)]))
-def mumz():
-    # a section always answers with its first 24 products, whatever page is asked. So: every section the shop lists, 24 of each
-    C=[c for c in dict.fromkeys(locs('https://www.mumzworld.com/media/sitemaps/sa-en/sitemap_category.xml')) if '/sa-en/c/' in c and not re.search(r'cloth|shoes|fashion|wear|pharmacy|beauty|skin|vitamin|nutrition|formula|food|snack|grocer|book|maternity|gift-?card|uae|kuwait|qatar|bahrain|oman|jordan',c,re.I) and mine(c)]
-    C=mix(C)[:LIMIT or None]; print('Mumzworld sections',len(C),flush=True); S={}; bad=0
-    for n,c in enumerate(C,1):
-        if time.time()-START>CAP or bad>=8: print('stopped at',n,'bad answers',bad); break
-        for _ in (1,):
-            s=time.time(); r=g(c)
-            if r is None or r.status_code in (403,429): bad+=1; print(c,'answer',r is not None and r.status_code); time.sleep(5); break
-            if r.status_code!=200: time.sleep(1.6); break
-            bad=0
-            t=r.text.replace('\\"','"').replace('\\\\','\\'); 
-            for b in re.split(r'(?=\{"brand":)',t)[1:]:
-                k=re.search(r'"sku":"([^"]+)","small_image":\{"url":"([^"]+)"',b); m=re.search(r'"final_price":\{"currency":"SAR","value":([\d.]+)\},"regular_price":\{"currency":"SAR","value":([\d.]+)',b); nm=re.search(r'"name":"((?:[^"\\]|\\.)*)","__typename":"ProductInterface"',b); q=re.search(r'"stock_status":"(\w+)"',b); y=re.search(r'"url_key":"([^"]+)"',b)
-                if not (k and m and nm and y): continue
-                if k[1] in S: continue
-                j=lambda v: json.loads('"'+v+'"') if '\\' in v else v; br=re.match(r'\{"brand":"([^"]*)"',b); cat=re.search(r'"categories_without_path_base":\[([^\]]*)\]',b)
-                S[k[1]]=dict(store='Mumzworld',title=html.unescape(j(nm[1])),brand=html.unescape(j(br[1])) if br else '',sku=k[1],mpn='',gtin='',price=m[1],old=m[2] if float(m[2])>float(m[1]) else '',cur='SAR',stock='InStock' if q and q[1]=='IN_STOCK' else 'OutOfStock',stock2='',image=j(k[2]),url='https://www.mumzworld.com/sa-en/'+y[1],offer='',offer_until='',cat=html.unescape(j(cat[1].replace('"',''))) if cat else c.split('/c/')[1])
-            if n%50==0: print(n,'sections',len(S),'products',flush=True)
-            time.sleep(max(0,1.6-(time.time()-s)))
-    return [r for r in S.values() if not SKIP.search(r['url'])]
+def mumz(tops=None):
+    """The shop shows 24 products and loads the next ones when a visitor scrolls down; our named browser does the same."""
+    import urllib.robotparser as rp
+    from playwright.sync_api import sync_playwright
+    TOP='toys-learning outdoor baby-activity-gear nursery-bedroom travel-gear feeding-and-nursing diapers bath-and-skin-care health-safety back-to-school household-supplies party-supplies'.split()
+    C=locs('https://www.mumzworld.com/media/sitemaps/sa-en/sitemap_category.xml'); L=[]
+    for t in tops or TOP[PART::PARTS]:
+        sub=[c for c in C if re.search(rf'/c/{t}/[^/]+$',c)]; L+=(sub or [])+[f'https://www.mumzworld.com/sa-en/c/{t}']
+    q=requests.get('https://catalog.mumzworld.com/robots.txt',headers=HEADERS,timeout=30); r=rp.RobotFileParser(); r.parse(q.text.splitlines() if q.status_code==200 and '<html' not in q.text[:300].lower() else [])
+    if not r.can_fetch(HEADERS['User-Agent'],'https://catalog.mumzworld.com/graphql'): print('Mumzworld: not allowed, stop'); return []
+    S={}; print('Mumzworld sections',len(L),flush=True)
+    def take(items):
+        for p in items or []:
+            m=((p.get('price_range') or {}).get('minimum_price') or {}); f=m.get('final_price') or {}; o=(m.get('regular_price') or {}).get('value')
+            if not p.get('sku') or p['sku'] in S or f.get('currency')!='SAR' or not f.get('value'): continue
+            S[p['sku']]=dict(store='Mumzworld',title=html.unescape(p.get('name') or ''),brand=html.unescape(p.get('brand') or ''),sku=p['sku'],mpn='',gtin='',price=f['value'],old=o if o and o>f['value'] else '',cur='SAR',stock='InStock' if p.get('stock_status')=='IN_STOCK' else 'OutOfStock',stock2='',image=(p.get('small_image') or {}).get('url',''),url='https://www.mumzworld.com/sa-en/'+(p.get('url_key') or ''),cat=', '.join(p.get('categories_without_path_base') or []))
+    with sync_playwright() as pw:
+        b,pg=browser(pw); got=[]
+        def on(r):
+            if 'GetCategories' in r.url:
+                try: d=r.json()['data']['products']; got.append(len(d['items'])); take(d['items'])
+                except Exception: pass
+        for u in L:
+            if time.time()-START>CAP or LIMIT and len(S)>LIMIT: break
+            pg.close(); pg=b.new_page(user_agent=HEADERS['User-Agent'],locale='en-US',viewport={'width':1280,'height':1600}); pg.route(re.compile(r'\.(png|jpe?g|webp|gif|woff2?|mp4)(\?|$)'),lambda r:r.abort()); pg.on('response',on); n0=len(S)
+            try:
+                r=pg.goto(u,wait_until='domcontentloaded',timeout=90000)
+                if not r or r.status!=200: print(u,'answer',r and r.status); continue
+                t=pg.content().replace('\\"','"')   # the first 24 are in the page itself
+                for m in re.finditer(r'"items":(\[\{"brand":)',t):
+                    try: take(json.JSONDecoder().raw_decode(t[m.start(1):])[0])
+                    except Exception: pass
+                pg.wait_for_timeout(2500); dry=0
+                while dry<4 and time.time()-START<CAP and not (LIMIT and len(S)>LIMIT):
+                    k=len(got); pg.evaluate("scrollTo(0,document.body.scrollHeight)"); pg.wait_for_timeout(1500)
+                    if len(got)==k: dry+=1; pg.evaluate("scrollBy(0,-900)"); pg.wait_for_timeout(900)
+                    else:
+                        dry=0
+                        if got[-1]<12: break
+            except Exception as e: print(u,repr(e)[:120])
+            print(u.split('/c/')[-1],'+',len(S)-n0,'total',len(S),round(time.time()-START),'s',flush=True)
+        b.close()
+    return list(S.values())
 def one(n,base,tidy=lambda t:t):
     """A shop's own product feed, one line per product: the cheapest size that is in stock."""
     if PART: return []
