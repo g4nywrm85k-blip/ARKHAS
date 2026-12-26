@@ -36,6 +36,7 @@ jobs:
           cp site/habib.js /tmp/site/habib.js
           python3 sug.py /tmp/site
           cp site/app.webmanifest site/app-*.png /tmp/site/
+          cp site/robots.txt site/llms.txt /tmp/site/
           # Habib on the category and product pages too (new pages already carry him, see seo.py)
           grep -rl --include=index.html 'habib.js?[0-9]' /tmp/site/ar /tmp/site/en | tr '\n' '\0' | xargs -0 -r sed -i 's#habib\.js?[0-9]*#habib.js?14#'
           grep -rL --include=index.html 'habib.js' /tmp/site/ar /tmp/site/en | tr '\n' '\0' | xargs -0 -r sed -i 's#</body></html>#<script src="/habib.js?14" defer></script></body></html>#'
