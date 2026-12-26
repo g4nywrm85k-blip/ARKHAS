@@ -44,12 +44,26 @@ def mumz():
             if not seen or dry>=4: print(c,'done at page',n,'products so far',len(S),flush=True); break
             time.sleep(max(0,1.6-(time.time()-s)))
     return list(S.values())
-def decathlon(): return shopi('Decathlon','https://decathlon.com.sa/en') if PART==0 else []
-def samsonite(): return shopi('Samsonite','https://samsonite.com.sa/en') if PART==0 else []
+def one(n,base,tidy=lambda t:t):
+    """A shop's own product feed, one line per product: the cheapest size that is in stock."""
+    if PART: return []
+    R=[]
+    for i in range(1,80):
+        r=g(f'{base}/products.json?limit=250&page={i}'); P=r.json()['products'] if r is not None and r.status_code==200 else []
+        for q in P:
+            V=[v for v in q['variants'] if float(v.get('price') or 0)>0]; A=[v for v in V if v.get('available')]
+            if not V: continue
+            v=min(A or V,key=lambda v:float(v['price'])); o=v.get('compare_at_price'); L=len({x['price'] for x in A or V})>1
+            R.append(dict(store=n,title=tidy(q['title']),brand=q['vendor'],sku=str(q['id']),mpn='',gtin=v.get('barcode') or '',price=v['price'],old=o if o and float(o)>float(v['price']) else '',cur='SAR',stock='InStock' if A else 'OutOfStock',stock2='from' if L else '',image=(q.get('images') or [{}])[0].get('src',''),url=f'{base}/products/'+q['handle'],cat=q.get('product_type') or ''))
+        if len(P)<250: break
+        time.sleep(1.5)
+    print(n,'read',len(R)); return R
+def decathlon(): return one('Decathlon','https://decathlon.com.sa/en',lambda t:re.sub(r'\s+',' ',re.sub(r'\s\d{7}$','',t)).strip())
+def samsonite(): return one('Samsonite','https://samsonite.com.sa',lambda t:'Samsonite '+t.strip() if 'samsonite' not in t.lower() else t)
 R=[]
 try: R=dict(saco=saco,alsaif=alsaif,extra=extra,jarir=jarir,mumz=mumz,decathlon=decathlon,samsonite=samsonite)[SHOP]()
 except Exception as e: print('FAILED',repr(e)[:600])
-R=[r for r in R if r.get('price') and r.get('title')]; os.makedirs('out',exist_ok=True); day=(datetime.datetime.utcnow()+datetime.timedelta(hours=3)).date().isoformat()
+R=[r for r in R if r.get('price') and r.get('title')]; os.makedirs('out',exist_ok=True); day=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date().isoformat()
 if R:
     with open(f'out/{SHOP}-{PART}.csv','w',newline='',encoding='utf8') as f:
         w=csv.DictWriter(f,F+['cat','read_on'],restval='',extrasaction='ignore'); w.writeheader(); [w.writerow({**r,'read_on':day}) for r in R]
