@@ -1,0 +1,6 @@
+Missions read 699
+Missions kept 699 of 699
+missions 0 saved 699 Counter({'InStock': 610, 'OutOfStock': 89})
+   {"store": "Missions", "title": "56564 - Rush24 2.0 Mc Backpack 37L", "brand": "5.11 Tactical", "sku": "6800950067258", "mpn": "", "gtin": "", "price": "880.00", "old": "1100.00", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0069/6749/2677/products/56564_169_01.jpg?v=1756709149", "url": "https://missions.com.sa/products/rush24-2-0-mc-backpack-37l", "cat": "Backpacks"}
+   {"store": "Missions", "title": "56444 - Double Pistol Case", "brand": "5.11 Tactical", "sku": "6733569654842", "mpn": "", "gtin": "", "price": "228.00", "old": "285.00", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0069/6749/2677/products/56444_019_01.jpg?v=1756709362", "url": "https://missions.com.sa/products/5-11-double-pistol-case-black", "cat": "Pouches"}
+   {"store": "Missions", "title": "56435 - Load Up 22\" Carry On Luggage", "brand": "5.11 Tactical", "sku": "6733569622074", "mpn": "", "gtin": "", "price": "1092.00", "old": "1365.00", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0069/6749/2677/products/56435_098_02.jpg?v=1756709363", "url": "https://missions.com.sa/products/5-11-load-up-22-carry-on-luggage-volcanic", "cat

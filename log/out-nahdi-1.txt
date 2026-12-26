@@ -1,0 +1,7 @@
+Nahdi listed 236608 wanted 3589
+Nahdi to read 1180 at the same time 5 own limit 0.0
+Nahdi read 1180 no data 0 bad {} fast 147 s
+nahdi 1 saved 1180 Counter({'InStock': 1180})
+   {"store": "Nahdi", "title": "Comotomo Baby Bottle Bundle Pink", "brand": "Como Tomo", "sku": "103161667", "mpn": "", "gtin": "", "price": 549, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/c/o/comotomo-baby-bottle-bundle-pink-0ijpg.jpg", "url": "https://www.nahdionline.com/en-sa/comotomo-baby-bottle-bundle-pink/pdp/103161667"}
+   {"store": "Nahdi", "title": "Vital Baby Breast Like Feeding Bottles 150Ml(1Pk)", "brand": "Vital Baby", "sku": "101867771", "mpn": "", "gtin": "", "price": 37.95, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/v/i/vital-baby-nurture-breast-like-feeding-bottles-150ml-1pk_1.jpg", "url": "https://www.nahdionline.com/en-sa/vital-baby-breast-like-f
+   {"store": "Nahdi", "title": "Globber Deluxe 3 in 1 Convertible Learning Balance Bike for Kids – Ride On Tricycle – Ash Blue", "brand": "GLOBBER", "sku": "103884742", "mpn": "", "gtin": "", "price": 471.2, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103884742_a23ff32463e1e8719_53989.jpg", "url": "https://www.nahdionline.com/en-sa/globber

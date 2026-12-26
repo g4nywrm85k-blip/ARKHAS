@@ -1,0 +1,10 @@
+Tamam product pages 3773
+Tamam to read 3773 at the same time 5 own limit 0.0
+Tamam said 429 after 27 pages -> slow reading
+   Tamam 2000 of 3773 7784 s
+Tamam read 3239 no data 0 bad {404: 273, 410: 261} slow 14680 s
+Tamam kept 3239 of 3239
+tamam 0 saved 3239 Counter({'InStock': 2622, 'OutOfStock': 617})
+   {"store": "Tamam", "title": "Deli Steel Measuring Tape 19 mm X 5 M", "brand": "DELI", "sku": "DE-EDL9005Y", "mpn": "", "gtin": "", "price": 13.8, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/DPxbG/3853657d-e1f5-4b9d-a734-11fecbacd1a6-1000x1000-2ccGWn2G1dr94jEPEXeqizNISxh8FFNn6q54h3Ws.jpg", "url": "https://tamamstore.com/en/Deli-Steel-Measuring-Tape/p80140159"}
+   {"store": "Tamam", "title": "Pilot BPS-GP Ballpoint pen 1.0 mm Blue BX = 12 Pens", "brand": "PILOT", "sku": "BPS-GP-M-L", "mpn": "", "gtin": "", "price": 48.3, "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://cdn.salla.sa/DPxbG/9yHHilJ5q9YpsO6duINYgj1WRGaqCXp3ktycsfk1.jpg", "url": "https://tamamstore.com/en/pilot-bps-gp-ballpoint-pen-1-0-mm-blue-bx-12-pens/p913866352"}
+   {"store": "Tamam", "title": "Shiny Pocket STAMP 18X47 mm Green", "brand": "Shiny", "sku": "S-723-5", "mpn": "", "gtin": "", "price": 103.5, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/DPxbG/7efd7986-1507-4be2-85e9-e59efe05523d-1000x1000-Fjdw5DHdoVnKrOn7pCTShPqb1OeXUDsDON7wivkW.jpg", "url": "https://tamamstore.com/en/shiny-pocket-stamp-18x47-mm-green/p587808775"}

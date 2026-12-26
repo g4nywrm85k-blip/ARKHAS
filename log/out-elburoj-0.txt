@@ -1,0 +1,11 @@
+El Buroj product pages 3874
+El Buroj to read 3874 at the same time 5 own limit 0.0
+El Buroj said 429 after 21 pages -> slow reading
+   El Buroj 2000 of 3874 14127 s
+El Buroj time up at 2725
+El Buroj read 2681 no data 0 bad {410: 44} slow 19217 s
+El Buroj kept 2681 of 2681
+elburoj 0 saved 2581 Counter({'InStock': 1725, 'OutOfStock': 856})
+   {"store": "El Buroj", "title": "WEICCO Flexible Rubber Expansion Joint with Flanged Ends – 2 Inch, 150 LB Pressure Class", "brand": "WEICCO", "sku": "12102608", "mpn": "", "gtin": "", "price": 47.7, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/vXZPEy/f7bfda49-b86c-425d-97e0-a532af59a791-1000x772.22777222777-L2AihAUSkLbAzDupGMUcVRQjzwE4fyyLdbheyZH1.png", "url": "htt
+   {"store": "El Buroj", "title": "Bahra NYA Mica LS0H Electrical Wire, 2.5 mm² - Red", "brand": "Bahra", "sku": "20204311", "mpn": "", "gtin": "", "price": 170.13, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/vXZPEy/M9BNJJdtIBcR3zvSKTnLwJY9hCqq5qmEzafES1qV.jpg", "url": "https://elburoj.com/en/bahra-nya-mica-electrical-cord-2-5-mm-ls0h-red/p1683020823"}
+   {"store": "El Buroj", "title": "Iron clips, 3 inches, Japanese specifications", "brand": "Japanese specifications Iron", "sku": "61000399", "mpn": "", "gtin": "", "price": 35.31, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/vXZPEy/51rbP1sksUUfiUiS7feqlympLIYeeMPLAMJAxOZi.jpg", "url": "https://elburoj.com/en/iron-clips-3-inches-japanese-specifications/p662607590"}

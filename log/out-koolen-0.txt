@@ -1,0 +1,9 @@
+Koolen product pages 393
+Koolen to read 393 at the same time 5 own limit 0.0
+Koolen said 429 after 38 pages -> slow reading
+Koolen read 388 no data 0 bad {'none': 5} slow 1483 s
+Koolen kept 388 of 388
+koolen 0 saved 388 Counter({'InStock': 220, 'OutOfStock': 168})
+   {"store": "Koolen", "title": "كولن مكيف صحراوي 250 واط، سعة 70 لتر، أبيض ورمادي", "brand": "", "sku": "807104019", "mpn": "", "gtin": "", "price": 899, "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://cdn.salla.sa/xAYdov/0239a7f8-4463-4486-a5bd-b6e510919140-1000x1000-xwa9Vwcd70wd0GN850EwPrsuY66NutzlhxXHeZmv.jpg", "url": "https://koolen.com.sa/كولن-مكيف-صحراوي-250-واط،-سعة-70
+   {"store": "Koolen", "title": "كولن محضر قهوة تركية 500 واط، سعة 500 مل، متعددة الالوان", "brand": "", "sku": "800100009", "mpn": "", "gtin": "6285353007157", "price": 129, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/xAYdov/eecdadba-1bda-4ef1-87e5-68105f5b5f66-957.94392523364x1000-dSv5B82YhW9G0htf3S6d7OaAotvDy2XhSyRW051u.jpg", "url": "https://koolen.com.sa/كولن-محض
+   {"store": "Koolen", "title": "كولن دفاية زيت 2000 واط ، 11 ريشة، لون أبيض", "brand": "", "sku": "807102030", "mpn": "", "gtin": "6285353006822", "price": 199, "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://cdn.salla.sa/xAYdov/ee530dad-057b-4b77-85c7-22666b0deca2-1000x1000-hkTMfg2fQliVtgPumoiquQL9YsoAvUHK5RN6qCAC.jpg", "url": "https://koolen.com.sa/كولن-دفاية-زيت-2000-واط-،

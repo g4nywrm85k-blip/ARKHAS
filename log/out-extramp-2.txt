@@ -1,0 +1,15 @@
+eXtra other sellers 36106 [('accessories', 10652), ('small-appliances', 6033), ('homeware', 4583), ('mobiles-tablets', 4551), ('computer', 2711), ('pet-supplies', 2275), ('stationary', 1841), ('large-appliances-', 734), ('c', 530), ('electronic-games', 527), ('electronics', 503), ('toys', 447), ('musical-instruments', 228), ('special-offer', 150), ('home-automation', 117), ('spare-part', 101), ('nice', 60), ('cooking-essential', 23), ('recliners', 12), ('training-equipment', 10), ('steam-cleaning', 9), ('apple-wearables-and-accessories', 5), ('outdoor-patio', 4)]
+eXtra to read 12197 at the same time 5 own limit 0.0
+NOLD eXtra https://www.extra.com/en-sa/accessories/toys/bicycles/giant-contend-sl-1/p/MP00084222 377611 [] []
+   eXtra 2000 of 12197 400 s
+NOLD eXtra https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/google-pixel-11-pro-5g-12gb-ram-256gb-fog/p/MP00086770 378222 [] []
+   eXtra 4000 of 12197 712 s
+   eXtra 6000 of 12197 1010 s
+   eXtra 8000 of 12197 1322 s
+   eXtra 10000 of 12197 1626 s
+   eXtra 12000 of 12197 1937 s
+eXtra read 5093 no data 15 bad {404: 7089} fast 1967 s
+extramp 2 saved 5093 Counter({'InStock': 5093})
+   {"store": "eXtra", "title": "[free screen protector] case cover luxury leather texture magnetic case drop protection, scratch resistant, slim fit protective phone compatible with honor x9e s 5g 2026, (black)", "brand": "Wtech", "sku": "MP00087482", "mpn": "", "gtin": "", "price": "50", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "qty 10", "image": "https://media.extra.com/s/aurora/MP00087482_800/%5Bfree-sc
+   {"store": "eXtra", "title": "Track luggage set 3 pieces size 28/24/20  inch", "brand": "Track", "sku": "MP00049072", "mpn": "", "gtin": "", "price": "399", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "qty 2", "image": "https://media.extra.com/s/aurora/MP00049072_800/Track-luggage-set-3-pieces-size-28-24-20-inch?locale=en-GB,en-*,*&$Listing-Product-2x$", "url": "https://www.extra.com/en-sa/accessories/lugga
+   {"store": "eXtra", "title": "ALBADER Kids 3-Wheel Scooter with Adjustable Foldable Seat, Removable Handlebar, Light-Up PU Wheels, Kids Balance Ride-On Scooter for Boys & Girls, Indoor & Outdoor Use, Up to 100kg", "brand": "ALBADER", "sku": "MP00050868", "mpn": "", "gtin": "", "price": "135", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "qty 99", "image": "https://media.extra.com/s/aurora/MP00050868_800/ALBA

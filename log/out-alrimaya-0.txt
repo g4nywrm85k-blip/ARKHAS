@@ -1,0 +1,12 @@
+Alrimaya product pages 4336
+Alrimaya to read 4336 at the same time 5 own limit 0.0
+NOLD Alrimaya https://alrimaya.com/طقم-تنظيف-19-378 416932 ['طقم تنظيف '] []
+NOLD Alrimaya https://alrimaya.com/بندقية-كراون---walnut-1-217 424701 ['بندقية كراون - Walnut (غازيه)'] []
+   Alrimaya 2000 of 4336 822 s
+   Alrimaya 4000 of 4336 1632 s
+Alrimaya read 4131 no data 201 bad {404: 4} fast 1768 s
+Alrimaya kept 4013 of 4131
+alrimaya 0 saved 4013 Counter({'Out of Stock': 2355, 'InStock': 1658})
+   {"store": "Alrimaya", "title": "الرماية - حافظة مشروبات - 1 لتر ", "brand": "Alrimaya", "sku": "", "mpn": "", "gtin": "", "price": "34", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://alrimaya.com/image/cache/catalog/product/3171/22-3547-3171-thumb-600x600.jpg", "url": "https://alrimaya.com/قارورة-ماء-22-3547"}
+   {"store": "Alrimaya", "title": "نابليون - حقنة من السيليكون بمقبض من الفولاذ المقاوم للصدأ 55028", "brand": "Napoleon", "sku": "", "mpn": "", "gtin": "", "price": "169", "old": "", "cur": "SAR", "stock": "Out of Stock", "stock2": "", "image": "https://alrimaya.com/image/cache/catalog/product/4864/NA-55028-(1)-4864-thumb-600x600.jpg", "url": "https://alrimaya.com/فرشاة-من-السيليكون-بمقبض-من-الفولاذ-المقاوم-للصدأ-na-55
+   {"store": "Alrimaya", "title": "الرماية - ذراية", "brand": "Alrimaya", "sku": "", "mpn": "", "gtin": "", "price": "20", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://alrimaya.com/image/cache/catalog/product/2000/camoing%20stoves_22-2589 -2000-thumb-600x600.jpg", "url": "https://alrimaya.com/موقد-مسفط-مع-ذراية-64-*40-سم--22-2589"}

@@ -1,0 +1,6 @@
+Kan Yama Kan read 545
+Kan Yama Kan kept 538 of 545
+kykbs 0 saved 538 Counter({'InStock': 538})
+   {"store": "Kan Yama Kan", "title": "القمة", "brand": "دار نون", "sku": "6836375126134", "mpn": "", "gtin": "", "price": "74.75", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0643/2867/files/A9C682D7-94FE-4E68-AB0A-F4BFC0842423.heic?v=1739984094", "url": "https://www.kykbs.com/products/darnoon-01262022-9", "cat": "Books 6-8"}
+   {"store": "Kan Yama Kan", "title": "دب الشمس الصغير", "brand": "مكتبة تنمية", "sku": "7613195518070", "mpn": "", "gtin": "", "price": "41.40", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0643/2867/files/7E2AE91D-E26B-4605-96C9-16979FCBB738.jpg?v=1739983752", "url": "https://www.kykbs.com/products/kyk-27112024-22", "cat": "Books 6-10"}
+   {"store": "Kan Yama Kan", "title": "لعبة تركيب الحيوانات الخشبية", "brand": "مكتبة كان ياما كان", "sku": "8033372078198", "mpn": "", "gtin": "", "price": "117.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0643/2867/files/B450CD01-54E1-4A67-AF6C-9A4880E7BE29.jpg?v=1777280354", "url": "https://www.kykbs.com/products/product-880", "cat": "Game"}

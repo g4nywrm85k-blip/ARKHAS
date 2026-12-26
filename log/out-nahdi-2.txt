@@ -1,0 +1,7 @@
+Nahdi listed 236608 wanted 3589
+Nahdi to read 1183 at the same time 5 own limit 0.0
+Nahdi read 1183 no data 0 bad {} fast 200 s
+nahdi 2 saved 1183 Counter({'InStock': 1183})
+   {"store": "Nahdi", "title": "Ambassador Games Tumblin Pandas", "brand": "Ambassador Games", "sku": "103687141", "mpn": "", "gtin": "", "price": 55.3, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103687141_a59b76e83f43d8f2f_76106.jpg", "url": "https://www.nahdionline.com/en-sa/ambassador-games-tumblin-pandas/pdp/103687141"}
+   {"store": "Nahdi", "title": "Chicco - Chicco Snappy Stroller Ladybug", "brand": "Chicco", "sku": "101234025", "mpn": "", "gtin": "", "price": 394.45, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/101234025_a01jb1cnctqe77ryqwkpeadc02c_73685.jpg", "url": "https://www.nahdionline.com/en-sa/chicco-chicco-snappy-stroller-ladybug/pdp/101234025"
+   {"store": "Nahdi", "title": "Globber Elite Deluxe Lights Scooter Navy", "brand": "GLOBBER", "sku": "103885091", "mpn": "", "gtin": "", "price": 367.2, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103885091_a59b37bcd149fcbd1_99879.png", "url": "https://www.nahdionline.com/en-sa/globber-elite-deluxe-lights-scooter-navy/pdp/103885091"}

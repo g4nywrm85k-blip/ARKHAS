@@ -1,0 +1,7 @@
+PC Palace to read 2793 at the same time 5 own limit 0.0
+   PC Palace 2000 of 2793 582 s
+PC Palace read 2793 no data 0 bad {} fast 802 s
+pcpalace 1 saved 2793 Counter({'OutOfStock': 1905, 'InStock': 888})
+   {"store": "PC Palace", "title": "RAM Crucial, 8GB, DDR4, CB8GU3200, 3200MHz UDIMM, FOR PC", "brand": "", "sku": "111919", "mpn": "", "gtin": "", "price": "263.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-4ecb-b286-5cfefed6d23c/5005f34b-8095-47c0-ba50-1ec588696a34.png", "url": "htt
+   {"store": "PC Palace", "title": "HP DeskJet Plus Ink Advantage 6075 (5SE22C)All-in-One Multi-function Machine (Copy/Print/Scan/Photo)", "brand": "", "sku": "old251132", "mpn": "", "gtin": "", "price": "429.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-4ecb-b286-5cfefed6d23c/
+   {"store": "PC Palace", "title": "Dell Pro Mouse MS300 wireless Black", "brand": "", "sku": "221976", "mpn": "", "gtin": "", "price": "49.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-4ecb-b286-5cfefed6d23c/bb660c23-8ef8-473e-adca-bb15b20785f1.png", "url": "https://pcpalace.com.sa/e

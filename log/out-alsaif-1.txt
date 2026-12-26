@@ -1,0 +1,9 @@
+Alsaif Gallery to read 6788 at the same time 5 own limit 0.0
+   Alsaif Gallery 2000 of 6788 583 s
+   Alsaif Gallery 4000 of 6788 1154 s
+   Alsaif Gallery 6000 of 6788 1722 s
+Alsaif Gallery read 6787 no data 0 bad {404: 1} fast 1947 s
+alsaif 1 saved 5431 Counter({'InStock': 3489, 'OutOfStock': 1942})
+   {"store": "Alsaif Gallery", "title": "Al Saif Gallery Porcelain Bowl with Gold Rims, 36 x 22 x 10 cm, Large - Gray", "brand": "Alsaif Gallery", "sku": "CAT08-003190", "mpn": "", "gtin": "", "price": "25", "old": "77", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//7/b/7bed49b6a0b89d415dec55fcfaddbf646155d4fe088f55ff3f29f0f667b216fb.jpeg", "url": "
+   {"store": "Alsaif Gallery", "title": "Al Saif Gallery steel jug, 0.5 litres, engraved - silver", "brand": "Alsaif Gallery", "sku": "CAT13-000564", "mpn": "", "gtin": "", "price": "49", "old": "69", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//3/3/332e86a0ff387228a8caf403c45c713bd8f1404c8118aea447b60be648bf780a.jpeg", "url": "https://alsaifgallery.c
+   {"store": "Alsaif Gallery", "title": "Back Chef Aluminum Cake Pan, 32 x 13.3 x 7.3 cm, Rectangle - Silver", "brand": "", "sku": "CAT16-000419", "mpn": "", "gtin": "", "price": "29", "old": "45", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//8/d/8d99f1998fe266bdfc7bd3fc14fd6692bbb114f7fdfa40ab5f961077902b88b1.jpeg", "url": "https://alsaifgallery.com/

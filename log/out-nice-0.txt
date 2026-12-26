@@ -1,0 +1,11 @@
+Nice product pages 2695
+Nice to read 2695 at the same time 5 own limit 0.0
+NOLD Nice https://www.nice.com.sa/en/buy/line-wax-candle-7x15cm-reddish-brown-ITEM_00000222.html 1330764 ['Candles | Scented Candles Online at Nice KSA'] []
+NOLD Nice https://www.nice.com.sa/en/buy/homez-mgo-fire-pit-5959465-cm-100111793.html 1483360 ['Best Online Shopping Deals this Month | Up to 70% | Nice KSA'] []
+   Nice 2000 of 2695 747 s
+Nice read 2669 no data 26 bad {} fast 999 s
+Nice kept 2669 of 2669
+nice 0 saved 2669 Counter({'InStock': 2667, 'OutOfStock': 2})
+   {"store": "Nice", "title": "Pearl Collection La Mesa Porcelain Serving Platter Wood Serving Base", "brand": "La Mesa", "sku": "100121135", "mpn": "", "gtin": "", "price": "25.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.nice.com.sa/dw/image/v2/BDJX_PRD/on/demandware.static/-/Sites-nice-master-catalog/default/dw4aa1b0ad/images/hi-res/100121135_01.jpg?sw=612&sh=612", "url": "htt
+   {"store": "Nice", "title": "Alberto 7 Pieces Stainless Steel Cookware Set", "brand": "Alberto", "sku": "100114003", "mpn": "", "gtin": "", "price": "349.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.nice.com.sa/dw/image/v2/BDJX_PRD/on/demandware.static/-/Sites-nice-master-catalog/default/dw43ec053b/images/hi-res/100114003_001.jpg?sw=612&sh=612", "url": "https://www.nice.com.sa/
+   {"store": "Nice", "title": "Homez Dream 4 Piece Beige Aluminum Patio Sofa Set With Coffee Table", "brand": "Homez", "sku": "100117740", "mpn": "", "gtin": "", "price": "3990.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.nice.com.sa/dw/image/v2/BDJX_PRD/on/demandware.static/-/Sites-nice-master-catalog/default/dwea1093e0/images/hi-res/100117740_01.jpg?sw=612&sh=612", "url": "http

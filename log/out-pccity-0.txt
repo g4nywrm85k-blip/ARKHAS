@@ -1,0 +1,9 @@
+PC City product pages 461
+PC City to read 461 at the same time 5 own limit 0.0
+NOLD PC City https://pccity.com.sa/shop/ 582932 ['المتجر | PC CITY'] ['<meta property="og:locale" content="ar_AR" />', '<meta property="og:type" content="article" />', '<meta property="og:title" content="المتجر | PC CITY" />', '<meta property="og:description" content="في المتجر لمدينة الحاسب الآلي نعرض لكم جميع منتجاتنا الاحترافية تجميعات قيمنق كراسي العاب كيسات قطع الكمبيوتر شاشات بي سي قيمنق pc city" />', '<meta property="og:url" content="https://pccity.com.sa/shop/" />', '<meta property="og:site_name" content="مدينة الحاسب الآلي PC CITY | أفضل متجر اون لاين بي سي قيمنق في السعودية" />']
+PC City read 458 no data 1 bad {404: 2} fast 131 s
+PC City kept 458 of 458
+pccity 0 saved 457 Counter({'OutOfStock': 355, 'InStock': 102})
+   {"store": "PC City", "title": "ThunderX3 EC3 Gaming Chair black|pc city", "brand": "", "sku": "EC3 -3", "mpn": "", "gtin": "", "price": "750.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://pccity.com.sa/wp-content/uploads/2023/03/pccity-Gamin-Chair-ThunderX3-black2.jpg", "url": "https://pccity.com.sa/accessories-2/thunderx3-ec3-gaming-chair-black-2/"}
+   {"store": "PC City", "title": "Gigabyte B560M DS3H Motherboard | PC City", "brand": "", "sku": "B560M DS3H", "mpn": "", "gtin": "", "price": "480.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://pccity.com.sa/wp-content/uploads/2022/07/products-gigabyte-b560m-ds3h-motherboard-5.jpg", "url": "https://pccity.com.sa/computer-parts/motherboards/gigabyte-b560m-ds3h-motherboard/"}
+   {"store": "PC City", "title": "SP Ace A55 1T SSD", "brand": "", "sku": "SSD1T-2", "mpn": "", "gtin": "", "price": "425.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://pccity.com.sa/wp-content/uploads/2022/07/products-001232415151-1.jpg", "url": "https://pccity.com.sa/computer-parts/sp-ace-a55-1t-ssd-2/"}

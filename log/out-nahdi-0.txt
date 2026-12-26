@@ -1,0 +1,7 @@
+Nahdi listed 236608 wanted 3589
+Nahdi to read 1226 at the same time 5 own limit 0.0
+Nahdi read 1226 no data 0 bad {} fast 207 s
+nahdi 0 saved 1226 Counter({'InStock': 1226})
+   {"store": "Nahdi", "title": "Little Story Market Shopping Cart Toy Set 56 Pcs - Green", "brand": "Little Story", "sku": "102507275", "mpn": "", "gtin": "", "price": 65.06, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/102507275_64538b483dd9480ea_74427.jpg", "url": "https://www.nahdionline.com/en-sa/little-story-market-shopping-cart-toy-se
+   {"store": "Nahdi", "title": "Elphybaby Highchair With Wooden Legs (2 In 1) Multi Color", "brand": "Elphybaby", "sku": "102051132", "mpn": "", "gtin": "", "price": 586.5, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/102051132_6284e7f9dcfc9ab84_70453.jpg", "url": "https://www.nahdionline.com/en-sa/elphybaby-highchair-with-wooden-legs-2-in-
+   {"store": "Nahdi", "title": "Cover Girl Perfect Point Plus Eye Pencil - 200 Black Onyx", "brand": "CoverGirl", "sku": "103384297", "mpn": "", "gtin": "", "price": 27.46, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103384297_add73b96a46433fff_8431.jpg", "url": "https://www.nahdionline.com/en-sa/cover-girl-perfect-point-plus-eyeliner-penc

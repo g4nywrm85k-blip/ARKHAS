@@ -1,0 +1,10 @@
+Al Assly product pages 5332
+Al Assly to read 5332 at the same time 5 own limit 0.0
+   Al Assly 2000 of 5332 684 s
+   Al Assly 4000 of 5332 1346 s
+Al Assly read 5326 no data 0 bad {410: 6} fast 1824 s
+Al Assly kept 5289 of 5326
+alassly 0 saved 5289 Counter({'OutOfStock': 2756, 'InStock': 2533})
+   {"store": "Al Assly", "title": "خلاط كهربائية سينكور 1.5 لتر – وعاء زجاج – احمر", "brand": "سينكور", "sku": "", "mpn": "", "gtin": "", "price": "0", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "instock", "image": "https://alassly.com/wp-content/uploads/2025/08/خلاط-كهربائية-1.webp", "url": "https://alassly.com/product/%d8%ae%d9%84%d8%a7%d8%b7-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a6%d9%8a%d8%a9-%d8%b3%d9%8a%d9
+   {"store": "Al Assly", "title": "ﻃﻘﻢ ﻗﺪور ﻣﺴﺘﺮﻛﻮك 6 ﻗﻄﻌﺔ بجودة عالية للمطبخ | اطلب الآن", "brand": "مستر كوك", "sku": "", "mpn": "", "gtin": "", "price": "0", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://alassly.com/wp-content/uploads/2024/11/طقم-قدور-2.webp", "url": "https://alassly.com/product/%ef%bb%83%ef%bb%98%ef%bb%a2-%ef%bb%97%ef%ba%aa%d9%88%d8%b1-%ef%bb%a3%ef%ba%b4%ef%ba%98%ef
+   {"store": "Al Assly", "title": "غسالة ملابس حوضين تليزون 7 كيلو - أبيض TWM7CG", "brand": "تليزون", "sku": "", "mpn": "", "gtin": "", "price": "0", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "instock", "image": "https://alassly.com/wp-content/uploads/2024/05/غسالة-ملابس-حوضين.webp", "url": "https://alassly.com/product/%d8%ba%d8%b3%d8%a7%d9%84%d8%a9-%d9%85%d9%84%d8%a7%d8%a8%d8%b3-%d8%ad%d9%88%d8%b6%d9%8a%d9

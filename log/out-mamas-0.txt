@@ -1,0 +1,7 @@
+Mamas & Papas to read 3962 at the same time 5 own limit 0.0
+   Mamas & Papas 2000 of 3962 245 s
+Mamas & Papas read 3647 no data 0 bad {404: 315} fast 469 s
+mamas 0 saved 3647 Counter({'OutOfStock': 2806, 'InStock': 841})
+   {"store": "Mamas & Papas", "title": "Philips Avent Milk Powder Dispenser, Blue, 3 Compartments", "brand": "Philips Avent", "sku": "220426260", "mpn": "220426260", "gtin": "", "price": "55", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://en.mamasandpapas.com.sa/dw/image/v2/BDSP_PRD/on/demandware.static/-/Sites-MnP-master-catalog/default/dw5efb6e89/sfcc-mnp-production/2/2/0/4/2/22042626
+   {"store": "Mamas & Papas", "title": "Infantino Grow-With-Me 4-in-1 Two-Can-Dine Deluxe Feeding Booster", "brand": "Infantino", "sku": "217010031", "mpn": "217010031", "gtin": "", "price": "349", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://en.mamasandpapas.com.sa/dw/image/v2/BDSP_PRD/on/demandware.static/-/Sites-MnP-master-catalog/default/dwbbcfe652/sfcc-mnp-production/2/1/7/0/1/217
+   {"store": "Mamas & Papas", "title": "Citron Silicone Cup Cover - Beige", "brand": "CITRON", "sku": "217186113", "mpn": "217186113", "gtin": "", "price": "56", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://en.mamasandpapas.com.sa/dw/image/v2/BDSP_PRD/on/demandware.static/-/Sites-MnP-master-catalog/default/dw02be1517/sfcc-mnp-production/2/1/7/1/8/217186113_fr.jpeg?sw=540&sh=720&sm=fit&

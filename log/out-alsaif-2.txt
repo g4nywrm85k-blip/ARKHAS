@@ -1,0 +1,9 @@
+Alsaif Gallery to read 6790 at the same time 5 own limit 0.0
+   Alsaif Gallery 2000 of 6790 591 s
+   Alsaif Gallery 4000 of 6790 1162 s
+   Alsaif Gallery 6000 of 6790 1735 s
+Alsaif Gallery read 6789 no data 0 bad {404: 1} fast 1965 s
+alsaif 2 saved 5488 Counter({'InStock': 3617, 'OutOfStock': 1871})
+   {"store": "Alsaif Gallery", "title": "Robust Steel Frying Pan, 24 cm, 2.5 L - Silver", "brand": "Robust", "sku": "CAT19-002652", "mpn": "", "gtin": "", "price": "89", "old": "99", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//c/a/cat19-002652.png", "url": "https://alsaifgallery.com/SA_en/p-13879/6285360167110.html"}
+   {"store": "Alsaif Gallery", "title": "Al Saif Gallery Cake Forks Set with Server, 9 Pieces - Silver", "brand": "Alsaif Gallery", "sku": "CAT18-005794", "mpn": "", "gtin": "", "price": "9", "old": "32", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//4/f/4ffae7a391577ebac92e4618ed36ba6b104be53e5fb6bf28a2bbf1bd23f0a469.jpeg", "url": "https://alsaifgalle
+   {"store": "Alsaif Gallery", "title": "Al Saif Gallery Porcelain Serving Plate, 35.9 x 25.7 x 4.1 cm, Round - White", "brand": "Alsaif Gallery", "sku": "CAT08-004614", "mpn": "", "gtin": "", "price": "26", "old": "66", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//a/8/a8399b240514bbf6780897678abd88f940fdb6009c2fdd858ec5e6554503510b.jpeg", "url": "htt

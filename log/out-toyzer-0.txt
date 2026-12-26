@@ -1,0 +1,9 @@
+Toyzer product pages 345
+Toyzer to read 345 at the same time 5 own limit 0.0
+Toyzer said 429 after 35 pages -> slow reading
+Toyzer read 309 no data 0 bad {410: 36} slow 1200 s
+Toyzer kept 296 of 309
+toyzer 0 saved 296 Counter({'InStock': 261, 'OutOfStock': 35})
+   {"store": "Toyzer", "title": "كتاب السيرة النبوية الصوتي التفاعلي للأطفال", "brand": "", "sku": "t-562069", "mpn": "", "gtin": "", "price": 89, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/jZyRQ/00a071e7-2ee4-45ba-889c-a47089edce6d-800x1000-7y4uT0HZN2MD3lBWiPQh8C4VrxqshGtnhbLxp8W8.jpg", "url": "https://toyzer.sa/p1794418643-كتاب-السيرة-النبوية-الصوتي-التفاعلي-للأطف
+   {"store": "Toyzer", "title": "دمية سبونج بوب المحشوة الكبيرة مقاس 60 سم", "brand": "", "sku": "t-23869", "mpn": "", "gtin": "", "price": 119, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/jZyRQ/3b45cbdc-6d7e-4523-b9bd-5b0bad617b06-1000x1000-gmz63GERw6ShHEzrIpfjH1g26SqQhPFkdjRszVsv.jpg", "url": "https://toyzer.sa/p1161663267-دمية-سبونج-بوب-المحشوة-الكبيرة-مقاس-60-سم"
+   {"store": "Toyzer", "title": "طاولة تسريحة أميرات Beauty Set مع مقعد وإكسسوارات", "brand": "", "sku": "t-89897", "mpn": "", "gtin": "", "price": 190, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/jZyRQ/da644265-6fcc-4a15-b273-55c20dc90c6b-1000x1000-CcldfCW1u69QCZFG9ElVBpykwWolu94bAE6krzq5.png", "url": "https://toyzer.sa/p1617547017-طاولة-تسريحة-أميرات-beauty-set-مع-

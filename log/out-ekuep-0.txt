@@ -1,0 +1,15 @@
+Ekuep product pages 10847
+Ekuep to read 10847 at the same time 5 own limit 0.0
+NOLD Ekuep https://www.ekuep.com/en/saudi-factory 824012 ['Saudi Factory Stainless Steel Tables &amp; Sinks'] []
+NOLD Ekuep https://www.ekuep.com/en/steel-al-sharq 826514 ['Steel Al-Sharq: Custom Commercial Kitchen Equipment | Ekuep KSA'] []
+   Ekuep 2000 of 10847 426 s
+   Ekuep 4000 of 10847 839 s
+   Ekuep 6000 of 10847 1256 s
+   Ekuep 8000 of 10847 1684 s
+   Ekuep 10000 of 10847 2101 s
+Ekuep read 10737 no data 92 bad {404: 18} fast 2286 s
+Ekuep kept 10701 of 10737
+ekuep 0 saved 10700 Counter({'InStock': 6160, 'OutOfStock': 4540})
+   {"store": "Ekuep", "title": "American Metalcraft GJ72, Jug", "brand": "American Metalcraft", "sku": "SA66771", "mpn": "GJ72", "gtin": "", "price": 39, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.ekuep.com/v4ekuep/img/p/6/4/9/2/8/64928-large_default.jpg", "url": "https://www.ekuep.com/en/american-metalcraft-gj72-jug"}
+   {"store": "Ekuep", "title": "Middleby Marshall 68469 Conveyor Belt Section, 11' x 1/2\" Pitch", "brand": "Middleby Marshall", "sku": "SA65967", "mpn": "68469", "gtin": "", "price": 783.15, "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://cdn.ekuep.com/v4ekuep/img/p/6/3/2/9/7/63297-large_default.jpg", "url": "https://www.ekuep.com/en/middleby-marshall-68469-conveyor-belt-section-11-x-1-2
+   {"store": "Ekuep", "title": "Hobart 01-515292-101, Part", "brand": "Hobart", "sku": "SA64922", "mpn": "01-515292-101", "gtin": "", "price": 861.35, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.ekuep.com/v4ekuep/img/p/6/6/7/1/6/66716-large_default.jpg", "url": "https://www.ekuep.com/en/hobart-01-515292-101-part"}

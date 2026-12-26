@@ -1,0 +1,9 @@
+IKEA to read 7285 at the same time 5 own limit 0.0
+   IKEA 2000 of 7285 356 s
+   IKEA 4000 of 7285 714 s
+   IKEA 6000 of 7285 1081 s
+IKEA read 7285 no data 0 bad {} fast 1312 s
+ikea 2 saved 2960 Counter({'InStock': 1790, 'InStoreOnly': 748, 'OutOfStock': 422})
+   {"store": "IKEA", "title": "NORRMANSÖ Bench, outdoor - acacia 100 cm", "brand": "IKEA", "sku": "705.866.96", "mpn": "705.866.96", "gtin": "", "price": "429", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.ikea.com/sa/en/images/products/norrmansoe-bench-outdoor-acacia__1369721_pe958277_s5.jpg", "url": "https://www.ikea.com/sa/en/p/norrmansoe-bench-outdoor-acacia-70586696/"}
+   {"store": "IKEA", "title": "MÖCKLARP Custom made worktop - matt black/brown stone effect/high pressure porcelain 1 m²x2.0 cm", "brand": "IKEA", "sku": "905.979.34", "mpn": "905.979.34", "gtin": "", "price": "1695", "old": "", "cur": "SAR", "stock": "InStoreOnly", "stock2": "", "image": "https://www.ikea.com/sa/en/images/products/moecklarp-custom-made-worktop-matt-black-brown-stone-effect-high-pressure-porcelain__1516
+   {"store": "IKEA", "title": "LUNDBRÄSMA Pair of sliding doors - aluminium/checkered glass 200x201 cm", "brand": "IKEA", "sku": "196.190.49", "mpn": "196.190.49", "gtin": "", "price": "2093", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.ikea.com/sa/en/images/products/lundbraesma-pair-of-sliding-doors-aluminium-checkered-glass__1550793_pe1022705_s5.jpg", "url": "https://www.ikea.com/s

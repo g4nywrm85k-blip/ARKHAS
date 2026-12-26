@@ -1,0 +1,11 @@
+Masdar product pages 6222
+Masdar to read 6222 at the same time 5 own limit 0.0
+   Masdar 2000 of 6222 346 s
+   Masdar 4000 of 6222 682 s
+   Masdar 6000 of 6222 1022 s
+Masdar read 6222 no data 0 bad {} fast 1061 s
+Masdar kept 6222 of 6222
+masdar 0 saved 6222 Counter({'OutOfStock': 3625, 'InStock': 2597})
+   {"store": "Masdar", "title": "PVC EDGEBAND 5981 BS CASHMERE CRYSTAL 1X22x100", "brand": "KRONOSPAN", "sku": "1000043462", "mpn": "", "gtin": "", "price": "115.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://api.masdaronline.com/medias/96Wx96H-1000043462-1200Wx1200H-0.jpg?context=bWFzdGVyfGltYWdlc3wxMzA5fGltYWdlL2pwZWd8YUdZeEwyZ3pNUzh4TkRjNE16YzVOamczTVRFNU9DODVObGQ0T1RaSVh6RXdNREF
+   {"store": "Masdar", "title": "SAUDI GALVANIZED PIPE 2 INCH * 2 MM * 6 M - KSA", "brand": "", "sku": "1000001363", "mpn": "", "gtin": "", "price": "138.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://api.masdaronline.com/medias/96Wx96H-A611000001350-1200Wx1200H-0.jpg?context=bWFzdGVyfGltYWdlc3w5NDY2fGltYWdlL2pwZWd8YURNMEwyZzBNeTh4TkRnMU16QTRNVFV6TURNNU9DODVObGQ0T1RaSVgwRTJNVEV3TURB
+   {"store": "Masdar", "title": "CR STEEL SHEET 0.50 MM * 1 * 2 M", "brand": "", "sku": "1000001447", "mpn": "", "gtin": "", "price": "28.89", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://api.masdaronline.com/medias/96Wx96H-A611000042772-1200Wx1200H-0.jpg?context=bWFzdGVyfGltYWdlc3wxNTM1N3xpbWFnZS9qcGVnfGFHUXdMMmhqT1M4eE5EZzFNekl4T0RFd056UXlNaTg1TmxkNE9UWklYMEUyTVRFd01EQXdOREkzTnpJdE1USXd

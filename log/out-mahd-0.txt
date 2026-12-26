@@ -1,0 +1,10 @@
+Mahd Eledad product pages 3363
+Mahd Eledad to read 3363 at the same time 5 own limit 0.0
+Mahd Eledad said 429 after 39 pages -> slow reading
+   Mahd Eledad 2000 of 3363 6410 s
+Mahd Eledad read 3363 no data 0 bad {} slow 10781 s
+Mahd Eledad kept 3300 of 3363
+mahd 0 saved 3300 Counter({'InStock': 3116, 'OutOfStock': 184})
+   {"store": "Mahd Eledad", "title": "زرادية لقط راس عريض كبير 210mmHead size:150x6\" WADFOW WZB1501", "brand": "وادفو - WADFOW", "sku": "W-30190", "mpn": "", "gtin": "", "price": 118.75, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/lGNAwd/5e6b828b-6858-4b82-bd3c-fa43021b7688-1000x1000-znPSyzSPN1LeieJOFXxCy60Ez0owF0ZjZ4n1DOoo.png", "url": "https://mahdeledad.com/زرادي
+   {"store": "Mahd Eledad", "title": "ديسك جلخ 180mm(7\")X6.0mm WADFOW WAC1373", "brand": "وادفو - WADFOW", "sku": "W-31239", "mpn": "", "gtin": "", "price": 12.5, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/lGNAwd/8b9ba90c-399c-4602-bb5b-c73fa09c0f1c-1000x1000-1dE4OLxT144Z9oXwxcGNHtF3tjIPrxUxH1V6oGY5.png", "url": "https://mahdeledad.com/ديسك-جلخ-180mm-7-x60mm-wadfow
+   {"store": "Mahd Eledad", "title": "راوتر كهرباء سهل الاستخدام 550 وات  بوش  Bosch", "brand": "بوش - BOSCH", "sku": "2090416913", "mpn": "", "gtin": "", "price": 519.75, "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://cdn.salla.sa/lGNAwd/bb5994e5-5086-415d-9047-4c260d601036-1000x1000-8dRdYaHD9HRZCQAdoLk8esPlGcr5oYC0iSx1gNsC.png", "url": "https://mahdeledad.com/راوتر-بوش-550-

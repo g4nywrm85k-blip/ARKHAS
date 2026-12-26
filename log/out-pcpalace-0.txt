@@ -1,0 +1,7 @@
+PC Palace to read 2707 at the same time 5 own limit 0.0
+   PC Palace 2000 of 2707 629 s
+PC Palace read 2707 no data 0 bad {} fast 851 s
+pcpalace 0 saved 2707 Counter({'OutOfStock': 1833, 'InStock': 874})
+   {"store": "PC Palace", "title": "ASUS ROG STRIX Gaming G614JI N3082 i7, 32GB DDR5, 1TB SSD, DOS, RTX 4070 8GB", "brand": "", "sku": "Gx802814", "mpn": "", "gtin": "", "price": "7990.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-4ecb-b286-5cfefed6d23c/91e4d99f-815b-4071-a4c8-
+   {"store": "PC Palace", "title": "Acer Aspire Lite AL16 52P-5074, NX.J5REM.004, Core i5-1334U, 8GB, 512GB SSD, DOS, Light Silver", "brand": "", "sku": "F805879", "mpn": "", "gtin": "", "price": "1690.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-4ecb-b286-5cfefed6d23c/e701710
+   {"store": "PC Palace", "title": "Laptop Asus EXPERTBOOK (P2451FA-EB3151) Intel Core  i5 -10210U, 8GB Ram, 256 GB SSD, Intel Iris Xe Graphics,14inch FHD, NO DVD, Finger ,DOS , Black", "brand": "", "sku": "802724FL", "mpn": "", "gtin": "", "price": "1950.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.
