@@ -1,0 +1,57 @@
+"""The rest of the big Saudi shops (tools, toys, baby, kitchen, school...), one third of a shop at a time.
+python sa/more.py <shop> <part 0-2>   writes out/<shop>-<part>.csv"""
+from read import *
+import zlib
+SHOP,PART=sys.argv[1],int(sys.argv[2]); PARTS=3
+mine=lambda u: zlib.crc32(u.encode())%PARTS==PART
+SKIP=re.compile(r'dress|perfume|parfum|fragrance|make-?up|cosmetic|lipstick|mascara|eyeliner|shampoo|lotion|skin-?care|vitamin|supplement|capsule|tablets-\d|underwear|bra-|lingerie|abaya|t-?shirt|trouser|jeans|sandal|shoes?-|slipper|sneaker|gift-?card|swimsuit|bikini|burkini',re.I)
+def saco():
+    return read('SACO',mix([u for u in locs('https://www.saco.sa/sitemap_en.xml') if '/en/product/' in u and not (KW.search(u) and not NO.search(u)) and not SKIP.search(u) and mine(u)]))
+def alsaif():
+    return read('Alsaif Gallery',mix([u for u in tree('https://alsaifgallery.com/media/sitemap/SA_en_index.xml') if '/p-' in u and not (KW.search(u) and not NO.search(u)) and not SKIP.search(u) and mine(u)]))
+def extra():
+    A=[]
+    for x in locs('https://www.extra.com/en-sa/sitemap.xml'):
+        if '/Product-' in x: A+=locs(x); time.sleep(1)
+    O=re.compile(r'large-appliances|computer/laptops|electronics/(television|home-ent|audio)|video|small-appliances/(food|home-env)|electronic-games|mobiles-tablets/(mobiles|tablets|wearable)(?!.*(?:case|cover|protector|strap|band))',re.I)
+    A=[a for a in dict.fromkeys(A) if not re.search(r'/p/MP',a) and re.search(r'/p/(\w+)',a) and not O.search(a) and not SKIP.search(a) and '/furniture' not in a]
+    print('eXtra rest',len(A)); return read('eXtra',mix([a for a in A if mine(a)]))
+def jarir():
+    A=[]
+    for x in locs('https://www.jarir.com/sa-en/sitemap_sa_en.xml'):
+        if 'product' in x: A+=[html.unescape(u).replace(' ','') for u in locs(x) if not re.search(r'97[89]\d{10}|books?-|jrb\d|ebook|-book',u)]; time.sleep(1.2)
+    A=list(dict.fromkeys(A)); print('Jarir without books',len(A),random.sample(A,20) if len(A)>20 else A,flush=True)
+    W=re.compile(r'toy|game|lego|puzzle|doll|barbie|hot-wheels|nerf|board|pen-|pens|pencil|marker|notebook|paper|school|backpack|bag|calculator|craft|paint|colou?r|office|chair|desk|stapler|glue|scissor|ruler|folder|file|binder|label|envelope|charger|cable|case|cover|protector|power-?bank|mouse|keyboard|hub|adapter|memory|flash|hard-?drive|ssd|router|ink|toner|cartridge|stand|mount|strap|microphone|tripod|lunch|bottle|globe|telescope|smart|camera',re.I)
+    B=[u for u in A if W.search(u) and not SKIP.search(u)]; print('Jarir wanted',len(B),flush=True); return read('Jarir',mix([u for u in B if mine(u)]))
+def mumz():
+    C='toys-learning outdoor baby-activity-gear nursery-bedroom travel-gear feeding-and-nursing diapers bath-and-skin-care health-safety back-to-school household-supplies party-supplies'.split()[PART::PARTS]; S={}
+    for c in C:
+        dry=0
+        for n in range(1,3000):
+            if time.time()-START>CAP or LIMIT and n>1+LIMIT//24: break
+            s=time.time(); r=g(f'https://www.mumzworld.com/sa-en/c/{c}'+(f'?page={n}' if n>1 else ''))
+            if r is None or r.status_code!=200: print(c,n,'answer',r and r.status_code); break
+            t=r.text.replace('\\"','"').replace('\\\\','\\'); new=0; seen=0
+            for b in re.split(r'(?=\{"brand":)',t)[1:]:
+                k=re.search(r'"sku":"([^"]+)","small_image":\{"url":"([^"]+)"',b); m=re.search(r'"final_price":\{"currency":"SAR","value":([\d.]+)\},"regular_price":\{"currency":"SAR","value":([\d.]+)',b); nm=re.search(r'"name":"((?:[^"\\]|\\.)*)","__typename":"ProductInterface"',b); q=re.search(r'"stock_status":"(\w+)"',b); y=re.search(r'"url_key":"([^"]+)"',b)
+                if not (k and m and nm and y): continue
+                seen+=1
+                if k[1] in S: continue
+                new+=1; j=lambda v: json.loads('"'+v+'"') if '\\' in v else v; br=re.match(r'\{"brand":"([^"]*)"',b); cat=re.search(r'"categories_without_path_base":\[([^\]]*)\]',b)
+                S[k[1]]=dict(store='Mumzworld',title=html.unescape(j(nm[1])),brand=html.unescape(j(br[1])) if br else '',sku=k[1],mpn='',gtin='',price=m[1],old=m[2] if float(m[2])>float(m[1]) else '',cur='SAR',stock='InStock' if q and q[1]=='IN_STOCK' else 'OutOfStock',stock2='',image=j(k[2]),url='https://www.mumzworld.com/sa-en/'+y[1],offer='',offer_until='',cat=html.unescape(j(cat[1].replace('"',''))) if cat else c)
+            dry=dry+1 if not new else 0
+            if n%50==0: print(c,n,len(S),flush=True)
+            if not seen or dry>=4: print(c,'done at page',n,'products so far',len(S),flush=True); break
+            time.sleep(max(0,1.6-(time.time()-s)))
+    return list(S.values())
+def decathlon(): return shopi('Decathlon','https://decathlon.com.sa/en') if PART==0 else []
+def samsonite(): return shopi('Samsonite','https://samsonite.com.sa/en') if PART==0 else []
+R=[]
+try: R=dict(saco=saco,alsaif=alsaif,extra=extra,jarir=jarir,mumz=mumz,decathlon=decathlon,samsonite=samsonite)[SHOP]()
+except Exception as e: print('FAILED',repr(e)[:600])
+R=[r for r in R if r.get('price') and r.get('title')]; os.makedirs('out',exist_ok=True); day=(datetime.datetime.utcnow()+datetime.timedelta(hours=3)).date().isoformat()
+if R:
+    with open(f'out/{SHOP}-{PART}.csv','w',newline='',encoding='utf8') as f:
+        w=csv.DictWriter(f,F+['cat','read_on'],restval='',extrasaction='ignore'); w.writeheader(); [w.writerow({**r,'read_on':day}) for r in R]
+from collections import Counter
+print(SHOP,PART,'saved',len(R),Counter(r['stock'] for r in R)); [print('  ',json.dumps(r,ensure_ascii=False)[:420]) for r in R[:3]]
