@@ -1,7 +1,7 @@
-import json,requests,io,base64
-from PIL import Image
-from bots import HEADERS
-for i,u in json.load(open('pics.json')).items():
+import requests,re
+H={"User-Agent":"HabibiDealsPriceBot/0.2 (+contact: habibi.deals11@gmail.com)"}
+for u in ("https://darwishelectronics.jo/","https://store.jordan-automation.com/"):
     try:
-        r=requests.get(u,headers=HEADERS,timeout=40); im=Image.open(io.BytesIO(r.content)).convert('RGBA'); bg=Image.new('RGB',im.size,'white'); bg.paste(im,mask=im.split()[3]); bg.thumbnail((360,360)); b=io.BytesIO(); bg.save(b,'JPEG',quality=88); print('PIC',i,base64.b64encode(b.getvalue()).decode())
-    except Exception as e: print('BAD',i,repr(e)[:150])
+        r=requests.get(u,headers=H,timeout=40); t=r.text
+        print("##",u,r.status_code,r.headers.get("cf-mitigated"),len(t),"prices",len(re.findall(r"JOD|JD|د\.ا|دينار",t)),re.findall(r"<title>(.*?)</title>",t)[:1])
+    except Exception as e: print("## err",u,type(e).__name__)
