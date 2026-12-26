@@ -102,6 +102,17 @@ STORES = [
     {"name": "Top Beauty", "bot": "sitemap", "base": "https://topbeautyjo.com", "product": r"topbeautyjo\.com/shop/", "plain": True, "near": True, "pause": 4,
      "section": "beauty", "status": "off"},
     {"name": "Health Boutique", "bot": "shopify", "base": "https://healthboutiquejo.com", "section": "beauty", "status": "off"},
+    # Air conditioners, heating and appliances (added 25 Dec 2026: prices in JOD, address or phone in Jordan, robots.txt allows reading)
+    {"name": "Amman Cart", "bot": "shopify", "base": "https://www.ammancart.com", "skip": r"رواي|\bbooks?\b", "status": "ready"},
+    {"name": "Tahboub", "bot": "shopify", "base": "https://tahboubonline.com", "status": "ready"},   # Tahboub Appliances, since 1982: Bosch, Siemens, Whirlpool, Schubert
+    {"name": "Arabi E-Mart", "bot": "emart", "base": "https://arabiemart.com", "pages": ["electronics", "home", "Equipments", "kids", "Entertainment", "Cars", "esg"], "pause": 1, "status": "ready"},   # Arab Bank's marketplace, 200+ Jordanian shops
+    {"name": "ElectroBuzz", "bot": "shopify", "base": "https://electro-buzz.com", "skip": r"\bbooks?\b", "status": "ready"},
+    {"name": "Al Najm Al Thaqib", "bot": "solar", "base": "https://www.alnajmalthaaqib.com", "product": r"/products/tube", "status": "ready", "small": True, "note": "Installation included"},
+    {"name": "Izzat Marji", "bot": "marji", "base": "https://store.marji.jo", "product": r"/en/product/", "status": "ready"},   # the Gree agent, King Abdullah II St
+    {"name": "AUX Jordan", "bot": "woocommerce", "base": "https://auxjo.com", "sizes": "AUX {name} {size} Inverter Split Air Conditioner", "status": "ready"},  # Kingdom Jewel; price includes installation
+    {"name": "Kettaneh", "bot": "sitemap", "base": "https://kettaneh.com.jo", "product": r"/en/categories/commercial-industrial-air-conditioning-solutions/[^/]+/[^/]+$", "own_brand": True, "status": "off"},  # the Midea agent. Let us in once, then answered 403 (25 Dec 2026): off until it agrees
+    {"name": "Rokon Baghdad", "bot": "cards", "base": "https://rokonbaghdad-jo.com", "status": "ready", "tidy": True, "card": ".aiz-card-box", "name_at": "h3 a", "price_at": ".fs-14 .fw-700, .text-primary", "now_at": ".fw-700", "was_at": "del", "img": r"/uploads/",
+     "pages": ["/en/category/" + x for x in ("air-conditioning-and-heating", "heaters-heating", "large-appliances", "home-appliances", "small-kitchen-appliances", "personal-care", "screen-tvs", "audio-video-devices")]},
     # Sports
     {"name": "Brothers Sport", "bot": "shopify", "base": "https://brotherssportjo.com", "section": "sports", "status": "ready"},
     {"name": "Baraka Sports", "bot": "shopify", "base": "https://www.barakasports.com", "section": "sports", "status": "ready"},         # since 1975
@@ -111,6 +122,25 @@ STORES = [
     # V Perfumes, Abu Laila, Blue Moon, Genie (not clear that the perfumes are original), Kanzooz and Abdeen (a handful of products).
     # Not added: OfficeJo, Maysaloon, Umniat, Al Baraka Sooq (block our reader), Markat (robots.txt says no),
     # Catchy and Amman Hardware (no shop address on their site), TechWave and AmmanZone (site down on 2026-12-23).
+
+    # ---- added 26 Dec 2026: shops also listed on another Jordan comparison site; each let our reader in, prices in JOD, robots.txt allows reading
+    {"name": "Yellow Store", "bot": "woocommerce", "base": "https://yellowstore.jo", "status": "ready"},        # Irbid, Anker reseller
+    {"name": "Al-Aryan Mobile", "bot": "woocommerce", "base": "https://alaryanmobile.com", "status": "ready"},
+    {"name": "Al Mohanad Tech", "bot": "woocommerce", "base": "https://almohanadtech.com", "status": "ready"},  # Al Gardens
+    {"name": "Pro4Card", "bot": "woocommerce", "base": "https://pro4card.com", "status": "ready"},              # Jabal Al Zohour
+    {"name": "Abulawi", "bot": "woocommerce", "base": "https://abulawi.com", "status": "ready"},
+    {"name": "Jarir Store Jordan", "bot": "shopify", "base": "https://jarirstore.com", "status": "ready"},
+    {"name": "BMS", "bot": "shopify", "base": "https://bmsmena.com", "status": "ready"},                        # Abdoun Square
+    {"name": "NaserTech", "bot": "shopify", "base": "https://nasertech.com", "status": "ready"},
+    {"name": "Macfront", "bot": "shopify", "base": "https://www.macfront.com", "status": "ready"},
+    {"name": "Platinum", "bot": "sitemap", "base": "https://www.platinum-jo.com", "product": r"platinum-jo\.com/items/", "status": "ready"},
+    {"name": "Compu Jordan", "bot": "sitemap", "base": "https://compujordan.com", "product": r"compujordan\.com/[^/?]{12,}$", "status": "ready"},  # Gardens
+    {"name": "GDS", "bot": "sitemap", "base": "https://gds.jo", "product": r"gds\.jo/[^/?]{12,}$", "status": "ready"},        # Wasfi Al Tal St
+    {"name": "CSE", "bot": "sitemap", "base": "https://cse.jo", "product": r"cse\.jo/[^/?]{12,}$", "status": "ready"},        # Al-Waha Circle
+    {"name": "White Angel", "bot": "sitemap", "base": "https://whiteangeljo.com", "product": r"whiteangeljo\.com/shop-categories/[^/?]+/?$", "status": "ready"},  # Al Bayader
+    {"name": "Midas", "bot": "sitemap", "base": "https://mcc-jo.com", "child": "sitemap_products", "product": r"mcc-jo\.com/(?!sitemap)", "status": "ready"},       # Gardens
+    {"name": "Ammar Mobile", "bot": "sitemap", "base": "https://ammarmobile.com", "child": "sitemap-products", "product": r"ammarmobile\.com/[^?]{8,}$", "status": "ready"},
+    # Gamers JO shows no prices to a plain reader; Al-Ruwwad answers 403.
 
     # Golden Connector: exclusive Anker agent ("Anker Jordan"), Mobile Street, 7th Circle
     {"name": "Anker Jordan", "bot": "shopify", "base": "https://www.goldjo.com", "status": "ready"},
