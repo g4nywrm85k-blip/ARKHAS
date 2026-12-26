@@ -139,8 +139,12 @@ IKEA_KIND = [(k, re.compile(p, re.I)) for k, p in [
 STORE_CAT_SKIP = re.compile(r"cookware|toy|perfume|watches$|watches\b(?<!smart watches)|textile|عطور|شنط|أدوات|عدد|car care|بودرة|كريم|skin care|hardware & tools|construction", re.I)
 
 
+SAFE = re.compile(r"(?:(?:dishwasher|microwave|freezer|oven|fridge)(?:[ ,&/-]|&amp;|and)*)+(?:safe|proof|friendly)\b", re.I)  # "dishwasher safe" is not a dishwasher
+
+
 def kind_of(title, cat):
     """Kind of product, or '' if it is not electronics / a home appliance."""
+    title = SAFE.sub(" ", title)
     if NOT_ELECTRONICS.search(title) or TOOLS.search(title):
         return ""
     # "TV + free wall bracket", "Laptop with bag": judge by the part before the extra
@@ -928,6 +932,9 @@ def write_site(d, meta, items, offers, hist, dump, drops, shops, full):
             if n == 16:
                 break
         (d / f"c-{s}.json").write_text(dump(v), encoding="utf-8")
+        # the first two pages of a big section, in the page's own order, so it opens at once while the rest is still loading
+        if len(v) > 1500:
+            (d / f"f-{s}.json").write_text(dump(sorted(v, key=lambda p: (-bool(p["x"]), -bool(p["g"]), -(p["k"] > 1), -p["d"], -p["k"]))[:96]), encoding="utf-8")
     (d / "deals.json").write_text(dump(deals[:1500]), encoding="utf-8")
     (d / "top.json").write_text(dump({**meta, "total": len(items), "cats": {s: len(by[s]) for s in order if by[s]}, "order": order, "kinds": kinds,
                                       "deals": [p["i"] for p in front], "cut": few, "items": list(top.values())}), encoding="utf-8")
@@ -1190,7 +1197,7 @@ def main(csv_path, out="site/list.json"):
                 r[k] = round(r[k] * RATE, 2) if r[k] else r[k]
     by_code = {}  # model number -> a picture
     for r in keep:
-        if r.get("image") and not CLOSED.search(r["image"]):
+        if r.get("image") and not CLOSED.search(r["image"]) and not LATER.search(r["image"]):
             for c in r["f"]["title_codes"]:
                 if len(c) >= 6 and re.search(r"\d", c) and re.search(r"[A-Z]", c):
                     by_code.setdefault((r["kind"], c), r["image"])
@@ -1424,16 +1431,18 @@ def stable_id(g):
     return hashlib.sha1("|".join(key).encode()).hexdigest()[:10]
 
 
-# picture files these shops keep closed to other websites: phones only get an error
-CLOSED = re.compile(r"clean-acabes-gcp|mediatekjo\.com|^https?://[^/]+https?:")
+# picture files that do not open, or only say "no picture"
+CLOSED = re.compile(r"mediatekjo\.com|^https?://[^/]+https?:|placeholder", re.I)
+LATER = re.compile(r"clean-acabes-gcp")  # these did not always open: used when no other shop has a picture
 
 
 def shown_image(offers, by_code, kind):
     """A picture that opens: from any shop that sells it, or of exactly the same model number."""
-    u = next((o["image"] for o in offers if o.get("image") and not CLOSED.search(o["image"])), "")
+    good = [o["image"] for o in offers if o.get("image") and not CLOSED.search(o["image"])]
+    u = next((x for x in good if not LATER.search(x)), "")
     if not u:
         u = next((by_code[(kind, c)] for o in offers for c in sorted(o["f"]["title_codes"], key=len, reverse=True) if (kind, c) in by_code), "")
-    return u
+    return u or next(iter(good), "")
 
 
 def small_image(url):
