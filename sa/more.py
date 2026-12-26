@@ -16,6 +16,14 @@ def extra():
     O=re.compile(r'large-appliances|computer/laptops|electronics/(television|home-ent|audio)|video|small-appliances/(food|home-env)|electronic-games|mobiles-tablets/(mobiles|tablets|wearable)(?!.*(?:case|cover|protector|strap|band))',re.I)
     A=[a for a in dict.fromkeys(A) if not re.search(r'/p/MP',a) and re.search(r'/p/(\w+)',a) and not O.search(a) and not SKIP.search(a) and '/furniture' not in a]
     print('eXtra rest',len(A)); return read('eXtra',mix([a for a in A if mine(a)]))
+def extramp():
+    """Products of the other sellers on eXtra's own site, in our sections."""
+    A=[]
+    for x in locs('https://www.extra.com/en-sa/sitemap.xml'):
+        if '/Product-' in x: A+=locs(x); time.sleep(1)
+    A=[a for a in dict.fromkeys(A) if re.search(r'/p/MP',a) and not SKIP.search(a) and not re.search(r'/furniture|fashion|beauty|grocery|watch-?es',a,re.I)]
+    from collections import Counter as C
+    print('eXtra other sellers',len(A),C(a.split('/en-sa/')[-1].split('/')[0] for a in A).most_common(25),flush=True); return read('eXtra',mix([a for a in A if mine(a)]))
 def jarir():
     A=[]
     for x in locs('https://www.jarir.com/sa-en/sitemap_sa_en.xml'):
@@ -83,7 +91,7 @@ def one(n,base,tidy=lambda t:t):
 def decathlon(): return one('Decathlon','https://decathlon.com.sa/en',lambda t:re.sub(r'\s+',' ',re.sub(r'\s\d{7}$','',t)).strip())
 def samsonite(): return one('Samsonite','https://samsonite.com.sa',lambda t:'Samsonite '+t.strip() if 'samsonite' not in t.lower() else t)
 R=[]
-try: R=dict(saco=saco,alsaif=alsaif,extra=extra,jarir=jarir,mumz=mumz,decathlon=decathlon,samsonite=samsonite)[SHOP]()
+try: R=dict(saco=saco,alsaif=alsaif,extra=extra,extramp=extramp,jarir=jarir,mumz=mumz,decathlon=decathlon,samsonite=samsonite)[SHOP]()
 except Exception as e: print('FAILED',repr(e)[:600])
 R=[r for r in R if r.get('price') and r.get('title')]; os.makedirs('out',exist_ok=True); day=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date().isoformat()
 if R:
