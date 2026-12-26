@@ -186,6 +186,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:n
 .say .x{position:absolute;top:-15px;inset-inline-start:-15px;width:32px;height:32px;border-radius:50%;border:2.5px solid #141109;background:#ffd23f;font-weight:800;line-height:1;padding:0}
 @keyframes up{from{opacity:0;transform:translateY(12px) scale(.92)}}
 .pn{position:fixed;z-index:16;bottom:max(14px,env(safe-area-inset-bottom));inset-inline-end:14px;width:390px;height:min(640px,calc(100dvh - 90px));display:flex;flex-direction:column;background:#fffbea;border:3px solid #141109;border-radius:22px;box-shadow:6px 6px 0 #ffd23f,0 18px 50px rgba(20,17,9,.35);overflow:hidden;animation:up .25s ease-out}
+@media(max-width:760px){.me{bottom:calc(env(safe-area-inset-bottom) + 72px)}.say{bottom:calc(env(safe-area-inset-bottom) + 116px)}}
 @media(max-width:560px){.pn{inset-inline:0;bottom:0;width:auto;height:min(86dvh,720px);border-width:3px 0 0;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(20,17,9,.4)}}
 .hd{display:flex;align-items:center;gap:10px;background:#141109;color:#fff;padding:9px 12px;flex:none}
 .hd svg{width:46px;height:46px;flex:none}.hd b{display:block;font-size:18px;font-weight:900;line-height:1.15}.hd small{color:#d9cfa8;font-size:13px}
@@ -602,10 +603,10 @@ say.querySelector(".x").addEventListener("click",()=>{say.hidden=true;SS("hb-hi"
 q(".cl").addEventListener("click",close);q(".again").addEventListener("click",start);
 pn.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();close()}});
 q(".f").addEventListener("submit",e=>{e.preventDefault();const s=inp.value.trim();if(!s)return;inp.value="";log.querySelectorAll(".ch").forEach(x=>x.remove());user(s);{const w=s.toLowerCase().replace(/[\s/]+/g," ").slice(0,60);if(!/@|(?:[\d٠-٩][\s-]?){7,}/.test(w))hit("habib-asked/"+w)}const ab=nrm(s).split(/[^a-z0-9\u0621-\u064a]+/).some(w=>AZ[w]&&!SOFT.has(w));if(/[\u0621-\u064a]/.test(s)||ab)tongue(true);else if((s.match(/[a-z]{2,}/gi)||[]).length>1&&!/^[\w\s-]*\d[\w\s-]*$/.test(s)||/^(?:hi+|hello|hey|help|thanks?)\W*$/i.test(s))tongue(false);const f=HUMAN.test(clean(s))?0:ask;ask=null;(f||free)(s)});
-// the hello next to him: once per visit, after the language is chosen
-function hello(){if(SS("hb-hi")||!pn.hidden)return;const lp=document.getElementById("lp");if(lp&&!lp.hidden)return setTimeout(hello,1500);
+// the hello next to him: only the first time someone lands on the home page
+function hello(){if(LS("hb-hi")||SS("hb-hi")||location.hash||location.pathname!=="/"||!pn.hidden)return;const lp=document.getElementById("lp");if(lp&&!lp.hidden)return setTimeout(hello,1500);
   say.querySelector("p").innerHTML=T("<b>Hi, I'm Habib!</b>Your smart shopping assistant. How can I help?","<b>مرحبا، أنا حبيب!</b>مساعدك الذكي بالتسوّق. كيف بقدر أساعدك؟");
-  say.classList.remove("j");say.hidden=false;me.classList.add("hi");setTimeout(()=>{if(!say.hidden){say.hidden=true;SS("hb-hi","1")}},14000)}
+  say.classList.remove("j");say.hidden=false;me.classList.add("hi");LS("hb-hi","1");setTimeout(()=>{if(!say.hidden){say.hidden=true;SS("hb-hi","1")}},7000)}
 // when nobody needs him he keeps himself busy; now and then he says something. Quiet for people who turned animations off
 const MOVES={dance:5400,flip:1500,cool:5600,hide:5400,lift:5400,walk:5600,look:3200,sleep:9500};
 const JOKES={dance:T("I dance when prices drop.","برقص كل ما ينزل سعر."),flip:T("Your turn.","دورك."),cool:T("Too cool to overpay.","أنا ما بدفع زيادة."),hide:T("Has the traffic cleared?","خلصت الأزمة؟"),lift:T("Found one cheaper!","لقيتها أرخص!"),walk:T("Just checking store number 59…","رايح أشوف المحل رقم 59…"),look:T("Still thinking?","لسا بتفكر؟"),sleep:T("Wake me when you've decided…","صحّيني لما تقرر…")};

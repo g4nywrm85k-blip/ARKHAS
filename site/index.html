@@ -123,6 +123,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .empty{color:var(--mut);padding:30px 0}
 </style>
 <main class="band"><div class="wrap">
+<nav class="cbar" id="cbar" hidden></nav>
 <div id="vHome"></div>
 <style>
 .sh{background:var(--card);border:2px solid var(--k);border-radius:18px;box-shadow:6px 6px 0 var(--k);padding:18px;margin-bottom:24px;display:grid;gap:12px}
@@ -238,12 +239,29 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .fbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fbtn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);font-weight:700;cursor:pointer}
 .fbtn[aria-expanded=true]{background:var(--k);color:var(--y)}
-.fp{background:var(--card);border:2px solid var(--k);border-radius:16px;box-shadow:4px 4px 0 var(--k);padding:14px;margin-bottom:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;align-items:end}
-.fp label{display:grid;gap:4px;font-size:14px;font-weight:700}
-.fp select,.fp input[type=number]{width:100%;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:0 10px;font-weight:500}
-.fp label.ck{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
-.fp .ck input{width:20px;height:20px;accent-color:var(--o)}
-.clr{min-height:44px;border:0;background:transparent;color:var(--o);font-weight:800;cursor:pointer;text-align:start;padding:0}
+.fp{background:var(--card);border:2px solid var(--k);border-radius:18px;box-shadow:4px 4px 0 var(--k);margin-bottom:20px;display:flex;flex-direction:column;overflow:hidden}
+.fp[hidden]{display:none}
+.fh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:2px solid var(--line);font-size:20px}
+.fh button{width:40px;height:40px;border-radius:50%;border:0;background:var(--line);font-size:16px;cursor:pointer;color:inherit}
+.fb{padding:4px 16px 12px;overflow:auto;overscroll-behavior:contain}
+.fp fieldset{border:0;padding:12px 0;margin:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+.fp legend{font-weight:800;font-size:15px;float:left;width:100%;padding:0}
+.pl{cursor:pointer}.pl input{position:absolute;opacity:0;pointer-events:none}
+.pl span{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.pl small{color:var(--mut);font-size:12px}
+.pl input:checked+span{background:var(--k);border-color:var(--k);color:var(--y)}.pl input:checked+span small{color:var(--y)}
+.pl input:focus-visible+span{outline:3px solid var(--o)}
+.pm{min-height:40px;border:0;background:transparent;color:var(--o);font-weight:800;cursor:pointer}
+.pr2{display:flex;gap:10px;width:100%}.pr2 input{flex:1;min-width:0;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.sw{padding-top:6px}
+.fp label.ck{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;min-height:46px;font-size:15px;font-weight:700;cursor:pointer}
+.fp .ck input{appearance:none;width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;margin:0;cursor:pointer}
+.fp .ck input:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.fp .ck input:checked{background:var(--o)}.fp .ck input:checked:after{left:23px}
+.ff{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:2px solid var(--line);background:var(--card)}
+.clr{min-height:44px;border:0;background:transparent;color:var(--o);font-weight:800;cursor:pointer;padding:0 4px}.clr:disabled{opacity:.35}
+#fdone{flex:1;min-height:50px;border:0;border-radius:12px;background:var(--y);color:var(--k);font-weight:900;font-size:16px;cursor:pointer}
+@media(max-width:760px){.fp{position:fixed;left:0;right:0;bottom:0;max-height:86vh;z-index:2147483646;margin:0;border-radius:22px 22px 0 0;border-width:2px 0 0;box-shadow:0 0 0 100vmax rgba(20,17,9,.55)}body.fopen{overflow:hidden}}
 #fcount{color:var(--mut);margin:-6px 0 14px;font-size:15px}
 </style>
 
@@ -297,6 +315,30 @@ footer{background:var(--k);color:#a99f80;font-size:14px;border-top:1px solid #2a
 </div></section>
 <footer class="band"><div class="wrap" data-t>Prices come from store websites and update every morning. Always check the final price at the store before you buy. We count visits, searches, questions to Habib and store clicks, and use Microsoft Clarity to see how pages are used (taps and scrolling), without cookies and never who you are.</div><div class="wrap" style="margin-top:12px"><a href="#sell" data-t>Add your store</a> · <a href="/ar/" hreflang="ar" lang="ar">كل الأقسام والأسعار</a> · <a href="/en/" hreflang="en">All categories and prices</a></div></footer>
 
+<style>
+.cbar{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}.cbar[hidden]{display:none}.cbar::-webkit-scrollbar{display:none}
+.cbar a{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px;text-decoration:none;color:inherit;white-space:nowrap}
+.cbar a.on{background:var(--k);border-color:var(--k);color:var(--y)}
+.tabs,.menu{display:none}
+@media(max-width:760px){
+.top nav{display:none}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:14;background:#15120b;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs a,.tabs button{display:grid;justify-items:center;gap:2px;min-height:48px;align-content:center;border:0;background:none;color:#fffbea;font-family:inherit;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
+.tabs a.on,.tabs button[aria-expanded=true]{color:#ffd23f}
+.menu:not([hidden]){display:block;position:fixed;inset:0;z-index:2147483646;background:rgba(20,17,9,.55)}
+.mbox{position:absolute;left:0;right:0;bottom:0;max-height:86vh;display:flex;flex-direction:column;background:var(--card);border-radius:22px 22px 0 0;overflow:hidden}
+.mbox .fh button{width:40px;height:40px;border-radius:50%;border:0;background:var(--line);cursor:pointer;color:inherit}
+.mbody{overflow:auto;padding:16px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px}
+.mgrid a{display:grid;justify-items:center;gap:6px;text-decoration:none;color:inherit;font-weight:700;font-size:13px;text-align:center}
+.mgrid i{width:64px;height:64px;border-radius:50%;background:#fff;color:#15120b;display:grid;place-items:center;border:2px solid var(--k);box-shadow:3px 3px 0 var(--k)}.mgrid svg{width:30px;height:30px}
+.mlinks{display:grid;margin-top:16px;border-top:2px solid var(--line)}
+.mlinks a{min-height:48px;display:flex;align-items:center;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none;color:inherit}
+}
+</style>
+<nav class="tabs" id="tabs"></nav>
+<div class="menu" id="menu" hidden></div>
 <script>
 {
 const AR={"Seen it on Instagram?":"شفته على إنستغرام؟","Buy all":"اشتري الكل","Open the cart":"افتح السلة","Open each store. Your cart there is already filled, and you pay the store directly.":"افتح كل متجر. سلتك هناك جاهزة ومعبّاية، وبتدفع للمتجر مباشرة.","Not in these stores, open them from the list below:":"مش موجودة بهالمتاجر، افتحها من القائمة تحت:","Best offers":"أفضل العروض","Weekly deals":"عروض الأسبوع","Contact us":"تواصل معنا","Price drops":"لقطات الأسبوع","Newlyweds":"للعرسان","Getting married?":"قرّب عرسك؟","See the list":"شوف القائمة","The newlywed home list":"قائمة العرسان","Everything a new home needs, with the cheapest price in Jordan for one real model of each. Untick what you don't need and the total changes.":"كل إشي بيحتاجه البيت الجديد، مع أرخص سعر بالأردن لموديل حقيقي من كل نوع. شيل اللي ما بدك إياه، والمجموع بيتغيّر.","At the cheapest stores":"من أرخص المتاجر","At the most expensive":"من أغلى المتاجر","You save":"بتوفّر","Price history of the whole list":"تاريخ سعر القائمة كاملة","The total of the items you ticked, at the cheapest store for each. An item we started tracking later counts at its first price.":"مجموع الأغراض اللي اخترتها، من أرخص متجر لكل غرض. الغرض اللي بدأنا نتابعه بعدين محسوب بأول سعر إله.","Tick at least one item.":"اختار غرض واحد على الأقل.","Stores":"المتاجر","Price drops this week":"لقطات الأسبوع","Own a store? Add it here":"عندك متجر؟ أضفه هون","Add your store":"أضف متجرك","Cheapest":"الأرخص","Visit store":"زيارة المتجر","Write a review":"اكتب تقييم","No reviews yet. Bought from this store? Be the first.":"ما في تقييمات لسا. اشتريت من هالمتجر؟ كن أول واحد.","This store is not on the site today.":"هالمتجر مش موجود على الموقع اليوم.","We compare each store's price with its own price a week ago. No big drops right now, so check back tomorrow morning.":"منقارن سعر كل متجر مع سعره قبل أسبوع. ما في نزول كبير حالياً، ارجع بكرا الصبح.","Put your store on Habibi Deals.":"خلّي متجرك على حبيبي ديلز.","Shoppers compare prices here, then go to your website to buy. Being listed is free right now.":"الناس بتقارن الأسعار هون، وبعدها بتروح على موقعك تشتري. الإضافة مجانية حالياً.","Send us your store with this form.":"ابعثلنا معلومات متجرك بهالنموذج.","We check that it is a real store in Jordan with clear prices in JOD.":"منتأكد إنه متجر حقيقي بالأردن وأسعاره واضحة بالدينار.","Your prices appear on the site and update every morning.":"أسعارك بتظهر على الموقع وبتتحدث كل صباح.","The cheapest price always comes first.":"السعر الأرخص دايماً بطلع بالأول.","Search":"بحث","Search phones, TVs, tools, toys…":"ابحث عن موبايل، شاشة، عدة، لعبة…","Search products":"ابحث عن منتج",
@@ -417,7 +459,7 @@ part:"Spare parts",security:"Security cameras & locks",seccam:"Security cameras"
 printer3d:"3D printers & scanners",filament3d:"3D filament & resin",part3d:"3D printer parts",carseat:"Car seats",stroller:"Strollers",diaper:"Diapers & wipes",feeding:"Feeding",babygear:"Baby gear",baby:"Baby care",lego:"LEGO",doll:"Dolls",boardgame:"Board games & puzzles",toycar:"Toy cars & RC",blocks:"Building blocks",plush:"Soft toys",craft:"Crafts & dough",outdoortoy:"Outdoor toys",toy:"Other toys",book:"Activity books",calculator:"Calculators",pencilcase:"Pencil cases",lunchbox:"Lunch boxes",backpack:"Backpacks & school bags",luggage:"Luggage",bag:"Other bags",toolbox:"Tool boxes & bags",drill:"Drills & hammers",powertool:"Power tools",bits:"Drill bits & blades",airtool:"Compressors & air tools",welding:"Welding",pressurewasher:"Pressure washers",generator:"Generators",pump:"Water pumps",measure:"Measuring tools",garden:"Garden tools",grill:"Grills",paint:"Paint & glue",plumbing:"Plumbing",electrical:"Electrical & lighting",safety:"Safety gear",lock:"Locks & door hardware",ladder:"Ladders",handtool:"Hand tools",hardware:"Other hardware",notebook:"Notebooks & paper",writing:"Pens & pencils",art:"Art supplies",office:"Office supplies",stationery:"Other stationery",perfume:"Perfume",nails:"Nails",makeup:"Makeup",sun:"Sun care",oral:"Oral care",haircare:"Hair care",supplement:"Vitamins & supplements",skincare:"Skin care",bodycare:"Body care",beautycare:"Other beauty",treadmill:"Treadmills & machines",weights:"Weights",bike:"Bikes & scooters",ball:"Ball sports",swim:"Swimming",camping:"Camping",fitness:"Fitness",sport:"Other sports",bottle:"Bottles & flasks",cookware:"Pots & pans",bakeware:"Baking",knife:"Knives & cutlery",tableware:"Tableware",foodstore:"Food storage",kitchentool:"Kitchen tools",caracc:"Car accessories",
 geyser:"Water heaters",heatpump:"Heat pumps",robotvac:"Robot vacuums",vacuum:"Vacuums",washdry:"Washer dryers",dishwasher:"Dishwashers",washer:"Washing machines",hairdryer:"Hair dryers & stylers",dryer:"Clothes dryers",shaver:"Shavers & trimmers",fridge:"Fridges & freezers",microwave:"Microwaves",airfryer:"Air fryers",hood:"Hoods",hob:"Hobs",cooker:"Gas cookers",oven:"Ovens",multicooker:"Rice & pressure cookers",coffee:"Coffee machines",kettle:"Kettles",blender:"Blenders",mixer:"Mixers",foodproc:"Food processors",juicer:"Juicers",toaster:"Toasters & grills",iron:"Irons & steamers",heater:"Heaters",ac:"Air conditioners",fan:"Fans",air:"Air purifiers",water:"Water coolers"};
 const gbName=g=>g>=1024?g/1024+" TB":g+" GB";
-let base=[],F={},FK="",PF=null;
+let base=[],F={},FK="",PF=null,OPEN={};
 const FT={t:(p,v)=>p.t===v,b:(p,v)=>p.b===v,w:(p,v)=>p.w&&p.w.includes(+v),gb:(p,v)=>p.gb===+v,z:(p,v)=>p.z===+v,
   lo:(p,v)=>p.p>=+v,hi:(p,v)=>p.p<=+v,x:p=>p.x,o:p=>p.x&&p.o,k:p=>p.k>1};
 const pass=(p,skip)=>{for(const k in F)if(k!==skip&&F[k]!==""&&F[k]!==false&&!FT[k](p,F[k]))return false;return true};
@@ -438,18 +480,26 @@ function apply(){
 function panel(){
   // each list counts what is left with the other filters on, so no choice leads to an empty page
   const count=(k,get)=>{const m=new Map();for(const p of base)if(pass(p,k))for(const v of [].concat(get(p)))if(v!==undefined&&v!=="")m.set(v,(m.get(v)||0)+1);return m};
-  const sel=(k,name,m,label,cmp)=>{const cur=F[k]??"";const ks=[...m.keys()];if(cur!==""&&!ks.some(v=>String(v)===String(cur)))ks.push(cur);
+  const sel=(k,name,m,label,cmp)=>{const cur=F[k]??"";let ks=[...m.keys()];if(cur!==""&&!ks.some(v=>String(v)===String(cur)))ks.push(cur);
     if(ks.length<2&&cur==="")return "";ks.sort(cmp);
-    return `<label>${t(name)}<select name="${k}"><option value="">${t("All")}</option>${ks.map(v=>`<option value="${esc(v)}"${String(v)===String(cur)?" selected":""}>${esc(label(v))} (${m.get(v)||0})</option>`).join("")}</select></label>`};
+    const long=ks.length>9,open=OPEN[k];
+    if(long&&!open){const top=new Set([...ks].sort((a,b)=>(m.get(b)||0)-(m.get(a)||0)).slice(0,8).map(String));if(cur!=="")top.add(String(cur));ks=ks.filter(v=>top.has(String(v)))}
+    const pill=(v,l,n)=>`<label class="pl"><input type="radio" name="${k}" value="${esc(v)}"${String(v)===String(cur)?" checked":""}><span>${esc(l)}${n?` <small>${n.toLocaleString("en")}</small>`:""}</span></label>`;
+    return `<fieldset><legend>${t(name)}</legend>${pill("",t("All"))}${ks.map(v=>pill(v,label(v),m.get(v)||0)).join("")}${long?`<button type="button" class="pm" data-open="${k}">${open?T("Show less","أقل"):T("Show all","الكل")}</button>`:""}</fieldset>`};
   const num=(a,b)=>a-b,az=(a,b)=>String(a).localeCompare(String(b));
   const st=v=>D.stores[+v].name,ty=v=>t(KN[v]||v);
   const ck=(k,l)=>`<label class="ck"><input type="checkbox" name="${k}"${F[k]?" checked":""}>${t(l)}</label>`;
   const f=document.activeElement&&$("fp").contains(document.activeElement)?document.activeElement.name:"";
-  $("fp").innerHTML=sel("t","Type",count("t",p=>p.t),ty,(a,b)=>az(ty(a),ty(b)))+sel("b","Brand",count("b",p=>p.b),v=>v,az)+sel("w","Store",count("w",p=>p.w||[]),st,(a,b)=>az(st(a),st(b)))+
+  const sc=$("fp").querySelector(".fb"),y=sc?sc.scrollTop:0;
+  $("fp").innerHTML=`<div class="fh"><b>${t("Filters")}</b><button type="button" id="fx" aria-label="${T("Close","إغلاق")}">✕</button></div><div class="fb">`+
+    sel("t","Type",count("t",p=>p.t),ty,(a,b)=>az(ty(a),ty(b)))+sel("b","Brand",count("b",p=>p.b),v=>v,az)+
     sel("gb","Storage",count("gb",p=>p.gb),gbName,num)+sel("z","Screen size",count("z",p=>p.z),v=>v+'"',num)+
-    `<label>${t("Price from (JOD)")}<input type="number" name="lo" min="0" inputmode="decimal" value="${esc(F.lo??"")}"></label><label>${t("Price to (JOD)")}<input type="number" name="hi" min="0" inputmode="decimal" value="${esc(F.hi??"")}"></label>`+
-    ck("x","In stock")+ck("o","On sale")+ck("k","In 2+ stores")+(nF()?`<button class="clr" type="button" id="clr">${t("Clear all")}</button>`:"");
-  if(f){const e=$("fp").elements[f];e&&e.focus()}
+    `<fieldset><legend>${T("Price (JOD)","السعر (د.أ)")}</legend><div class="pr2"><input type="number" name="lo" min="0" inputmode="decimal" placeholder="${T("From","من")}" aria-label="${t("Price from (JOD)")}" value="${esc(F.lo??"")}"><input type="number" name="hi" min="0" inputmode="decimal" placeholder="${T("To","إلى")}" aria-label="${t("Price to (JOD)")}" value="${esc(F.hi??"")}"></div></fieldset>`+
+    sel("w","Store",count("w",p=>p.w||[]),st,(a,b)=>az(st(a),st(b)))+
+    `<div class="sw">${ck("x","In stock")}${ck("o","On sale")}${ck("k","In 2+ stores")}</div></div>`+
+    `<div class="ff"><button class="clr" type="button" id="clr"${nF()?"":" disabled"}>${t("Clear all")}</button><button type="button" id="fdone">${T(`Show ${list.length.toLocaleString("en")} products`,`اعرض ${list.length.toLocaleString("en")} منتج`)}</button></div>`;
+  $("fp").querySelector(".fb").scrollTop=y;
+  if(f){let e=$("fp").elements[f];if(e&&!e.focus)e=[...e].find(x=>x.checked);e&&e.focus({preventScroll:true})}
 }
 function sortList(){
   const s=$("sort").value,q=FK.startsWith("q:"),ac=p=>p.c==="Accessories"?1:0;  // searching "iphone 17": the phones before their cases
@@ -638,7 +688,11 @@ const day=k=>new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8));
 const fmtDay=k=>day(k).toLocaleDateString(LOC,{day:"numeric",month:"short"});
 const todayKey=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
 
-function show(v){for(const x of ["vHome","vGrid","vProd","vSell"])$(x).hidden=x!==v;$("home").hidden=v!=="vHome"}
+function show(v){for(const x of ["vHome","vGrid","vProd","vSell"])$(x).hidden=x!==v;$("home").hidden=v!=="vHome";
+  const home=v==="vHome",h=location.hash;$("weekly").hidden=$("shops").hidden=!home;$("cbar").hidden=home;
+  for(const a of $("cbar").children){const on=a.getAttribute("href")===h;a.classList.toggle("on",on);if(on&&!home)$("cbar").scrollLeft+=a.getBoundingClientRect().left-$("cbar").getBoundingClientRect().left-12}
+  for(const a of $("tabs").querySelectorAll("a"))a.classList.toggle("on",a.getAttribute("href")===(h||"#"));
+}
 const wait=name=>{SQ++;$("sortl").hidden=false;$("shead").innerHTML="";$("wide").hidden=true;$("gTitle").textContent=name;$("grid").innerHTML=`<p class="empty">${t("Loading…")}</p>`;$("more").hidden=true;$("fbtn").hidden=true;$("fcount").textContent="";show("vGrid");scrollTo(0,0)};
 // a store's own page: its prices, where it is the cheapest, and what buyers said
 const own=p=>{p._h=nrm(p.n+" "+p.b+" "+p.c+" "+(p.m||""));p._c=p.n.toLowerCase().replace(/\s+/g,"");return p};
@@ -689,6 +743,15 @@ function route(){
 }
 
 $("cats").innerHTML=CATS.filter(c=>c[0]!=="Other").map(([n,s,ic])=>`<a href="#c-${s}"><i>${ic}</i>${esc(t(n))}</a>`).join("");
+$("cbar").innerHTML=CATS.filter(c=>c[0]!=="Other").map(([n,s])=>`<a href="#c-${s}">${esc(t(n))}</a>`).join("");
+{const ic=d=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+$("tabs").innerHTML=`<a href="#" data-home>${ic("M3 11l9-8 9 8M5 10v10h14V10")}<span>${T("Home","الرئيسية")}</span></a><button type="button" id="mb" aria-expanded="false" aria-controls="menu">${ic("M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z")}<span>${T("Categories","الأقسام")}</span></button><a href="#deals">${ic("M5 19L19 5M7.5 7.5h.01M16.5 16.5h.01")}<span>${T("Deals","العروض")}</span></a><a href="#saved">${ic("M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z")}<span>${T("Saved","المحفوظة")}</span></a>`;
+$("menu").innerHTML=`<div class="mbox"><div class="fh"><b>${T("Categories","الأقسام")}</b><button type="button" data-x aria-label="${T("Close","إغلاق")}">✕</button></div><div class="mbody"><div class="mgrid">${$("cats").innerHTML}</div><div class="mlinks">${[...document.querySelectorAll(".top nav a")].map(a=>a.outerHTML).join("")}<a href="#sell">${t("Add your store")}</a></div></div></div>`;
+const mo=o=>{$("menu").hidden=!o;$("mb").setAttribute("aria-expanded",o);document.body.classList.toggle("fopen",o)};
+$("mb").addEventListener("click",()=>mo($("menu").hidden));
+$("menu").addEventListener("click",e=>{if(e.target===$("menu")||e.target.closest("[data-x],a"))mo(false)});
+addEventListener("hashchange",()=>mo(false));addEventListener("keydown",e=>{if(e.key==="Escape")mo(false)});
+$("tabs").querySelector("[data-home]").addEventListener("click",e=>{$("q").value="";if(!location.hash){e.preventDefault();route();scrollTo(0,0)}})}
 $("sf").addEventListener("submit",e=>{e.preventDefault();clearTimeout(QT);sgHide();$("q").blur();const q=$("q").value.trim();if(!q||!D)return;if(location.hash){history.pushState(null,"",location.pathname);trail("")}search(q);scrollTo(0,0)});
 let QT;
 // suggestions while typing: kinds of products, brand + kind, then products with their price
@@ -740,10 +803,12 @@ addEventListener("resize",()=>{if(!sg.hidden)sgPlace()});addEventListener("scrol
 $("q").addEventListener("input",()=>{clearTimeout(QT);const q=$("q").value.trim();if(!q){sgHide();return route()}sgLoad();QT=setTimeout(sgDraw,60)});
 $("sort").addEventListener("change",()=>{$("grid").innerHTML="";shown=0;sortList();more()});
 $("more").addEventListener("click",more);
-$("fbtn").addEventListener("click",()=>{const o=$("fp").hidden;$("fp").hidden=!o;$("fbtn").setAttribute("aria-expanded",o);if(o)panel()});
+const fpOpen=o=>{$("fp").hidden=!o;$("fbtn").setAttribute("aria-expanded",o);document.body.classList.toggle("fopen",o);if(o){OPEN={};panel()}};
+$("fbtn").addEventListener("click",()=>fpOpen($("fp").hidden));
+addEventListener("hashchange",()=>fpOpen(false));addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("fp").hidden)fpOpen(false)});
 $("fp").addEventListener("change",e=>{const x=e.target;if(!x.name)return;F[x.name]=x.type==="checkbox"?x.checked:x.value;apply()});
 $("fp").addEventListener("submit",e=>e.preventDefault());
-$("fp").addEventListener("click",e=>{if(e.target.id==="clr"){F={};apply()}});
+$("fp").addEventListener("click",e=>{const id=e.target.id,o=e.target.dataset.open;if(id==="clr"){F={};apply()}else if(id==="fx"||id==="fdone"||e.target===$("fp"))fpOpen(false);else if(o){OPEN[o]=!OPEN[o];panel()}});
 // Back: the site keeps its own trail of pages, so it works when a product was opened from Instagram, Google or a shared link,
 // and it returns to the same place in the list.
 let TR=[location.hash],CL=false,RS=0;const SCR={};
@@ -779,6 +844,6 @@ const s0=d.stores.length,day0=new Date(d.updated+"T12:00").toLocaleDateString(LO
 }).catch(()=>{$("vHome").innerHTML=`<p class="empty">${t("Prices could not load. Please try again in a minute.")}</p>`});
 }
 </script>
-<script src="habib.js?14" defer></script>
+<script src="habib.js?15" defer></script>
 </body>
 </html>
