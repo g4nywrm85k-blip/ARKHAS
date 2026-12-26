@@ -1,0 +1,5 @@
+Tamkeen to read 2791 at the same time 1 own limit 0.0
+   Tamkeen 2000 of 2791 2741 s
+Tamkeen read 2791 no data 0 bad {} fast 3745 s
+tamkeen saved 2780 Counter({'OutOfStock': 1557, 'InStock': 1223}) with offer 0 []
+[{"store": "Tamkeen", "title": "Platinum top loading water cooler, 3 taps (hot - normal - cold), white", "brand": "Platinum", "sku": "WD-6310W", "mpn": "", "gtin": "", "price": 599, "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://images.tamkeenstores.com.sa/assets/new-media/6a0c8682a867b4e944985f4aa636ec981699274778.webp", "url": "https://tamkeenstores.com.sa/en/product/platinum-top-loading-water-cooler-3-taps-wd-6310w"}, {"store": "Tamkeen", "title": "Samsung, French Door Refrigerator (21 CuFt, 595 L), Ice-Maker, Steel", "brand": "Samsung", "sku": "RH69B8031SL", "mpn": "", "gtin": "", "price": 4999, "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://images.tamkeenstores.com.sa/assets/new-media/04c41fc8c1138d1661fae1dd9c18638f1681385663.webp", "url": "https://tamkeenstores.com.sa/en/product/samsung-french-door-refrigerator-21-c

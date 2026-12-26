@@ -1,0 +1,6 @@
+Alsaif Gallery to read 2420 at the same time 1 own limit 0.0
+NOLD Alsaif Gallery https://alsaifgallery.com/SA_en/p-29357/wireless-plastic-headphones-noise-cancellation-bluetooth-support-8040024.html 193607 [] []
+   Alsaif Gallery 2000 of 2420 2968 s
+Alsaif Gallery read 2410 no data 1 bad {404: 9} fast 3591 s
+alsaif saved 2203 Counter({'InStock': 1492, 'OutOfStock': 711}) with offer 0 []
+[{"store": "Alsaif Gallery", "title": "Midea 95M90M1S Built-in Electric Oven, 2500W, 93L, 10 Programs - Silver Black", "brand": "Midea", "sku": "MPSH95M90M1S", "mpn": "", "gtin": "", "price": "3108", "old": "4149", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//7/4/74bf61f61956ad4334252c552fc86707b3b1acc790f9f98ed3d5425a3936d66c.jpeg", "url": "https://alsaifgallery.com/SA_en/p-21288/midea-95m90m1s-built-in-electric-oven-2500w-93l-10-programs-silver-black-6944271652480.html"}, {"store": "Alsaif Gallery", "title": "Tornado Th-Lx18Chk Split Air Conditioner, 18100 Btu, 1.5 Ton, Cooling Only - White", "brand": "TORNADO", "sku": "MPTOTH-LX18CHK", "mpn": "", "gtin": "", "price": "1696", "old": "2299", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//m/p/mptoth

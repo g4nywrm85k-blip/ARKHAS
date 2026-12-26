@@ -1,0 +1,5 @@
+Jarir to read 2755 at the same time 1 own limit 1.0
+   Jarir 2000 of 2755 2153 s
+Jarir read 2752 no data 0 bad {404: 3} fast 2939 s
+jarir saved 2752 Counter({'InStock': 2449, 'OutOfStock': 303}) with offer 0 []
+[{"store": "Jarir", "title": "HP Series 7 Pro 27\" LED QHD (Quad HD) Portable Monitor - Jarir Bookstore KSA", "brand": "HP", "sku": "681860", "mpn": "9E0Y9UTA2N", "gtin": "", "price": "1499.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ak-asset.jarir.com/akeneo-prod/asset/d/6/1/1/d61122a95c3faf23527c9bf20910fc98b15251e2_681860.jpg", "url": "https://www.jarir.com/sa-en/hp-series-7-pro-lcd-monitors-681860.html"}, {"store": "Jarir", "title": "Samsung LS27DG302EMXU 27\" LED FHD (Full HD) Gaming Monitor - Jarir Bookstore KSA", "brand": "Samsung", "sku": "654959", "mpn": "LS27DG302EMXU", "gtin": "8806095535371", "price": "599.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ak-asset.jarir.com/akeneo-prod/asset/e/3/e/8/e3e89316fc5dbb1e54d577c2831483b62a389bbf_654959.jpg", "url": "https://www.jarir.com/sa-en/samsung-ls27dg302em
