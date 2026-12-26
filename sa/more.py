@@ -88,10 +88,26 @@ def one(n,base,tidy=lambda t:t):
         if len(P)<250: break
         time.sleep(1.5)
     print(n,'read',len(R)); return R
+def gccgamers():
+    return read('GCC Gamers',mix([u for u in locs('https://gccgamers.com/sa/sitemap.xml') if '/sa/product/' in u]) if not PART else [])
+def pcpalace():
+    A=[]
+    for x in locs('https://pcpalace.com.sa/sitemap.xml'):
+        if 'products' in x: A+=[u for u in locs(x) if '/en/products/' in u]
+    return read('PC Palace',mix([u for u in dict.fromkeys(A) if mine(u)]))
+def ikea():
+    A=[]
+    for x in locs('https://www.ikea.com/sitemaps/sitemap.xml'):
+        if 'prod-en-SA' in x: A+=[u for u in locs(x) if '/sa/en/p/' in u]
+    return read('IKEA',mix([u for u in dict.fromkeys(A) if mine(u)]))
+def mamas():
+    A=[u for u in locs('https://en.mamasandpapas.com.sa/sitemap-0-image-ProductCatalog_en_SA_mnp.xml') if u.endswith('.html')]
+    W=re.compile(r'dress(?!-up)|t-?shirt|shirt|trouser|jogger|pyjama|romper|sleepsuit|bodysuit|cardigan|jumper|legging|shorts|socks|jacket|coat|pramsuit|dungaree|all-in-one|outfit|\bhat\b|mitten|shoes?|bootie|skirt|blouse|sweat|jeans|top-|vest|swim|bib-set-of|tights|hoodie|polo|waistcoat|suit-?set|piece-set',re.I)
+    return read('Mamas & Papas',mix([u for u in dict.fromkeys(A) if not W.search(u.rsplit('/',1)[-1])]) if not PART else [])
 def decathlon(): return one('Decathlon','https://decathlon.com.sa/en',lambda t:re.sub(r'\s+',' ',re.sub(r'\s\d{7}$','',t)).strip())
 def samsonite(): return one('Samsonite','https://samsonite.com.sa',lambda t:'Samsonite '+t.strip() if 'samsonite' not in t.lower() else t)
 R=[]
-try: R=dict(saco=saco,alsaif=alsaif,extra=extra,extramp=extramp,jarir=jarir,mumz=mumz,decathlon=decathlon,samsonite=samsonite)[SHOP]()
+try: R=dict(saco=saco,alsaif=alsaif,extra=extra,extramp=extramp,jarir=jarir,mumz=mumz,decathlon=decathlon,samsonite=samsonite,gccgamers=gccgamers,pcpalace=pcpalace,ikea=ikea,mamas=mamas)[SHOP]()
 except Exception as e: print('FAILED',repr(e)[:600])
 R=[r for r in R if r.get('price') and r.get('title')]; os.makedirs('out',exist_ok=True); day=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date().isoformat()
 if R:
