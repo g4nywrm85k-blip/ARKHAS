@@ -69,6 +69,7 @@ jobs:
           json.dump(good, open("data/good.json", "w", encoding="utf-8"), ensure_ascii=False)
           PY
       - run: python match.py
+      - run: python sug.py site
       # the newlywed list's "Buy all" button; the site still goes out without it
       - run: python carts.py
         continue-on-error: true

@@ -62,11 +62,17 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .top nav{display:flex;gap:4px;flex:none}
 .top nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px;min-height:44px;display:grid;place-items:center}
 .top nav a:hover{background:#2a2414}
+.sug{position:fixed;z-index:30;background:#fff;color:#141109;border:3px solid var(--k);border-radius:16px;box-shadow:5px 5px 0 var(--k);overflow:auto;overscroll-behavior:contain;padding:6px}
+.sug a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px;border-radius:10px;text-decoration:none;color:#141109;font-size:16px;line-height:1.3}
+.sug a[aria-selected=true]{background:var(--y)}@media(hover:hover){.sug a:hover{background:#fff1b8}.sug a[aria-selected=true]:hover{background:var(--y)}}
+.sug i{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:9px;background:#fffbea;overflow:hidden}.sug i svg{width:24px;height:24px}.sug i img{width:100%;height:100%;object-fit:contain;background:#fff}
+.sug span{flex:1;min-width:0}.sug span small{display:block;color:#6b6350;font-size:13.5px}.sug .n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sug em{flex:none;font-style:normal;font-weight:800;white-space:nowrap}
+.sug .all{border-top:2px solid #eadfb8;border-radius:0 0 10px 10px;margin-top:4px;font-weight:700}
 @media(max-width:760px){.top .wrap{flex-wrap:wrap}.top form{order:3;flex-basis:100%}.top nav a{padding:8px 10px;font-size:15px}}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="#" onclick="document.getElementById('q').value='';if(!location.hash)route()"><b><svg aria-hidden="true" viewBox="150 150 780 780" width="30" height="30"><path d="M728 252 L352 828" stroke="#141109" stroke-width="104" stroke-linecap="round"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(352 392) rotate(-8) scale(3.1)" fill="#ff5a1f"></path><path d="M0 42 C-14 30 -50 8 -50 -18 C-50 -36 -37 -46 -24 -46 C-12 -46 -4 -39 0 -30 C4 -39 12 -46 24 -46 C37 -46 50 -36 50 -18 C50 8 14 30 0 42Z" transform="translate(732 708) rotate(-8) scale(3.1)" fill="#ff5a1f"></path></svg></b>Habibi Deals</a><a class="svb" id="svb" href="#saved"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.400A4.900 4.900 0 0 1 7.400 3.500c1.900 0 3.600 1 4.600 2.700 1-1.700 2.700-2.700 4.600-2.700a4.900 4.900 0 0 1 4.900 4.900c0 3.600-2.500 7.100-9.500 12.100z" fill="#ff5a1f"/></svg><i id="svn" hidden></i></a><button class="lang" id="lang" type="button"></button>
-<form id="sf" role="search"><input id="q" type="search" placeholder="Search phones, TVs, tools, toys…" aria-label="Search products" autocomplete="off"><button data-t>Search</button></form>
+<form id="sf" role="search"><input id="q" type="search" placeholder="Search phones, TVs, tools, toys…" aria-label="Search products" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug"><button data-t>Search</button></form>
 <nav><a href="#deals" data-t>Best offers</a><a href="#drops" data-t>Price drops</a><a href="#newlyweds" data-t>Newlyweds</a><a href="#stores" data-t>Stores</a><a href="#weekly" data-t>Weekly deals</a><a href="#contact" data-t>Contact us</a></nav>
 </div></header>
 
@@ -356,6 +362,7 @@ const CATS=[
 ["Other","other",`<svg viewBox="0 0 24 24" ${S}><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg>`]];
 const ICON=Object.fromEntries(CATS.map(c=>[c[0],c[2]]));
 const SLUG=Object.fromEntries(CATS.map(c=>[c[1],c[0]]));
+const lgw=x=>x.replace(/(^|\s)(?:ال|ل) ?جي(?=\s|$)/g,"$1lg");  // "ال جي" is the brand LG
 const AL={ps5:"playstation 5",ps4:"playstation 4",tv:"tv",mac:"macbook",fridge:"refrigerator"};
 let D=null,I=[],byId={},list=[],shown=0,title="";
 const cache={};
@@ -404,19 +411,19 @@ part:"Spare parts",security:"Security cameras & locks",seccam:"Security cameras"
 printer3d:"3D printers & scanners",filament3d:"3D filament & resin",part3d:"3D printer parts",carseat:"Car seats",stroller:"Strollers",diaper:"Diapers & wipes",feeding:"Feeding",babygear:"Baby gear",baby:"Baby care",lego:"LEGO",doll:"Dolls",boardgame:"Board games & puzzles",toycar:"Toy cars & RC",blocks:"Building blocks",plush:"Soft toys",craft:"Crafts & dough",outdoortoy:"Outdoor toys",toy:"Other toys",book:"Activity books",calculator:"Calculators",pencilcase:"Pencil cases",lunchbox:"Lunch boxes",backpack:"Backpacks & school bags",luggage:"Luggage",bag:"Other bags",toolbox:"Tool boxes & bags",drill:"Drills & hammers",powertool:"Power tools",bits:"Drill bits & blades",airtool:"Compressors & air tools",welding:"Welding",pressurewasher:"Pressure washers",generator:"Generators",pump:"Water pumps",measure:"Measuring tools",garden:"Garden tools",grill:"Grills",paint:"Paint & glue",plumbing:"Plumbing",electrical:"Electrical & lighting",safety:"Safety gear",lock:"Locks & door hardware",ladder:"Ladders",handtool:"Hand tools",hardware:"Other hardware",notebook:"Notebooks & paper",writing:"Pens & pencils",art:"Art supplies",office:"Office supplies",stationery:"Other stationery",perfume:"Perfume",nails:"Nails",makeup:"Makeup",sun:"Sun care",oral:"Oral care",haircare:"Hair care",supplement:"Vitamins & supplements",skincare:"Skin care",bodycare:"Body care",beautycare:"Other beauty",treadmill:"Treadmills & machines",weights:"Weights",bike:"Bikes & scooters",ball:"Ball sports",swim:"Swimming",camping:"Camping",fitness:"Fitness",sport:"Other sports",bottle:"Bottles & flasks",cookware:"Pots & pans",bakeware:"Baking",knife:"Knives & cutlery",tableware:"Tableware",foodstore:"Food storage",kitchentool:"Kitchen tools",caracc:"Car accessories",
 geyser:"Water heaters",heatpump:"Heat pumps",robotvac:"Robot vacuums",vacuum:"Vacuums",washdry:"Washer dryers",dishwasher:"Dishwashers",washer:"Washing machines",hairdryer:"Hair dryers & stylers",dryer:"Clothes dryers",shaver:"Shavers & trimmers",fridge:"Fridges & freezers",microwave:"Microwaves",airfryer:"Air fryers",hood:"Hoods",hob:"Hobs",cooker:"Gas cookers",oven:"Ovens",multicooker:"Rice & pressure cookers",coffee:"Coffee machines",kettle:"Kettles",blender:"Blenders",mixer:"Mixers",foodproc:"Food processors",juicer:"Juicers",toaster:"Toasters & grills",iron:"Irons & steamers",heater:"Heaters",ac:"Air conditioners",fan:"Fans",air:"Air purifiers",water:"Water coolers"};
 const gbName=g=>g>=1024?g/1024+" TB":g+" GB";
-let base=[],F={},FK="";
+let base=[],F={},FK="",PF=null;
 const FT={t:(p,v)=>p.t===v,b:(p,v)=>p.b===v,w:(p,v)=>p.w&&p.w.includes(+v),gb:(p,v)=>p.gb===+v,z:(p,v)=>p.z===+v,
   lo:(p,v)=>p.p>=+v,hi:(p,v)=>p.p<=+v,x:p=>p.x,o:p=>p.x&&p.o,k:p=>p.k>1};
 const pass=(p,skip)=>{for(const k in F)if(k!==skip&&F[k]!==""&&F[k]!==false&&!FT[k](p,F[k]))return false;return true};
 const nF=()=>Object.values(F).filter(v=>v!==""&&v!==false).length;
 function grid(items,name,key,head){
   $("shead").innerHTML=head||"";$("sort").options[0].text=t(head?"Where it is cheapest":"Biggest saving");
-  key=key||name;if(key!==FK){FK=key;F={}}  // keep the filters when coming back from a product
+  key=key||name;if(PF){FK=key;F=PF;PF=null}else if(key!==FK){FK=key;F={}}  // keep the filters when coming back from a product
   base=items;title=name;$("gTitle").textContent=name;apply();
 }
 function apply(){
   list=base.filter(p=>pass(p));shown=0;$("grid").innerHTML="";
-  const n=nF();$("fbtn").textContent=t("Filters")+(n?` (${n})`:"");
+  const n=nF(),kt=F.t&&!FK.includes(":")&&KN[F.t]?t(KN[F.t]):"",kl=F.b&&/^[A-Z][a-z]/.test(kt)?kt[0].toLowerCase()+kt.slice(1):kt;$("gTitle").textContent=kt?(F.b?RTL?kt+" "+F.b:F.b+" "+kl:kt):title;$("fbtn").textContent=t("Filters")+(n?` (${n})`:"");
   $("fcount").textContent=n?T(`${list.length.toLocaleString("en")} of ${base.length.toLocaleString("en")} products`,`${list.length.toLocaleString("en")} من ${base.length.toLocaleString("en")} منتج`):"";
   $("fbtn").hidden=!base.length;
   if(!$("fp").hidden)panel();
@@ -465,7 +472,7 @@ const find=w=>{const br=new Set(I.map(p=>nrm(p.b||""))),whole={};for(const o of 
   return I.filter(p=>w.every(o=>o.some(x=>x.startsWith("k:")?p.t===x.slice(2):whole[x]?whole[x].test(p._h):p._h.includes(x)||(/\d/.test(x)&&p._c.includes(x)))))};
 let SQ=0;
 async function search(q,all){
-  const id=++SQ,q1=nrm(q),w=(/dryer|نشاف/.test(q1)?q1:q1.replace(/heat[ -]?pumps?|هيت ?بمب|مضخ(?:ه|ات) (?:ال)?حراري(?:ه|ات)/," بمب ").replace(/(?:electric )?water[ -]?heaters?|سخان(?:ات)? (?:ماء|مياه|مي)(?=\s|$)/," geyser ").replace(/solar heaters?/," solar geyser ")).trim().split(/\s+/).filter(Boolean).map(x=>[AL[x]||x,...(SY[x]||SY[x.replace(/^ال/,"")]||[])]);
+  const id=++SQ,q1=lgw(nrm(q)),w=(/dryer|نشاف/.test(q1)?q1:q1.replace(/heat[ -]?pumps?|هيت ?بمب|مضخ(?:ه|ات) (?:ال)?حراري(?:ه|ات)/," بمب ").replace(/(?:electric )?water[ -]?heaters?|سخان(?:ات)? (?:ماء|مياه|مي)(?=\s|$)/," geyser ").replace(/solar heaters?/," solar geyser ")).trim().split(/\s+/).filter(Boolean).map(x=>[AL[x]||x,...(SY[x]||SY[x.replace(/^ال/,"")]||[])]);
   if(!w.length)return;
   const draw=busy=>{const r=find(w);grid(r,busy&&!r.length?T(`Searching “${q}”…`,`عم نبحث عن “${q}”…`):T(`${r.length} results for “${q}”`,`${r.length} نتيجة لـ “${q}”`),"q:"+q);if(busy&&!r.length)$("grid").innerHTML="";show("vGrid")};
   $("wide").hidden=true;draw(true);
@@ -654,10 +661,11 @@ function route(){
   const h=location.hash.slice(1),pg=h.startsWith("p-")?"/product":h?"/"+h:"/";
   if(h!==lastHit||!route.n){route.n=1;lastHit=h;hit(pg,"")}
   if(h.startsWith("p-"))return product(h.slice(2));
+  if(!h.startsWith("c-"))PF=null;
   if(h.startsWith("c-")&&SLUG[h.slice(2)]){const c=SLUG[h.slice(2)],s=h.slice(2);const go=()=>{grid(SEC[s]||[],t(c));show("vGrid")};
     if(SEC[s]){go();return scrollTo(0,0)}
     wait(t(c));const on=()=>location.hash.slice(1)===h;let first=false;
-    if(D.cats[s]>1500&&$("sort").value==="deal")get(`d/f-${s}.json`).then(m=>{if(!m||SEC[s]||!on())return;first=true;grid(m.map(prep),t(c));$("fbtn").hidden=$("sortl").hidden=true;$("fcount").textContent=t("Loading…");if(shown>=list.length)$("more").hidden=true;show("vGrid")});  // the first products now, the rest in a few seconds
+    if(!PF&&D.cats[s]>1500&&$("sort").value==="deal")get(`d/f-${s}.json`).then(m=>{if(!m||SEC[s]||!on())return;first=true;grid(m.map(prep),t(c));$("fbtn").hidden=$("sortl").hidden=true;$("fcount").textContent=t("Loading…");if(shown>=list.length)$("more").hidden=true;show("vGrid")});  // the first products now, the rest in a few seconds
     return section(s).then(()=>{$("sortl").hidden=false;if(!on()||first&&!SEC[s])return;if(!first)return go();const n=shown,y=scrollY;go();while(shown<n&&shown<list.length)more();scrollTo(0,y)})}
   if(h==="deals"){wait(t("Best offers in Jordan today"));return get("d/deals.json").then(m=>{if(location.hash!=="#deals")return;$("sort").value="deal";grid((m||[]).map(prep),t("Best offers in Jordan today"));show("vGrid")})}
   if(h==="drops"){const n=t("Price drops this week");wait(n);return get("d/drops.json").then(m=>{if(location.hash!=="#drops")return;$("sort").value="deal";grid((m||[]).map(own),n,"drops");
@@ -675,8 +683,55 @@ function route(){
 }
 
 $("cats").innerHTML=CATS.filter(c=>c[0]!=="Other").map(([n,s,ic])=>`<a href="#c-${s}"><i>${ic}</i>${esc(t(n))}</a>`).join("");
-$("sf").addEventListener("submit",e=>{e.preventDefault();clearTimeout(QT);const q=$("q").value.trim();if(!q||!D)return;if(location.hash){history.pushState(null,"",location.pathname);trail("")}search(q);scrollTo(0,0)});
-let QT;$("q").addEventListener("input",()=>{clearTimeout(QT);const q=$("q").value.trim();if(!q)return route();if(q.length>=3&&D&&!location.hash)QT=setTimeout(()=>search(q),450)});
+$("sf").addEventListener("submit",e=>{e.preventDefault();clearTimeout(QT);sgHide();$("q").blur();const q=$("q").value.trim();if(!q||!D)return;if(location.hash){history.pushState(null,"",location.pathname);trail("")}search(q);scrollTo(0,0)});
+let QT;
+// suggestions while typing: kinds of products, brand + kind, then products with their price
+let SG=null,SP=[],SX=[],SI=-1;const sg=document.createElement("div");sg.id="sug";sg.className="sug";sg.hidden=true;sg.setAttribute("role","listbox");document.body.append(sg);
+const sgLoad=()=>{if(SG||!D)return;SG={T:[],B:[]};get("d/sug.json").then(x=>{if(!x){SG=null;return}
+    const back={};for(const k in SY)for(const o of SY[k])if(o.startsWith("k:"))(back[o.slice(2)]=back[o.slice(2)]||[]).push(k);
+    x.T.forEach(r=>{const e=KN[r[0]]||r[0];r.w=nrm(e+" "+t(e)).split(/[^a-z0-9\u0621-\u064a]+/).filter(Boolean);r.y=back[r[0]]||[]});x.K=Object.fromEntries(x.T.map(r=>[r[0],r]));
+    x.B.forEach(r=>r.w=nrm(r[0]).split(/[^a-z0-9\u0621-\u064a]+/).filter(Boolean));SG=x;sgDraw();
+    get("d/sugp.json").then(p=>{SP=(p||[]).map(r=>{r.h=" "+nrm(r[1]+" "+r[5]).replace(/[^a-z0-9\u0621-\u064a.+]+/g," ");return r});sgDraw()})})};
+const sgHide=()=>{sg.hidden=true;SI=-1;$("q").setAttribute("aria-expanded","false");$("q").removeAttribute("aria-activedescendant")};
+const sgPlace=()=>{const r=$("sf").getBoundingClientRect(),vh=(window.visualViewport||{}).height||innerHeight;sg.style.cssText=`top:${r.bottom+6}px;left:${r.left}px;width:${r.width}px;max-height:${Math.max(180,vh-r.bottom-16)}px`};
+function sgFind(q){
+  // a word fits a kind by its English or Arabic name, or by the other words people use for it
+  const W=lgw(nrm(q)).split(/[^a-z0-9\u0621-\u064a.+]+/).filter(Boolean).map(x=>{const y=x.replace(/^ال(?=..)/,""),alt=[x,y];
+    if(y.length>2)for(const k in SY)if(k.startsWith(y))for(const o of SY[k])if(!o.startsWith("k:")&&/^[a-z]/.test(o))alt.push(o);
+    return [...new Set(alt)]});if(!W.length||!SG)return [];
+  const kw=(r,a)=>a.some(x=>r.w.some(w=>w.startsWith(x)))?2:a.some(x=>x.length>2&&r.y.some(w=>w.startsWith(x)))?1:0,bw=(r,a)=>a.some(x=>r.w.some(w=>x.length>2?w.startsWith(x):w===x)),top=(r,a)=>a.some(x=>r.w[0].startsWith(x))?5:0,ex=(r,a)=>a.some(x=>r.y.includes(x))?7:0;
+  const K=SG.T.map(r=>{const s=W.map(a=>kw(r,a));return s.every(Boolean)?[r,Math.max(Math.min(...s)*10+top(r,W[0]),ex(r,W[0])*2+10)+Math.log10(r[2])]:0}).filter(Boolean).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  let B=SG.B.filter(r=>SG.K[r[1]]&&W.some(a=>bw(r,a))&&W.every(a=>bw(r,a)||kw(SG.K[r[1]],a))).sort((a,b)=>b[2]-a[2]);
+  if(K.length&&!B.length)B=SG.B.filter(r=>r[1]===K[0][0]).slice(0,3);
+  const ks=new Set(K.slice(0,3).map(r=>r[0]));
+  const P=SP.map(r=>{let s=0;for(const a of W){const m=a.some(x=>r.h.includes(" "+x)),k=!m&&SG.K[r[4]]&&kw(SG.K[r[4]],a);if(!m&&!k)return 0;s+=m?2:1}
+    return [r,s*3+(ks.has(r[4])?4:0)-(r[6]==="Accessories"&&!ks.has(r[4])?6:0)+Math.min(r[7],8)/4+(r[2]?1:0)]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
+  const kb=(b,k)=>{let n=t(KN[k]||k);if(b&&/^[A-Z][a-z]/.test(n))n=n[0].toLowerCase()+n.slice(1);return b?RTL?`${esc(n)} <bdi>${esc(b)}</bdi>`:`${esc(b)} ${esc(n)}`:esc(n)},cnt=n=>T(`${n.toLocaleString("en")} products`,`${n.toLocaleString("en")} منتج`),sec=k=>SG.K[k][1],ic=k=>ICON[SLUG[sec(k)]]||ICON.Other;
+  return [...K.slice(0,B.length?3:4).map(r=>({h:"#c-"+r[1],f:{t:r[0]},x:`<i>${ic(r[0])}</i><span><b>${kb("",r[0])}</b><small>${cnt(r[2])}</small></span>`})),
+    ...B.slice(0,K.length?3:5).map(r=>({h:"#c-"+sec(r[1]),f:{t:r[1],b:r[0]},x:`<i>${ic(r[1])}</i><span>${kb(r[0],r[1])}<small>${cnt(r[2])}</small></span>`})),
+    ...P.map(r=>({h:"#p-"+r[0],x:`<i>${pic({g:r[2],c:r[6],i:r[0]})}</i><span><span class="n" dir="auto">${esc(r[1])}</span><small>${nStores(r[7])}</small></span><em>${jd(r[3])}</em>`}))];
+}
+function sgDraw(){
+  const q=$("q").value.trim();if(document.activeElement!==$("q")||q.length<2||!D)return sgHide();
+  SX=sgFind(q);SX.push({q,x:`<i><svg viewBox="0 0 24 24" fill="none" stroke="#141109" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i><span>${T(`See all results for “${esc(q)}”`,`شوف كل النتائج لـ “${esc(q)}”`)}</span>`});
+  SI=-1;sg.innerHTML=SX.map((x,i)=>`<a role="option" id="sg${i}" aria-selected="false"${x.q?' class="all"':""} href="${x.h?esc(x.h):"#"}" data-n="${i}">${x.x}</a>`).join("");
+  sgPlace();sg.hidden=false;sg.scrollTop=0;$("q").setAttribute("aria-expanded","true");$("q").removeAttribute("aria-activedescendant");
+}
+function sgGo(x){
+  sgHide();$("q").blur();if(x.q)return $("sf").requestSubmit();
+  if(x.f){PF=x.f;$("q").value="";$("fp").hidden=true;$("fbtn").setAttribute("aria-expanded","false")}
+  if(location.hash===x.h)route();else location.hash=x.h;
+}
+sg.addEventListener("mousedown",e=>e.preventDefault());  // keep the keyboard focus in the box
+sg.addEventListener("click",e=>{const a=e.target.closest("a");if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();e.stopPropagation();sgGo(SX[+a.dataset.n])});
+$("q").addEventListener("focus",()=>{sgLoad();sgDraw()});$("q").addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==$("q"))sgHide()},150));
+$("q").addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!sg.hidden){e.preventDefault();return sgHide()}
+  if(sg.hidden)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const n=SX.length;SI=e.key==="ArrowDown"?(SI+1)%n:(SI<=0?n:SI)-1;[...sg.children].forEach((a,i)=>a.setAttribute("aria-selected",i===SI));sg.children[SI].scrollIntoView({block:"nearest"});$("q").setAttribute("aria-activedescendant","sg"+SI)}
+  else if(e.key==="Enter"&&SI>=0){e.preventDefault();sgGo(SX[SI])}});
+addEventListener("resize",()=>{if(!sg.hidden)sgPlace()});addEventListener("scroll",()=>{if(!sg.hidden)sgPlace()},{passive:true});
+$("q").addEventListener("input",()=>{clearTimeout(QT);const q=$("q").value.trim();if(!q){sgHide();return route()}sgLoad();QT=setTimeout(sgDraw,60)});
 $("sort").addEventListener("change",()=>{$("grid").innerHTML="";shown=0;sortList();more()});
 $("more").addEventListener("click",more);
 $("fbtn").addEventListener("click",()=>{const o=$("fp").hidden;$("fp").hidden=!o;$("fbtn").setAttribute("aria-expanded",o);if(o)panel()});
