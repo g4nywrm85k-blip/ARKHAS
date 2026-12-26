@@ -68,5 +68,5 @@ with open(sys.argv[1],'w',newline='',encoding='utf8') as f:
             ok=('InStock' in r['stock'] or 'Limited' in r['stock']) and not re.search('out',r['stock2'],re.I)
             if r['store'] in ('Zagzoog','Infiniarc') and STK and not r.get('shop'): ok=STK.get(r['url'],'') in ('add to cart','in stock')
             if r['store']=='eXtra' and not r['stock2'].startswith('qty'): continue  # old reading without real stock
-            w.writerow(dict(store=r['store'],title=t,variant='',sku=m,price_jod=a/RATE,old_price_jod=o/RATE if o>a else '',in_stock=ok,url=r['url'],image=r['image'],category=cat(t,r['url']) or more(r),note=offer(r),scraped_at=r.get('read_on') or DAY,vendor=r['brand'],gtin=r['gtin'])); n+=1
+            w.writerow(dict(store=r['store'],title=t,variant='',sku=m,price_jod=a/RATE,old_price_jod=o/RATE if o>a else '',in_stock=ok,url=r['url'],image=r['image'],category='IKEA: '+t if r['store']=='IKEA' else cat(t,r['url']) or more(r),note=offer(r),scraped_at=r.get('read_on') or DAY,vendor=r['brand'],gtin=r['gtin'])); n+=1
 print(n,'model number found in the address or picture:',found,'sets left out',sets)
