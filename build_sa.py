@@ -1,5 +1,6 @@
 """Saudi draft page: takes site/index.html and writes the Saudi version to the folder given. Not public."""
 import re,sys,shutil,pathlib,json
+LIVE='live' in sys.argv; sys.argv=[x for x in sys.argv if x!='live']  # live = the public page at habibideal.com/sa/
 out=pathlib.Path(sys.argv[1]); s=open('site/index.html',encoding='utf8').read()
 def rep(a,b,n=1):
     global s
@@ -61,8 +62,17 @@ for l in open('site_sa_words.txt',encoding='utf8'):
 s=s.replace('microwave:"Microwaves"','cooler:"Air coolers",microwave:"Microwaves"',1).replace('"Air purifiers":"','"Air coolers":"مكيفات صحراوية","Air purifiers":"',1)
 left=sorted(set(re.findall(r'.{25}(?:Jordan|JOD|أردن|دينار).{15}',s))); print('left',len(left),left[:12])
 out.mkdir(parents=True,exist_ok=True); (out/'index.html').write_text(s,encoding='utf8')
+if LIVE:
+    s=s.replace('<div class="draft">Saudi draft, not public · 🇸🇦 نسخة تجريبية</div>','').replace('<meta name="robots" content="noindex,nofollow">','')
+    s=re.sub(r'<meta name="claude:search"[^>]*>','<meta name="claude:search" content="Price comparison website for Saudi Arabia, in Arabic and English. Shoppers search a product, browse sections and see each store price in riyals, cheapest first.">',s,count=1)
+    s=re.sub(r'<title>.*?</title>','<title>حبيبي ديلز السعودية Habibi Deals | مقارنة أسعار المحلات في السعودية</title><meta name="description" content="قارن أسعار الجوالات والشاشات والمكيفات والأجهزة المنزلية والعدد والألعاب بين محلات السعودية، واعرف أرخص سعر. Compare prices in Saudi Arabia, free, in Arabic and English."><link rel="canonical" href="https://habibideal.com/sa/"><meta property="og:type" content="website"><meta property="og:site_name" content="Habibi Deals"><meta property="og:url" content="https://habibideal.com/sa/"><meta property="og:title" content="حبيبي ديلز السعودية | Habibi Deals KSA"><meta property="og:description" content="اعرف أرخص سعر في السعودية. Find the cheapest price in Saudi Arabia."><meta property="og:image" content="https://habibideal.com/logo.png">',s,count=1)
+    s=s.replace('const COUNTER=""','const COUNTER="habibideal"').replace('const hit=(path,title,event)=>{','const hit=(path,title,event)=>{path=event?"sa/"+path:"/sa"+path;',1)
+    s=s.replace('href="https://habibideal.com/">🇯🇴 الأردن','href="/" onclick="try{localStorage.setItem(\'hd-country\',\'jo\')}catch(e){}">🇯🇴 الأردن')
+    s=s.replace('</nav>','<a class="cty" href="/" onclick="try{localStorage.setItem(\'hd-country\',\'jo\')}catch(e){}">🇯🇴 الأردن</a></nav>',1)
+    s=s.replace('<script>','<script>try{localStorage.setItem("hd-country","sa")}catch(e){}</script>\n<script>',1)
+    (out/'index.html').write_text(s,encoding='utf8')
 import habib_sa
-h=habib_sa.change(open('site/habib.js',encoding='utf8').read(),len(sys.argv)>2); (out/'habib.js').write_text(h,encoding='utf8')
+h=habib_sa.change(open('site/habib.js',encoding='utf8').read(),len(sys.argv)>2); h=h.replace('fetch("/"+u','fetch("/sa/"+u').replace('e:"true"','e:"true"') if LIVE else h; h=h.replace('p:path,t:title','p:"sa/"+path,t:title') if LIVE else h; assert not LIVE or '/sa/"+u' in h; (out/'habib.js').write_text(h,encoding='utf8')
 for f in ('logo.svg','logo.png','app-180.png'): shutil.copy('site/'+f,out/f)
 if (out/'d').exists(): shutil.rmtree(out/'d')
 data={str(f.relative_to('site')):f.read_text(encoding='utf8') for f in pathlib.Path('site/d').rglob('*.json')}

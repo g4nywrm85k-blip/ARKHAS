@@ -45,6 +45,7 @@ def change(s,preview=False):
     rep('/in (?:dinar|jod','/(?:in|بال) ?(?:dinar|دينار|jod')
     rep('const num=v=>{v=+v;','const num=v=>{v=+v;if(v>=100&&Math.abs(v-Math.round(v))<.06)v=Math.round(v);')
     rep(':v.toFixed(2)}',':v.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2})}')
+    rep("His last price. Not Jordan's","His last price. Not Saudi Arabia's"); rep('like: iPhone 17 for 700. ','like: iPhone 17 for 3200. ')
     rep('All prices are in Jordanian dinars.','All prices are in Saudi riyals.')
     for a,b in [('stores in Jordan','stores in Saudi Arabia'),('from stores in Jordan','from stores in Saudi Arabia'),('comparison site for Jordan','comparison site for Saudi Arabia')]:
         if a in s: s=s.replace(a,b)
