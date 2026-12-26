@@ -1,47 +1,36 @@
-import requests,re,concurrent.futures as cf
+import requests,re,time,json
 H={"User-Agent":"HabibiDealsPriceBot/0.2 (+contact: habibi.deals11@gmail.com)"}
-C={"Yellow Store":["yellowstorejo.com","yellow-store.jo","yellowstore.jo","yellowstore-jo.com"],
-"Platinum":["platinum.jo","platinumstorejo.com","platinum-jo.com","platinumstore.jo"],
-"Al-Aryan Mobile":["alaryanmobile.com","alaryan.jo","aryanmobile.com","alaryanmobile.jo"],
-"Jarir Jordan":["jarirjordan.com","jarir.jo","jarirstore.jo","jarirstore.com"],
-"Ammar Mobile":["ammarmobile.com","ammarmobile.jo","ammar-mobile.com"],
-"BMS MENA":["bmsmena.com","bms-mena.com","bms.jo"],
-"Hawaii Telecom":["hawaiitelecom.jo","hawaii.jo","hawaiitelecom.com","hawaiijo.com"],
-"Al-Mohanad Tech":["almohanadtech.com","mohanadtech.com","al-mohanad.com","almohanad.jo"],
-"Nasertech":["nasertech.jo","nasertech.com","nasertechjo.com"],
-"Smart Tablets":["smarttablets.jo","smart-tablets.com","smarttabletsjo.com"],
-"Al-Samman":["alsammancomputer.com","samman.jo","alsamman.jo","samman-computer.com"],
-"APEX":["apex.jo","apexjo.com","apexjordan.com","apex-jo.com"],
-"Compu Jordan":["compujordan.com"],
-"GDS":["gds.jo"],
-"Gamers JO":["gamers.jo","gamers-jo.com","gamersjo.com"],
-"CSE Jordan":["cse.jo"],
-"Macfront":["macfront.jo","macfront.com","macfrontjo.com"],
-"White Angel":["whiteangel.jo","whiteangelcomputer.com","white-angel.com","whiteangeljo.com"],
-"Midas":["midascomputers.jo","midas.jo","midascomputercenter.com","mcc-jo.com"],
-"Pro4Card":["pro4card.com","pro4card.jo"],
-"Abulawi":["abulawi.com","abulawi.jo","abuluwi.com","abulawistores.com"],
-"Number One":["numberonestore.com","numberone.jo","n1store-jo.com","numberonestore.jo"],
-"Aladdin":["aladdinstore.jo","aladdinstorejo.com","aladdin.jo"],
-"Al-Ruwwad":["alruwwad.com","alruwad.jo","ruwwad.jo","alruwwad.jo"],
-"Gameak":["gameak.com","gameak.jo"]}
-def get(u):
-    try:
-        r=requests.get(u,headers=H,timeout=25); return r
-    except Exception as e: return type(e).__name__
-def one(d):
-    r=get("https://"+d+"/")
-    if isinstance(r,str): return f"{d} err {r}"
-    t=r.text
-    title=" ".join(re.findall(r"<title[^>]*>(.*?)</title>",t,re.S)[:1]).strip()[:90]
-    plat=[n for n,k in (("shopify","cdn.shopify"),("woo","woocommerce"),("opencart","catalog/view"),("salla","salla."),("zid","zid.store"),("magento","Magento"),("nop","nopCommerce")) if k in t]
-    rob=get("https://"+d+"/robots.txt"); rb=""
-    if not isinstance(rob,str) and rob.ok: rb="disallow-all" if re.search(r"(?mi)^user-agent:\s*\*[^\S\n]*\n(?:(?!user-agent).*\n)*?disallow:\s*/\s*$",rob.text) else "robots ok"
-    return f"{d} {r.status_code} {r.url[:60]} len={len(t)} JOD={len(re.findall(r'JOD|JD|د\.أ|د\.ا|دينار',t))} {plat} {rb} | {title}"
-with cf.ThreadPoolExecutor(12) as ex:
-    res={(n,d):ex.submit(one,d) for n,l in C.items() for d in l}
-    for (n,d),f in res.items():
-        s=f.result()
-        if " err " not in s: print(n,"::",s)
-    for n in C:
-        if all(" err " in res[(n,d)].result() for d in C[n]): print(n,":: NO ADDRESS FOUND")
+def get(u,**k):
+    try: return requests.get(u,headers=H,timeout=40,**k)
+    except Exception as e: return None
+def text(h): return re.sub(r"\s+"," ",re.sub(r"<(script|style).*?</\1>|<[^>]+>"," ",h,flags=re.S))
+B="yellowstore.jo platinum.jo alaryanmobile.com jarirstore.com ammarmobile.com bmsmena.com almohanadtech.com nasertech.com compujordan.com gds.jo cse.jo www.macfront.com whiteangeljo.com mcc-jo.com pro4card.com abulawi.com".split()
+for d in B:
+    b="https://"+d; print("\n=====",d)
+    home=get(b+"/"); h=home.text if home is not None else ""
+    t=text(h)
+    print(" addr:",[t[max(0,m.start()-50):m.end()+60] for m in list(re.finditer(r"Amman|Irbid|Zarqa|عمان|عمّان|إربد",t))[-2:]])
+    print(" tel:",sorted(set(re.findall(r"(?:\+?962|\b0)[ -]?(?:7[789]|6)[ -]?\d{3}[ -]?\d{3,4}",t)))[:3])
+    for name,u in (("shopify","/products.json?limit=3"),("woo","/wp-json/wc/store/v1/products?per_page=3")):
+        r=get(b+u); 
+        if r is not None and r.ok and r.headers.get("content-type","").startswith("application/json"):
+            j=r.json(); p=j.get("products") if isinstance(j,dict) else j
+            if name=="shopify": print(" SHOPIFY",[(x["title"][:40],x["variants"][0]["price"]) for x in p])
+            else: print(" WOO total",r.headers.get("x-wp-total"),[(x["name"][:40],x["prices"]["price"],x["prices"]["currency_code"],x["prices"]["currency_minor_unit"]) for x in p])
+        time.sleep(1)
+    rob=get(b+"/robots.txt"); rt=rob.text if rob is not None and rob.ok else ""
+    print(" robots:",[l for l in rt.splitlines() if re.match(r"(?i)(sitemap|crawl-delay)",l)][:4])
+    sm=[l.split(":",1)[1].strip() for l in rt.splitlines() if l.lower().startswith("sitemap")] or [b+"/sitemap.xml",b+"/index.php?route=extension/feed/google_sitemap"]
+    for s in sm[:3]:
+        r=get(s)
+        if r is None: continue
+        loc=re.findall(r"<loc>\s*(.*?)\s*</loc>",r.text)
+        print(" map",s,r.status_code,len(loc),loc[:2],loc[len(loc)//2:len(loc)//2+3])
+        if len(loc)>20:
+            u=loc[len(loc)//2].replace("&amp;","&").replace("<![CDATA[","").replace("]]>","")
+            p=get(u)
+            if p is not None: print("  page",p.status_code,"ld:",re.findall(r'"price"\s*:\s*"?[\d.]+',p.text)[:3],"meta:",re.findall(r'(?:price:amount|itemprop="price")[^>]{0,40}',p.text)[:2])
+            break
+    for k in ('class="product-layout','class="product-thumb',"product-card","product-item"):
+        if k in h: print(" card",k,h.count(k))
+    time.sleep(1)
