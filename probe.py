@@ -1,141 +1,35 @@
-import sys,re,random,time,urllib.robotparser as rp
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlsplit
-sys.path.insert(0,'sa')
-import socket
-socket.setdefaulttimeout(25)
-from lib_sa import *
-import read as R
-def top(n,U,used):
-    U=list(dict.fromkeys(U)); print(f'\n## {n}: {len(U)} product pages in its list, we read {used}',flush=True)
-    W=Counter()
-    for u in U:
-        for w in set(re.findall(r'[a-z]{4,}',urlsplit(u).path.lower())): W[w]+=1
-    print('  words',W.most_common(45)); print('  examples',random.sample(U,min(6,len(U))))
-def have(n):
-    try:
-        if n=='SACO':
-            U=[u for u in locs('https://www.saco.sa/sitemap_en.xml') if '/en/product/' in u]; top(n,U,sum(bool(R.KW.search(u) and not R.NO.search(u)) for u in U))
-        if n=='Jarir':
-            A=[]; S=locs('https://www.jarir.com/sa-en/sitemap_sa_en.xml'); print('jarir maps',len(S),S[:4])
-            for x in S[:40]: A+=locs(x) if '.xml' in x else [x]; time.sleep(1.2)
-            top(n,A,2753)
-        if n=='Alsaif':
-            U=[u for u in tree('https://alsaifgallery.com/media/sitemap/SA_en_index.xml') if '/p-' in u]; top(n,U,2410)
-        if n=='Hnak':
-            A=[]
-            for i in ('','_1','_2'): A+=locs(f'https://www.hnak.com/en-sa/media/sitemap/sitemap_extended_en_products{i}.xml'); time.sleep(1.5)
-            top(n,A,1758)
-        if n=='Almanea':
-            A=[]
-            for x in locs('https://www.almanea.sa/index_sitemap.xml'): A+=locs(x); time.sleep(1.2)
-            top(n,A,2900)
-        if n=='eXtra':
-            S=locs('https://www.extra.com/en-sa/sitemap.xml'); print('extra maps',S[:8]); A=[]
-            for x in S: A+=locs(x); time.sleep(1.2)
-            top(n,[u for u in A if '/p/' in u],8448)
-    except Exception as e: print(n,repr(e)[:200])
-NEW='''Toy Time|https://toytime.sa
-Toys R Us MENA|https://www.toysrusmena.com/sa/en
-IKEA|https://www.ikea.com/sa/en/
-Xiaomi|https://www.mi.com/sa/
-Homeworks|https://www.homeworks.com.sa
-GCC Gamers|https://gccgamers.com/en-sa
-GCC Gamers2|https://www.gccgamers.com
-PC Palace|https://pcpalace.com.sa
-Computer Shop|https://computershop.com.sa
-CShop|https://cshop.sa
-Hyper PC|https://hyperpc.sa
-Game Box|https://gamebox.sa
-Gamers Plus|https://gamersplus.sa
-Games Corner|https://gamescorner.sa
-Dream2000|https://www.dream2000.com.sa
-Raya|https://www.rayashop.com
-Axiom|https://www.axiomtelecom.com/sa-en
-Mobily shop|https://shop.mobily.com.sa
-Zain|https://eshop.sa.zain.com
-Huawei|https://consumer.huawei.com/sa-en/
-Anker|https://anker.com.sa
-Ugreen|https://ugreen.sa
-Baseus|https://baseus.sa
-Porodo|https://porodo.sa
-Green Lion|https://greenlion.sa
-Home Center|https://www.homecentre.com/sa/en
-Nesma|https://nesmatrading.com
-Al Sorayai|https://www.alsorayai.com
-Kitchen Aid|https://www.kitchenaid.sa
-Philips|https://www.philips.sa
-Dyson|https://www.dyson.sa
-Bosch tools|https://www.bosch-professional.com/sa/en
-Dewalt|https://dewalt.sa
-Tools Mart|https://toolsmart.sa
-Tools House|https://toolshouse.sa
-Adawat|https://adawat.sa
-Al Edd|https://aled.sa
-Total Tools|https://totaltools.sa
-Total Tools2|https://www.total-tools.sa
-Ingco|https://ingco.sa
-Ingco2|https://ingco.com.sa
-Speedo Tools|https://aljubail-tools.com
-Tawreed|https://tawreed.sa
-Haraj|https://hrajplus.sa
-Kidz|https://kidz.sa
-Kids Kingdom|https://kidskingdom.sa
-Baby Land|https://babyland.sa
-Baby Mart|https://babymart.sa
-Mamas and Papas|https://www.mamasandpapas.com.sa
-Early Learning|https://www.elctoys.com/sa/en
-Hamleys|https://www.hamleys.sa
-Lego|https://www.lego.sa
-Lego cert|https://legocertifiedstores.com/sa
-Sun Sand|https://www.sssports.com/en-sa
-Go Sport|https://www.go-sport.sa
-Fitness|https://fitnessworld.sa
-Paper|https://papermoon.sa
-Obeikan retail|https://www.obeikanretail.com
-Rifqa|https://www.maktaba.sa
-Kitchens|https://matbakhi.sa
-Rayyan|https://www.alrayyan-home.com
-Tupperware|https://www.tupperware.sa
-Pan Home|https://www.panhome.com/sa/en
-Danube Home|https://danubehome.com/saudi
-Cam store|https://camerastore.sa
-Photo|https://www.advancedmediatrading.com
-Cartech|https://cartech.sa
-Eddy|https://eddy.sa
-Eddy2|https://www.eddy.com.sa
-United Matbouli|https://unitedmatbouli.com
-Alhaddad|https://www.alhaddad.com.sa
-Shaker|https://shaker.com.sa
-LG shaker|https://www.lgshaker.com
-Haier|https://www.haier.com/sa
-Midea|https://midea.sa
-Toshiba|https://alabdulkarim.com
-Olayan|https://www.gce.sa
-BinDawood|https://www.bindawood.com
-Tamimi|https://shop.tamimimarkets.com
-Othaim|https://www.othaimmarkets.com
-City Flower|https://cityflower.net
-Ezdan|https://ansar.sa
-Hyper Panda|https://panda.sa
-Dukan|https://nana.sa
-Styli|https://stylishop.com'''
-def new(l):
-    n,u=l.split('|'); o=[f'\n-- {n} {u}']; base='https://'+urlsplit(u).netloc
-    try:
-        q=requests.get(base+'/robots.txt',headers=HEADERS,timeout=25); p=rp.RobotFileParser(); p.parse(q.text.splitlines() if q.status_code==200 and '<html' not in q.text[:500].lower() else []); a=p.can_fetch('HabibiDealsPriceBot',u); d=p.crawl_delay('HabibiDealsPriceBot')
-        o.append(f'   robots {q.status_code} allowed {a} delay {d}'); S=p.site_maps() or [base+'/sitemap.xml']
-        if not a: return '\n'.join(o)
-        time.sleep(1.5); h=requests.get(u,headers=HEADERS,timeout=30); T1=re.findall(r'<title[^>]*>(.*?)</title>',h.text,re.S)[:1]; o.append(f'   home {h.status_code} {len(h.text)} {h.url[:80]} {str(T1)[:120]} shopify {"cdn.shopify" in h.text} salla {"salla" in h.text.lower()} zid {"zid.store" in h.text} SAR {len(re.findall("SAR|ر.س|ريال",h.text))}')
-        if h.status_code!=200: return '\n'.join(o)
-        for x in S[:4]:
-            time.sleep(1.5); L=locs(x) if True else []; o.append(f'   map {x[:100]} -> {len(L)} {L[:3]}')
-            if L and '.xml' in L[0]:
-                Y=[y for y in L if re.search('prod',y,re.I)] or L; time.sleep(1.5); M=locs(Y[0]); o.append(f'     {len(L)} maps, first product map {Y[0][:110]} -> {len(M)} {M[1:3]}')
-    except Exception as e: o.append('   '+repr(e)[:160])
-    return '\n'.join(o)
-with ThreadPoolExecutor(16) as p:
-    F=[]
-    for r in p.map(new,NEW.split('\n')): print(r,flush=True)
-    [f.result() for f in F]
+import sys; sys.path.insert(0,'.'); sys.path.insert(0,'sa')
+import re,html,gzip,json,requests,random,time
+from bots import HEADERS,_ld_products
+def g(u):
+    try: return requests.get(u,headers=HEADERS,timeout=60)
+    except Exception as e: print('ERR',u,repr(e)[:80])
+def locs(u):
+    r=g(u)
+    if r is None or r.status_code!=200: print('map',u,r is not None and r.status_code); return []
+    b=r.content; b=gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b
+    return [html.unescape(x) for x in re.findall(r'<loc>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</loc>',b.decode('utf8','replace'))]
+def show(n,U,k=3):
+    print('\n==',n,len(U)); 
+    for u in random.sample(U,min(k,len(U))):
+        s=time.time(); r=g(u)
+        if r is None: continue
+        t=r.text; p=(_ld_products(t) or [None])[0]; print(' ',r.status_code,len(t),round(time.time()-s,1),'s',u)
+        print('    LD',json.dumps(p,ensure_ascii=False)[:700] if p else None)
+        if not p: print('    ',re.findall(r'<meta[^>]+(?:og:|price)[^>]*>',t)[:8],[t[max(0,m.start()-60):m.start()+90] for m in list(re.finditer(r'(?i)"price|SAR|ريال',t))[:6]])
+        time.sleep(1)
+for h in ('pcpalace.com.sa','gccgamers.com','www.ikea.com','mamasandpapas.com.sa','www.dewalt.sa','www.dyson.sa','www.philips.sa','panda.sa'):
+    r=g(f'https://{h}/robots.txt'); print('\nROBOTS',h,r is not None and r.status_code); print(r.text[:900] if r is not None else '')
+M=locs('https://pcpalace.com.sa/sitemap.xml'); print(M); P=[]
+for m in M:
+    if 'product' in m: P+=locs(m)
+show('PC Palace en',[u for u in P if '/en/products/' in u]); print('all',len(P)); r=g('https://pcpalace.com.sa/en/products?page=2'); print('list page',r is not None and (r.status_code,len(r.text)))
+G=locs('https://gccgamers.com/sa/sitemap.xml'); print([u for u in random.sample(G,min(12,len(G)))]); show('GCC Gamers',[u for u in G if '/category' not in u])
+M=[x for x in locs('https://www.ikea.com/sitemaps/sitemap.xml') if 'en-SA' in x]; print(M); I=[]
+for m in M:
+    if 'prod-' in m: I+=locs(m)
+show('IKEA',I)
+M=locs('https://en.mamasandpapas.com.sa/sitemap_index.xml'); print(M); show('M&P',[u for u in locs('https://en.mamasandpapas.com.sa/sitemap-0-image-ProductCatalog_en_SA_mnp.xml') if u.endswith('.html')])
+D=locs('https://dewalt.sa/sitemap.xml'); print(random.sample(D,min(8,len(D)))); show('Dewalt',[u for u in D if '/almuntaj/' in u],2)
+D=locs('https://www.dyson.sa/media/sa/sitemap_en.xml'); show('Dyson',[u for u in D if u.count('/')>5],2)
+D=locs('https://panda.sa/sitemap.xml'); print(D[-8:]); show('Panda',[u for u in locs(D[5]) if '/en/p/' in u],2)
