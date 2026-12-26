@@ -1,0 +1,5 @@
+2026-12-26
+PROBLEM
+Mediatek: could not be read (TimeoutError: Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://www.mediatekjo.com/index.php/reflectors-diffusers", waiting until "domco). Last good day: 2026-12-25
