@@ -1,13 +1,30 @@
-name: Look at Mumzworld
+name: Saudi preview, more prices
 on: {push: {branches: [look-mumz]}}
-permissions: {contents: read}
+permissions: {contents: write}
+env: {U: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"}
 jobs:
-  p:
+  pics:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt pillow && python -u pics.py
+      - run: |
+          cd o; git init -q -b t; git add .; git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "Pictures for the Saudi preview"; git push -fq "$U" t:test-sa-pics
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: saudi}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
       - run: pip install -q -r requirements.txt
-      - run: LIMIT=40 python -u sa/more.py mumz 0 2>&1 | sed 's/^/LOOK /'
+      - run: for x in "decathlon 0" "samsonite 0" "mumz 0" "mumz 1" "mumz 2"; do MINUTES=60 python -u sa/more.py $x 2>&1 | cut -c1-300; done
+      # saved where "Saudi prices, more" keeps the rest
+      - run: |
+          mkdir -p /tmp/last; if git ls-remote --exit-code --heads "$U" data-sa-more; then git clone -q --depth 1 -b data-sa-more "$U" /tmp/last; fi
+          for f in out/*.csv; do gzip -9c $f > /tmp/last/more-$(basename $f .csv).csv.gz; done
+          cd /tmp/last; rm -rf .git; git init -q -b t; git add .; git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "More Saudi prices $(date +%F)"; git push -fq "$U" t:data-sa-more
