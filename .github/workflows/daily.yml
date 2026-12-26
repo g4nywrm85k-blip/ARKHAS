@@ -41,6 +41,7 @@ jobs:
         env:
           MINUTES: ${{ inputs.minutes || '150' }}
       - run: python match.py
+      - run: python sug.py site
       # the newlywed list's "Buy all" button; the site still goes out without it
       - run: python carts.py
         continue-on-error: true

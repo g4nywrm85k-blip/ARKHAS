@@ -216,7 +216,7 @@ td.w{background:#ffe27a;font-weight:800}td a{color:#a83206;font-weight:700}
 .f button{min-width:52px;min-height:46px;border:2px solid #141109;border-radius:13px;background:#ffd23f;font-weight:900;font-size:19px}
 .dt{display:flex;gap:5px;padding:13px}.dt i{width:8px;height:8px;border-radius:50%;background:#ff5a1f;animation:dt .8s infinite alternate}.dt i:nth-child(2){animation-delay:.2s}.dt i:nth-child(3){animation-delay:.4s}@keyframes dt{to{opacity:.2;transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}`;
-const host=document.createElement("div");host.id="habib";const R=host.attachShadow({mode:"open"});
+const host=document.createElement("div");host.id="habib";host.setAttribute("data-clarity-mask","true");  const R=host.attachShadow({mode:"open"});
 R.innerHTML=`<style>${CSS}</style><div class="r" dir="${RTL?"rtl":"ltr"}" lang="${RTL?"ar":"en"}">
 <button class="me" type="button" aria-haspopup="dialog" aria-label="${T("Ask Habib, your shopping helper","اسأل حبيب، مساعدك بالتسوّق")}"><svg viewBox="-230 -270 460 570" aria-hidden="true"><g class="all">${TOYS}${BODY}<g class="top">${HEAD}${GLASS}</g>${AIR}</g></svg></button>
 <div class="say" hidden><button class="x" type="button" aria-label="${T("Close","إغلاق")}">×</button><p></p></div>
@@ -601,7 +601,7 @@ me.addEventListener("click",open);say.querySelector("p").addEventListener("click
 say.querySelector(".x").addEventListener("click",()=>{say.hidden=true;SS("hb-hi","1")});
 q(".cl").addEventListener("click",close);q(".again").addEventListener("click",start);
 pn.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();close()}});
-q(".f").addEventListener("submit",e=>{e.preventDefault();const s=inp.value.trim();if(!s)return;inp.value="";log.querySelectorAll(".ch").forEach(x=>x.remove());user(s);const ab=nrm(s).split(/[^a-z0-9\u0621-\u064a]+/).some(w=>AZ[w]&&!SOFT.has(w));if(/[\u0621-\u064a]/.test(s)||ab)tongue(true);else if((s.match(/[a-z]{2,}/gi)||[]).length>1&&!/^[\w\s-]*\d[\w\s-]*$/.test(s)||/^(?:hi+|hello|hey|help|thanks?)\W*$/i.test(s))tongue(false);const f=HUMAN.test(clean(s))?0:ask;ask=null;(f||free)(s)});
+q(".f").addEventListener("submit",e=>{e.preventDefault();const s=inp.value.trim();if(!s)return;inp.value="";log.querySelectorAll(".ch").forEach(x=>x.remove());user(s);{const w=s.toLowerCase().replace(/[\s/]+/g," ").slice(0,60);if(!/@|(?:[\d٠-٩][\s-]?){7,}/.test(w))hit("habib-asked/"+w)}const ab=nrm(s).split(/[^a-z0-9\u0621-\u064a]+/).some(w=>AZ[w]&&!SOFT.has(w));if(/[\u0621-\u064a]/.test(s)||ab)tongue(true);else if((s.match(/[a-z]{2,}/gi)||[]).length>1&&!/^[\w\s-]*\d[\w\s-]*$/.test(s)||/^(?:hi+|hello|hey|help|thanks?)\W*$/i.test(s))tongue(false);const f=HUMAN.test(clean(s))?0:ask;ask=null;(f||free)(s)});
 // the hello next to him: once per visit, after the language is chosen
 function hello(){if(SS("hb-hi")||!pn.hidden)return;const lp=document.getElementById("lp");if(lp&&!lp.hidden)return setTimeout(hello,1500);
   say.querySelector("p").innerHTML=T("<b>Hi, I'm Habib!</b>Your smart shopping assistant. How can I help?","<b>مرحبا، أنا حبيب!</b>مساعدك الذكي بالتسوّق. كيف بقدر أساعدك؟");
