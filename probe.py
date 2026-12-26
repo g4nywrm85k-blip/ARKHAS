@@ -1,55 +1,50 @@
 import sys; sys.path.insert(0,'sa'); sys.path.insert(0,'.')
 from lib_sa import *
-def maps(u,want,no='zzz'):
-    o=[]
-    for x in locs(u):
-        x=x.replace('<![CDATA[','').replace(']]>','')
-        if '.xml' in x:
-            if re.search(want,x) and not re.search(no,x): o+=[y.replace('<![CDATA[','').replace(']]>','') for y in locs(x)]
-        else: o.append(x)
-    return o
-S={'Masdar':(lambda:maps('https://www.masdaronline.com/sitemap.xml','Product-en'),'/p/'),
-'Nice':(lambda:maps('https://www.nice.com.sa/sitemap_index.xml','product'),r'/en/.*\.html'),
-'Tavola':(lambda:locs('https://www.tavolashop.com/media/sitemaps/ksa_english_sitemap.xml'),'sa-en'),
-'Ekuep':(lambda:locs('https://www.ekuep.com/storage/sitemap.xml'),'/en/'),
-'Alrimaya':(lambda:locs('https://alrimaya.com/sitemap.xml'),'.'),
-'PC City':(lambda:maps('https://pccity.com.sa/sitemap_index.xml','product-sitemap'),'.'),
-'s7abh':(lambda:maps('https://s7abh.com/sitemap.xml','products'),'/products/'),
-'Mahd Eledad':(lambda:maps('https://mahdeledad.com/sitemap.xml','sitemap-'),r'/p\d{6,}'),
-'Elburoj':(lambda:maps('https://elburoj.com/sitemap.xml','sitemap-'),r'/en/.*/p\d{6,}'),
-'Tamam':(lambda:maps('https://tamamstore.com/ar/sitemap.xml','sitemap-'),r'/p\d{6,}'),
-'Koolen':(lambda:maps('https://koolen.com.sa/ar/sitemap.xml','sitemap-'),r'/p\d{6,}'),
-'Narsom':(lambda:maps('https://narsom.com/sitemap.xml','sitemap-'),r'/p\d{6,}'),
-'Miniso':(lambda:maps('https://miniso.sa/sitemap.xml','sitemap-'),r'/p\d{6,}'),
-'Speero':(lambda:maps('https://speero.net/sitemap.xml','products'),'.')}
-SH={'Home Utensils':'https://homeutensils.com.sa','Mall of SA':'https://www.mallofsa.com','Kykbs':'https://www.kykbs.com','Wheels Bikes':'https://wheelsbikes.com','Alqudra':'https://www.alqudra.sa','Missions':'https://missions.com.sa','Bostan':'https://bostan.com.sa','Cat Shoo':'https://catshoop1.com','Highpoint':'https://highpoint.sa','NMA':'https://nmastores.com'}
-def page(n):
-    o=[]
+import urllib.robotparser as rp, socket; socket.setdefaulttimeout(25)
+L='''toysrus.com.sa www.toysrus.com.sa aletawiksa.com za.sa mobilesystems.sa naghamstore.sa ab55d.com jadeerstore.com rttoys.sa toyzer.sa khymatoys.com alassly.com alsdairi.sa alghanim-store.com
+www.fnac.sa fnac.sa www.homzmart.com homzmart.com/sa-en www.abyat.com/sa/en www.firstcry.sa www.whites.sa www.nahdionline.com www.orangebedbath.com www.orange-bedbath.com www.athome.com.sa www.redtag.sa www.maxfashion.com
+www.petshop.sa petzone.com www.petzone.com/sa www.aleefksa.com
+www.dabdoob.com/sa dabdoob.com www.toychoc.com www.babyfirst.sa www.joyalukkas.sa www.thechildrensplace.sa
+drones.sa www.djiarsstore.com arabhardware.net www.alfuttaim-homeworks.com.sa www.acehardware.sa www.aceuae.com www.elabdlibraries.com
+www.jumbo.sa www.sharafdg.com/sa www.x-cite.com www.shop.stc.com.sa www.lulu.sa
+store.unv.sa www.cctv.sa www.sahm.sa www.smart-home.sa www.lighting.sa www.nakheel-lighting.com www.alnasser-lighting.com
+www.officesupplies.sa www.office1.sa www.alwarraq.sa maktabat.com www.obeikandl.com www.rushd.com www.jamalon.com
+www.autozone.sa www.carparts.sa www.motorsa.com www.almuftah.com www.odiparts.com odiparts.com
+www.camping.sa www.sayadin.com sunandsandsports.com www.sssports.com www.adventurehq.com www.intersport.sa
+www.ounass.sa www.crateandbarrel.com.sa www.potterybarn.com.sa www.westelm.com.sa www.hm.com
+gamestation.sa www.gamestop.sa zain-games.com store.playstation.com gamezone.sa gamerzone.sa mygamez.sa
+desertcart.com.sa extrastores.com alhabibshop.com alfarisstores.com www.alshathri.com altaleb.sa alnahdi-electronics.com alandalus-stores.com alamalstores.com carrefourksa.com'''.split()
+def one(h):
+    o=[f'-- {h}']; b='https://'+h; root='https://'+h.split('/')[0]
     try:
-        f,w=S[n]; A=f(); U=[u for u in dict.fromkeys(A) if re.search(w,u)]; o.append(f'== {n} listed {len(A)} wanted {len(U)}'); s0=time.time()
-        for u in random.sample(U or A,min(5,len(U or A))):
-            s=time.time(); r=g(u); 
-            if r is None: o.append('  none '+u); continue
-            q=row(n,u,r.text); o.append(f'  {r.status_code} {len(r.text)} {time.time()-s:.1f}s {u[:110]}'); 
-            o.append('     '+(json.dumps({k:str(v)[:80] for k,v in q.items() if v and k not in("store","url")},ensure_ascii=False) if q else 'NO LD '+str([r.text[max(0,m.start()-50):m.start()+80] for m in list(re.finditer(r'(?i)itemprop="price|"price"|product:price',r.text))[:3]])))
-            time.sleep(1)
-    except Exception as e: o.append(n+repr(e)[:200])
+        r=requests.get(root+'/robots.txt',headers=HEADERS,timeout=20); q=rp.RobotFileParser(); q.parse(r.text.splitlines() if r.status_code==200 else [])
+        if not q.can_fetch(HEADERS['User-Agent'],root+'/') : return o[0]+' robots says no'
+        sm=re.findall(r'(?im)^sitemap:\s*(\S+)',r.text) if r.status_code==200 else []
+        r=requests.get(b,headers=HEADERS,timeout=25); t=r.text
+        if r.status_code!=200: return o[0]+f' answer {r.status_code}'
+        kind='shopify' if 'cdn.shopify' in t else 'salla' if 'salla' in t else 'zid' if 'zid.store' in t else '-'
+        o[0]+=f' | {r.url[:60]} | {len(t)} | {kind} | SAR {len(re.findall("SAR|ر.س|ريال",t))} | '+(re.findall(r'<title[^>]*>(.*?)</title>',t,re.S) or [''])[0].strip()[:80]
+        base='/'.join(r.url.split('/')[:3])
+        if kind=='shopify':
+            N=0
+            for i in range(1,8):
+                P=requests.get(f'{base}/products.json?limit=250&page={i}',headers=HEADERS,timeout=30).json()['products']; N+=len(P)
+                if len(P)<250: break
+                time.sleep(1)
+            o.append(f'    products {N}{"+" if N>=1750 else ""} e.g. '+' ; '.join(p['title'][:40]+' '+p['variants'][0]['price'] for p in P[:4])); return '\n'.join(o)
+        U=[]
+        for m in (sm or [base+'/sitemap.xml'])[:4]:
+            for x in locs(m)[:60]:
+                x=x.replace('<![CDATA[','').replace(']]>','')
+                if '.xml' in x:
+                    if len(U)<60000 and not re.search('image|blog|categor|brand|page',x): U+=locs(x)
+                else: U.append(x)
+        P=[u for u in dict.fromkeys(U) if re.search(r'/p\d{5,}|/products?/|/p/|\.html$|-p-|\.p$|\d{6,}',u)]
+        o.append(f'    listed {len(U)} products? {len(P)}')
+        for u in random.sample(P,min(3,len(P))):
+            r=requests.get(u,headers=HEADERS,timeout=30); q=row(h,u,r.text) if r.status_code==200 else None
+            o.append(f'    {r.status_code} {u[-90:]} '+(json.dumps({k:str(q[k])[:60] for k in ('title','brand','price','cur','stock','gtin') if q[k]},ensure_ascii=False) if q else 'no data')); time.sleep(1)
+    except Exception as e: o.append('    '+type(e).__name__)
     return '\n'.join(o)
-def shop(n):
-    b=SH[n]; o=[]; N=0; ex=[]
-    try:
-        q=g(b+'/robots.txt').text; o.append(f'== {n} products.json barred: '+str('products.json' in q))
-        for i in range(1,60):
-            r=g(f'{b}/products.json?limit=250&page={i}'); 
-            if r is None or r.status_code!=200: o.append(str(r and r.status_code)); break
-            P=r.json()['products']; N+=len(P); ex+=P[:2]
-            if len(P)<250: break
-            time.sleep(1)
-        cur=g(b+'/cart.js'); cur=cur.json().get('currency') if cur is not None and cur.status_code==200 else '?'
-        o.append(f'   products {N} currency {cur}'); 
-        for p in random.sample(ex,min(4,len(ex))): o.append('    '+str((p['title'][:70],p['vendor'],p.get('product_type'),p['variants'][0]['price'],p['variants'][0].get('available'))))
-    except Exception as e: o.append(n+repr(e)[:200])
-    return '\n'.join(o)
-with T(12) as x:
-    A=[x.submit(page,n) for n in S]+[x.submit(shop,n) for n in SH]
-    for a in A: print(a.result(),flush=True)
+with T(20) as x:
+    for a in x.map(one,dict.fromkeys(L)): print(a,flush=True)

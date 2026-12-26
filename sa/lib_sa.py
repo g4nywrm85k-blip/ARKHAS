@@ -20,6 +20,11 @@ def tree(u):
     o=[]
     for x in locs(u): o+= tree(x) if '.xml' in x else [x]
     return o
+def pic(x):
+    if isinstance(x,list): x=x[0] if x else ''
+    if isinstance(x,dict): x=x.get('contentUrl') or x.get('url') or ''
+    return x if isinstance(x,str) else ''
+OWN={'شركة قصر الحاسبات التجارية','سحابة الإلكترونيات','انية المنزل الراقي','High Point'}  # the shop's own name written as the brand
 def row(n,u,t):
     p=(_ld_products(t) or [None])[0]
     m=lambda k:(re.search(r'<meta[^>]+property="product:'+k+r'"[^>]+content="([^"]*)"',t) or [0,''])[1]
@@ -28,7 +33,7 @@ def row(n,u,t):
     if isinstance(f,list): f=f[0] if f else {}
     b=p.get('brand'); b=b.get('name') if isinstance(b,dict) else b
     lp=re.search(r'"price":\s*"([\d.]+)",\s*"priceCurrency":\s*"SAR",\s*"priceType":\s*"https://schema.org/ListPrice"',t)
-    return dict(store=n,title=html.unescape(str(p.get('name') or '')),brand=b or '',sku=p.get('sku') or '',mpn=p.get('mpn') or '',gtin=p.get('gtin') or p.get('gtin13') or p.get('gtin12') or '',price=f.get('price') or f.get('lowPrice') or m('price:amount'),old=lp[1] if lp else '',cur=f.get('priceCurrency') or m('price:currency'),stock=str(f.get('availability') or '').split('/')[-1],stock2=m('availability'),image=(p.get('image') if isinstance(p.get('image'),str) else (p.get('image') or [''])[0]),url=u)
+    return dict(store=n,title=html.unescape(str(p.get('name') or '')),brand='' if b in OWN else b or '',sku=p.get('sku') or '',mpn=p.get('mpn') or '',gtin=p.get('gtin') or p.get('gtin13') or p.get('gtin12') or '',price=f.get('price') or f.get('lowPrice') or m('price:amount'),old=lp[1] if lp else '',cur=f.get('priceCurrency') or m('price:currency'),stock=str(f.get('availability') or '').split('/')[-1],stock2=m('availability'),image=pic(p.get('image')),url=u)
 ROW={}  # a store with its own way of reading a page
 FAST=int(os.environ.get('FAST') or 1)  # pages at the same time; one shop's own speed limit always wins
 def limit_of(u):
