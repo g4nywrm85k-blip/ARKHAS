@@ -78,7 +78,7 @@ def one(n,base,tidy=lambda t:t):
     """A shop's own product feed, one line per product: the cheapest size that is in stock."""
     if PART: return []
     R=[]
-    for i in range(1,80):
+    for i in range(1,160):
         r=g(f'{base}/products.json?limit=250&page={i}'); P=r.json()['products'] if r is not None and r.status_code==200 else []
         for q in P:
             V=[v for v in q['variants'] if float(v.get('price') or 0)>0]; A=[v for v in V if v.get('available')]
@@ -104,10 +104,40 @@ def mamas():
     A=[u for u in locs('https://en.mamasandpapas.com.sa/sitemap-0-image-ProductCatalog_en_SA_mnp.xml') if u.endswith('.html')]
     W=re.compile(r'dress(?!-up)|t-?shirt|shirt|trouser|jogger|pyjama|romper|sleepsuit|bodysuit|cardigan|jumper|legging|shorts|socks|jacket|coat|pramsuit|dungaree|all-in-one|outfit|\bhat\b|mitten|shoes?|bootie|skirt|blouse|sweat|jeans|top-|vest|swim|bib-set-of|tights|hoodie|polo|waistcoat|suit-?set|piece-set',re.I)
     return read('Mamas & Papas',mix([u for u in dict.fromkeys(A) if not W.search(u.rsplit('/',1)[-1])]) if not PART else [])
+def maps(u,want):
+    o=[]; c=lambda x:x.replace('<![CDATA[','').replace(']]>','')
+    for x in map(c,locs(u)):
+        if '.xml' in x: o+=[c(y) for y in locs(x)] if re.search(want,x) else []
+        else: o.append(x)
+    return o
+# name in the file, name shown, how its product pages are listed, which pages are products
+PAGES={'masdar':('Masdar',lambda:maps('https://www.masdaronline.com/sitemap.xml','Product-en'),r'/p/\d'),
+ 'nice':('Nice',lambda:maps('https://www.nice.com.sa/sitemap_index.xml','product'),r'/en/.*\.html'),
+ 'tavola':('Tavola',lambda:locs('https://www.tavolashop.com/media/sitemaps/ksa_english_sitemap.xml'),r'/sa-en/[^/]+$'),
+ 'ekuep':('Ekuep',lambda:locs('https://www.ekuep.com/storage/sitemap.xml'),r'/en/[^/]{12,}$'),
+ 'alrimaya':('Alrimaya',lambda:[u.replace('http://','https://') for u in locs('https://alrimaya.com/sitemap.xml')],r'-\d+$|---'),
+ 'pccity':('PC City',lambda:maps('https://pccity.com.sa/sitemap_index.xml','product-sitemap'),r'pccity\.com\.sa/.+'),
+ 's7abh':('Sahabah',lambda:maps('https://s7abh.com/sitemap.xml','products'),r'/en/products/'),
+ 'mahd':('Mahd Eledad',lambda:maps('https://mahdeledad.com/sitemap.xml','sitemap-'),r'/p\d{6,}'),
+ 'elburoj':('El Buroj',lambda:maps('https://elburoj.com/sitemap.xml','sitemap-'),r'/en/.*/p\d{6,}'),
+ 'tamam':('Tamam',lambda:maps('https://tamamstore.com/ar/sitemap.xml','sitemap-'),r'/en/.*/p\d{6,}'),
+ 'koolen':('Koolen',lambda:maps('https://koolen.com.sa/ar/sitemap.xml','sitemap-'),r'/p\d{6,}'),
+ 'narsom':('Narsom',lambda:maps('https://narsom.com/sitemap.xml','sitemap-'),r'/en/.*/p\d{6,}'),
+ 'miniso':('Miniso',lambda:maps('https://miniso.sa/sitemap.xml','sitemap-'),r'/p\d{6,}')}
+FEED={'homeutensils':('Home Utensils','https://homeutensils.com.sa'),'mallofsa':('Mall of SA','https://www.mallofsa.com'),'kykbs':('Kan Yama Kan','https://www.kykbs.com'),'wheels':('Wheels Bikes','https://wheelsbikes.com'),
+ 'alqudra':('AlQudra Sports','https://www.alqudra.sa'),'missions':('Missions','https://missions.com.sa'),'bostan':('Bostan','https://bostan.com.sa'),'catshoo':('Cat Shoo','https://catshoop1.com')}
+# food, make-up, clothes and similar are not on the site
+OUT=re.compile(r'شامبو|بلسم|عطر|مكياج|أحمر شفاه|روج|ماسكارا|محدد عيون|كريم (?!كراميل)|لوشن|سيروم|بشرة|واقي شمس|مزيل العرق|فيتامين|مكمل|كبسول|مكسرات|بودرة لوز|شوكولات|بسكويت|بهار|شاي (?!ال)|عسل|زيت زيتون|مجفف بالتجميد|بن محمص|حبوب قهوة|وشاح|فستان|عباية|حذاء|جوارب|سروال|negotiable|shipment',re.I)
+def generic():
+    if SHOP in PAGES:
+        n,f,w=PAGES[SHOP]; U=[u for u in dict.fromkeys(f()) if re.search(w,u)]; print(n,'product pages',len(U),flush=True)
+        R=read(n,mix(U)) if not PART else []
+    else: n,b=FEED[SHOP]; R=one(n,b)
+    K=[r for r in R if not OUT.search(r['title']+' '+(r.get('cat') or ''))]; print(n,'kept',len(K),'of',len(R)); return K
 def decathlon(): return one('Decathlon','https://decathlon.com.sa/en',lambda t:re.sub(r'\s+',' ',re.sub(r'\s\d{7}$','',t)).strip())
 def samsonite(): return one('Samsonite','https://samsonite.com.sa',lambda t:'Samsonite '+t.strip() if 'samsonite' not in t.lower() else t)
 R=[]
-try: R=dict(saco=saco,alsaif=alsaif,extra=extra,extramp=extramp,jarir=jarir,mumz=mumz,decathlon=decathlon,samsonite=samsonite,gccgamers=gccgamers,pcpalace=pcpalace,ikea=ikea,mamas=mamas)[SHOP]()
+try: R=dict(saco=saco,alsaif=alsaif,extra=extra,extramp=extramp,jarir=jarir,mumz=mumz,decathlon=decathlon,samsonite=samsonite,gccgamers=gccgamers,pcpalace=pcpalace,ikea=ikea,mamas=mamas,**{k:generic for k in [*PAGES,*FEED]})[SHOP]()
 except Exception as e: print('FAILED',repr(e)[:600])
 R=[r for r in R if r.get('price') and r.get('title')]; os.makedirs('out',exist_ok=True); day=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date().isoformat()
 if R:
