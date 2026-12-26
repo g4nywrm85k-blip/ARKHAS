@@ -36,6 +36,7 @@ s=en(body)+keys(ar)+en(js)
 # 3. parts that are only for Jordan stay out of the draft
 s=s.replace('const COUNTER="habibideal"','const COUNTER=""').replace('const SOON=[["Dumyah","https://www.dumyah.com/"]]','const SOON=[]')
 s=re.sub(r'const AD=\[[^\]]*\]','const AD=[]',s)
+assert 'if(D.wed&&D.wed[0]>9)' in s; s=s.replace('if(D.wed&&D.wed[0]>9)','if(0)').replace('if(h==="newlyweds")return wed();','')  # the wedding list is Jordan's
 s=s.replace('<a href="#newlyweds" data-t>Newlyweds</a>','').replace('<a href="#weekly" data-t>Weekly deals</a>','').replace('<a href="#contact" data-t>Contact us</a>','')
 s=re.sub(r'<section class="wk band" id="weekly">.*?</section>','',s,flags=re.S); s=re.sub(r'<section class="ct band" id="contact">.*?</section>','',s,flags=re.S)
 s=re.sub(r'<a class="sellb"[^>]*>.*?</a>','',s); s=re.sub(r'<div class="wrap" style="margin-top:12px"><a href="#sell".*?</div>','',s,flags=re.S)
