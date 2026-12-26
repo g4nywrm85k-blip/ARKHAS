@@ -1,17 +1,14 @@
-import re,time,requests
-from bots import HEADERS
-def g(u):
-    time.sleep(2)
-    try: r=requests.get(u,headers=HEADERS,timeout=40)
-    except Exception as e: print("LOOK",u,repr(e)[:200]); return ""
-    print("LOOK",r.status_code,len(r.text),u); return r.text
-for l in g("https://www.mumzworld.com/robots.txt").splitlines(): print("LOOK R",l[:200])
-t=g("https://www.mumzworld.com/sa-en/c/toys-learning").replace('\\"','"')
-for k in ("total_count","page_info","total_pages","current_page","page_size","children","rel=\"next\"","?page=","?p=","load more","pageSize"):
-    for m in list(re.finditer(re.escape(k),t,re.I))[:3]: print("LOOK K",k,"|",re.sub(r"\s+"," ",t[max(0,m.start()-100):m.start()+200]))
-L=sorted(set(re.findall(r'/sa-en/c?/?[a-z0-9\-/]+',t))); print("LOOK links",len(L),L[:150])
-sku=lambda t:re.findall(r'"sku":"([^"]+)","small_image"',t.replace('\\"','"'))
-a=sku(t)
-for q in ("?page=2","?p=2"): b=sku(g("https://www.mumzworld.com/sa-en/c/toys-learning"+q)); print("LOOK same",q,len(a),len(b),len(set(a)&set(b)))
-for u in ("https://www.mumzworld.com/sitemap.xml","https://www.mumzworld.com/sa-en/sitemap.xml"):
-    x=g(u); print("LOOK S",re.findall(r"<loc>(.*?)</loc>",x)[:40])
+import re,time,random,sys
+sys.path.insert(0,'sa')
+from lib_sa import *
+ix=locs("https://www.mumzworld.com/media/sitemaps/sa-en/sitemap_index.xml"); print("LOOK index",ix)
+P=[]
+for x in ix:
+    time.sleep(1.5); L=locs(x); print("LOOK",x,len(L),random.sample(L,min(5,len(L))))
+    if 'product' in x: P+=L
+print("LOOK products",len(P))
+for u in random.sample(P or L,6):
+    time.sleep(2); r=g(u); t=r.text; print("LOOK",r.status_code,len(t),u); print("LOOK row",row('Mumzworld',u,t))
+    s=t.replace('\\"','"')
+    for k in ('stock_status','final_price','ld+json','categories_without_path_base'):
+        m=re.search(re.escape(k),s); print("LOOK K",k,"|",re.sub(r'\s+',' ',s[max(0,m.start()-80):m.start()+260]) if m else None)
