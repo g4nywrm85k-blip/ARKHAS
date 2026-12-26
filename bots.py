@@ -552,13 +552,20 @@ TAB = {}
 
 def _open(store, url):
     """One page in one browser that says who we are. If the shop's check does not let us in, we stop: no second way around it."""
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import TimeoutError as Slow, sync_playwright
     if store["name"] not in TAB:
         play = sync_playwright().start()
         TAB[store["name"]] = play, play.chromium.launch()
         TAB[store["name"]] += (TAB[store["name"]][1].new_page(user_agent=HEADERS["User-Agent"], locale="en-US"),)
     pg = TAB[store["name"]][2]
-    pg.goto(url, wait_until="domcontentloaded", timeout=90000)
+    for wait in (60, 180, 0):  # one slow page must not lose the whole shop: rest, then ask again, twice at most
+        try:
+            pg.goto(url, wait_until="domcontentloaded", timeout=90000)
+            break
+        except Slow:
+            if not wait:
+                raise
+            time.sleep(wait)
     for _ in range(15):
         if "one moment" not in (pg.title() or "").lower():
             break
