@@ -281,7 +281,7 @@ def gb(text):
 
 def storage(title, variant):
     for src in (variant, title):
-        v = [n for n in gb(src) if n >= 32]
+        v = [256 if n == 265 else n for n in gb(src) if n >= 32]   # "265GB" is a store typo
         if v:
             return v[0] if len(set(v)) == 1 else (None if src == title else max(v))
     return 0
