@@ -1,44 +1,22 @@
 import sys,re,time,json,random,urllib.robotparser as rp
-from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlsplit
 sys.path.insert(0,'sa')
 from lib_sa import *
-def rob(b):
-    q=requests.get(b+'/robots.txt',headers=HEADERS,timeout=30); p=rp.RobotFileParser(); p.parse(q.text.splitlines()); return p,q.text
-def look(n,base,cats,pages,plink):
-    o=[f'\n===== {n}']
-    try:
-        p,t=rob(base); o.append('robots: '+' | '.join(x for x in t.splitlines() if re.match(r'(?i)(user-agent|disallow|crawl|allow)',x))[:1500]); time.sleep(1.5)
-        C=cats(); o.append(f'categories {len(C)} {random.sample(C,min(8,len(C)))}')
-        for u in random.sample(C,min(3,len(C))):
-            for q in pages:
-                v=u+q; ok=p.can_fetch('HabibiDealsPriceBot',v); 
-                if not ok: o.append(f'  not allowed {v}'); continue
-                time.sleep(1.5); r=g(v)
-                if r is None: o.append('  none '+v); continue
-                T1=r.text; L=list(dict.fromkeys(re.findall(plink,T1))); pr=re.findall(r'(?i)"(?:final_?price|price|special_?price|finalPrice|sellingPrice|value)\\?"\s*:\s*\{?\\?"?[\d.]+',T1)
-                o.append(f'  {r.status_code} {v} {len(T1)//1024}KB products {len(L)} {L[:2]} prices {len(pr)} {pr[:3]} total {re.findall(r"(?i)(?:total_?count|total_?products|totalResults|nbHits|toolbar-number)[^0-9]{1,20}(\d+)",T1)[:4]}')
-                if q==pages[0]:
-                    k=T1.find(L[2]) if len(L)>2 else -1
-                    if k>0: o.append('     '+repr(T1[max(0,k-900):k+1300]))
-    except Exception as e: o.append(repr(e)[:300])
-    return '\n'.join(o)
-def smap(us,f):
-    def h():
-        A=[]
-        for u in us:
-            for x in locs(u):
-                if '.xml' in x and re.search('cat',x,re.I): time.sleep(1.2); A+=locs(x)
-                else: A.append(x)
-        return [x for x in A if re.search(f,x) and '.xml' not in x]
-    return h
-J=[('SACO','https://www.saco.sa',smap(['https://www.saco.sa/sitemap_en.xml'],r'/en/(?!product/)[^?]+'),['','?page=2'],r'/en/product/[^"\\?# ]+'),
-('Alsaif','https://alsaifgallery.com',smap(['https://alsaifgallery.com/media/sitemap/SA_en_index.xml'],r'SA_en/(?!p-)'),['','?p=2'],r'SA_en/p-[^"\\?# ]+'),
-('Hnak','https://www.hnak.com',smap(['https://www.hnak.com/en-sa/media/sitemap/sitemap_extended_en_categories.xml','https://www.hnak.com/en-sa/media/sitemap/sitemap_extended_en.xml'],r'en-sa/'),['','?p=2'],r'hnak\.com/en-sa/[a-z0-9-]+\.html'),
-('Mumzworld','https://www.mumzworld.com',smap(['https://www.mumzworld.com/media/sitemaps/sa-en/sitemap_index.xml'],r'sa-en/'),['','?page=2','?p=2'],r'/sa-en/[a-z0-9-]{12,}(?=")'),
-]
-with ThreadPoolExecutor(4) as x:
-    for r in x.map(lambda j:look(*j),J): print(r,flush=True)
-S=locs('https://www.mumzworld.com/media/sitemaps/sa-en/sitemap_index.xml'); print(S)
-for b in ('https://decathlon.com.sa','https://samsonite.com.sa'):
-    p,t=rob(b); u=b+'/products.json?limit=250&page=1'; print(b,'feed allowed',p.can_fetch('HabibiDealsPriceBot',u)); r=g(u); q=r.json()['products'] if r.status_code==200 else []; print(r.status_code,len(q)); [print('  ',x['title'],x['product_type'],x['vendor'],[(v['price'],v['available'],v['sku'],v.get('barcode')) for v in x['variants'][:2]]) for x in q[:4]]
+from collections import Counter
+# Mumzworld: what one product in a category page looks like
+u='https://www.mumzworld.com/sa-en/c/toys-learning'
+C=locs('https://www.mumzworld.com/media/sitemaps/sa-en/sitemap_category.xml'); print(len(C)); T=[x for x in C if re.search(r'/sa-en/c/[a-z0-9-]+$',x) or re.search(r'/sa-en/[a-z0-9-]+$',x)]; print(T[:80])
+D=Counter('/'.join(x.split('/sa-en/')[-1].split('/')[:3]) for x in C); print(D.most_common(90))
+for v in ('https://www.mumzworld.com/sa-en/c/toys-learning','https://www.mumzworld.com/sa-en/toys-learning','https://www.mumzworld.com/sa-en/c/toys','https://www.mumzworld.com/sa-en/c/outdoor/swimming-beach-water-sports/swimming-pools'):
+    r=g(v); t=r.text if r is not None else ''; print(r.status_code if r is not None else None,v,len(t)//1024,re.findall(r'"sku\\?":\\?"([^"\\]+)',t)[:5],len(set(re.findall(r'"sku\\?":\\?"([^"\\]+)',t))),re.findall(r'(?i)(?:total_?count|nbHits|nbPages|hitsPerPage|last_page|page_size)[^0-9]{1,8}(\d+)',t)[:8]); time.sleep(1.5)
+i=t.find('sku'); 
+for m in list(re.finditer(r'\\?"sku\\?":',t))[:2]: print(repr(t[max(0,m.start()-1200):m.start()+1800])); print('-----')
+P=locs('https://www.mumzworld.com/media/sitemaps/sa-en/sitemap_product_6.xml'); print(len(P),P[-3:])
+for x in P[-2:]:
+    r=g(x); print(r.status_code,x,len(r.text)//1024,str(_ld_products(r.text))[:900]); time.sleep(1.5)
+# Jarir without books
+S=locs('https://www.jarir.com/sa-en/sitemap_sa_en.xml'); A=[]
+for x in S: A+=[y for y in locs(x) if not re.search(r'97[89]\d{10}|books?-|jrb\d|ebook|-book',y)]; time.sleep(1.2)
+A=list(dict.fromkeys(A)); print('Jarir without books',len(A)); W=Counter()
+for x in A:
+    for w in set(re.findall(r'[a-z]{4,}',x.split('/sa-en/')[-1])): W[w]+=1
+print(W.most_common(160)); print(random.sample(A,25))
