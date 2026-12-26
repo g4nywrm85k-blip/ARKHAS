@@ -1,0 +1,22 @@
+name: Saudi prices, store what is ready
+# Stores the finished shops of a "Saudi prices, more" run that is still reading its last shops.
+on:
+  workflow_dispatch:
+    inputs:
+      run: {description: "Number of the run", required: true}
+permissions: {contents: write, actions: read}
+concurrency: {group: saudi-more-save, cancel-in-progress: false}
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    env: {B: data-sa-more, GH_TOKEN: "${{ github.token }}", RUN: "${{ inputs.run }}"}
+    steps:
+      - run: gh run download "$RUN" -R "${{ github.repository }}" -D /tmp/new
+      - run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; mkdir -p /tmp/last
+          if git ls-remote --exit-code --heads "$U" $B; then for i in 1 2 3; do git clone -q --depth 1 -b $B "$U" /tmp/last && break || sleep 20; done; test -d /tmp/last/.git; fi
+          mkdir -p /tmp/last/log
+          for f in $(find /tmp/new -name '*.csv'); do n=$(basename $f .csv); a=$(wc -l < $f); o=$(gunzip -c /tmp/last/more-$n.csv.gz 2>/dev/null | wc -l || echo 0); echo "$n $a (before $o)"; if [ $((a*10)) -ge $((o*5)) ]; then gzip -9c $f > /tmp/last/more-$n.csv.gz; fi; done
+          find /tmp/new -name 'out-*.txt' -exec cp {} /tmp/last/log/ \;
+          cd /tmp/last; rm -rf .git; git init -q -b t; git add .; git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "More Saudi prices $(date +%F)"
+          for i in 1 2 3; do git push -fq "$U" t:$B && exit 0; sleep 20; done; exit 1
