@@ -1,16 +1,24 @@
-import sys,re,time
+import sys,re,time,json
 sys.path.insert(0,'sa')
-from lib_sa import *
-b='https://www.mumzworld.com/sa-en/c/toys-learning'
-def sk(t): return list(dict.fromkeys(re.findall(r'"sku\\?":\\?"([^"\\]+)',t)))
-A=None
-for q in ('','?page=2','?page=3','?currentPage=2','?pageNo=2','?prod_magento2_sa_en_products%5Bpage%5D=2'):
-    r=g(b+q); t=r.text; S=sk(t); A=A or S; print(q or 'first',r.status_code,len(t)//1024,'skus',len(S),'new',len(set(S)-set(A)),S[:3]); 
-    if q=='': 
-        print('links',list(dict.fromkeys(re.findall(r'[?&][a-zA-Z_\[\]%0-9]*page[a-zA-Z_\[\]%0-9]*=\d+',t)))[:10]); print('words',[t[max(0,m.start()-60):m.start()+90].replace('\n',' ') for m in list(re.finditer(r'(?i)page_?(?:size|info)|total_pages|current_?page|nbPages|loadMore|load more',t))[:12]])
-        print('rel next',re.findall(r'<link[^>]+rel="next"[^>]*>',t))
-    if q=='?page=2':
-        for m in list(re.finditer(r'"page\\?":',t))[:6]: print('  ',t[max(0,m.start()-160):m.start()+160])
-    time.sleep(2)
-C=locs('https://www.mumzworld.com/media/sitemaps/sa-en/sitemap_category.xml'); T='toys-learning outdoor baby-activity-gear nursery-bedroom travel-gear feeding-and-nursing diapers bath-and-skin-care health-safety back-to-school household-supplies party-supplies'.split()
-L=[c for c in C if any(f'/c/{x}' in c for x in T)]; print('relevant categories',len(L)); 
+from read import *
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    b,pg=browser(pw); L=[]
+    def on(r):
+        if r.request.resource_type in('fetch','xhr') and 'json' in (r.headers.get('content-type') or '') or 'graphql' in r.url:
+            try: t=r.text()
+            except Exception: t=''
+            if 'final_price' in t: L.append((r.request.method,r.status,r.url[:300],len(t),len(set(re.findall(r'"sku":"([^"]+)"',t))),(r.request.post_data or '')[:700]))
+    pg.on('response',on)
+    pg.goto('https://www.mumzworld.com/sa-en/c/toys-learning',wait_until='domcontentloaded',timeout=90000); pg.wait_for_timeout(6000)
+    print('title',pg.title(),'cards',pg.evaluate("document.querySelectorAll('a[href*=\"/sa-en/\"] img').length"))
+    for i in range(4):
+        n=len(L); pg.evaluate("scrollTo(0,document.body.scrollHeight)"); pg.wait_for_timeout(3000)
+        x=pg.get_by_text(re.compile(r'^\s*load more\s*$',re.I)); c=x.count(); print('load more buttons',c)
+        if c:
+            try: x.first.click(timeout=6000)
+            except Exception as e: print('click',str(e)[:160])
+        pg.wait_for_timeout(4000); print('answers',len(L)-n)
+    for l in L[:6]: print(l)
+    print([t for t in pg.evaluate("[...document.querySelectorAll('button,a')].map(e=>e.innerText.trim()).filter(t=>/more|next|page|^\\d+$/i.test(t)).slice(0,30)")])
+    b.close()
