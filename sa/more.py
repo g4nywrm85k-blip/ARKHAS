@@ -123,11 +123,31 @@ PAGES={'masdar':('Masdar',lambda:maps('https://www.masdaronline.com/sitemap.xml'
  'tamam':('Tamam',lambda:maps('https://tamamstore.com/ar/sitemap.xml','sitemap-'),r'/en/.*/p\d{6,}'),
  'koolen':('Koolen',lambda:maps('https://koolen.com.sa/ar/sitemap.xml','sitemap-'),r'/p\d{6,}'),
  'narsom':('Narsom',lambda:maps('https://narsom.com/sitemap.xml','sitemap-'),r'/en/.*/p\d{6,}'),
+ 'aletawi':('Aletawi',lambda:maps('https://aletawiksa.com/sitemap.xml','products'),r'/products/'),
+ 'jadeer':('Jadeer',lambda:maps('https://jadeerstore.com/sitemap.xml','products'),r'/products/'),
+ 'toyzer':('Toyzer',lambda:maps('https://toyzer.sa/sitemap.xml','sitemap-'),r'/p\d{6,}'),
+ 'alassly':('Al Assly',lambda:maps('https://alassly.com/sitemap.xml','sitemap-'),r'/p\d{6,}'),
+ 'aleef':('Aleef Secret',lambda:maps('https://aleefksa.com/sitemap.xml','products'),r'/products/'),
+ 'gamerzone':('Gamerzone',lambda:maps('https://gamerzone.sa/sitemap.xml','products'),r'/products/'),
  'miniso':('Miniso',lambda:maps('https://miniso.sa/sitemap.xml','sitemap-'),r'/p\d{6,}')}
 FEED={'homeutensils':('Home Utensils','https://homeutensils.com.sa'),'mallofsa':('Mall of SA','https://www.mallofsa.com'),'kykbs':('Kan Yama Kan','https://www.kykbs.com'),'wheels':('Wheels Bikes','https://wheelsbikes.com'),
  'alqudra':('AlQudra Sports','https://www.alqudra.sa'),'missions':('Missions','https://missions.com.sa'),'bostan':('Bostan','https://bostan.com.sa'),'catshoo':('Cat Shoo','https://catshoop1.com')}
 # food, make-up, clothes and similar are not on the site
 OUT=re.compile(r'شامبو|بلسم|عطر|مكياج|أحمر شفاه|روج|ماسكارا|محدد عيون|كريم (?!كراميل)|لوشن|سيروم|بشرة|واقي شمس|مزيل العرق|فيتامين|مكمل|كبسول|مكسرات|بودرة لوز|شوكولات|بسكويت|بهار|شاي (?!ال)|عسل|زيت زيتون|مجفف بالتجميد|بن محمص|حبوب قهوة|وشاح|فستان|عباية|حذاء|جوارب|سروال|negotiable|shipment',re.I)
+def nahdi():
+    """The pharmacy's baby, toy, school, home and device products; nothing medical, no make-up and no food."""
+    import urllib.robotparser as rp
+    r=g('https://www.nahdionline.com/robots.txt'); M=re.findall(r'(?im)^sitemap:\s*(\S+)',r.text); A=[]
+    for m in M:
+        for x in locs(m):
+            if '.xml' in x:
+                if not re.search('image|blog|categor|brand|page',x): A+=locs(x); time.sleep(.5)
+            else: A.append(x)
+    q=rp.RobotFileParser(); q.parse(r.text.splitlines())
+    W=re.compile(r'toy|doll|lego|puzzle|barbie|hot-wheels|play-?set|game|stroller|car-?seat|walker|feeding-?bottle|baby-bottle|breast-?pump|steri[sl]i[sz]er|high-?chair|bouncer|crib|playpen|backpack|lunch-?box|water-bottle|thermos|scooter|bike|ride-on|kitchen|plate|bowl|knife|pan\b|kettle|blender|air-fryer|vacuum|hair-?dryer|straightener|curler|shaver|trimmer|epilator|toothbrush-(?:electric|head)|electric-toothbrush|humidifier|air-purifier|massag|scale|thermometer|blood-pressure-monitor|charger|cable|power-?bank|headphone|speaker|pencil|colou?ring|craft|storage|organi[sz]er',re.I)
+    X=re.compile(r'milk|formula|cereal|puree|shampoo|cream|lotion|serum|mask|perfume|parfum|eau-de|vitamin|supplement|tablet|capsule|syrup|gummies|snack|biscuit|lip|mascara|foundation|concealer|dress|sock|pajama|diaper|wipe|soap|toothpaste|oil|spray|gel\b',re.I)
+    B=[u for u in dict.fromkeys(A) if '/en-sa/' in u and '/pdp/' in u and W.search(u) and not X.search(u) and q.can_fetch(HEADERS['User-Agent'],u)]
+    print('Nahdi listed',len(A),'wanted',len(B),flush=True); return read('Nahdi',mix([u for u in B if mine(u)]))
 def generic():
     if SHOP in PAGES:
         n,f,w=PAGES[SHOP]; U=[u for u in dict.fromkeys(f()) if re.search(w,u)]; print(n,'product pages',len(U),flush=True)
@@ -137,7 +157,7 @@ def generic():
 def decathlon(): return one('Decathlon','https://decathlon.com.sa/en',lambda t:re.sub(r'\s+',' ',re.sub(r'\s\d{7}$','',t)).strip())
 def samsonite(): return one('Samsonite','https://samsonite.com.sa',lambda t:'Samsonite '+t.strip() if 'samsonite' not in t.lower() else t)
 R=[]
-try: R=dict(saco=saco,alsaif=alsaif,extra=extra,extramp=extramp,jarir=jarir,mumz=mumz,decathlon=decathlon,samsonite=samsonite,gccgamers=gccgamers,pcpalace=pcpalace,ikea=ikea,mamas=mamas,**{k:generic for k in [*PAGES,*FEED]})[SHOP]()
+try: R=dict(saco=saco,alsaif=alsaif,extra=extra,extramp=extramp,jarir=jarir,mumz=mumz,decathlon=decathlon,samsonite=samsonite,gccgamers=gccgamers,pcpalace=pcpalace,ikea=ikea,mamas=mamas,nahdi=nahdi,**{k:generic for k in [*PAGES,*FEED]})[SHOP]()
 except Exception as e: print('FAILED',repr(e)[:600])
 R=[r for r in R if r.get('price') and r.get('title')]; os.makedirs('out',exist_ok=True); day=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=3)).date().isoformat()
 if R:

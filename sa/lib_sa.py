@@ -24,7 +24,7 @@ def pic(x):
     if isinstance(x,list): x=x[0] if x else ''
     if isinstance(x,dict): x=x.get('contentUrl') or x.get('url') or ''
     return x if isinstance(x,str) else ''
-OWN={'شركة قصر الحاسبات التجارية','سحابة الإلكترونيات','انية المنزل الراقي','High Point'}  # the shop's own name written as the brand
+OWN={'شركة قصر الحاسبات التجارية','سحابة الإلكترونيات','انية المنزل الراقي','High Point','متجر العطاوي للاتصالات','جدير | Jadeer','Aleef Secret','Gamerzone Saudi Arabia'}  # the shop's own name written as the brand
 def row(n,u,t):
     p=(_ld_products(t) or [None])[0]
     m=lambda k:(re.search(r'<meta[^>]+property="product:'+k+r'"[^>]+content="([^"]*)"',t) or [0,''])[1]
