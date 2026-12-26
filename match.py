@@ -132,8 +132,12 @@ IKEA_KIND = [(k, re.compile(p, re.I)) for k, p in [
 STORE_CAT_SKIP = re.compile(r"cookware|toy|perfume|watches$|watches\b(?<!smart watches)|textile|عطور|شنط|أدوات|عدد|car care|بودرة|كريم|skin care|hardware & tools|construction", re.I)
 
 
+SAFE = re.compile(r"(?:(?:dishwasher|microwave|freezer|oven|fridge)(?:[ ,&/-]|&amp;|and)*)+(?:safe|proof|friendly)\b", re.I)  # "dishwasher safe" is not a dishwasher
+
+
 def kind_of(title, cat):
     """Kind of product, or '' if it is not electronics / a home appliance."""
+    title = SAFE.sub(" ", title)
     if NOT_ELECTRONICS.search(title) or TOOLS.search(title):
         return ""
     # "TV + free wall bracket", "Laptop with bag": judge by the part before the extra
@@ -814,6 +818,9 @@ def write_site(d, meta, items, offers, hist, dump, drops, shops, full):
             if n == 16:
                 break
         (d / f"c-{s}.json").write_text(dump(v), encoding="utf-8")
+        # the first two pages of a big section, in the page's own order, so it opens at once while the rest is still loading
+        if len(v) > 1500:
+            (d / f"f-{s}.json").write_text(dump(sorted(v, key=lambda p: (-bool(p["x"]), -bool(p["g"]), -(p["k"] > 1), -p["d"], -p["k"]))[:96]), encoding="utf-8")
     (d / "deals.json").write_text(dump(deals[:1500]), encoding="utf-8")
     (d / "top.json").write_text(dump({**meta, "total": len(items), "cats": {s: len(by[s]) for s in order if by[s]}, "order": order, "kinds": kinds,
                                       "deals": [p["i"] for p in front], "cut": few, "items": list(top.values())}), encoding="utf-8")

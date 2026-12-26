@@ -139,7 +139,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .of b a:focus-visible{outline:3px solid var(--o)}
 </style>
 <div id="vSell" hidden></div>
-<div id="vGrid" hidden><div id="shead"></div><div class="vh"><h2 id="gTitle"></h2><div class="fbar"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fp" data-t>Filters</button><label><span data-t>Sort</span> <select id="sort"><option value="deal" data-t>Biggest saving</option><option value="low" data-t>Lowest price</option><option value="high" data-t>Highest price</option><option value="stores" data-t>Most stores</option></select></label></div></div><form class="fp" id="fp" hidden></form><p id="fcount" aria-live="polite"></p><div class="grid" id="grid"></div><button class="more" id="wide" type="button" hidden></button><button class="more" id="more" data-t>Show more</button></div>
+<div id="vGrid" hidden><div id="shead"></div><div class="vh"><h2 id="gTitle"></h2><div class="fbar"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fp" data-t>Filters</button><label id="sortl"><span data-t>Sort</span> <select id="sort"><option value="deal" data-t>Biggest saving</option><option value="low" data-t>Lowest price</option><option value="high" data-t>Highest price</option><option value="stores" data-t>Most stores</option></select></label></div></div><form class="fp" id="fp" hidden></form><p id="fcount" aria-live="polite"></p><div class="grid" id="grid"></div><button class="more" id="wide" type="button" hidden></button><button class="more" id="more" data-t>Show more</button></div>
 <div id="vProd" hidden></div>
 </div></main>
 
@@ -626,7 +626,7 @@ const fmtDay=k=>day(k).toLocaleDateString(LOC,{day:"numeric",month:"short"});
 const todayKey=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
 
 function show(v){for(const x of ["vHome","vGrid","vProd","vSell"])$(x).hidden=x!==v;$("home").hidden=v!=="vHome"}
-const wait=name=>{SQ++;$("shead").innerHTML="";$("wide").hidden=true;$("gTitle").textContent=name;$("grid").innerHTML=`<p class="empty">${t("Loading…")}</p>`;$("more").hidden=true;$("fbtn").hidden=true;$("fcount").textContent="";show("vGrid");scrollTo(0,0)};
+const wait=name=>{SQ++;$("sortl").hidden=false;$("shead").innerHTML="";$("wide").hidden=true;$("gTitle").textContent=name;$("grid").innerHTML=`<p class="empty">${t("Loading…")}</p>`;$("more").hidden=true;$("fbtn").hidden=true;$("fcount").textContent="";show("vGrid");scrollTo(0,0)};
 // a store's own page: its prices, where it is the cheapest, and what buyers said
 const own=p=>{p._h=nrm(p.n+" "+p.b+" "+p.c+" "+(p.m||""));p._c=p.n.toLowerCase().replace(/\s+/g,"");return p};
 const shopOf=n=>D&&D.stores.find(s=>s.name===n&&s.slug);
@@ -656,7 +656,9 @@ function route(){
   if(h.startsWith("p-"))return product(h.slice(2));
   if(h.startsWith("c-")&&SLUG[h.slice(2)]){const c=SLUG[h.slice(2)],s=h.slice(2);const go=()=>{grid(SEC[s]||[],t(c));show("vGrid")};
     if(SEC[s]){go();return scrollTo(0,0)}
-    wait(t(c));return section(s).then(()=>{if(location.hash.slice(1)===h)go()})}
+    wait(t(c));const on=()=>location.hash.slice(1)===h;let first=false;
+    if(D.cats[s]>1500&&$("sort").value==="deal")get(`d/f-${s}.json`).then(m=>{if(!m||SEC[s]||!on())return;first=true;grid(m.map(prep),t(c));$("fbtn").hidden=$("sortl").hidden=true;$("fcount").textContent=t("Loading…");if(shown>=list.length)$("more").hidden=true;show("vGrid")});  // the first products now, the rest in a few seconds
+    return section(s).then(()=>{$("sortl").hidden=false;if(!on()||first&&!SEC[s])return;if(!first)return go();const n=shown,y=scrollY;go();while(shown<n&&shown<list.length)more();scrollTo(0,y)})}
   if(h==="deals"){wait(t("Best offers in Jordan today"));return get("d/deals.json").then(m=>{if(location.hash!=="#deals")return;$("sort").value="deal";grid((m||[]).map(prep),t("Best offers in Jordan today"));show("vGrid")})}
   if(h==="drops"){const n=t("Price drops this week");wait(n);return get("d/drops.json").then(m=>{if(location.hash!=="#drops")return;$("sort").value="deal";grid((m||[]).map(own),n,"drops");
     if(!(m||[]).length)$("grid").innerHTML=`<p class="empty">${t("We compare each store's price with its own price a week ago. No big drops right now, so check back tomorrow morning.")}</p>`;show("vGrid")})}
