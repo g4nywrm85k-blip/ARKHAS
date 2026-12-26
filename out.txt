@@ -1,0 +1,67 @@
+Mumzworld sections 106
+toys-learning/figures-dolls + 501 total 501 71 s
+toys-learning/arts-crafts + 999 total 1500 196 s
+toys-learning/baby-s-first-toys + 997 total 2497 329 s
+toys-learning/games-puzzles + 234 total 2731 369 s
+toys-learning/construction-toys + 597 total 3328 452 s
+toys-learning/dolls-accessories + 472 total 3800 520 s
+toys-learning/educational-toys + 651 total 4451 601 s
+toys-learning/musical-instruments + 396 total 4847 665 s
+toys-learning/indoor-sporting-games + 355 total 5202 710 s
+toys-learning/collectables + 380 total 5582 768 s
+toys-learning/outdoor + 301 total 5883 819 s
+toys-learning/puzzles + 442 total 6325 885 s
+toys-learning/make-believe + 935 total 7260 1014 s
+toys-learning/soft-toys + 729 total 7989 1101 s
+toys-learning/top-wooden-toys + 58 total 8047 1133 s
+toys-learning/vehicles-r-c-products + 321 total 8368 1187 s
+toys-learning/storage-organization + 1 total 8369 1205 s
+toys-learning + 1 total 8370 1338 s
+outdoor/swimming-beach-water-sports + 884 total 9254 1459 s
+outdoor/bikes-trikes + 228 total 9482 1500 s
+outdoor/garden-lounge + 10 total 9492 1518 s
+outdoor/outdoor-fun-equipment + 65 total 9557 1534 s
+outdoor/ride-ons + 173 total 9730 1573 s
+outdoor/scooters + 258 total 9988 1609 s
+outdoor/skates-skateboards + 3 total 9991 1616 s
+outdoor/sports-camping + 134 total 10125 1647 s
+outdoor + 22 total 10147 1773 s
+baby-activity-gear/baby-swaddlers + 0 total 10147 1788 s
+baby-activity-gear/sheets-pillowcases + 0 total 10147 1803 s
+baby-activity-gear/nursery-furniture + 0 total 10147 1818 s
+baby-activity-gear/bassinets-cradles + 0 total 10147 1833 s
+baby-activity-gear + 0 total 10147 1849 s
+nursery-bedroom/baby-furniture + 629 total 10776 1925 s
+nursery-bedroom/beds-bedding + 611 total 11387 1995 s
+nursery-bedroom/furniture + 209 total 11596 2025 s
+nursery-bedroom/kids-furniture + 251 total 11847 2057 s
+nursery-bedroom/swaddles-and-sleeping-bags + 602 total 12449 2127 s
+nursery-bedroom + 0 total 12449 2270 s
+travel-gear/bags + 490 total 12939 2325 s
+travel-gear/bundles + 101 total 13040 2340 s
+travel-gear/baby-carriers + 163 total 13203 2374 s
+travel-gear/infant-activity + 382 total 13585 2454 s
+travel-gear/strollers-prams + 877 total 14462 2572 s
+travel-gear/travel-accessories + 83 total 14545 2598 s
+travel-gear/travel-beds-carrycots + 55 total 14600 2623 s
+travel-gear/car-seats + 381 total 14981 2669 s
+travel-gear + 0 total 14981 2814 s
+feeding-and-nursing/nutrition + 4 total 14985 2832 s
+feeding-and-nursing/bibs + 358 total 15343 2886 s
+feeding-and-nursing/bottle-feeding + 999 total 16342 3023 s
+feeding-and-nursing/breastfeeding + 358 total 16700 3078 s
+feeding-and-nursing/bundles + 315 total 17015 3129 s
+feeding-and-nursing/high-chairs + 274 total 17289 3177 s
+feeding-and-nursing/cutlery + 793 total 18082 3273 s
+feeding-and-nursing/pacifiers-soothers + 963 total 19045 3412 s
+feeding-and-nursing/bottles-containers + 555 total 19600 3477 s
+feeding-and-nursing + 0 total 19600 3620 s
+diapers/disposable-mats + 90 total 19690 3646 s
+diapers/creams-ointments + 34 total 19724 3654 s
+diapers/diaper-bins-refills + 108 total 19832 3684 s
+diapers/diapers-wipes + 243 total 20075 3713 s
+diapers/potty-training + 43 total 20118 3721 s
+mumz 0 saved 20118 Counter({'InStock': 20118})
+   {"store": "Mumzworld", "title": "Paw Patrol - Marshall And Farmer Al Action Figure - 3 Pc Set", "brand": "PAW PATROL", "sku": "34056781-6072994", "mpn": "", "gtin": "", "price": 64, "old": 77, "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.mumzworld.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/34056781-6072994-1.jpg", "url": "https://www.mumzworld.com/sa-en/paw-patrol-marsha
+   {"store": "Mumzworld", "title": "Paw Patrol - All Paws Gift Set - 10 Pc Set", "brand": "PAW PATROL", "sku": "34056781-6065255", "mpn": "", "gtin": "", "price": 195, "old": 233, "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.mumzworld.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/34056781-6065255-1.jpg", "url": "https://www.mumzworld.com/sa-en/paw-patrol-all-paws-gift-set-10-p
+   {"store": "Mumzworld", "title": "Rubble & Crew - Workshop Playset", "brand": "RUBBLE & CREW", "sku": "34056781-6067082", "mpn": "", "gtin": "", "price": 144, "old": 172, "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.mumzworld.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/34056781-6067082-1.jpg", "url": "https://www.mumzworld.com/sa-en/rubble-crew-workshop-playset-34056781-60
