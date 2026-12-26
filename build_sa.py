@@ -86,7 +86,7 @@ if len(sys.argv)>2:
     import gzip,base64,collections
     def pk(k):
         n=k[2:-5]
-        return 'p-'+n[2] if n.startswith('p/') else 'w-%d'%(sum(map(ord,n))%64) if n.startswith('w/') else 's-all' if n.startswith('s/') else re.sub('[^a-z0-9-]','-',n)
+        return 'p-'+n[2] if n.startswith('p/') else 'w-%d'%(sum(map(ord,n))%8) if n.startswith('w/') else 'f-all' if n.startswith('f-') else 's-all' if n.startswith('s/') else re.sub('[^a-z0-9-]','-',n)
     G=collections.defaultdict(dict)
     for k,v in data.items(): G[pk(k)][k]=json.loads(v)
     (out/'z').mkdir(exist_ok=True); [f.unlink() for f in (out/'z').glob('*')]
@@ -95,7 +95,7 @@ if len(sys.argv)>2:
     a='<script>\n{\nconst AR='; assert a in s
     s=s.replace(a,"""<script>
 {const F=window.fetch.bind(window),T0=F("top.json").then(r=>r.json()),P=F("img.json").then(r=>r.json()),Z={};
-const pk=k=>{const n=k.slice(2,-5);return n.startsWith("p/")?"p-"+n[2]:n.startsWith("w/")?"w-"+[...n].reduce((a,c)=>a+c.codePointAt(0),0)%64:n.startsWith("s/")?"s-all":n.replace(/[^a-z0-9-]/g,"-")};
+const pk=k=>{const n=k.slice(2,-5);return n.startsWith("p/")?"p-"+n[2]:n.startsWith("w/")?"w-"+[...n].reduce((a,c)=>a+c.codePointAt(0),0)%8:n.startsWith("f-")?"f-all":n.startsWith("s/")?"s-all":n.replace(/[^a-z0-9-]/g,"-")};
 const get=n=>Z[n]=Z[n]||F("z/"+n+".json").then(r=>r.ok?r.json():null).then(b=>b?new Response(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).json():{}).catch(e=>{delete Z[n];throw e});
 window.fetch=(u,o)=>{const k=decodeURIComponent(String(u).split("?")[0]).replace(/^\\//,"");if(k==="d/top.json")return T0.then(t=>({ok:true,status:200,json:()=>Promise.resolve(t)}));return k.startsWith("d/")?get(pk(k)).then(a=>({ok:k in a,status:k in a?200:404,json:()=>Promise.resolve(structuredClone(a[k]))})):F(u,o)};
 window.IMGP=P.then(p=>window.IMG=p)}
