@@ -9,7 +9,7 @@ on:
   schedule:
     - cron: "20 5 * * *"   # 08:20 Amman, well away from the night runs
 permissions: {contents: write}
-concurrency: {group: saudi-more, cancel-in-progress: false}
+concurrency: {group: saudi-more-fast, cancel-in-progress: false}
 jobs:
   read:
     runs-on: ubuntu-latest
@@ -17,8 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shop: ${{ fromJSON(inputs.shops || '["saco","alsaif","extra","jarir","mumz","decathlon","samsonite"]') }}
-    env: {LIMIT: "${{ inputs.limit || '0' }}", MINUTES: "320", PARTIN: "${{ inputs.part }}"}
+        shop: ${{ fromJSON(inputs.shops || '["saco","alsaif","extra","extramp","jarir","mumz","decathlon","samsonite"]') }}
+    env: {LIMIT: "${{ inputs.limit || '0' }}", MINUTES: "320", PARTIN: "${{ inputs.part }}", FAST: "5"}
     steps:
       - uses: actions/checkout@v4
         with: {ref: saudi}
@@ -32,6 +32,7 @@ jobs:
         with: {name: "m-${{ matrix.shop }}", path: out, retention-days: 3}
   save:
     needs: read
+    concurrency: {group: saudi-more-save, cancel-in-progress: false}
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     env: {B: "${{ (inputs.limit || '0') == '0' && 'data-sa-more' || 'test-sa-more' }}"}
