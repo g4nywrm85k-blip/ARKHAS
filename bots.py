@@ -609,6 +609,14 @@ def _cards(store):
             ask = ({"start": (n - 1) * step} if n > 1 else {}) if step else {"limit": 100, "page": n}
             if store.get("browser"):  # the shop agreed, and its pages open with a short check that needs a real browser
                 html = _open(store, base + start + ("?" + urlencode(ask) if ask else ""))
+                for wait in (60, 180) if n == 1 else ():  # a whole section is hardly ever empty: the shop had a hiccup, look again later
+                    if BeautifulSoup(html, "html.parser").select_one(store["card"]):
+                        break
+                    time.sleep(wait)
+                    html = _open(store, base + start)
+                else:
+                    if n == 1 and not BeautifulSoup(html, "html.parser").select_one(store["card"]):
+                        print("EMPTY SECTION", store["name"], start, flush=True)
             else:
                 r = requests.get(base + start, params=ask, headers=HEADERS, timeout=90)
                 r.raise_for_status()
