@@ -24,26 +24,26 @@ def jarir():
     W=re.compile(r'toy|game|lego|puzzle|doll|barbie|hot-wheels|nerf|board|pen-|pens|pencil|marker|notebook|paper|school|backpack|bag|calculator|craft|paint|colou?r|office|chair|desk|stapler|glue|scissor|ruler|folder|file|binder|label|envelope|charger|cable|case|cover|protector|power-?bank|mouse|keyboard|hub|adapter|memory|flash|hard-?drive|ssd|router|ink|toner|cartridge|stand|mount|strap|microphone|tripod|lunch|bottle|globe|telescope|smart|camera',re.I)
     B=[u for u in A if W.search(u) and not SKIP.search(u)]; print('Jarir wanted',len(B),flush=True); return read('Jarir',mix([u for u in B if mine(u)]))
 def mumz():
-    C='toys-learning outdoor baby-activity-gear nursery-bedroom travel-gear feeding-and-nursing diapers bath-and-skin-care health-safety back-to-school household-supplies party-supplies'.split()[PART::PARTS]; S={}
-    for c in C:
-        dry=0
-        for n in range(1,3000):
-            if time.time()-START>CAP or LIMIT and n>1+LIMIT//24: break
-            s=time.time(); r=g(f'https://www.mumzworld.com/sa-en/c/{c}'+(f'?page={n}' if n>1 else ''))
-            if r is None or r.status_code!=200: print(c,n,'answer',r and r.status_code); break
-            t=r.text.replace('\\"','"').replace('\\\\','\\'); new=0; seen=0
+    # a section always answers with its first 24 products, whatever page is asked. So: every section the shop lists, 24 of each
+    C=[c for c in dict.fromkeys(locs('https://www.mumzworld.com/media/sitemaps/sa-en/sitemap_category.xml')) if '/sa-en/c/' in c and not re.search(r'cloth|shoes|fashion|wear|pharmacy|beauty|skin|vitamin|nutrition|formula|food|snack|grocer|book|maternity|gift-?card|uae|kuwait|qatar|bahrain|oman|jordan',c,re.I) and mine(c)]
+    C=mix(C)[:LIMIT or None]; print('Mumzworld sections',len(C),flush=True); S={}; bad=0
+    for n,c in enumerate(C,1):
+        if time.time()-START>CAP or bad>=8: print('stopped at',n,'bad answers',bad); break
+        for _ in (1,):
+            s=time.time(); r=g(c)
+            if r is None or r.status_code in (403,429): bad+=1; print(c,'answer',r is not None and r.status_code); time.sleep(5); break
+            if r.status_code!=200: time.sleep(1.6); break
+            bad=0
+            t=r.text.replace('\\"','"').replace('\\\\','\\'); 
             for b in re.split(r'(?=\{"brand":)',t)[1:]:
                 k=re.search(r'"sku":"([^"]+)","small_image":\{"url":"([^"]+)"',b); m=re.search(r'"final_price":\{"currency":"SAR","value":([\d.]+)\},"regular_price":\{"currency":"SAR","value":([\d.]+)',b); nm=re.search(r'"name":"((?:[^"\\]|\\.)*)","__typename":"ProductInterface"',b); q=re.search(r'"stock_status":"(\w+)"',b); y=re.search(r'"url_key":"([^"]+)"',b)
                 if not (k and m and nm and y): continue
-                seen+=1
                 if k[1] in S: continue
-                new+=1; j=lambda v: json.loads('"'+v+'"') if '\\' in v else v; br=re.match(r'\{"brand":"([^"]*)"',b); cat=re.search(r'"categories_without_path_base":\[([^\]]*)\]',b)
-                S[k[1]]=dict(store='Mumzworld',title=html.unescape(j(nm[1])),brand=html.unescape(j(br[1])) if br else '',sku=k[1],mpn='',gtin='',price=m[1],old=m[2] if float(m[2])>float(m[1]) else '',cur='SAR',stock='InStock' if q and q[1]=='IN_STOCK' else 'OutOfStock',stock2='',image=j(k[2]),url='https://www.mumzworld.com/sa-en/'+y[1],offer='',offer_until='',cat=html.unescape(j(cat[1].replace('"',''))) if cat else c)
-            dry=dry+1 if not new else 0
-            if n%50==0: print(c,n,len(S),flush=True)
-            if not seen or dry>=4: print(c,'done at page',n,'products so far',len(S),flush=True); break
+                j=lambda v: json.loads('"'+v+'"') if '\\' in v else v; br=re.match(r'\{"brand":"([^"]*)"',b); cat=re.search(r'"categories_without_path_base":\[([^\]]*)\]',b)
+                S[k[1]]=dict(store='Mumzworld',title=html.unescape(j(nm[1])),brand=html.unescape(j(br[1])) if br else '',sku=k[1],mpn='',gtin='',price=m[1],old=m[2] if float(m[2])>float(m[1]) else '',cur='SAR',stock='InStock' if q and q[1]=='IN_STOCK' else 'OutOfStock',stock2='',image=j(k[2]),url='https://www.mumzworld.com/sa-en/'+y[1],offer='',offer_until='',cat=html.unescape(j(cat[1].replace('"',''))) if cat else c.split('/c/')[1])
+            if n%50==0: print(n,'sections',len(S),'products',flush=True)
             time.sleep(max(0,1.6-(time.time()-s)))
-    return list(S.values())
+    return [r for r in S.values() if not SKIP.search(r['url'])]
 def one(n,base,tidy=lambda t:t):
     """A shop's own product feed, one line per product: the cheapest size that is in stock."""
     if PART: return []
