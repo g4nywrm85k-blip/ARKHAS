@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 14
       matrix:
-        shop: ${{ fromJSON(inputs.shops || '["saco","alsaif","extra","extramp","jarir","mumz","decathlon","samsonite","pcpalace","gccgamers","mamas","masdar","nice","tavola","ekuep","alrimaya","pccity","s7abh","mahd","elburoj","tamam","koolen","narsom","miniso","aletawi","jadeer","toyzer","alassly","gamerzone","nahdi","homeutensils","mallofsa","kykbs","wheels","alqudra","missions","bostan"]') }}
+        shop: ${{ fromJSON(inputs.shops || '["saco","alsaif","extra","extramp","jarir","mumz","decathlon","samsonite","pcpalace","mamas","masdar","nice","tavola","ekuep","alrimaya","pccity","s7abh","mahd","elburoj","tamam","koolen","narsom","miniso","aletawi","jadeer","toyzer","alassly","gamerzone","nahdi","homeutensils","mallofsa","kykbs","wheels","alqudra","missions","bostan"]') }}
     env: {LIMIT: "${{ inputs.limit || '0' }}", MINUTES: "320", PARTIN: "${{ inputs.part }}", FAST: "5"}
     steps:
       - uses: actions/checkout@v4
