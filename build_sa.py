@@ -80,18 +80,30 @@ data={str(f.relative_to('site')):f.read_text(encoding='utf8') for f in pathlib.P
 if len(sys.argv)>2:
     # preview: everything in a few files, because it cannot hold 1,300 small ones or load outside pictures
     ST=json.load(open(sys.argv[2])); L=json.load(open('data/list.json'))['items']; T={p['i'] for p in json.load(open('site/d/top.json'))['items']}; Q=[p for p in L if p['g'] in ST and (p['i'] in T or p['k']>1)]; img={p['i']:ST[p['g']] for p in Q}; print('pictures',len(img)); (out/'img.json').write_text(json.dumps(img))
-    core={k:data.pop(k) for k in ('d/top.json',)}; (out/'top.json').write_text(core['d/top.json'],encoding='utf8')
-    data.pop('d/newlyweds.json',None)
-    (out/'all.json').write_text('{'+',\n'.join(json.dumps(k)+':'+v.replace('\n',' ') for k,v in data.items())+'}',encoding='utf8')
-    s=s.replace('<script>\n{\nconst AR=','''<script>
-{const F=window.fetch.bind(window),T0=F("top.json").then(r=>r.json()),A=T0.then(()=>F("all.json")).then(r=>r.json()),P=F("img.json").then(r=>r.json());
-window.fetch=(u,o)=>{const k=String(u).split("?")[0].replace(/^\\//,"");if(k==="d/top.json")return T0.then(t=>({ok:true,json:()=>Promise.resolve(t)}));return k.startsWith("d/")?A.then(a=>({ok:k in a,json:()=>Promise.resolve(structuredClone(a[k]))})):F(u,o)};
+    core={k:data.pop(k) for k in ('d/top.json',)}; (out/'top.json').write_text(core['d/top.json'],encoding='utf8'); data.pop('d/newlyweds.json',None)
+    # everything else in packed files, each read when it is needed (d/p by its first letter, the search words in 64 packs)
+    import gzip,base64,collections
+    def pk(k):
+        n=k[2:-5]
+        return 'p-'+n[2] if n.startswith('p/') else 'w-%d'%(sum(map(ord,n))%64) if n.startswith('w/') else 's-all' if n.startswith('s/') else re.sub('[^a-z0-9-]','-',n)
+    G=collections.defaultdict(dict)
+    for k,v in data.items(): G[pk(k)][k]=json.loads(v)
+    (out/'z').mkdir(exist_ok=True); [f.unlink() for f in (out/'z').glob('*')]
+    for n,v in G.items(): (out/'z'/(n+'.json')).write_text(json.dumps(base64.b64encode(gzip.compress(json.dumps(v,ensure_ascii=False,separators=(',',':')).encode(),9)).decode()))
+    print('packs',len(G)); [(out/x).unlink() for x in ('all.json',) if (out/x).exists()]
+    a='<script>\n{\nconst AR='; assert a in s
+    s=s.replace(a,"""<script>
+{const F=window.fetch.bind(window),T0=F("top.json").then(r=>r.json()),P=F("img.json").then(r=>r.json()),Z={};
+const pk=k=>{const n=k.slice(2,-5);return n.startsWith("p/")?"p-"+n[2]:n.startsWith("w/")?"w-"+[...n].reduce((a,c)=>a+c.codePointAt(0),0)%64:n.startsWith("s/")?"s-all":n.replace(/[^a-z0-9-]/g,"-")};
+const get=n=>Z[n]=Z[n]||F("z/"+n+".json").then(r=>r.ok?r.json():null).then(b=>b?new Response(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).json():{}).catch(e=>{delete Z[n];throw e});
+window.fetch=(u,o)=>{const k=decodeURIComponent(String(u).split("?")[0]).replace(/^\\//,"");if(k==="d/top.json")return T0.then(t=>({ok:true,status:200,json:()=>Promise.resolve(t)}));return k.startsWith("d/")?get(pk(k)).then(a=>({ok:k in a,status:k in a?200:404,json:()=>Promise.resolve(structuredClone(a[k]))})):F(u,o)};
 window.IMGP=P.then(p=>window.IMG=p)}
 </script>
 <script>
 {
-const AR=''',1)
-    s=s.replace('const pic=p=>{const u=safe(p.g);return u?`<img src="${esc(u)}"','const pic=p=>{const u=window.IMG&&IMG[p.i];return u?`<img src="data:image/webp;base64,${u}"',1).replace('fetch("d/top.json",{cache:"no-cache"}).then(r=>r.json())','IMGP.then(()=>fetch("d/top.json")).then(r=>r.json())',1)
+const AR=""",1)
+    m=re.search(r'const pic=\(p,big\)=>\{.*?\};\n',s); assert m
+    s=s.replace(m[0],'const pic=p=>{const u=window.IMG&&IMG[p.i],f=ICON[p.c]||ICON.Other;return u?`<img src="data:image/webp;base64,${u}" alt="" class="ok" loading="lazy" decoding="async">`:f};\n',1).replace('fetch("d/top.json",{cache:"no-cache"}).then(r=>r.json())','IMGP.then(()=>fetch("d/top.json")).then(r=>r.json())',1)
     assert 'IMG[p.i]' in s and 'IMGP.then(()=>' in s
     (out/'index.html').write_text(s,encoding='utf8')
 else: shutil.copytree('site/d',out/'d')

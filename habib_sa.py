@@ -91,7 +91,7 @@ def change(s,preview=False):
     rep('const buy=a=>{for(const [o,p] of a){const d=add("",`<div class="of"><b><bdi>${esc(o[0])}</bdi></b>','const buy=a=>{for(const [o,p] of a){const d=add("",`<div class="of"><b><bdi>${esc(o[0])}</bdi>${o[5]&&window.OFFER?`<small style="display:block;color:#a83206">${esc(OFFER(o[5],AR))}</small>`:""}</b>')
     s=s.replace('"hb-try"','"hb-try-sa"').replace('"hb-hi"','"hb-hi-sa"')
     if preview:  # the preview page cannot load outside pictures
-        rep('const img=p=>safe(p.g)?`<img src="${esc(p.g)}"','const img=p=>window.IMG&&IMG[p.i]?`<img src="data:image/webp;base64,${IMG[p.i]}"')
+        m=re.search(r'const img=p=>\{.*?\};\n',s); assert m; s=s.replace(m[0],'const img=p=>window.IMG&&IMG[p.i]?`<img src="data:image/webp;base64,${IMG[p.i]}" alt="" loading="lazy">`:"";\n',1)
     left=[]
     for a,b in calls(s):
         for m in re.finditer(r'(?<![\u0621-\u064a])(?:هلأ|شو|إشي|مش|بدك|بده|هاي|هاد|هدول|منيح\w*|حدا|هون|لسا|ليش(?! )|احكي\w*|بقدر|بقارن|بقرأ|كفال\w*|موبايل\w*|دينار|دنانير|الأردن|بت\w{3,}|بي\w{4,}|هال\w+)(?![\u0621-\u064a])',s[a:b]): left.append((m[0],s[a:b][:70]))
