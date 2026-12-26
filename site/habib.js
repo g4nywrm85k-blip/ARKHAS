@@ -216,7 +216,7 @@ td.w{background:#ffe27a;font-weight:800}td a{color:#a83206;font-weight:700}
 .f button{min-width:52px;min-height:46px;border:2px solid #141109;border-radius:13px;background:#ffd23f;font-weight:900;font-size:19px}
 .dt{display:flex;gap:5px;padding:13px}.dt i{width:8px;height:8px;border-radius:50%;background:#ff5a1f;animation:dt .8s infinite alternate}.dt i:nth-child(2){animation-delay:.2s}.dt i:nth-child(3){animation-delay:.4s}@keyframes dt{to{opacity:.2;transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}`;
-const host=document.createElement("div");host.id="habib";const R=host.attachShadow({mode:"open"});
+const host=document.createElement("div");host.id="habib";host.setAttribute("data-clarity-mask","true");  const R=host.attachShadow({mode:"open"});
 R.innerHTML=`<style>${CSS}</style><div class="r" dir="${RTL?"rtl":"ltr"}" lang="${RTL?"ar":"en"}">
 <button class="me" type="button" aria-haspopup="dialog" aria-label="${T("Ask Habib, your shopping helper","اسأل حبيب، مساعدك بالتسوّق")}"><svg viewBox="-230 -270 460 570" aria-hidden="true"><g class="all">${TOYS}${BODY}<g class="top">${HEAD}${GLASS}</g>${AIR}</g></svg></button>
 <div class="say" hidden><button class="x" type="button" aria-label="${T("Close","إغلاق")}">×</button><p></p></div>

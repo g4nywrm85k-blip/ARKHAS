@@ -103,7 +103,8 @@ def page(path, ar, title, desc, body, ld, img=""):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script></head><body>
 <header><div class="w"><a class="logo" href="/"><img src="/logo.svg" alt="">Habibi Deals</a><form action="/"><input name="q" type="search" aria-label="{'ابحث عن منتج' if ar else 'Search products'}" placeholder="{'ابحث عن أي منتج' if ar else 'Search any product'}"><button>{'بحث' if ar else 'Search'}</button></form><a class="lg" href="/{other}/{path}" hreflang="{other}" lang="{other}">{'English' if ar else 'عربي'}</a></div></header>
 <main class="w">{body}</main>
-<footer><div class="w">{'الأسعار من مواقع المتاجر وبتتحدث كل يوم. تأكد من السعر النهائي عند المتجر قبل ما تشتري.' if ar else 'Prices come from store websites and update every day. Check the final price at the store before you buy.'}</div></footer><script src="/habib.js?13" defer></script></body></html>"""
+<footer><div class="w">{'الأسعار من مواقع المتاجر وبتتحدث كل يوم. تأكد من السعر النهائي عند المتجر قبل ما تشتري.' if ar else 'Prices come from store websites and update every day. Check the final price at the store before you buy.'}<br>{'منعدّ الزيارات ومنستخدم Microsoft Clarity لنشوف كيف بتنستعمل الصفحات، بدون كوكيز وبدون ما نعرف مين إنت.' if ar else 'We count visits and use Microsoft Clarity to see how pages are used, without cookies and never who you are.'}</div></footer>
+<script>if(/habibideal\\.com$/.test(location.hostname)){{window.clarity=window.clarity||function(){{(window.clarity.q=window.clarity.q||[]).push(arguments)}};var c=document.createElement("script");c.async=1;c.src="https://www.clarity.ms/tag/zz6s0udvft";document.head.appendChild(c)}}</script><script src="/habib.js?13" defer></script></body></html>"""
     f = SITE / lang / path / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(doc, encoding="utf-8")
