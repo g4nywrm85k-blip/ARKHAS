@@ -528,9 +528,25 @@ def one_two(r):
     return frozenset(re.findall(r"\b(?:single|double)\b", r["title"].lower())) or None if re.search(r"\b(?:single|double)\b", r["title"], re.I) else ""
 
 
+CPU = re.compile(r"\b(?:(i[3579])(?![a-z0-9])|(i[3579])-?\d{4,5}|core (?:ultra )?([3579])(?![0-9])|ultra ([3579])(?![0-9])|ryzen(?: ai)? ?([3579])(?![0-9]))", re.I)
+
+
+def cpus(title):
+    """The processor family a laptop title names: i5, i7, core 3, ultra 7, ryzen 5."""
+    out = set()
+    for m in CPU.finditer(title):
+        t = m[0].lower()
+        out.add((m[1] or m[2]).lower() if (m[1] or m[2]) else ("ultra" if "ultra" in t else "ryzen" if "ryzen" in t else "core") + (m[3] or m[4] or m[5]))
+    return out
+
+
 def can_merge(a, b):
     """Hard stops. a and b are listings (dicts with 'f')."""
     fa, fb = a["f"], b["f"]
+    if fa["kind"] == "laptop" or fb["kind"] == "laptop":  # one model number covers many set-ups: the processor and memory must agree
+        x, y = cpus(a["title"]), cpus(b["title"])
+        if x and y and not x & y or not ram_ok(a, b):
+            return False
     if fa["extra"] and fb["extra"]:
         lo, hi = sorted((a["price_jod"], b["price_jod"]))
         if lo <= 0 or fa["kind"] != fb["kind"]:
@@ -1022,6 +1038,12 @@ def _correct(kind, title, cat, price):
 def main(csv_path, out="site/list.json"):
     with open(csv_path, encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["price_jod"] and r["store"] not in OFF]
+    # Action Market writes 5 JOD on the pages of sold-out products: not a price. And no laptop costs less than 50 JOD anywhere.
+    def fake(r):
+        p = float(r["price_jod"])
+        sold = str(r.get("in_stock")).lower() not in ("true", "1", "yes")
+        return r["store"] == "Action Market" and p == 5 and sold or p < 50 and cpus(r["title"]) and re.search(r"laptop|notebook|macbook", r["title"], re.I)
+    rows = [r for r in rows if not fake(r)]
     total, keep = len(rows), []
     for r in rows:
         r["price_jod"] = float(r["price_jod"])
