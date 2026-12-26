@@ -9,7 +9,7 @@ INFO = {  # name: (address, section in match.py, note)
     "Tamkeen": ("https://tamkeenstores.com.sa/en", ""), "SACO": ("https://www.saco.sa/en", ""), "Alsaif Gallery": ("https://alsaifgallery.com/en", ""), "Hnak": ("https://hnak.com/en", ""),
     "Redsea": ("https://redsea.com/en", ""), "BH Store": ("https://bhstore.com.sa/en", ""), "Abdul Wahed": ("https://www.abdulwahed.com/en", ""), "Apple": ("https://www.apple.com/sa", ""),
     "Sony World": ("https://sonyworld.sa", ""), "Infiniarc": ("https://www.infiniarc.com", ""), "Zagzoog": ("https://zagzoog.com", ""), "Samsung": ("https://www.samsung.com/sa_en", ""), "Zamil AC": ("https://zamilac.com", ""),
-    "Mumzworld": ("https://www.mumzworld.com/sa-en", "toys"), "Decathlon": ("https://decathlon.com.sa/en", "sports"), "Samsonite": ("https://samsonite.com.sa", "")}
+    "Mumzworld": ("https://www.mumzworld.com/sa-en", ""), "Decathlon": ("https://decathlon.com.sa/en", "sports"), "Samsonite": ("https://samsonite.com.sa", "")}
 
 
 def rows(files):
@@ -24,8 +24,11 @@ def rows(files):
                 title = re.sub(r"\s*- Jarir Bookstore KSA$", "", r["title"], flags=re.I).strip()
                 title = re.sub(r"\bcovers? up to\b", "up to", title, flags=re.I)  # an air purifier's room size is not a cover
                 path = " ".join(r["url"].split("/")[4:-1]) if r["store"] == "eXtra" else r.get("cat") or ""
+                path = re.sub(r"Default Category,?", "", path)
                 if re.search(r"\bA/?C\b|air.?condition", title, re.I) and re.search(r"btu|\bton|\bTR\b", title, re.I):
                     path = "air conditioner"  # the Saudi way to write it: "Zamil - Window AC - 18,000 BTU"
+                if r["store"] == "Samsonite":
+                    path = "backpack" if re.search("backpack", title, re.I) else "luggage suitcase"  # its names say only "Samsonite ZENPOD"
                 seen.setdefault((r["store"], r["url"], r["sku"]), {
                     "store": r["store"], "title": title, "variant": "", "sku": r["sku"] or r["mpn"], "price_jod": p / RATE,
                     "old_price_jod": old / RATE if old > p else "", "in_stock": r["stock"] in ("InStock", "LimitedAvailability"), "url": r["url"], "image": r["image"],
