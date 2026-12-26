@@ -1,0 +1,46 @@
+name: Saudi prices, more
+# the rest of the big Saudi shops (hidden draft): a third of each shop per day, saved on the branch data-sa-more
+on:
+  workflow_dispatch:
+    inputs:
+      part: {description: "0, 1 or 2 (empty = today's)", default: ""}
+      shops: {description: "Shops as a list, or empty for all", default: ""}
+      limit: {description: "Only this many products per shop (0 = all)", default: "0"}
+  schedule:
+    - cron: "20 5 * * *"   # 08:20 Amman, well away from the night runs
+permissions: {contents: write}
+concurrency: {group: saudi-more, cancel-in-progress: false}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shop: ${{ fromJSON(inputs.shops || '["saco","alsaif","extra","jarir","mumz","decathlon","samsonite"]') }}
+    env: {LIMIT: "${{ inputs.limit || '0' }}", MINUTES: "320", PARTIN: "${{ inputs.part }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: saudi}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - run: P=${PARTIN:-$(( $(date +%s) / 86400 % 3 ))}; python -u sa/more.py ${{ matrix.shop }} $P 2>&1 | tee out-${{ matrix.shop }}-$P.txt; mkdir -p out; mv out-*.txt out/
+      - uses: actions/upload-artifact@v4
+        with: {name: "m-${{ matrix.shop }}", path: out, retention-days: 3}
+  save:
+    needs: read
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env: {B: "${{ (inputs.limit || '0') == '0' && 'data-sa-more' || 'test-sa-more' }}"}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "m-*", path: /tmp/new}
+      - run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; mkdir -p /tmp/last
+          if git ls-remote --exit-code --heads "$U" $B; then for i in 1 2 3; do git clone -q --depth 1 -b $B "$U" /tmp/last && break || sleep 20; done; test -d /tmp/last/.git; fi
+          mkdir -p /tmp/last/log
+          for f in $(find /tmp/new -name '*.csv'); do n=$(basename $f .csv); a=$(wc -l < $f); o=$(gunzip -c /tmp/last/more-$n.csv.gz 2>/dev/null | wc -l || echo 0); echo "$n $a (before $o)"; if [ $((a*10)) -ge $((o*5)) ]; then gzip -9c $f > /tmp/last/more-$n.csv.gz; fi; done
+          find /tmp/new -name 'out-*.txt' -exec cp {} /tmp/last/log/ \;
+          cd /tmp/last; rm -rf .git; git init -q -b t; git add .; git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "More Saudi prices $(date +%F)"
+          for i in 1 2 3; do git push -fq "$U" t:$B && exit 0; sleep 20; done; exit 1
