@@ -606,18 +606,18 @@ q(".f").addEventListener("submit",e=>{e.preventDefault();const s=inp.value.trim(
 // the hello next to him: only the first time someone lands on the home page
 function hello(){if(LS("hb-hi")||SS("hb-hi")||location.hash||location.pathname!=="/"||!pn.hidden)return;const lp=document.getElementById("lp");if(lp&&!lp.hidden)return setTimeout(hello,1500);
   say.querySelector("p").innerHTML=T("<b>Hi, I'm Habib!</b>Your smart shopping assistant. How can I help?","<b>مرحبا، أنا حبيب!</b>مساعدك الذكي بالتسوّق. كيف بقدر أساعدك؟");
-  say.classList.remove("j");say.hidden=false;me.classList.add("hi");LS("hb-hi","1");setTimeout(()=>{if(!say.hidden){say.hidden=true;SS("hb-hi","1")}},7000)}
+  say.classList.remove("j");say.hidden=false;me.classList.add("hi");LS("hb-hi","1");setTimeout(()=>{if(!say.hidden){say.hidden=true;SS("hb-hi","1")}},3000)}
 // when nobody needs him he keeps himself busy; now and then he says something. Quiet for people who turned animations off
 const MOVES={dance:5400,flip:1500,cool:5600,hide:5400,lift:5400,walk:5600,look:3200,sleep:9500};
 const JOKES={dance:T("I dance when prices drop.","برقص كل ما ينزل سعر."),flip:T("Your turn.","دورك."),cool:T("Too cool to overpay.","أنا ما بدفع زيادة."),hide:T("Has the traffic cleared?","خلصت الأزمة؟"),lift:T("Found one cheaper!","لقيتها أرخص!"),walk:T("Just checking store number 59…","رايح أشوف المحل رقم 59…"),look:T("Still thinking?","لسا بتفكر؟"),sleep:T("Wake me when you've decided…","صحّيني لما تقرر…")};
 let bag=[],told=0,busyT=0;
 const still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
-function joke(m){say.querySelector("p").textContent=JOKES[m];say.classList.add("j");say.hidden=false;const id=++busyT;setTimeout(()=>{if(busyT===id&&say.classList.contains("j"))say.hidden=true},4200)}
+function joke(m){say.querySelector("p").textContent=JOKES[m];say.classList.add("j");say.hidden=false;const id=++busyT;setTimeout(()=>{if(busyT===id&&say.classList.contains("j"))say.hidden=true},2500)}
 function play(m){me.classList.remove("hi",...Object.keys(MOVES));void me.offsetWidth;me.classList.add(m);
   if(told<4&&say.hidden&&(told===0||Math.random()<.45)){told++;setTimeout(()=>{if(pn.hidden)joke(m)},m==="hide"?2300:m==="walk"?4900:700)}
   setTimeout(()=>{me.classList.remove(m);if(m==="sleep"&&pn.hidden)play("flip")},MOVES[m])}
 function idle(){setTimeout(()=>{if(pn.hidden&&!document.hidden&&!still()&&(say.hidden||say.classList.contains("j"))){if(!bag.length)bag=Object.keys(MOVES).sort(()=>Math.random()-.5);play(bag.pop())}idle()},11000+Math.random()*8000)}
-host.play=play;
+host.play=play; const hush=e=>{if(!say.hidden&&!e.composedPath().includes(host))say.hidden=true}; addEventListener("scroll",hush,{passive:true,capture:true}); addEventListener("pointerdown",hush,{passive:true,capture:true});
 const ready=()=>{document.body.append(host);setTimeout(hello,1800);idle()};
 document.body?ready():addEventListener("DOMContentLoaded",ready);
 })();
