@@ -217,7 +217,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .bs i{font-style:normal;font-weight:900;width:32px;height:32px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center}
 .bs a b{display:block;font-size:19px}.bs small{display:block;font-size:13px;line-height:1.5}.bs em{font-style:normal;font-weight:900;font-size:19px;white-space:nowrap}
 .bs u{grid-column:2/-1;text-decoration:none;background:var(--y);color:var(--k);font-weight:800;border-radius:12px;min-height:46px;display:grid;place-items:center}
-.wb{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--k);color:#fff;border-radius:20px;padding:20px;text-decoration:none;margin:8px 0 26px}
+.wb{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--k);color:#fff;border-radius:20px;padding:16px 20px;text-decoration:none;margin:8px 0 26px}
 .wb b{display:block;font-size:clamp(22px,5vw,32px);font-weight:900;color:var(--y);line-height:1.2}
 .wb i{font-style:normal;background:var(--y);color:var(--k);font-weight:800;border-radius:12px;min-height:46px;display:inline-grid;place-items:center;padding:0 18px}
 .hist h3{font-size:20px;font-weight:800;margin-bottom:8px}
@@ -443,9 +443,9 @@ async function ads(){
 function home(){
   const live=D.items.map(prep),deals=D.deals.map(i=>byId[i]).filter(Boolean);
   let h="";
-  if(D.wed&&D.wed[0]>9)h+=`<a class="wb" href="#newlyweds"><span><b>${t("Getting married?")}</b>${T(`${D.wed[0]} things for the new home, ${Math.round(D.wed[1]).toLocaleString("en")} JOD instead of ${Math.round(D.wed[2]).toLocaleString("en")}`,`${D.wed[0]} غرض للبيت الجديد، بـ ${Math.round(D.wed[1]).toLocaleString("en")} دينار بدل ${Math.round(D.wed[2]).toLocaleString("en")}`)}</span><i>${t("See the list")}</i></a>`;
   h+=`<section class="row" id="ig"${AD.some(i=>byId[i])?"":" hidden"}><div class="rh"><h2>${t("Seen it on Instagram?")}</h2></div><div class="strip">${AD.map(i=>byId[i]?card(byId[i]):"").join("")}</div></section>`;
   h+=`<section class="row"><div class="rh"><h2>${t("Top deals today")}</h2><a href="#deals">${t("See all")}</a></div><div class="strip">${deals.map(card).join("")}</div></section>`;
+  if(D.wed&&D.wed[0]>9)h+=`<a class="wb" href="#newlyweds"><span><b>${t("Getting married?")}</b>${T(`${D.wed[0]} things for the new home, ${Math.round(D.wed[1]).toLocaleString("en")} JOD instead of ${Math.round(D.wed[2]).toLocaleString("en")}`,`${D.wed[0]} غرض للبيت الجديد، بـ ${Math.round(D.wed[1]).toLocaleString("en")} دينار بدل ${Math.round(D.wed[2]).toLocaleString("en")}`)}</span><i>${t("See the list")}</i></a>`;
   if((D.cut||[]).length>3)h+=`<section class="row"><div class="rh"><h2>${t("Price drops this week")}</h2><a href="#drops">${t("See all")}</a></div><div class="strip">${D.cut.map(card).join("")}</div></section>`;
   for(const [name,slug] of CATS){
     if(name==="Other")continue;
