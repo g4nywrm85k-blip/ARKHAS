@@ -110,6 +110,8 @@ def shopify(store):
             continue
         many = len(p.get("variants", [])) > 1
         for v in p.get("variants", []):
+            if store.get("max_price") and (_num(v.get("price")) or 0) > store["max_price"]:  # an obvious typing mistake in the shop
+                continue
             rows.append({
                 "store": store["name"],
                 "title": p.get("title", "").strip(),
@@ -751,22 +753,36 @@ def marji(store):
 
 def emart(store):
     """Arabi E-Mart, Arab Bank's marketplace: every section page carries its 24 products as data."""
-    out = {}
+    out, missed = {}, []
     for sec in store["pages"]:
         n, last = 0, 1
         while n < last:
+            d, pages = {}, None
             for go in range(4):
                 try:
                     r = requests.get(f"{store['base']}/jo-en/category/{sec}", params={"page": n} if n else {}, headers=HEADERS, timeout=60)
                     if r.status_code < 429:
-                        break
+                        r.raise_for_status()
+                        m = re.search(r'__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
+                        d = (json.loads(m[1]).get("props") or {}).get("pageProps") or {} if m else {}
+                        pages = (d.get("slugs") or {}).get("pagination")
+                        if pages is not None:
+                            pages = pages.get("totalPages") or 0
+                            break  # without it the shop sent an unfinished page: ask again
+                except requests.HTTPError:
+                    raise
                 except requests.RequestException:
                     if go == 3:
                         raise
-                time.sleep(20 * (go + 1))
+                if go < 3:
+                    time.sleep(20 * (go + 1))
             r.raise_for_status()
-            m = re.search(r'__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
-            d = json.loads(m[1])["props"]["pageProps"] if m else {}
+            if pages is None:
+                missed.append(f"{sec} page {n + 1}")
+                if len(missed) > 10:
+                    break
+            else:
+                last = min(pages, 700)
             for p in d.get("products") or []:
                 if p.get("productStatus") != "PUBLISHED" or p.get("currency") != "JOD" or p.get("productType") != "PHYSICAL" or p.get("productVariantId") in out:
                     continue
@@ -775,9 +791,15 @@ def emart(store):
                                               "old_price_jod": was if was and now and was > now else None, "in_stock": (p.get("quantity") or 0) > 0,
                                               "url": f"{store['base']}/jo-en/product/{p['productLinkRewrite']}/{p['merchantId']}", "category": p.get("categoryLabel") or "",
                                               "vendor": p.get("brandLabel") or "", "image": (p.get("imageUrl") or [""])[0]}
-            last = min((d.get("slugs") or {}).get("pagination", {}).get("totalPages") or 0, 700)
             n += 1
             time.sleep(store.get("pause", PAUSE))
+        if len(missed) > 10:
+            break
+    # a page or two missing is fine; a whole section or many pages is worth an alert
+    if len(missed) > 10 or any(x.endswith(" page 1") for x in missed):
+        e = RuntimeError("pages came back empty: " + ", ".join(missed[:5]))
+        e.rows = list(out.values())
+        raise e
     return list(out.values())
 
 
