@@ -103,6 +103,14 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,210px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 10px}
 .strip>*{scroll-snap-align:start}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
+.bgl{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding:12px 4px}
+.bg{background:var(--card);border:2px solid var(--k);border-radius:16px;box-shadow:4px 4px 0 var(--k);overflow:hidden;display:flex;flex-direction:column}
+.bgs{background:var(--y);color:#15120b;padding:8px 12px;font-weight:800;font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.bgs b{font-size:28px;font-weight:900}.bgs span{font-size:13px}
+.bgm{display:flex;gap:12px;align-items:center;padding:10px 12px;text-decoration:none;color:inherit;flex:1}.bgm .im{width:120px;height:110px;flex:none;display:grid;place-items:center;background:#fff;border-radius:10px;overflow:hidden}.bgm .im img{max-width:100%;max-height:100%;object-fit:contain}.bgm .im svg{width:56px;height:56px}
+.bgm h3{font-size:14px;font-weight:600;line-height:1.3;margin:0;unicode-bidi:plaintext;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.bgm strong{display:block;font-size:26px;font-weight:900;margin-top:4px}.bgm small{font-size:13px;opacity:.75}
+.gob{display:block;width:100%;background:var(--o);color:#15120b;border:2px solid var(--k);border-radius:12px;font:inherit;font-weight:900;font-size:15px;text-align:center;text-decoration:none;padding:10px;cursor:pointer}
+.bg>.gob{width:auto;margin:0 12px 12px;font-size:17px}
+.cw{display:flex;flex-direction:column;gap:9px;min-width:0;scroll-snap-align:start}.cw>.c{flex:1}
 .c{position:relative;background:var(--card);border:2px solid var(--k);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;text-decoration:none;box-shadow:4px 4px 0 var(--k)}
 .c:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--k)}
 .im{aspect-ratio:1;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
@@ -438,16 +446,29 @@ const score=p=>(p.x?1:0)*1e6+(p.g?5e5:0)+p.k*1e4+p.d;
 const SOON=[["Dumyah","https://www.dumyah.com/"]];
 // the products in our Instagram posts and ads, first thing on the page
 const AD=["51445e6a08","7f71c6e155","a5b5154272"];
+// Instagram products as big cards: the saving between stores, and one tap to the cheapest store
+const AF={};
+const bigcard=i=>{const f=AF[i];if(!f)return "";const p=byId[i]||f[0],L=f[1].filter(o=>o[3]);if(!L.length)return "";
+  const b=L[0],gap=Math.round((Math.max(...L.map(o=>o[1]))-b[1])*100)/100,u=safe(b[4]);
+  return `<div class="bg">${gap>0?`<div class="bgs"><div>${T("Save up to","وفّر لحد")} <b>${jd(gap)}</b></div><span>${T("We compared","قارنا")} ${nStores(L.length)}</span></div>`:""}
+<a class="bgm" href="#p-${esc(i)}"><div class="im">${pic(p)}</div><div><h3>${esc(p.n)}</h3><strong>${jd(b[1])}</strong><small>${T("Cheapest at","الأرخص عند")} <bdi>${esc(b[0])}</bdi></small></div></a>
+${u?`<a class="gob" data-go="${esc(b[0])}" data-id="${esc(i)}" href="${esc(out(u))}" target="_blank" rel="noopener">${T("Go to store","اذهب إلى المتجر")}</a>`:""}</div>`};
+const dealcard=p=>p.x?`<div class="cw">${card(p)}<button type="button" class="gob" data-gid="${esc(p.i)}">${T("Go to store","اذهب إلى المتجر")}</button></div>`:card(p);
+// the deal cards look up the store's page only when tapped, so the home page stays light
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("button[data-gid]");if(!b)return;
+  const id=b.dataset.gid,f=(await get(`d/p/${id.slice(0,2)}.json`)||{})[id],o=f&&f[1].find(o=>o[3]);
+  if(o&&safe(o[4])){hit(`go/${o[0]}/${id}`,byId[id]?byId[id].n:"",true);location.href=out(o[4])}else location.hash="#p-"+id});
 async function ads(){
-  const miss=AD.filter(i=>!byId[i]);if(!miss.length)return;
-  await Promise.all(miss.map(async i=>{const f=(await get(`d/p/${i.slice(0,2)}.json`)||{})[i];if(f)prep(f[0])}));
-  const b=$("ig");if(!b)return;b.querySelector(".strip").innerHTML=AD.map(i=>byId[i]?card(byId[i]):"").join("");b.hidden=!AD.some(i=>byId[i]);
+  const miss=AD.filter(i=>!AF[i]);if(!miss.length)return;
+  await Promise.all(miss.map(async i=>{const f=(await get(`d/p/${i.slice(0,2)}.json`)||{})[i];if(f){prep(f[0]);AF[i]=f}}));
+  const b=$("ig");if(!b)return;const h=AD.map(bigcard).join("");b.querySelector(".bgl").innerHTML=h;b.hidden=!h;
 }
 function home(){
   const live=D.items.map(prep),deals=D.deals.map(i=>byId[i]).filter(Boolean);
   let h="";
-  h+=`<section class="row" id="ig"${AD.some(i=>byId[i])?"":" hidden"}><div class="rh"><h2>${t("Seen it on Instagram?")}</h2></div><div class="strip">${AD.map(i=>byId[i]?card(byId[i]):"").join("")}</div></section>`;
-  h+=`<section class="row"><div class="rh"><h2>${t("Top deals today")}</h2><a href="#deals">${t("See all")}</a></div><div class="strip">${deals.map(card).join("")}</div></section>`;
+  const ig=AD.map(bigcard).join("");
+  h+=`<section class="row" id="ig"${ig?"":" hidden"}><div class="rh"><h2>${t("Seen it on Instagram?")}</h2></div><div class="bgl">${ig}</div></section>`;
+  h+=`<section class="row"><div class="rh"><h2>${t("Top deals today")}</h2><a href="#deals">${t("See all")}</a></div><div class="strip">${deals.map(dealcard).join("")}</div></section>`;
   if(D.wed&&D.wed[0]>9)h+=`<a class="wb" href="#newlyweds"><span><b>${t("Getting married?")}</b>${T(`${D.wed[0]} things for the new home, ${Math.round(D.wed[1]).toLocaleString("en")} JOD instead of ${Math.round(D.wed[2]).toLocaleString("en")}`,`${D.wed[0]} غرض للبيت الجديد، بـ ${Math.round(D.wed[1]).toLocaleString("en")} دينار بدل ${Math.round(D.wed[2]).toLocaleString("en")}`)}</span><i>${t("See the list")}</i></a>`;
   if((D.cut||[]).length>3)h+=`<section class="row"><div class="rh"><h2>${t("Price drops this week")}</h2><a href="#drops">${t("See all")}</a></div><div class="strip">${D.cut.map(card).join("")}</div></section>`;
   for(const [name,slug] of CATS){
