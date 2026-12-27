@@ -29,9 +29,11 @@ MAKEUP=re.compile(r'(?i)\b(?:brow|eyebrow|lip|eyeliner) (?:pencil|liner|pen)\b|\
 SPARE=re.compile(r'(?i)\b(?:gasket|thermocouple|evaporator|condenser fan|thermostat|solenoid|relay|contactor|capacitor|o-?ring|bearing|bushing|seal kit|burner valve|gas valve|valve kit|heating element|element|circuit board|pcb|control board|motor|timer|knob|spring|hinge|switch|sensor|probe|igniter|pilot|fuse|compressor|spare|replacement|repair kit|screw|washer|shaft|gear|impeller|nozzle|belt)\b')
 CARPART=re.compile(r'مساعد|سست|بوشات|بوش |أذرعة|أذرع تحكم|شيال|صدام|دعامية|دفرنس|دفنس|ونش|سنوركل|تعليق|مقصات|سلندر|رديتر|(?i:shock absorber|suspension|leaf spring|coil spring|bull ?bar|control arm)')
 # Cat Shoo, Aleef Secret: pets have no section. GCC Gamers ships from the UAE, VAT and customs come on top of its price
+# services, service cards, giveaways, tobacco and gel-blaster guns: not products for this site
+BAD=re.compile(r'(?i)^(?:split |window )?(?:ac|refrigerator|freezer|washer|washing machine|dishwasher|oven|tv) (?:repair|cleaning)\b|\bac pro clean\b|freon recharge|protection certificate|vip service card|\bcare\+|\bAI PRO\b.*(?:month|worth)|google ai pro|perplexity|\(not for sale\)|\biqos\b|tobacco heater|\bvapes?\b|e-?cigarette|gel (?:ball )?blaster|\bcondoms?\b|خدمة تركيب|^صيانة|^تنظيف مكيف')
 def drop(r,t):
     s=r['store']
-    return s in ('Cat Shoo','Aleef Secret','GCC Gamers') or bool(PETS.search(t)) or '/pet-supplies/' in r['url'] or s in('Home Utensils','Nahdi','Miniso') and bool(MAKEUP.search(t)) or s=='Ekuep' and bool(SPARE.search(t)) and not re.search(r'(?i)grinder|coffee|kitchen timer|digital timer|oven|fryer|refrigerator|mixer|blender',t) or s=='Alrimaya' and bool(CARPART.search(t))
+    return bool(BAD.search(t)) or s in ('Cat Shoo','Aleef Secret','GCC Gamers') or bool(PETS.search(t)) or '/pet-supplies/' in r['url'] or s in('Home Utensils','Nahdi','Miniso') and bool(MAKEUP.search(t)) or s=='Ekuep' and bool(SPARE.search(t)) and not re.search(r'(?i)grinder|coffee|kitchen timer|digital timer|oven|fryer|refrigerator|mixer|blender',t) or s=='Alrimaya' and bool(CARPART.search(t))
 def learn(paths):
     for p in paths:
         for r in csv.DictReader(open(p,encoding='utf8')):

@@ -1096,6 +1096,14 @@ def correct(kind, title, cat, price):
 def _correct(kind, title, cat, price):
     """Last check of the section, for the mistakes seen in the audit of 23 Dec 2026."""
     t = title.lower()
+    if SA:  # Saudi audit of 27 Dec: accessories and dispensers filed as phones, laptops, TVs and washers
+        if re.search(r"water dispenser|برادة (?:ماء|مياه|مي)", t): return "water"
+        if kind == "phone" and re.search(r"^amazingthing\b|^boya\b|whoop|magsafe battery|gaming kit|smartphone (?:video|audio) accessor|smartphone fitness accessor", t): return "charger" if "battery" in t else "case"
+        if kind == "laptop" and re.search(r"\bdock(?:ing)?\b", t) and not re.search(r"\bcore\b|ryzen|i[3579]-", t): return "pc"
+        if kind == "laptop" and re.search(r"^ram\b|\bsodimm\b|\bdram\b|valueram", t) and not re.search(r"laptop acer|celeron|i[3579]-|ryzen", t): return "pc"
+        if kind == "laptop" and re.search(r"\btumi\b|crossbody|laptop carrier", t): return "bag"
+        if kind == "tv" and re.search(r"tv (?:land )?(?:table|unit|stand)\b|movable stand|magnetic frame|backlight", t): return "mount"
+        if kind in ("tablet", "watch") and re.search(r"zikr|smoke detector", t): return "tracker" if "zikr" in t else "security"
     if kind in ("monitor", "laptop") and re.search(r"\bls03[a-z]|\bframe\b.*ls03", t): return "tv"   # Samsung The Frame is a TV, whatever a shop calls it
     if kind == "laptop" and re.search(r"freesync|\bcurved\b|\b(?:165|180|240|280) ?hz\b.*display ?port|\baoc\b", t) and not re.search(r"laptop|notebook|ideapad|\bcore\b|ryzen|\brtx", t): return "monitor"
     if kind in ("earbuds", "headphones") and re.search(r"\b(?:wall|stand|table|box|exhaust) fan\b|\bfan\b.*(?:blades|speeds)|مروحة", t):
