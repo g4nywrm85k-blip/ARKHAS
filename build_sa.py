@@ -2,6 +2,7 @@
 import re,sys,shutil,pathlib,json
 LIVE='live' in sys.argv; sys.argv=[x for x in sys.argv if x!='live']  # live = the public page at habibideal.com/sa/
 out=pathlib.Path(sys.argv[1]); s=open('site/index.html',encoding='utf8').read()
+s=re.sub(r'<!--jo-country-->.*?<!--/jo-country-->\n?','',s,flags=re.S).replace('const AR={"Jordan":"الأردن",','const AR={')
 def rep(a,b,n=1):
     global s
     assert a in s,a[:80]; s=s.replace(a,b) if n==0 else s.replace(a,b,n)
