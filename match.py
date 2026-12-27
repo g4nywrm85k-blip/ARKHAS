@@ -362,7 +362,7 @@ def gb(text):
 
 def storage(title, variant):
     for src in (variant, title):
-        v = [n for n in gb(src) if n >= 32]
+        v = [256 if n == 265 else n for n in gb(src) if n >= 32]   # "265GB" is a store typo
         if v:
             return v[0] if len(set(v)) == 1 else (None if src == title else max(v))
     return 0
@@ -620,9 +620,25 @@ def sa_same(fa, fb):
     return any(min(len(x), len(y)) >= 5 and (x in y or y in x) for x in fa["title_codes"] for y in fb["title_codes"])
 
 
+CPU = re.compile(r"\b(?:(i[3579])(?![a-z0-9])|(i[3579])-?\d{4,5}|core (?:ultra )?([3579])(?![0-9])|ultra ([3579])(?![0-9])|ryzen(?: ai)? ?([3579])(?![0-9]))", re.I)
+
+
+def cpus(title):
+    """The processor family a laptop title names: i5, i7, core 3, ultra 7, ryzen 5."""
+    out = set()
+    for m in CPU.finditer(title):
+        t = m[0].lower()
+        out.add((m[1] or m[2]).lower() if (m[1] or m[2]) else ("ultra" if "ultra" in t else "ryzen" if "ryzen" in t else "core") + (m[3] or m[4] or m[5]))
+    return out
+
+
 def can_merge(a, b):
     """Hard stops. a and b are listings (dicts with 'f')."""
     fa, fb = a["f"], b["f"]
+    if fa["kind"] == "laptop" or fb["kind"] == "laptop":  # one model number covers many set-ups: the processor and memory must agree
+        x, y = cpus(a["title"]), cpus(b["title"])
+        if x and y and not x & y or not ram_ok(a, b):
+            return False
     if fa["extra"] and fb["extra"]:
         lo, hi = sorted((a["price_jod"], b["price_jod"]))
         if lo <= 0 or fa["kind"] != fb["kind"]:
@@ -1080,6 +1096,7 @@ def correct(kind, title, cat, price):
 def _correct(kind, title, cat, price):
     """Last check of the section, for the mistakes seen in the audit of 23 Dec 2026."""
     t = title.lower()
+    if kind in ("monitor", "laptop") and re.search(r"\bls03[a-z]|\bframe\b.*ls03", t): return "tv"   # Samsung The Frame is a TV, whatever a shop calls it
     if kind == "laptop" and re.search(r"freesync|\bcurved\b|\b(?:165|180|240|280) ?hz\b.*display ?port|\baoc\b", t) and not re.search(r"laptop|notebook|ideapad|\bcore\b|ryzen|\brtx", t): return "monitor"
     if kind in ("earbuds", "headphones") and re.search(r"\b(?:wall|stand|table|box|exhaust) fan\b|\bfan\b.*(?:blades|speeds)|مروحة", t):
         return "fan"
@@ -1136,6 +1153,12 @@ def _correct(kind, title, cat, price):
 def main(csv_path, out="site/list.json"):
     with open(csv_path, encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["price_jod"] and r["store"] not in OFF]
+    # Action Market writes 5 JOD on the pages of sold-out products: not a price. And no laptop costs less than 50 JOD anywhere.
+    def fake(r):
+        p = float(r["price_jod"])
+        sold = str(r.get("in_stock")).lower() not in ("true", "1", "yes")
+        return r["store"] == "Action Market" and p == 5 and sold or p < 50 and cpus(r["title"]) and re.search(r"laptop|notebook|macbook", r["title"], re.I)
+    rows = [r for r in rows if not fake(r)]
     total, keep = len(rows), []
     for r in rows:
         r["price_jod"] = float(r["price_jod"])
