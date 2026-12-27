@@ -71,6 +71,8 @@ with open(sys.argv[1],'w',newline='',encoding='utf8') as f:
     for p in sys.argv[2:]:
         for r in csv.DictReader(open(p,encoding='utf8')):
             a=num(r['price']); o=num(r['old'])
+            # Al Assly's page data gives prices without VAT; its own page shows them with 15% added, in whole riyals
+            if r['store']=='Al Assly': a,o=float(int(a*1.15+.5)),float(int(o*1.15+.5))
             if not a or r["store"]=="LG" or (r["url"],r["mpn"] if r["store"]=="Apple" else "") in seen or (r["store"]=="Alsaif Gallery" and "d6" in p) or r.get("offer_until") and r["offer_until"]<DAY and False: continue
             seen.add((r['url'],r['mpn'] if r['store']=='Apple' else '')) if r['store']!='Redsea' else None
             t=re.sub(r'(?i)\s*-\s*Jarir Bookstore( KSA)?$','',r['title']).strip().replace(' | ',' '); m=(r['mpn'] or (r['sku'] if r['store'] in('Redsea','Samsung') else '')).strip()
