@@ -982,6 +982,7 @@ def correct(kind, title, cat, price):
 def _correct(kind, title, cat, price):
     """Last check of the section, for the mistakes seen in the audit of 23 Dec 2026."""
     t = title.lower()
+    if kind in ("monitor", "laptop") and re.search(r"\bls03[a-z]|\bframe\b.*ls03", t): return "tv"   # Samsung The Frame is a TV, whatever a shop calls it
     if kind == "laptop" and re.search(r"freesync|\bcurved\b|\b(?:165|180|240|280) ?hz\b.*display ?port|\baoc\b", t) and not re.search(r"laptop|notebook|ideapad|\bcore\b|ryzen|\brtx", t): return "monitor"
     if kind in ("earbuds", "headphones") and re.search(r"\b(?:wall|stand|table|box|exhaust) fan\b|\bfan\b.*(?:blades|speeds)|مروحة", t):
         return "fan"
