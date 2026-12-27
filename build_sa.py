@@ -37,8 +37,10 @@ s=en(body)+keys(ar)+en(js)
 s=s.replace('const COUNTER="habibideal"','const COUNTER=""').replace('const SOON=[["Dumyah","https://www.dumyah.com/"]]','const SOON=[]')
 s=re.sub(r'const AD=\[[^\]]*\]','const AD=[]',s)
 assert 'if(D.wed&&D.wed[0]>9)' in s; s=s.replace('if(D.wed&&D.wed[0]>9)','if(0)').replace('if(h==="newlyweds")return wed();','')  # the wedding list is Jordan's
-s=s.replace('<a href="#newlyweds" data-t>Newlyweds</a>','').replace('<a href="#weekly" data-t>Weekly deals</a>','').replace('<a href="#contact" data-t>Contact us</a>','')
-s=re.sub(r'<section class="wk band" id="weekly">.*?</section>','',s,flags=re.S); s=re.sub(r'<section class="ct band" id="contact">.*?</section>','',s,flags=re.S)
+s=s.replace('<a href="#newlyweds" data-t>Newlyweds</a>','').replace('<a href="#weekly" data-t>Weekly deals</a>','')
+if not LIVE: s=s.replace('<a href="#contact" data-t>Contact us</a>','')
+s=re.sub(r'<section class="wk band" id="weekly">.*?</section>','',s,flags=re.S)
+if not LIVE: s=re.sub(r'<section class="ct band" id="contact">.*?</section>','',s,flags=re.S)
 s=re.sub(r'<a class="sellb"[^>]*>.*?</a>','',s); s=re.sub(r'<div class="wrap" style="margin-top:12px"><a href="#sell".*?</div>','',s,flags=re.S)
 s=s.replace('svDraw();svHome();insDraw();','svDraw();svHome();')
 rep('$("weekly").hidden=$("shops").hidden=!home','$("shops").hidden=!home')  # no weekly signup in the draft
@@ -76,7 +78,7 @@ if LIVE:
     s=s.replace('<script>','<script>try{localStorage.setItem("hd-country","sa")}catch(e){}</script>\n<script>',1)
     (out/'index.html').write_text(s,encoding='utf8')
 import habib_sa
-h=habib_sa.change(open('site/habib.js',encoding='utf8').read(),len(sys.argv)>2); h=h.replace('fetch("/"+u','fetch("/sa/"+u').replace('e:"true"','e:"true"') if LIVE else h; h=h.replace('p:path,t:title','p:"sa/"+path,t:title') if LIVE else h; assert not LIVE or '/sa/"+u' in h; (out/'habib.js').write_text(h,encoding='utf8')
+h=habib_sa.change(open('site/habib.js',encoding='utf8').read(),len(sys.argv)>2,LIVE); h=h.replace('fetch("/"+u','fetch("/sa/"+u').replace('e:"true"','e:"true"') if LIVE else h; h=h.replace('p:path,t:title','p:"sa/"+path,t:title') if LIVE else h; assert not LIVE or '/sa/"+u' in h; (out/'habib.js').write_text(h,encoding='utf8')
 for f in ('logo.svg','logo.png','app-180.png'): shutil.copy('site/'+f,out/f)
 if (out/'d').exists(): shutil.rmtree(out/'d')
 data={str(f.relative_to('site')):f.read_text(encoding='utf8') for f in pathlib.Path('site/d').rglob('*.json')}

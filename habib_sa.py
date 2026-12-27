@@ -32,7 +32,7 @@ def skip(s,p):
         p+=1
     return p+1
 
-def change(s,preview=False):
+def change(s,preview=False,live=False):
     def rep(a,b,n=1):
         nonlocal s
         assert s.count(a)>=1,('not found',a[:90]); s=s.replace(a,b) if n==0 else s.replace(a,b,n)
@@ -84,9 +84,10 @@ def change(s,preview=False):
     rep('  if(ram&&!re)re=ram;','  if(/washer|غسال/.test(s)&&/ (?:فل )?(?:اوتوماتيك|اتوماتيك|fully automatic|automatic) /.test(s)){s=s.replace(/ (?:فل )?(?:اوتوماتيك|اتوماتيك|fully automatic|automatic)(?= )/," ");if(!re)re="^(?!.*(?:twin|semi|حوض)).*"}\n  if(ram&&!re)re=ram;')
     rep('[/تقسيط|اقساط','[/كاش ?باك|cash ?back|قسيمه|قسائم|كوبون|coupon|voucher|(?:كود|رمز) خصم|promo code|discount code/,()=>{habib(T("When a store writes a cash back, a voucher or a discount code on the product, you see it under the store\'s name on the product page here. I don\'t take it off the price, because the terms are the store\'s.","إذا المحل كاتب كاش باك أو قسيمة أو كود خصم على المنتج، تلقاه تحت اسم المحل في صفحة المنتج هنا. ما نخصمه من السعر، لأن الشروط عند المحل."));menu()},1],\n[/تقسيط|اقساط')
     # 6. the contact form is not on the draft
-    rep('Sure. Write your name and what you need in this form, and the team will reach out to you.','The contact form will be here when the Saudi site opens.')
-    rep('أكيد. اكتب اسمك ووش تحتاج في النموذج، والفريق يتواصل معك.','نموذج التواصل بيكون هنا لما يفتح الموقع السعودي.')
-    i=s.index('support.go=()=>{'); j=s.index('\n',i); s=s[:i]+'support.go=()=>menu();'+s[j:]
+    if not live:
+        rep('Sure. Write your name and what you need in this form, and the team will reach out to you.','The contact form will be here when the Saudi site opens.')
+        rep('أكيد. اكتب اسمك ووش تحتاج في النموذج، والفريق يتواصل معك.','نموذج التواصل بيكون هنا لما يفتح الموقع السعودي.')
+        i=s.index('support.go=()=>{'); j=s.index('\n',i); s=s[:i]+'support.go=()=>menu();'+s[j:]
     # 7. what the shop offers on top of the price
     rep('const buy=a=>{for(const [o,p] of a){const d=add("",`<div class="of"><b><bdi>${esc(o[0])}</bdi></b>','const buy=a=>{for(const [o,p] of a){const d=add("",`<div class="of"><b><bdi>${esc(o[0])}</bdi>${o[5]&&window.OFFER?`<small style="display:block;color:#a83206">${esc(OFFER(o[5],AR))}</small>`:""}</b>')
     s=s.replace('"hb-try"','"hb-try-sa"').replace('"hb-hi"','"hb-hi-sa"')
