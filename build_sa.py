@@ -78,8 +78,25 @@ if LIVE:
     s=s.replace('<b aria-current="true">🇸🇦 السعودية</b>','<b aria-current="true" role="button" tabindex="0" onclick="if(window.LANG)document.getElementById(\'lp\').hidden=true">🇸🇦 السعودية</b>').replace('.ctry b{background:var(--y)}','.ctry b{background:var(--y);cursor:pointer}.cty{flex:none;background:var(--y);color:var(--k);border:0;border-radius:99px;padding:7px 14px;font-weight:800;font-size:15px;white-space:nowrap;cursor:pointer;min-height:40px}.cty i{font-style:normal;font-size:12px}',1)
     s=s.replace('<script>','<script>try{localStorage.setItem("hd-country","sa")}catch(e){}</script>\n<script>',1)
     (out/'index.html').write_text(s,encoding='utf8')
+# how often prices are really read: the very large shops are read a third a day
+FRESH=[("Prices come from store websites and update every morning.","Prices come from store websites and are updated daily. Some very large stores are read in parts, so a price can be up to 3 days old."),
+ ("الأسعار من مواقع المحلات وشاملة الضريبة، وتتحدّث كل صباح.","الأسعار من مواقع المحلات ونحدّثها يومياً. بعض المحلات الكبيرة جداً نقرأها على دفعات، فممكن يكون السعر قديم لين 3 أيام."),
+ ("updated every morning.","updated daily."),("ونحدّثها كل صباح","ونحدّثها يومياً"),("update every morning","are updated daily"),("تتحدّث كل صباح","تتحدّث يومياً"),
+ ("check back tomorrow morning","check back tomorrow"),("Check back tomorrow morning","Check back tomorrow"),("ارجع بكرة الصباح","ارجع بكرة"),
+ ("We check every morning","We check daily"),("نفحص كل صباح","نفحص يومياً"),("checked every morning","checked daily"),("نفحصه كل صباح","نفحصه يومياً")]
+HFRESH=[("and I read all of them every morning.","and I check their prices daily, the very large ones in parts."),("وأقرأهم كلهم كل يوم الصباح.","وأحدّث أسعارهم كل يوم، والكبيرة جداً على دفعات."),
+ ("stores in Saudi Arabia every morning.","stores in Saudi Arabia, every day."),("كل يوم الصباح","كل يوم"),("once a day, in the morning","once a day"),("مرة في اليوم، الصباح","مرة في اليوم"),("each morning","every day")]
+if LIVE:
+    s=(out/'index.html').read_text(encoding='utf8')
+    for x,y in FRESH:
+        assert x in s,x; s=s.replace(x,y)
+    (out/'index.html').write_text(s,encoding='utf8')
 import habib_sa
-h=habib_sa.change(open('site/habib.js',encoding='utf8').read(),len(sys.argv)>2,LIVE); h=h.replace('fetch("/"+u','fetch("/sa/"+u').replace('e:"true"','e:"true"') if LIVE else h; h=h.replace('p:path,t:title','p:"sa/"+path,t:title') if LIVE else h; assert not LIVE or '/sa/"+u' in h; (out/'habib.js').write_text(h,encoding='utf8')
+h=habib_sa.change(open('site/habib.js',encoding='utf8').read(),len(sys.argv)>2,LIVE); h=h.replace('fetch("/"+u','fetch("/sa/"+u').replace('e:"true"','e:"true"') if LIVE else h; h=h.replace('p:path,t:title','p:"sa/"+path,t:title') if LIVE else h; assert not LIVE or '/sa/"+u' in h; 
+if LIVE:
+    for x,y in HFRESH:
+        assert x in h,x; h=h.replace(x,y)
+(out/'habib.js').write_text(h,encoding='utf8')
 for f in ('logo.svg','logo.png','app-180.png'): shutil.copy('site/'+f,out/f)
 if (out/'d').exists(): shutil.rmtree(out/'d')
 data={str(f.relative_to('site')):f.read_text(encoding='utf8') for f in pathlib.Path('site/d').rglob('*.json')}
