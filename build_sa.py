@@ -41,6 +41,7 @@ s=s.replace('<a href="#newlyweds" data-t>Newlyweds</a>','').replace('<a href="#w
 s=re.sub(r'<section class="wk band" id="weekly">.*?</section>','',s,flags=re.S); s=re.sub(r'<section class="ct band" id="contact">.*?</section>','',s,flags=re.S)
 s=re.sub(r'<a class="sellb"[^>]*>.*?</a>','',s); s=re.sub(r'<div class="wrap" style="margin-top:12px"><a href="#sell".*?</div>','',s,flags=re.S)
 s=s.replace('svDraw();svHome();insDraw();','svDraw();svHome();')
+rep('$("weekly").hidden=$("shops").hidden=!home','$("shops").hidden=!home')  # no weekly signup in the draft
 s=re.sub(r'<link rel="canonical"[^>]*>|<meta name="google-site-verification"[^>]*>|<script type="application/ld\+json">.*?</script>|<link rel="manifest"[^>]*>|<meta property="og:[^>]*>|<meta name="claude:search"[^>]*>','',s,flags=re.S)
 s=s.replace('</title>','</title><meta name="claude:search" content="Private draft of the Saudi version of a price comparison site: choose country and language, search products, browse sections and see each store price in riyals, cheapest first.">',1)
 s=s.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">',1)
@@ -62,6 +63,7 @@ for l in open('site_sa_words.txt',encoding='utf8'):
     s=s.replace(x.strip(),y.strip())
 s=s.replace('microwave:"Microwaves"','cooler:"Air coolers",microwave:"Microwaves"',1).replace('"Air purifiers":"','"Air coolers":"مكيفات صحراوية","Air purifiers":"',1)
 left=sorted(set(re.findall(r'.{25}(?:Jordan|JOD|أردن|دينار).{15}',s))); print('left',len(left),left[:12])
+s=s.replace('(د.أ)','(ريال)')  # price filter label
 out.mkdir(parents=True,exist_ok=True); (out/'index.html').write_text(s,encoding='utf8')
 if LIVE:
     s=s.replace('<div class="draft">Saudi draft, not public · 🇸🇦 نسخة تجريبية</div>','').replace('<meta name="robots" content="noindex,nofollow">','')
