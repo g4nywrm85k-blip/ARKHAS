@@ -10,6 +10,8 @@ STORES = [
     # Shopify stores: public product feed (all three checked)
     {"name": "Xmart", "bot": "shopify", "base": "https://www.xmart.jo", "status": "ready"},
     {"name": "Cart", "bot": "shopify", "base": "https://cart.jo", "status": "ready"},
+    # Trust Energy, the EcoFlow agent in Jordan (the shop calls itself EcoFlow Jordan); /en gives the English names
+    {"name": "EcoFlow Jordan", "bot": "shopify", "base": "https://www.trustenergy-jo.com/en", "status": "ready"},
     {"name": "SmartBuy", "bot": "shopify", "base": "https://smartbuy-me.com", "status": "ready"},
 
     {"name": "Jafar Shop", "bot": "shopify", "base": "https://www.jafarshop.com", "status": "ready"},
