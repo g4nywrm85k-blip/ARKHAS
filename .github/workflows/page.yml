@@ -41,6 +41,12 @@ jobs:
           grep -rl --include=index.html 'habib.js?[0-9]' /tmp/site/ar /tmp/site/en | tr '\n' '\0' | xargs -0 -r sed -i 's#habib\.js?[0-9]*#habib.js?17#'
           grep -rL --include=index.html 'habib.js' /tmp/site/ar /tmp/site/en | tr '\n' '\0' | xargs -0 -r sed -i 's#</body></html>#<script src="/habib.js?17" defer></script></body></html>#'
           du -sh /tmp/site
+      - name: Add the Saudi site
+        continue-on-error: true
+        run: |
+          rm -rf /tmp/sa && mkdir -p /tmp/sa
+          for i in 1 2 3; do git fetch -q --depth 1 origin site-sa && break || sleep 20; done
+          git show FETCH_HEAD:sa.tar.gz | tar -xz -C /tmp/sa && test -s /tmp/sa/index.html && rm -rf /tmp/site/sa && mv /tmp/sa /tmp/site/sa
       - uses: actions/upload-pages-artifact@v3
         with:
           path: /tmp/site

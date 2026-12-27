@@ -85,6 +85,12 @@ jobs:
           git -c user.name=price-bot -c user.email=bot@users.noreply.github.com commit -qm "rebuild $(date +%F)"
           for i in 1 2 3; do git push -fq "$U" data && exit 0; sleep 20; done; exit 1
       - run: rm -f site/history.json site/home.json && du -sh site
+      - name: Add the Saudi site
+        continue-on-error: true
+        run: |
+          rm -rf /tmp/sa && mkdir -p /tmp/sa
+          for i in 1 2 3; do git fetch -q --depth 1 origin site-sa && break || sleep 20; done
+          git show FETCH_HEAD:sa.tar.gz | tar -xz -C /tmp/sa && test -s /tmp/sa/index.html && rm -rf site/sa && mv /tmp/sa site/sa
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
