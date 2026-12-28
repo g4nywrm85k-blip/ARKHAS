@@ -33,7 +33,7 @@ STORES = [
     {"name": "Straps JO", "bot": "shopify", "base": "https://www.strapsjo.com", "status": "ready", "small": True,
      "note": "Independent store, pre-order"},
     {"name": "DNA", "bot": "shopify", "base": "https://dna.jo", "status": "ready"},              # Apple reseller, City Mall
-    {"name": "Mega Electronics", "bot": "shopify", "base": "https://megaaqaba.com", "status": "ready"},  # Aqaba, shop since 2009; added 2026-12-28
+    {"name": "Mega Electronics (Aqaba)", "bot": "shopify", "base": "https://megaaqaba.com", "status": "ready"},  # Aqaba, shop since 2009; added 2026-12-28
     {"name": "Cellbay", "bot": "shopify", "base": "https://www.cellbay.jo", "status": "ready"},   # Apple reseller
     {"name": "eStore", "bot": "shopify", "base": "https://estorejo.com", "status": "ready"},      # Apple reseller, Mecca St
     {"name": "Ward Mobile", "bot": "shopify", "base": "https://www.wardmobile.net", "status": "ready"},  # Swefieh
