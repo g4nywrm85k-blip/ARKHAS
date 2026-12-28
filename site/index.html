@@ -103,6 +103,8 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .rh a{font-weight:700;color:var(--o);text-decoration:none;white-space:nowrap}
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,210px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 10px}
 .strip>*{scroll-snap-align:start}
+ .ghead{grid-column:1/-1;margin:8px 0 0;font-size:20px}
+.gchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.gchips button{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid #141109;background:#fff;color:#141109;font:inherit;font-weight:700}.gchips button[aria-pressed=true]{background:#ffd23f}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
 .bgl{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding:12px 4px}
 .bg{background:var(--card);border:2px solid var(--k);border-radius:16px;box-shadow:4px 4px 0 var(--k);overflow:hidden;display:flex;flex-direction:column}
@@ -485,13 +487,27 @@ printer3d:"3D printers & scanners",filament3d:"3D filament & resin",part3d:"3D p
 geyser:"Water heaters",heatpump:"Heat pumps",robotvac:"Robot vacuums",vacuum:"Vacuums",washdry:"Washer dryers",dishwasher:"Dishwashers",washer:"Washing machines",hairdryer:"Hair dryers & stylers",dryer:"Clothes dryers",shaver:"Shavers & trimmers",fridge:"Fridges & freezers",microwave:"Microwaves",airfryer:"Air fryers",hood:"Hoods",hob:"Hobs",cooker:"Gas cookers",oven:"Ovens",multicooker:"Rice & pressure cookers",coffee:"Coffee machines",kettle:"Kettles",blender:"Blenders",mixer:"Mixers",foodproc:"Food processors",juicer:"Juicers",toaster:"Toasters & grills",iron:"Irons & steamers",heater:"Heaters",ac:"Air conditioners",fan:"Fans",air:"Air purifiers",water:"Water coolers"};
 const gbName=g=>g>=1024?g/1024+" TB":g+" GB";
 let base=[],F={},FK="",PF=null,OPEN={};
+// "ps5", "iphone 17": the device itself first, then games, then accessories
+const DEVQ=[[/playstation|(^| )ps ?[345]( |$)|xbox|nintendo|بلا?ي ?ستيشن/,["console"]],[/iphone|ايفون|pixel|redmi|honor|oppo/,["phone"]],[/ipad|ايباد/,["tablet"]],[/macbook|ماك ?بوك|laptop|لابتوب/,["laptop"]],[/galaxy|جالاكسي|جلاكسي|(^| )s2\d( |$)/,["phone","tablet","watch"]],[/watch|ساعه/,["watch"]],[/(^| )tvs?( |$)|television|تلفزيون|شاشه/,["tv"]]];
+const ACCQ=/controller|dualsense|joy|wheel|headset|headphone|earbud|buds|airpods|case|cover|charger|cable|adapter|protector|strap|mount|stand|dock|keyboard|mouse|power ?bank|tv ?box|receiver|كنترول|يد |سماع|شاحن|كفر|كيبل|حمايه|ستاند/;
+const devOf=q=>{const x=nrm(q).trim();if(ACCQ.test(x))return null;const d=DEVQ.find(r=>r[0].test(x));return d?d[1]:null};
+const isGame=p=>/(playstation ?[345]|ps ?[345]|xbox|switch)\W{0,3}game\b|steelbook|collector.?s edition\W+nintendo switch|ea sports fc/i.test(p.n)&&!/console|controller|dualsense/i.test(p.n);
+const isConsole=p=>p.t==="console"&&!/wheel|pedal|controller|gamepad|dualsense|camera|portal|remote|headset|headphone/i.test(p.n)&&(/console/i.test(p.n)||/^(sony )?(playstation|ps ?[345]|xbox|nintendo)/i.test(p.n)&&!/joy-?con|charg|stand|dock|case|cover|skin|cable|adapter|mount/i.test(p.n));
+// a power strip with model number "PS5" is not about PlayStation
+const gamey=p=>p.c==="Gaming"||/playstation|dualsense|ps4|xbox|gam(ing|e)|console|(for|\/|,|&|\+|\() ?ps ?5|ps ?5 ?(\/|,|&|\+|\)|slim|pro|digital|disc|portal|controller|headset|compatible)/i.test(p.n);
+let DEV=null;
+const gOf=p=>{if(!DEV)return "";if(DEV[0]==="console")return isGame(p)?"game":isConsole(p)?"main":"acc";return DEV.includes(p.t)&&p.c!=="Accessories"?"main":"acc"};
+const GO={main:0,game:1,acc:2};
+const gName=g=>g==="game"?T("Games","ألعاب"):g==="acc"?T("Accessories","إكسسوارات"):DEV.length>1?T("Devices","أجهزة"):t(KN[DEV[0]]);
 const FT={t:(p,v)=>p.t===v,b:(p,v)=>p.b===v,w:(p,v)=>p.w&&p.w.includes(+v),gb:(p,v)=>p.gb===+v,z:(p,v)=>p.z===+v,
-  lo:(p,v)=>p.p>=+v,hi:(p,v)=>p.p<=+v,x:p=>p.x,o:p=>p.x&&p.o,k:p=>p.k>1};
+  g:(p,v)=>gOf(p)===v,lo:(p,v)=>p.p>=+v,hi:(p,v)=>p.p<=+v,x:p=>p.x,o:p=>p.x&&p.o,k:p=>p.k>1};
 const pass=(p,skip)=>{for(const k in F)if(k!==skip&&F[k]!==""&&F[k]!==false&&!FT[k](p,F[k]))return false;return true};
 const nF=()=>Object.values(F).filter(v=>v!==""&&v!==false).length;
 function grid(items,name,key,head){
   $("shead").innerHTML=head||"";$("sort").options[0].text=head?t("Where it is cheapest"):String(key||name).startsWith("q:")?T("Best match","الأنسب"):t("Biggest saving");
   key=key||name;if(PF){FK=key;F=PF;PF=null}else if(key!==FK){FK=key;F={}}  // keep the filters when coming back from a product
+  DEV=String(key).startsWith("q:")?devOf(key.slice(2)):null;
+  if(DEV&&DEV[0]==="console")items=items.filter(gamey);
   base=items;title=name;$("gTitle").textContent=name;apply();
 }
 function apply(){
@@ -500,8 +516,14 @@ function apply(){
   $("fcount").textContent=n?T(`${list.length.toLocaleString("en")} of ${base.length.toLocaleString("en")} products`,`${list.length.toLocaleString("en")} من ${base.length.toLocaleString("en")} منتج`):"";
   $("fbtn").hidden=!base.length;
   if(!$("fp").hidden)panel();
-  sortList();more();
+  sortList();
+  if(DEV){const n={};for(const p of base)if(pass(p,"g")){const g=gOf(p);n[g]=(n[g]||0)+1}
+    const ks=Object.keys(GO).filter(g=>n[g]);
+    if(ks.length>1||F.g){$("shead").innerHTML=`<div class="gchips">${["",...ks].map(g=>`<button type="button" data-g="${g}" aria-pressed="${(F.g||"")===g}">${g?esc(gName(g)):t("All")}${g?` <small>${n[g].toLocaleString("en")}</small>`:""}</button>`).join("")}</div>`;
+      list.sort((a,b)=>GO[gOf(a)]-GO[gOf(b)])}else $("shead").innerHTML=""}
+  more();
 }
+$("shead").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;F.g=b.dataset.g;apply()});
 function panel(){
   // each list counts what is left with the other filters on, so no choice leads to an empty page
   const count=(k,get)=>{const m=new Map();for(const p of base)if(pass(p,k))for(const v of [].concat(get(p)))if(v!==undefined&&v!=="")m.set(v,(m.get(v)||0)+1);return m};
@@ -533,7 +555,8 @@ function sortList(){
 }
 function more(){
   const next=list.slice(shown,shown+48);shown+=next.length;
-  $("grid").insertAdjacentHTML("beforeend",next.map(card).join(""));
+  const split=DEV&&!F.g&&new Set(list.map(gOf)).size>1;
+  $("grid").insertAdjacentHTML("beforeend",next.map((p,i)=>{const j=shown-next.length+i;return (split&&(!j||gOf(list[j-1])!==gOf(p))?`<h3 class="ghead">${esc(gName(gOf(p)))}</h3>`:"")+card(p)}).join(""));
   if(!list.length)$("grid").innerHTML=nF()?`<p class="empty">${t("No products match these filters. Clear one and try again.")}</p>`:`<p class="empty">${t('Nothing found. Try another word, like "iphone 16" or "washing machine".')}</p>`;
   $("more").hidden=shown>=list.length;
 }
@@ -549,7 +572,7 @@ const where=async o=>{const n={},add=(c,k)=>n[c]=(n[c]||0)+k;
     const y=x.split(" ")[0],f=y.length>1&&await get(wfile(y));if(f)for(const w in f)if(w.startsWith(y))f[w].forEach(([c,k])=>add(D.order[c],w===y?k*1e3:k))}
   return n};
 // a brand is a whole word: "gree" is not "green", "lg" is not "dlg"
-const find=w=>{const br=new Set(I.map(p=>nrm(p.b||""))),whole={};for(const o of w)for(const x of o)if(/^(ea|fc)$/.test(x)||(/^[a-z]{2,}$/.test(x)&&(br.has(x)||x==="ac")))whole[x]=new RegExp("(?:^|[^a-z0-9])"+x+"(?![a-z])");
+const find=w=>{const br=new Set(I.map(p=>nrm(p.b||""))),whole={};for(const o of w)for(const x of o)if(/^(ps|playstation )[345]$/.test(x))whole[x]=new RegExp("(?:^|[^a-z0-9])(?:ps|playstation) ?-?"+x.slice(-1)+"(?![0-9a-z])");else if(/^(ea|fc)$/.test(x)||(/^[a-z]{2,}$/.test(x)&&(br.has(x)||x==="ac")))whole[x]=new RegExp("(?:^|[^a-z0-9])"+x+"(?![a-z])");
   const num={};for(const o of w)for(const x of o)if(/^\d{1,2}$/.test(x))num[x]=new RegExp("(?:^|[^0-9.])"+x+"(?![0-9]|\\.[0-9])");
   const hit=(p,x)=>x.startsWith("k:")?p.t===x.slice(2):whole[x]?whole[x].test(p._h):num[x]?num[x].test(p._h):p._h.includes(x)||(/\d/.test(x)&&p._c.includes(x));
   // "tv 65", "شاشة 65": the number is the screen size
@@ -558,7 +581,7 @@ const find=w=>{const br=new Set(I.map(p=>nrm(p.b||""))),whole={};for(const o of 
     if(r.length){const tv=r.filter(p=>p.t==="tv");return rest.some(o=>o.includes("tv"))&&tv.length?tv:r}}
   return I.filter(p=>w.every(o=>o.some(x=>hit(p,x))))};
 let SQ=0;
-const expand=ws=>ws.map(x=>[AL[x]||x,...(SY[x]||SY[x.replace(/^ال/,"")]||[])]);
+const expand=ws=>ws.map(x=>/^ps[345]$/.test(x)?[x,"playstation "+x[2]]:[AL[x]||x,...(SY[x]||SY[x.replace(/^ال/,"")]||[])]);
 // every product for these words, loading up to 3 of the sections that hold them
 const run=async ws=>{const o=expand(ws),M=[];for(const a of o)M.push(await where(a));
   const cs=Object.keys(M[0]).filter(c=>M.every(m=>m[c])).map(c=>[c,Math.min(...M.map(m=>m[c]))/(D.cats[c]||1)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
@@ -586,7 +609,7 @@ async function closest(q,ws){
     out=[...out.slice(0,24),...g.filter(p=>!out.slice(0,24).includes(p))]}
   return {r:out}}
 async function search(q,all){
-  const id=++SQ,q1=lgw(nrm(q)),ws=(/dryer|نشاف/.test(q1)?q1:q1.replace(/heat[ -]?pumps?|هيت ?بمب|مضخ(?:ه|ات) (?:ال)?حراري(?:ه|ات)/," بمب ").replace(/(?:electric )?water[ -]?heaters?|سخان(?:ات)? (?:ماء|مياه|مي)(?=\s|$)/," geyser ").replace(/solar heaters?/," solar geyser ")).trim().split(/\s+/).filter(Boolean),w=expand(ws);
+  const id=++SQ,q1=lgw(nrm(q)),ws=(/dryer|نشاف/.test(q1)?q1:q1.replace(/heat[ -]?pumps?|هيت ?بمب|مضخ(?:ه|ات) (?:ال)?حراري(?:ه|ات)/," بمب ").replace(/(?:electric )?water[ -]?heaters?|سخان(?:ات)? (?:ماء|مياه|مي)(?=\s|$)/," geyser ").replace(/solar heaters?/," solar geyser ")).replace(/(^| )(?:ps|playstation|بلا?ي ?ستيشن) ?([345])(?= |$)/g,"$1ps$2").trim().split(/\s+/).filter(Boolean),w=expand(ws);
   if(!w.length)return;
   const draw=busy=>{const r=find(w);grid(r,busy&&!r.length?T(`Searching “${q}”…`,`عم نبحث عن “${q}”…`):T(`${r.length} results for “${q}”`,`${r.length} نتيجة لـ “${q}”`),"q:"+q);if(busy&&!r.length)$("grid").innerHTML="";show("vGrid")};
   $("wide").hidden=true;draw(true);
@@ -840,18 +863,22 @@ function sgFind(q){
   const P=SP.map(r=>{let s=0;for(const a of W){const m=a.some(x=>r.h.includes(" "+x)),k=!m&&SG.K[r[4]]&&kw(SG.K[r[4]],a);if(!m&&!k)return 0;s+=m?2:1}
     return [r,s*3+(ks.has(r[4])?4:0)-(r[6]==="Accessories"&&!ks.has(r[4])?6:0)+Math.min(r[7],8)/4+(r[2]?1:0)]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
   const kb=(b,k)=>{let n=t(KN[k]||k);if(b&&/^[A-Z][a-z]/.test(n))n=n[0].toLowerCase()+n.slice(1);return b?RTL?`${esc(n)} <bdi>${esc(b)}</bdi>`:`${esc(b)} ${esc(n)}`:esc(n)},cnt=n=>T(`${n.toLocaleString("en")} products`,`${n.toLocaleString("en")} منتج`),sec=k=>SG.K[k][1],ic=k=>ICON[SLUG[sec(k)]]||ICON.Other;
+  const d=devOf(q);
+  if(d){DEV=d;const rows=["main",...(d[0]==="console"?["game"]:[]),"acc"].map(g=>({q,grp:g,x:`<i>${ICON[SLUG[g==="acc"?"Accessories":g==="game"?"Gaming":(SG.K[d[0]]||[])[1]]]||ICON.Other}</i><span><b>${esc(q)}: ${esc(gName(g))}</b></span>`}));
+    const ok=P.filter(r=>d[0]!=="console"||gamey({n:r[1],c:r[6]}));
+    return [...rows,...ok.slice(0,3).map(r=>({h:"#p-"+r[0],l:r[1],x:`<i>${pic({g:r[2],c:r[6],i:r[0]})}</i><span><span class="n" dir="auto">${esc(r[1])}</span><small>${nStores(r[7])}</small></span><em>${jd(r[3])}</em>`}))]}
   return [...K.slice(0,B.length?3:4).map(r=>({h:"#c-"+r[1],f:{t:r[0]},l:KN[r[0]]||r[0],x:`<i>${ic(r[0])}</i><span><b>${kb("",r[0])}</b><small>${cnt(r[2])}</small></span>`})),
     ...B.slice(0,K.length?3:5).map(r=>({h:"#c-"+sec(r[1]),f:{t:r[1],b:r[0]},l:r[0]+" "+(KN[r[1]]||r[1]),x:`<i>${ic(r[1])}</i><span>${kb(r[0],r[1])}<small>${cnt(r[2])}</small></span>`})),
     ...P.map(r=>({h:"#p-"+r[0],l:r[1],x:`<i>${pic({g:r[2],c:r[6],i:r[0]})}</i><span><span class="n" dir="auto">${esc(r[1])}</span><small>${nStores(r[7])}</small></span><em>${jd(r[3])}</em>`}))];
 }
 function sgDraw(){
   const q=$("q").value.trim();if(document.activeElement!==$("q")||q.length<2||!D)return sgHide();
-  SX=sgFind(q);SX.push({q,x:`<i><svg viewBox="0 0 24 24" fill="none" stroke="#141109" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i><span>${T(`See all results for “${esc(q)}”`,`شوف كل النتائج لـ “${esc(q)}”`)}</span>`});
+  const keep=DEV;SX=sgFind(q);DEV=keep;SX.push({q,x:`<i><svg viewBox="0 0 24 24" fill="none" stroke="#141109" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i><span>${T(`See all results for “${esc(q)}”`,`شوف كل النتائج لـ “${esc(q)}”`)}</span>`});
   SI=-1;sg.innerHTML=SX.map((x,i)=>`<a role="option" id="sg${i}" aria-selected="false"${x.q?' class="all"':""} href="${x.h?esc(x.h):"#"}" data-n="${i}">${x.x}</a>`).join("");
   sgPlace();sg.hidden=false;sg.scrollTop=0;$("q").setAttribute("aria-expanded","true");$("q").removeAttribute("aria-activedescendant");
 }
 function sgGo(x){
-  const w=$("q").value;sgHide();$("q").blur();if(x.q)return $("sf").requestSubmit();sought("search",w);sought("search-pick",x.l);
+  const w=$("q").value;sgHide();$("q").blur();if(x.grp){PF={g:x.grp};FK=""}if(x.q)return $("sf").requestSubmit();sought("search",w);sought("search-pick",x.l);
   if(x.f){PF=x.f;$("q").value="";$("fp").hidden=true;$("fbtn").setAttribute("aria-expanded","false")}
   if(location.hash===x.h)route();else location.hash=x.h;
 }
