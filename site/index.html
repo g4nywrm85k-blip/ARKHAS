@@ -541,7 +541,7 @@ function more(){
 const nrm=x=>x.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064b-\u0652ـ]/g,"");
 const SY={};for(const [k,v] of Object.entries({"solar":"شمسي","كيزر قيزر جيزر سخان سخانات geyser geysers":"k:geyser","هيت بمب heatpump":"k:heatpump","حراريه":"k:heatpump|heat pump","مضخه":"k:heatpump|k:pump|pump","جري":"gree","ميديا":"midea","كاريير كارير":"carrier","يورك":"york","جنرال":"general","اوكس":"aux","توشيبا":"toshiba","باناسونيك":"panasonic","هيتاشي":"hitachi","هاير":"haier","دايكن":"daikin","فريجيدير":"frigidaire","كونتي":"conti","اطلس":"atlas","جورينيه":"gorenje","ويرلبول":"whirlpool","سبليت split unit units وحده وحدات":"k:ac","ac acs aircon conditioner conditioners كندشن كونديشن":"k:ac","ايفون":"iphone","سامسونج سامسونغ":"samsung","جالاكسي جلاكسي":"galaxy","شاومي":"xiaomi","هواوي":"huawei","هونر اونر":"honor","ابل":"apple","سوني":"sony","دايسون":"dyson","انكر":"anker","بوش":"bosch","بيكو":"beko","هايسنس":"hisense","شارب":"sharp","لينوفو":"lenovo","اسوس":"asus","ديل":"dell","ايكيا":"ikea","نينجا":"ninja","فيليبس":"philips","جارمن جارمين":"garmin","اورا":"oura","برو":"pro","ماكس":"max","بلس":"plus","الترا":"ultra","ميني":"mini","بود بودز ايربودز":"buds|airpods",
 "درل دريل دريلات هيلتي":"k:drill","عده عدد":"k:handtool|k:powertool|k:toolbox","مفك مفكات زراديه":"k:handtool","مولد":"k:generator","سلم سلالم":"k:ladder","واقي":"k:sun","لعبه العاب":"k:toy|k:doll|k:boardgame|k:toycar|k:lego|k:blocks|k:console","ليغو ليجو":"lego","باربي":"barbie","بازل":"k:boardgame","قلم اقلام":"k:writing","دفتر دفاتر":"k:notebook","حاسبه":"k:calculator","شنطه شنط حقيبه حقائب":"k:backpack|k:bag|k:luggage","مدرسه مدرسي مدرسيه":"k:backpack|k:pencilcase|k:lunchbox|k:notebook|school","عربايه عربه عربيه":"k:stroller","حفاض حفاضات فوط":"k:diaper","رضاعه رضاعات":"k:feeding","طنجره طناجر مقلاه مقلى":"k:cookware","مطره ترمس":"k:bottle","سكين سكاكين":"k:knife","دمبل دمبلز اوزان":"k:weights","تردميل":"k:treadmill","بسكليت دراجه سكوتر":"k:bike",
-"موبايل موبايلات تلفون هاتف هواتف خلوي":"k:phone","شاشه شاشات تلفزيون تلفاز":"k:tv|k:monitor","ثلاجه ثلاجات براد فريزر":"k:fridge","غساله غسالات":"k:washer|k:washdry|k:dishwasher","نشافه":"k:dryer|k:washdry","جلايه جلايات":"k:dishwasher","مكيف مكيفات":"k:ac","لابتوب لابتوبات":"k:laptop","تابلت ايباد":"k:tablet","ساعه ساعات":"k:watch","خاتم":"k:ring","سماعه سماعات":"k:earbuds|k:headphones|k:speaker","شاحن شواحن":"k:charger","كفر كفرات":"k:case","كيبل كابل":"k:cable","مكنسه مكانس":"k:vacuum|k:robotvac","فرن افران":"k:oven|k:cooker","غاز":"k:cooker|k:hob","مايكرويف ميكروويف":"k:microwave","قلايه":"k:airfryer","قهوه":"k:coffee","خلاط":"k:blender","غلايه":"k:kettle","سشوار":"k:hairdryer","صوبه صوبات دفايه":"k:heater","مروحه":"k:fan","طابعه":"k:printer","كاميرا كاميرات كامرا كامرات":"k:camera|k:actioncam|k:instantcam|k:seccam|k:camkit","مراقبه المراقبه":"k:seccam|k:camkit|k:recorder|cctv","cctv":"k:seccam|k:camkit|k:recorder|cctv","جرس اجراس انتركم انتركوم":"k:doorbell|intercom|doorbell","قفل اقفال":"k:smartlock|k:lock","تابو":"tapo","هيكفيجن هيكفجن":"hikvision","داهوا":"dahua","ايزفيز":"ezviz","تصوير":"k:camera|k:actioncam|k:lens|k:camlight|k:tripod","عدسه عدسات":"k:lens","كانون":"canon","نيكون":"nikon","فوجي فوجيفيلم":"fujifilm","جوبرو قوبرو":"gopro","جو قو":"gopro","اكشن":"k:actioncam","ترايبود تريبود":"k:tripod","سيلفي":"k:tripod","جيمبال جمبل":"k:gimbal","درون درونز":"k:drone","فوريه انستاكس":"k:instantcam","فلاش":"k:camlight|flash","راوتر":"k:network","بلايستيشن بليستيشن":"playstation|ps5","اكسبوكس":"xbox","كنبه كنبايه صوفا":"sofa","تخت":"bed","طاوله":"table|desk","كرسي":"chair","خزانه":"wardrobe|cabinet","لمبه اضاءه":"lamp|light"}))for(const w of k.split(" "))SY[w]=v.split("|");
+"موبايل موبايلات تلفون هاتف هواتف خلوي":"k:phone","شاشه شاشات تلفزيون تلفاز":"k:tv|k:monitor","ثلاجه ثلاجات تلاجه تلاجات براد فريزر":"k:fridge","غساله غسالات":"k:washer|k:washdry|k:dishwasher","نشافه":"k:dryer|k:washdry","جلايه جلايات":"k:dishwasher","مكيف مكيفات":"k:ac","لابتوب لابتوبات":"k:laptop","تابلت ايباد":"k:tablet","ساعه ساعات":"k:watch","خاتم":"k:ring","سماعه سماعات":"k:earbuds|k:headphones|k:speaker","شاحن شواحن":"k:charger","كفر كفرات":"k:case","كيبل كابل":"k:cable","مكنسه مكانس":"k:vacuum|k:robotvac","فرن افران":"k:oven|k:cooker","غاز":"k:cooker|k:hob","مايكرويف ميكروويف":"k:microwave","قلايه":"k:airfryer","قهوه":"k:coffee","خلاط":"k:blender","غلايه":"k:kettle","سشوار":"k:hairdryer","صوبه صوبات دفايه":"k:heater","مروحه":"k:fan","طابعه":"k:printer","كاميرا كاميرات كامرا كامرات":"k:camera|k:actioncam|k:instantcam|k:seccam|k:camkit","مراقبه المراقبه":"k:seccam|k:camkit|k:recorder|cctv","cctv":"k:seccam|k:camkit|k:recorder|cctv","جرس اجراس انتركم انتركوم":"k:doorbell|intercom|doorbell","قفل اقفال":"k:smartlock|k:lock","تابو":"tapo","هيكفيجن هيكفجن":"hikvision","داهوا":"dahua","ايزفيز":"ezviz","تصوير":"k:camera|k:actioncam|k:lens|k:camlight|k:tripod","عدسه عدسات":"k:lens","كانون":"canon","نيكون":"nikon","فوجي فوجيفيلم":"fujifilm","جوبرو قوبرو":"gopro","جو قو":"gopro","اكشن":"k:actioncam","ترايبود تريبود":"k:tripod","سيلفي":"k:tripod","جيمبال جمبل":"k:gimbal","درون درونز":"k:drone","فوريه انستاكس":"k:instantcam","فلاش":"k:camlight|flash","راوتر":"k:network","بلايستيشن بليستيشن":"playstation|ps5","اكسبوكس":"xbox","كنبه كنبايه صوفا":"sofa","تخت":"bed","طاوله":"table|desk","كرسي":"chair","خزانه":"wardrobe|cabinet","لمبه اضاءه":"lamp|light"}))for(const w of k.split(" "))SY[w]=v.split("|");
 // which sections can hold a word: small files by the first two letters, so a search loads only those sections
 const wfile=x=>"d/w/"+[...x.slice(0,2)].map(c=>c.charCodeAt(0).toString(16)).join("-")+".json";
 const where=async o=>{const n={},add=(c,k)=>n[c]=(n[c]||0)+k;
@@ -549,7 +549,7 @@ const where=async o=>{const n={},add=(c,k)=>n[c]=(n[c]||0)+k;
     const y=x.split(" ")[0],f=y.length>1&&await get(wfile(y));if(f)for(const w in f)if(w.startsWith(y))f[w].forEach(([c,k])=>add(D.order[c],w===y?k*1e3:k))}
   return n};
 // a brand is a whole word: "gree" is not "green", "lg" is not "dlg"
-const find=w=>{const br=new Set(I.map(p=>nrm(p.b||""))),whole={};for(const o of w)for(const x of o)if(/^[a-z]{2,}$/.test(x)&&(br.has(x)||x==="ac"))whole[x]=new RegExp("(?:^|[^a-z0-9])"+x+"(?![a-z])");
+const find=w=>{const br=new Set(I.map(p=>nrm(p.b||""))),whole={};for(const o of w)for(const x of o)if(/^(ea|fc)$/.test(x)||(/^[a-z]{2,}$/.test(x)&&(br.has(x)||x==="ac")))whole[x]=new RegExp("(?:^|[^a-z0-9])"+x+"(?![a-z])");
   const num={};for(const o of w)for(const x of o)if(/^\d{1,2}$/.test(x))num[x]=new RegExp("(?:^|[^0-9.])"+x+"(?![0-9]|\\.[0-9])");
   const hit=(p,x)=>x.startsWith("k:")?p.t===x.slice(2):whole[x]?whole[x].test(p._h):num[x]?num[x].test(p._h):p._h.includes(x)||(/\d/.test(x)&&p._c.includes(x));
   // "tv 65", "شاشة 65": the number is the screen size
@@ -558,8 +558,35 @@ const find=w=>{const br=new Set(I.map(p=>nrm(p.b||""))),whole={};for(const o of 
     if(r.length){const tv=r.filter(p=>p.t==="tv");return rest.some(o=>o.includes("tv"))&&tv.length?tv:r}}
   return I.filter(p=>w.every(o=>o.some(x=>hit(p,x))))};
 let SQ=0;
+const expand=ws=>ws.map(x=>[AL[x]||x,...(SY[x]||SY[x.replace(/^ال/,"")]||[])]);
+// every product for these words, loading up to 3 of the sections that hold them
+const run=async ws=>{const o=expand(ws),M=[];for(const a of o)M.push(await where(a));
+  const cs=Object.keys(M[0]).filter(c=>M.every(m=>m[c])).map(c=>[c,Math.min(...M.map(m=>m[c]))/(D.cats[c]||1)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  for(const [c] of cs)await section(c);return find(o)};
+// one letter wrong, missing, extra or swapped
+const off1=(a,b)=>{if(Math.abs(a.length-b.length)>1||a===b)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;
+  return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))};
+// "iphone 19": products that only have a 19 somewhere in their name ("A19", "MW-19") are not an iPhone 19
+const junk=(ws,r)=>{const o=expand(ws),m=o.some(a=>a.includes("iphone"))?"(iphone|ايفون)":o.some(a=>a.includes("pixel"))?"(pixel)":"",n=o.map(a=>a[0]).find(x=>/^\d{1,2}$/.test(x));
+  if(!m||!n)return false;const re=new RegExp(m+" ?(?:(?:pro|max|plus|air|mini) )*"+n+"(?![0-9])");return !r.some(p=>re.test(nrm(p.n)))};
+const GAME=/^(games?|gaming|gta|fifa|ea|fc\d*|pes)$/;
+// nothing found: fix the spelling, else offer the closest things we do have
+async function closest(q,ws){
+  const [sug,sp]=await Promise.all([get("d/sug.json"),get("d/sugp.json")]),V=new Map(),add=(t,n)=>{for(const w of nrm(String(t)).split(/[^a-z]+/))if(w.length>2)V.set(w,(V.get(w)||0)+n)};
+  for(const r of sp||[])add(r[1],1);for(const r of (sug&&sug.B)||[])add(r[0],r[2]);
+  const fix=ws.map(x=>{if(!/^[a-z]{4,}$/.test(x)||V.has(x)||SY[x])return x;let b=x,n=4;for(const [w,c] of V)if(c>n&&off1(x,w)){b=w;n=c}return b});
+  if(fix.join(" ")!==ws.join(" ")){const r=await run(fix);if(r.length)return {r,as:fix.join(" ")}}
+  let out=[];
+  // leave words out, one at a time and then more, numbers first
+  for(let keep=ws.length-1;keep>0&&!out.length;keep--){
+    const pick=(from,n)=>n?from.flatMap((x,i)=>pick(from.slice(i+1),n-1).map(c=>[x,...c])):[[]];
+    const sets=pick(ws,keep).filter(c=>c.some(x=>!/^\d+$/.test(x)&&x.length>1&&!GAME.test(x)||x==="ea")).sort((a,b)=>a.filter(x=>/^\d+$/.test(x)).length-b.filter(x=>/^\d+$/.test(x)).length);
+    for(const c of sets){const r=await run(c);if(r.length&&!junk(c,r)){out=r;break}}}
+  if(ws.some(x=>GAME.test(x))){await section("gaming");const g=(SEC.gaming||[]).filter(p=>p.x).sort((a,b)=>(b.t==="console")-(a.t==="console")||b.k-a.k).slice(0,96);
+    out=[...out.slice(0,24),...g.filter(p=>!out.slice(0,24).includes(p))]}
+  return {r:out}}
 async function search(q,all){
-  const id=++SQ,q1=lgw(nrm(q)),w=(/dryer|نشاف/.test(q1)?q1:q1.replace(/heat[ -]?pumps?|هيت ?بمب|مضخ(?:ه|ات) (?:ال)?حراري(?:ه|ات)/," بمب ").replace(/(?:electric )?water[ -]?heaters?|سخان(?:ات)? (?:ماء|مياه|مي)(?=\s|$)/," geyser ").replace(/solar heaters?/," solar geyser ")).trim().split(/\s+/).filter(Boolean).map(x=>[AL[x]||x,...(SY[x]||SY[x.replace(/^ال/,"")]||[])]);
+  const id=++SQ,q1=lgw(nrm(q)),ws=(/dryer|نشاف/.test(q1)?q1:q1.replace(/heat[ -]?pumps?|هيت ?بمب|مضخ(?:ه|ات) (?:ال)?حراري(?:ه|ات)/," بمب ").replace(/(?:electric )?water[ -]?heaters?|سخان(?:ات)? (?:ماء|مياه|مي)(?=\s|$)/," geyser ").replace(/solar heaters?/," solar geyser ")).trim().split(/\s+/).filter(Boolean),w=expand(ws);
   if(!w.length)return;
   const draw=busy=>{const r=find(w);grid(r,busy&&!r.length?T(`Searching “${q}”…`,`عم نبحث عن “${q}”…`):T(`${r.length} results for “${q}”`,`${r.length} نتيجة لـ “${q}”`),"q:"+q);if(busy&&!r.length)$("grid").innerHTML="";show("vGrid")};
   $("wide").hidden=true;draw(true);
@@ -572,7 +599,13 @@ async function search(q,all){
   const cs=Object.keys(M[0]).filter(c=>M.every(m=>m[c])).map(c=>[c,Math.min(...M.map(m=>m[c]))/(D.cats[c]||1)]).sort((a,b)=>b[1]-a[1]).map(c=>c[0]);  // the section where the words are most at home comes first
   const now=all?cs:cs.slice(0,3),later=cs.slice(now.length);
   for(const c of now){if(SEC[c])continue;await section(c);if(id!==SQ)return;draw(true)}
-  draw(false);sought("search",q);if(!list.length&&!nF())sought("search-nothing",q);
+  draw(false);sought("search",q);
+  if((!find(w).length||junk(ws,find(w)))&&!nF()){
+    sought("search-nothing",q);const c=await closest(q,ws);if(id!==SQ)return;
+    if(c.r.length){const m=c.as?T(`Showing results for “${c.as}”`,`بنعرض نتائج “${c.as}”`):T(`We don't have “${q}” yet. You may like these:`,`ما لقينا “${q}”. ممكن يعجبك:`);
+      grid(c.r,m,"q:"+(c.as||q));$("gTitle").textContent=m}
+    if(!c.r.length||!c.as){$("wide").hidden=true;return}
+  }
   if(later.some(c=>!SEC[c])){$("wide").textContent=T("Search the other sections too","ابحث بباقي الأقسام كمان");$("wide").hidden=false;$("wide").onclick=()=>search(q,true)}
 }
 async function product(id){
