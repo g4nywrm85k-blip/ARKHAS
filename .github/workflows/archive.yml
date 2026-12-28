@@ -1,0 +1,31 @@
+name: Price archive
+# Keeps a permanent copy of every saved price file, one release per month. Nothing here is ever replaced or removed.
+on:
+  schedule:
+    - cron: "40 4 * * *"    # 07:40 Amman: after the Jordan night run, before the morning Saudi read
+    - cron: "40 17 * * *"   # 20:40 Amman: catches the day's later reads
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: price-archive, cancel-in-progress: false}
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+    steps:
+      - run: |
+          set -e
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          mkdir out
+          for B in data data-sa data-sa-more; do git clone -q --depth 1 -b $B "$U" $B; done
+          cp data/prices-*.csv.gz out/
+          cp data-sa/prices-sa-*.csv.gz out/
+          D=$(git -C data-sa-more log -1 --format=%cs)
+          tar -cf out/more-sa-$D.tar --exclude=.git -C data-sa-more .
+          cp data/history.json.gz out/history-$(date +%F).json.gz
+          for f in out/*; do
+            n=$(basename $f); m=$(echo $n | grep -oE '20[0-9]{2}-[0-9]{2}' | head -1); R=archive-$m
+            gh release view $R >/dev/null 2>&1 || gh release create $R -t "Prices $m" -n "Daily price files, kept permanently."
+            if gh release view $R --json assets -q '.assets[].name' | grep -qxF "$n"; then continue; fi
+            gh release upload $R "$f"; echo "kept $n"
+          done
