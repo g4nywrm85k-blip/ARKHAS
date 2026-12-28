@@ -613,7 +613,7 @@ const MOVES={dance:5400,flip:1500,cool:5600,hide:5400,lift:5400,walk:5600,look:3
 const JOKES={dance:T("I dance when prices drop.","برقص كل ما ينزل سعر."),flip:T("Your turn.","دورك."),cool:T("Too cool to overpay.","أنا ما بدفع زيادة."),hide:T("Has the traffic cleared?","خلصت الأزمة؟"),lift:T("Found one cheaper!","لقيتها أرخص!"),walk:T("Just checking store number 59…","رايح أشوف المحل رقم 59…"),look:T("Still thinking?","لسا بتفكر؟"),sleep:T("Wake me when you've decided…","صحّيني لما تقرر…")};
 let bag=[],told=0,busyT=0;
 const still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
-function joke(m){say.querySelector("p").textContent=JOKES[m];say.classList.add("j");say.hidden=false;const id=++busyT;setTimeout(()=>{if(busyT===id&&say.classList.contains("j"))say.hidden=true},2500)}
+function joke(m){if(location.hash.startsWith("#p-"))return;say.querySelector("p").textContent=JOKES[m];say.classList.add("j");say.hidden=false;const id=++busyT;setTimeout(()=>{if(busyT===id&&say.classList.contains("j"))say.hidden=true},2500)}
 function play(m){me.classList.remove("hi",...Object.keys(MOVES));void me.offsetWidth;me.classList.add(m);
   if(told<4&&say.hidden&&(told===0||Math.random()<.45)){told++;setTimeout(()=>{if(pn.hidden)joke(m)},m==="hide"?2300:m==="walk"?4900:700)}
   setTimeout(()=>{me.classList.remove(m);if(m==="sleep"&&pn.hidden)play("flip")},MOVES[m])}

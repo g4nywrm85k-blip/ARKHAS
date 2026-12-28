@@ -32,3 +32,17 @@ for p in prods:
         P.append([p["i"], n, p.get("g") or "", p["p"], p["t"], p.get("b") or "", p["c"], p["k"]])
 w = lambda n, x: (d / n).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("search suggestions: kinds", len(T), "brands", len(B), "products", len(P), (w("sug.json", {"T": T, "B": B}) + w("sugp.json", P)) // 1024, "KB")
+
+# the Instagram products travel inside the first file, so their cards need no extra downloads
+try:
+    ids = re.findall(r'"([0-9a-f]{10})"', re.search(r"^const AD=\[(.*?)\];", (d.parent / "index.html").read_text(encoding="utf-8"), re.M).group(1))
+    top = json.loads((d / "top.json").read_text(encoding="utf-8"))
+    top["ad"] = {}
+    for i in ids:
+        f = d / "p" / f"{i[:2]}.json"
+        v = json.loads(f.read_text(encoding="utf-8")).get(i) if f.exists() else None
+        if v:
+            top["ad"][i] = v
+    (d / "top.json").write_text(json.dumps(top, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+except (OSError, AttributeError, ValueError) as e:
+    print("ad cards not packed:", e)
