@@ -35,6 +35,7 @@ STORES = [
     {"name": "DNA", "bot": "shopify", "base": "https://dna.jo", "status": "ready"},              # Apple reseller, City Mall
     {"name": "AOT Electronics", "bot": "woocommerce", "base": "https://aot-electronics.com", "status": "ready"},  # Khalda; home appliances, added 2026-12-29
     {"name": "Naya Electronics", "bot": "sitemap", "base": "https://nayaelectronics.com", "product": r"nayaelectronics\.com/product/", "kind_from_og": True, "status": "ready"},  # home appliances, delivers across Jordan; added 2026-12-29
+    {"name": "Mamba Gears", "bot": "sitemap", "base": "https://mambagears.com", "product": r"mambagears\.com/(?!profile|orders|checkout)[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+$", "status": "ready"},  # computers and gear, Amman; added 2026-12-29
     {"name": "Mega Electronics (Aqaba)", "bot": "shopify", "base": "https://megaaqaba.com", "status": "ready"},  # Aqaba, shop since 2009; added 2026-12-28
     {"name": "Cellbay", "bot": "shopify", "base": "https://www.cellbay.jo", "status": "ready"},   # Apple reseller
     {"name": "eStore", "bot": "shopify", "base": "https://estorejo.com", "status": "ready"},      # Apple reseller, Mecca St
