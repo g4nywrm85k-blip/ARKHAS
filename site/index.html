@@ -692,14 +692,17 @@ const svNow=(s,p)=>{s.u=D.updated;if(p){s.now=p.p;s.x=p.x?1:0;s.s=p.s;s.n=p.n;s.
 // today's price of each saved product, asked once a day
 async function svLoad(){const old=SV.filter(s=>s.u!==D.updated);if(!old.length)return;
   await Promise.all(old.map(async s=>{const m=await get(`d/p/${s.i.slice(0,2)}.json`);if(m)svNow(s,m[s.i]&&m[s.i][0])}));svKeep()}
+// email alerts: off until the form is published and the sender is set up (put its id here)
+const ALERT_FORM="";
+const alertLink=(p,s)=>ALERT_FORM?`<a class="alt" target="_blank" rel="noopener" href="https://tally.so/r/${ALERT_FORM}?${new URLSearchParams({product:p.i,price:p.p,target:s&&s.t||""})}">${T("Email me when it drops","ابعتلي إيميل لما ينزل")}</a>`:"";
 function savBox(p){const b=$("sav"),s=SV.find(x=>x.i===p.i);b.classList.toggle("on",!!s);
   if(!s){b.innerHTML=`<button type="button">♡ ${T("Save and watch the price","احفظه وراقب السعر")}</button>`;
     b.firstChild.onclick=()=>{if(SV.length>=60){b.insertAdjacentHTML("beforeend",`<small>${T("Your list is full (60). Remove one first.","القائمة مليانة (60). احذف منتج أول.")}</small>`);return}
       const n={i:p.i,p:p.p,t:0,d:D.updated};svNow(n,p);SV.unshift(n);const ok=svKeep();hit("save","",true);savBox(p);if(!ok)b.insertAdjacentHTML("beforeend",`<small>${T("This browser doesn't let us keep the list.","المتصفح مش سامح نحفظ القائمة.")}</small>`)};return}
   b.innerHTML=`<label>${T("Tell me at","نبّهني إذا صار")} <input id="svt" type="number" inputmode="decimal" min="0" step="any" placeholder="${Math.floor(p.p*.9)||""}" value="${s.t||""}"> ${T("JOD or less","دينار أو أقل")}</label>
 <small>${T(`Saved at ${jd(s.p)}. Leave it empty to hear about any drop. You'll see the alert here when you open Habibi Deals.`,`انحفظ على ${jd(s.p)}. اتركه فاضي إذا بدك أي نزلة. التنبيه بطلعلك هون لما تفتح حبيبي ديلز.`)}</small>
-<button type="button">♥ ${T("Saved. Remove","محفوظ. احذفه")}</button>`;
-  $("svt").onchange=e=>{const v=parseFloat(e.target.value);s.t=v>0?v:0;svKeep()};
+<button type="button">♥ ${T("Saved. Remove","محفوظ. احذفه")}</button>${alertLink(p,s)}`;
+  $("svt").onchange=e=>{const v=parseFloat(e.target.value);s.t=v>0?v:0;svKeep();savBox(p)};
   b.querySelector("button").onclick=()=>{SV=SV.filter(x=>x!==s);svKeep();savBox(p)}}
 function savedPage(){
   const box=$("vSell"),draw=()=>{const L=[...SV].sort((a,b)=>svHit(b)-svHit(a));
