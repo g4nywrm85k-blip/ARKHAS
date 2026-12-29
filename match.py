@@ -82,7 +82,7 @@ K = [
  ("network", "Accessories", r"router|\bmodem\b|wi-?fi extender|range extender|access point|أكسس بوينت|مقو[ّ]?ي واي|mesh wi-?fi|\bmi-?fi\b|network switch|راوتر|مقوي شبكة|مودم"),
  ("security", "Accessories", r"(?:security|surveillance|ip|wi-?fi|outdoor|indoor|dome|bullet|baby) camera|\bcctv\b|\bnvr\b|\bdvr\b|network video recorder|doorbell|smart lock|قفل ذكي|كاميرا مراقبة|كاميرات مراقبة|كاميرا أمان|مسجل فيديو|جرس باب"),
  ("camera", "Accessories", r"action camera|web ?cam|aputure|nanlite|godox|soft ?box|ring light|(?:video|studio) light|rgb led (?:light panel|tube)|\bgopro|osmo (?:pocket|action)|\bcamera\b|\bdrone\b|\bdji\b|instax|درون|كاميرا"),
- ("robotvac", "Home appliances", r"robot(?:ic)? ?vacuum|vacuum robot|\bdeebot|roborock|cleaning robot|مكنسة روبوت|روبوت المكنسة|مكنسة ذكية|robot"),
+ ("robotvac", "Home appliances", r"(?:\bconga|كونغا) ?q\d{3}|robot(?:ic)? ?vacuum|vacuum robot|\bdeebot|roborock|cleaning robot|مكنسة روبوت|روبوت المكنسة|مكنسة ذكية|robot"),
  ("vacuum", "Home appliances", r"vacuum|\bhoover\b|spot cleaner|steam mop|مكنسة|مكانس"),
  ("washdry", "Home appliances", r"washer[ -/&]*(?:and )?dryer|wash(?:er)? ?/? ?dry|غسالة ونشافة"),
  ("dishwasher", "Home appliances", r"dish ?washer|dish washer|جلاية|جلايات|غسالة صحون"),
@@ -958,6 +958,8 @@ def audio_line(title, price):
         return ""
     m = re.search(r"\bmarshall\b.*?\b(acton|stanmore|woburn|emberton|willen|middleton|kilburn|tufton|major|monitor|minor|motif)\b ?(iii|ii|iv|v|\d)?\b ?(a ?n ?c)?", t)
     if m: return f"marshall {m[1]} {ROMAN.get(m[2], m[2] or 1)}" + (" anc" if m[3] else "")
+    m = re.search(r"(?:\bconga|كونغا) ?(q\d{3})\b ?(ultra|pro|plus|max)?", t)  # Cecotec robots: shops give no shared code
+    if m and price >= 200: return " ".join(x for x in ("conga", m[1], m[2]) if x)
     m = re.search(r"\btapo\b.*?\b(rv\d{2}c?)\b ?(max)? ?(pro)? ?(plus)?", t)
     if m: return "tapo " + " ".join(x for x in m.groups() if x)
     m = re.search(r"\b(huawei|xiaomi|mi|redmi|honor|samsung galaxy)\b(?: smart)? (band|fit) ?(\d{1,2})\b ?(pro|active|nfc)?", t)
