@@ -484,6 +484,11 @@ def _page_row(store, page, html):
     if not price or not name:
         return None
     price = round(price, 2)
+    if store.get("kind_from_og"):  # "Xiaomi G20 Lite" alone says no type; the page's Arabic headline does
+        og = BeautifulSoup(html, "html.parser").select_one('meta[property="og:title"]')
+        words = " ".join(re.findall(r"[\u0600-\u06ff]+", og.get("content", "").split("|")[0])) if og else ""
+        if words and not re.search(r"[\u0600-\u06ff]", str(name)):
+            name = f"{name} {words}"
     if store.get("cut"):  # "PLA filament 1kg | 3D, Printing, Black": search words after the name
         name = str(name).split(store["cut"])[0]
     if store.get("only") and not re.search(store["only"], str(name), re.I):  # the other products are looked at again only every week or so
@@ -506,7 +511,10 @@ def sitemap(store):
     def rank(u):
         e = PAGES.d.get(u)
         return 1 if e is None else 0 if e[1] and e[1]["in_stock"] else 2
-    due, errors, reached = sorted([u for u in urls if PAGES.due(u)], key=rank), 0, 0
+    def plain(u):  # read before we took the type from the Arabic headline
+        e = PAGES.d.get(u)
+        return bool(store.get("kind_from_og") and e and e[1] and not re.search(r"[\u0600-\u06ff]", e[1]["title"]))
+    due, errors, reached = sorted([u for u in urls if PAGES.due(u) or plain(u)], key=rank), 0, 0
     busy, stopped = 0, None  # busy: how many times in a row the store said "too much right now"
     for u in due:
         if time.time() > end:

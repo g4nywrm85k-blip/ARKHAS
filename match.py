@@ -496,7 +496,7 @@ def facts(r):
     f["bundle"] = bool(re.search(r"\bbundle\b|\bcombo\b(?!.*(?:creator|fly more|keyboard|mouse|gimbal))|study kit", t, re.I))
     f["short"] = short_codes(t) if r["kind"] in SHORT else set()
     f["ean"] = eans(r)
-    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else cctv.name(r["kind"], t, v) if r["kind"] in cctv.SECTION else ac_line(f"{t} {v}") if r["kind"] == "ac" else heater_line(f"{t} {v}") if r["kind"] == "geyser" else (name_line(f"{t} {v}", r["price_jod"]) or audio_line(f"{t} {v}", r["price_jod"])) if r["kind"] in NAMED else ""
+    f["cam"] = photo.name(r["kind"], t, v) if r["kind"] in photo.SECTION else cctv.name(r["kind"], t, v) if r["kind"] in cctv.SECTION else ac_line(f"{t} {v}") if r["kind"] == "ac" else heater_line(f"{t} {v}") if r["kind"] == "geyser" else (name_line(f"{t} {v}", r["price_jod"]) or audio_line(f"{t} {v}", r["price_jod"])) if r["kind"] in NAMED else audio_line(t, r["price_jod"]) if XG20.search(t) else ""
     f["mah"] = mah(t + " " + v) if r["kind"] == "powerbank" else set()
     f["extra"] = r["kind"] in EXTRA
     f["size"] = sizes(t, v) if f["extra"] else ()
@@ -942,6 +942,9 @@ ROMAN = {"ii": "2", "iii": "3", "iv": "4", "v": "5"}
 NAMED = {"earbuds", "headphones", "console", "speaker", "robotvac", "tracker"}  # sections where name_line decides
 
 
+XG20 = re.compile(r"^(?!.*(?:filter|kit|robot|فلتر|روبوت|g ?20 ?(?:max|ماكس)))(?=.*(?:xiaomi|شاومي)).*?\bg ?20\b ?(lite)?", re.I)
+
+
 def audio_line(title, price):
     """JBL and Marshall speakers and headphones, Tapo robot vacuums, fitness bands: the name is the model."""
     t = re.sub(r"[^a-z0-9.\u0600-\u06ff ]+", " ", re.sub(r"wi-?fi", "wifi", title.lower().translate(DIGITS)))
@@ -960,6 +963,8 @@ def audio_line(title, price):
     if m: return f"marshall {m[1]} {ROMAN.get(m[2], m[2] or 1)}" + (" anc" if m[3] else "")
     m = re.search(r"(?:\bconga|كونغا) ?(q\d{3})\b ?(ultra|pro|plus|max)?", t)  # Cecotec robots: shops give no shared code
     if m and price >= 200: return " ".join(x for x in ("conga", m[1], m[2]) if x)
+    m = XG20.search(t)  # Xiaomi G20 / G20 Lite sticks: shops give different codes or none
+    if m and price >= 50: return "xiaomi g20 lite" if m[1] else "xiaomi g20"
     m = re.search(r"\btapo\b.*?\b(rv\d{2}c?)\b ?(max)? ?(pro)? ?(plus)?", t)
     if m: return "tapo " + " ".join(x for x in m.groups() if x)
     m = re.search(r"\b(huawei|xiaomi|mi|redmi|honor|samsung galaxy)\b(?: smart)? (band|fit) ?(\d{1,2})\b ?(pro|active|nfc)?", t)
@@ -1080,6 +1085,8 @@ def main(csv_path, out="site/list.json"):
             p = cctv.secure(r["title"], r["used_cat"], r["price_jod"], r["kind"], r["store"])
             r["kind"] = "" if p == "none" else p or r["kind"]
         r["kind"] = sections.no_beauty(r["kind"], r["title"], r["used_cat"], r["e"])
+        if XG20.search(r["title"]) and r["price_jod"] >= 50:
+            r["kind"] = "vacuum"
         if r["kind"] and r["price_jod"] > 0 and r["title"] != "Devices & Accessories":
             r["f"] = facts(r)
             keep.append(r)
