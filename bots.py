@@ -473,10 +473,14 @@ def _page_row(store, page, html):
                 return None
             pic = s.select_one('meta[property="og:image"]')
             title, b = h.get_text(" ", strip=True), store.get("prefix", "")
-            text = text[now.start():now.start() + 200] if store.get("near") else text  # the rest of the page shows other products
+            old = re.match(r"JOD\s*[\d,.]+\s*JOD\s*([\d,.]+)", text[now.start():])  # "JOD 199.00JOD 239.00": price, then the old one
+            if store.get("near") == "both":  # the stock label sits just before or after the price
+                text = text[max(0, now.start() - 200):now.start() + 200]
+            else:
+                text = text[now.start():now.start() + 200] if store.get("near") else text  # the rest of the page shows other products
             return {"store": store["name"], "title": f"{b} " + re.sub(rf"^{b}\s+", "", title, flags=re.I) if b else title, "variant": "",
-                    "sku": page.rstrip("/").split("/")[-1] if b else "", "price_jod": _num(now[1]), "old_price_jod": None,
-                    "in_stock": not re.search(r"out of stock", text, re.I), "url": page, "category": store.get("category", ""), "image": pic["content"] if pic else ""}
+                    "sku": page.rstrip("/").split("/")[-1] if b else "", "price_jod": _num(now[1]), "old_price_jod": _num(old[1]) if old and store.get("near") == "both" else None,
+                    "in_stock": not re.search(r"out of stock", text, re.I), "url": page, "category": " ".join(page.split("/")[3:-1]).replace("-", " ") if store.get("urlcat") else store.get("category", ""), "image": pic["content"] if pic else ""}
         if val("priceCurrency") != "JOD":
             return None
         name, price, img, sku, cat = val("name"), _num(val("price")), val("image"), "", ""
