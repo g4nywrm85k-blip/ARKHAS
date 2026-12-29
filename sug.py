@@ -10,8 +10,11 @@ import sys
 
 d = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "site") / "d"
 kinds, brands, prods = {}, collections.Counter(), []
+words = collections.Counter()  # every word in the product names, for spelling
 for f in sorted(d.glob("c-*.json")):
     for p in json.loads(f.read_text(encoding="utf-8")):
+        text = re.sub("[أإآ]", "ا", (p["n"] + " " + (p.get("b") or "")).lower()).replace("ة", "ه").replace("ى", "ي")
+        words.update(w for w in re.split("[^a-z\u0621-\u064a]+", re.sub("[\u064b-\u0652ـ]", "", text)) if 3 <= len(w) <= 18)
         if not p.get("t") or not p.get("x"):
             continue
         k = kinds.setdefault(p["t"], collections.Counter())
@@ -32,6 +35,8 @@ for p in prods:
         P.append([p["i"], n, p.get("g") or "", p["p"], p["t"], p.get("b") or "", p["c"], p["k"]])
 w = lambda n, x: (d / n).write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print("search suggestions: kinds", len(T), "brands", len(B), "products", len(P), (w("sug.json", {"T": T, "B": B}) + w("sugp.json", P)) // 1024, "KB")
+
+print("spelling words:", w("words.json", [[x, n] for x, n in words.most_common() if n >= 3]) // 1024, "KB")
 
 # the Instagram products travel inside the first file, so their cards need no extra downloads
 try:

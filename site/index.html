@@ -582,25 +582,52 @@ const find=w=>{const br=new Set(I.map(p=>nrm(p.b||""))),whole={};for(const o of 
   if(sz){const rest=w.filter(o=>o[0].replace(/["″]|inch|انش/g,"")!==sz&&!/^(inch|انش|بوصه)$/.test(o[0])),r=I.filter(p=>p.z===+sz&&(p.t==="tv"||p.t==="monitor")&&rest.every(o=>o.some(x=>x==="tv"||hit(p,x))));
     if(r.length){const tv=r.filter(p=>p.t==="tv");return rest.some(o=>o.includes("tv"))&&tv.length?tv:r}}
   return I.filter(p=>w.every(o=>o.some(x=>hit(p,x))))};
+// spelling: words people type -> words the stores really use (d/words.json: [word, how often])
+let WV=null,WS=null,WL=null;
+const MIS={ifone:"iphone",aifon:"iphone",ayfon:"iphone",xaiomi:"xiaomi",shaomi:"xiaomi",labtop:"laptop",kettel:"kettle","ايفوون":"ايفون"};
+const sqz=x=>x.replace(/(.)\1+/g,"$1");
+const wordsUse=list=>{WV=new Map(list);for(const k of [...Object.keys(SY),...Object.keys(AL)])for(const w of k.split(" "))WV.set(w,(WV.get(w)||0)+500);
+  WS=new Map();WL={};for(const [w,c] of WV){const s=sqz(w),o=WS.get(s);if(!o||c>WV.get(o))WS.set(s,w);(WL[w.length]=WL[w.length]||[]).push(w)}};
+const wordsLoad=async()=>{if(!WV){const x=await get("d/words.json");if(x&&!WV)wordsUse(x)}};
+// letters missing, extra, wrong or swapped between two words, up to max
+const dist=(a,b,max)=>{let p2=[],p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const r=[i];let low=i;for(let j=1;j<=b.length;j++){let v=Math.min(p[j]+1,r[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);r[j]=v;low=Math.min(low,v)}if(low>max)return max+1;p2=p;p=r}return p[b.length]};
+const fixWord=x=>{
+  if(MIS[x])return MIS[x];
+  const m=x.match(/^([a-z]{4,})(\d{1,3})$/);if(m){const f=fixWord(m[1]);return f===m[1]?x:f+" "+m[2]}
+  if(!WV||x.length<3||!/^(?:[a-z]+|[\u0621-\u064a]+)$/.test(x)||SY[x]||AL[x]||SY[x.replace(/^ال/,"")])return x;
+  const own=WV.get(x)||0;if(own>=25)return x;
+  const need=Math.max(20,own*40);  // a rare word that a store mistyped is still a mistake
+  const s=WS.get(sqz(x));if(s&&s!==x&&WV.get(s)>=need)return s;  // doubled letters: "iphonee", "samsungg"
+  if(own>=3||x.length<4)return x;
+  const max=x.length>=7?2:1;let best=x,bd=max+1,bc=0;
+  for(let n=x.length-max;n<=x.length+max;n++)for(const w of WL[n]||[]){const c=WV.get(w);if(c<need)continue;const d=dist(x,w,max);if(d>max)continue;
+    // the first letter is rarely wrong
+    const score=d+(w[0]===x[0]?0:.5);if(score<bd||score===bd&&c>bc){best=w;bd=score;bc=c}}
+  return best};
+const fixWords=ws=>{const out=[];for(let i=0;i<ws.length;i++){const a=ws[i],b=ws[i+1];
+    // "i phone", "play station", "air pods"
+    if(b&&WV&&/^[a-z]+$/.test(a+b)&&(WV.get(a+b)||0)>=100&&(a.length<=2||(WV.get(a)||0)<25||(WV.get(b)||0)<25)){out.push(a+b);i++;continue}
+    out.push(fixWord(a))}
+  return out};
+// the word still being typed is left alone while it is the start of a real word
+const typing=x=>{if(!WV)return true;for(const [w,c] of WV)if(c>=20&&w.length>x.length&&w.startsWith(x))return true;return false};
+const spell=(q,live)=>{const ws=lgw(nrm(q)).split(/\s+/).filter(Boolean);if(!ws.length)return q;
+  const last=live&&!/\s$/.test(q)&&typing(ws[ws.length-1])?ws.pop():null,out=fixWords(ws);
+  if(out.join(" ")===ws.join(" "))return q;if(last)out.push(last);return out.join(" ")};
 let SQ=0;
 const expand=ws=>ws.map(x=>/^ps[345]$/.test(x)?[x,"playstation "+x[2]]:[AL[x]||x,...(SY[x]||SY[x.replace(/^ال/,"")]||[])]);
 // every product for these words, loading up to 3 of the sections that hold them
 const run=async ws=>{const o=expand(ws),M=[];for(const a of o)M.push(await where(a));
   const cs=Object.keys(M[0]).filter(c=>M.every(m=>m[c])).map(c=>[c,Math.min(...M.map(m=>m[c]))/(D.cats[c]||1)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
   for(const [c] of cs)await section(c);return find(o)};
-// one letter wrong, missing, extra or swapped
-const off1=(a,b)=>{if(Math.abs(a.length-b.length)>1||a===b)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;
-  return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))};
 // "iphone 19": products that only have a 19 somewhere in their name ("A19", "MW-19") are not an iPhone 19
 const junk=(ws,r)=>{const o=expand(ws),m=o.some(a=>a.includes("iphone"))?"(iphone|ايفون)":o.some(a=>a.includes("pixel"))?"(pixel)":"",n=o.map(a=>a[0]).find(x=>/^\d{1,2}$/.test(x));
   if(!m||!n)return false;const re=new RegExp(m+" ?(?:(?:pro|max|plus|air|mini) )*"+n+"(?![0-9])");return !r.some(p=>re.test(nrm(p.n)))};
 const GAME=/^(games?|gaming|gta|fifa|ea|fc\d*|pes)$/;
 // nothing found: fix the spelling, else offer the closest things we do have
-async function closest(q,ws){
-  const [sug,sp]=await Promise.all([get("d/sug.json"),get("d/sugp.json")]),V=new Map(),add=(t,n)=>{for(const w of nrm(String(t)).split(/[^a-z]+/))if(w.length>2)V.set(w,(V.get(w)||0)+n)};
-  for(const r of sp||[])add(r[1],1);for(const r of (sug&&sug.B)||[])add(r[0],r[2]);
-  const fix=ws.map(x=>{if(!/^[a-z]{4,}$/.test(x)||V.has(x)||SY[x])return x;let b=x,n=4;for(const [w,c] of V)if(c>n&&off1(x,w)){b=w;n=c}return b});
-  if(fix.join(" ")!==ws.join(" ")){const r=await run(fix);if(r.length)return {r,as:fix.join(" ")}}
+async function closest(ws,raw){
+  // the corrected words found nothing: try exactly what was typed
+  if(raw){const r=await run(raw);if(r.length)return {r,as:raw.join(" ")}}
   let out=[];
   // leave words out, one at a time and then more, numbers first
   for(let keep=ws.length-1;keep>0&&!out.length;keep--){
@@ -610,10 +637,11 @@ async function closest(q,ws){
   if(ws.some(x=>GAME.test(x))){await section("gaming");const g=(SEC.gaming||[]).filter(p=>p.x).sort((a,b)=>(b.t==="console")-(a.t==="console")||b.k-a.k).slice(0,96);
     out=[...out.slice(0,24),...g.filter(p=>!out.slice(0,24).includes(p))]}
   return {r:out}}
-async function search(q,all){
-  const id=++SQ,q1=lgw(nrm(q)),ws=(/dryer|نشاف/.test(q1)?q1:q1.replace(/heat[ -]?pumps?|هيت ?بمب|مضخ(?:ه|ات) (?:ال)?حراري(?:ه|ات)/," بمب ").replace(/(?:electric )?water[ -]?heaters?|سخان(?:ات)? (?:ماء|مياه|مي)(?=\s|$)/," geyser ").replace(/solar heaters?/," solar geyser ")).replace(/(^| )(?:ps|playstation|بلا?ي ?ستيشن) ?([345])(?= |$)/g,"$1ps$2").trim().split(/\s+/).filter(Boolean),w=expand(ws);
+async function search(typed,all){
+  const id=++SQ;await wordsLoad();if(id!==SQ)return;
+  const q=spell(typed),fixed=q!==typed,q1=lgw(nrm(q)),ws=(/dryer|نشاف/.test(q1)?q1:q1.replace(/heat[ -]?pumps?|هيت ?بمب|مضخ(?:ه|ات) (?:ال)?حراري(?:ه|ات)/," بمب ").replace(/(?:electric )?water[ -]?heaters?|سخان(?:ات)? (?:ماء|مياه|مي)(?=\s|$)/," geyser ").replace(/solar heaters?/," solar geyser ")).replace(/(^| )(?:ps|playstation|بلا?ي ?ستيشن) ?([345])(?= |$)/g,"$1ps$2").trim().split(/\s+/).filter(Boolean),w=expand(ws);
   if(!w.length)return;
-  const draw=busy=>{const r=find(w);grid(r,busy&&!r.length?T(`Searching “${q}”…`,`عم نبحث عن “${q}”…`):T(`${r.length} results for “${q}”`,`${r.length} نتيجة لـ “${q}”`),"q:"+q);if(busy&&!r.length)$("grid").innerHTML="";show("vGrid")};
+  const draw=busy=>{const r=find(w);grid(r,busy&&!r.length?T(`Searching “${q}”…`,`عم نبحث عن “${q}”…`):fixed?T(`${r.length} results for “${q}” (you typed “${typed}”)`,`${r.length} نتيجة لـ “${q}” (كتبت “${typed}”)`):T(`${r.length} results for “${q}”`,`${r.length} نتيجة لـ “${q}”`),"q:"+q);if(busy&&!r.length)$("grid").innerHTML="";show("vGrid")};
   $("wide").hidden=true;draw(true);
   const M=[];for(const o of w){let n=await where(o);
     // "s26ultra" typed as one word: look for its letters and numbers separately
@@ -624,14 +652,16 @@ async function search(q,all){
   const cs=Object.keys(M[0]).filter(c=>M.every(m=>m[c])).map(c=>[c,Math.min(...M.map(m=>m[c]))/(D.cats[c]||1)]).sort((a,b)=>b[1]-a[1]).map(c=>c[0]);  // the section where the words are most at home comes first
   const now=all?cs:cs.slice(0,3),later=cs.slice(now.length);
   for(const c of now){if(SEC[c])continue;await section(c);if(id!==SQ)return;draw(true)}
-  draw(false);sought("search",q);
-  if((!find(w).length||junk(ws,find(w)))&&!nF()){
-    sought("search-nothing",q);const c=await closest(q,ws);if(id!==SQ)return;
+  draw(false);sought("search",typed);
+  // a kind picked from the list ("Phones") that this search has none of must not hide everything
+  if(F.g&&find(w).length&&!find(w).some(p=>gOf(p)===F.g)){delete F.g;apply()}
+  if(!find(w).length||junk(ws,find(w))&&!nF()){
+    sought("search-nothing",typed);const c=await closest(ws,fixed?lgw(nrm(typed)).split(/\s+/).filter(Boolean):null);if(id!==SQ)return;
     if(c.r.length){const m=c.as?T(`Showing results for “${c.as}”`,`بنعرض نتائج “${c.as}”`):T(`We don't have “${q}” yet. You may like these:`,`ما لقينا “${q}”. ممكن يعجبك:`);
       grid(c.r,m,"q:"+(c.as||q));$("gTitle").textContent=m}
     if(!c.r.length||!c.as){$("wide").hidden=true;return}
   }
-  if(later.some(c=>!SEC[c])){$("wide").textContent=T("Search the other sections too","ابحث بباقي الأقسام كمان");$("wide").hidden=false;$("wide").onclick=()=>search(q,true)}
+  if(later.some(c=>!SEC[c])){$("wide").textContent=T("Search the other sections too","ابحث بباقي الأقسام كمان");$("wide").hidden=false;$("wide").onclick=()=>search(typed,true)}
 }
 async function product(id){
   show("vProd");const full=(await get(`d/p/${id.slice(0,2)}.json`)||{})[id],p=byId[id]||(full&&prep(full[0]));
@@ -845,7 +875,7 @@ $("sf").addEventListener("submit",e=>{e.preventDefault();clearTimeout(QT);sgHide
 let QT;
 // suggestions while typing: kinds of products, brand + kind, then products with their price
 let SG=null,SP=[],SX=[],SI=-1;const sg=document.createElement("div");sg.id="sug";sg.className="sug";sg.hidden=true;sg.setAttribute("role","listbox");document.body.append(sg);
-const sgLoad=()=>{if(SG||!D)return;SG={T:[],B:[]};get("d/sug.json").then(x=>{if(!x){SG=null;return}
+const sgLoad=()=>{if(D&&!WV)wordsLoad().then(()=>sgDraw());if(SG||!D)return;SG={T:[],B:[]};get("d/sug.json").then(x=>{if(!x){SG=null;return}
     const back={};for(const k in SY)for(const o of SY[k])if(o.startsWith("k:"))(back[o.slice(2)]=back[o.slice(2)]||[]).push(k);
     x.T.forEach(r=>{const e=KN[r[0]]||r[0];r.w=nrm(e+" "+t(e)).split(/[^a-z0-9\u0621-\u064a]+/).filter(Boolean);r.y=back[r[0]]||[]});x.K=Object.fromEntries(x.T.map(r=>[r[0],r]));
     x.B.forEach(r=>r.w=nrm(r[0]).split(/[^a-z0-9\u0621-\u064a]+/).filter(Boolean));SG=x;sgDraw();
@@ -854,6 +884,7 @@ const sgHide=()=>{sg.hidden=true;SI=-1;$("q").setAttribute("aria-expanded","fals
 const sgPlace=()=>{const r=$("sf").getBoundingClientRect(),vh=(window.visualViewport||{}).height||innerHeight;sg.style.cssText=`top:${r.bottom+6}px;left:${r.left}px;width:${r.width}px;max-height:${Math.max(180,vh-r.bottom-16)}px`};
 function sgFind(q){
   // a word fits a kind by its English or Arabic name, or by the other words people use for it
+  q=spell(q,true);
   const W=lgw(nrm(q)).split(/[^a-z0-9\u0621-\u064a.+]+/).filter(Boolean).map(x=>{const y=x.replace(/^ال(?=..)/,""),alt=[x,y];
     if(y.length>2)for(const k in SY)if(k.startsWith(y))for(const o of SY[k])if(!o.startsWith("k:")&&/^[a-z]/.test(o))alt.push(o);
     return [...new Set(alt)]});if(!W.length||!SG)return [];
@@ -875,7 +906,7 @@ function sgFind(q){
 }
 function sgDraw(){
   const q=$("q").value.trim();if(document.activeElement!==$("q")||q.length<2||!D)return sgHide();
-  const keep=DEV;SX=sgFind(q);DEV=keep;SX.push({q,x:`<i><svg viewBox="0 0 24 24" fill="none" stroke="#141109" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i><span>${T(`See all results for “${esc(q)}”`,`شوف كل النتائج لـ “${esc(q)}”`)}</span>`});
+  const keep=DEV;SX=sgFind(q);DEV=keep;const sq=spell(q,true);SX.push({q,x:`<i><svg viewBox="0 0 24 24" fill="none" stroke="#141109" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i><span>${T(`See all results for “${esc(sq)}”`,`شوف كل النتائج لـ “${esc(sq)}”`)}</span>`});
   SI=-1;sg.innerHTML=SX.map((x,i)=>`<a role="option" id="sg${i}" aria-selected="false"${x.q?' class="all"':""} href="${x.h?esc(x.h):"#"}" data-n="${i}">${x.x}</a>`).join("");
   sgPlace();sg.hidden=false;sg.scrollTop=0;$("q").setAttribute("aria-expanded","true");$("q").removeAttribute("aria-activedescendant");
 }
