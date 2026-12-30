@@ -163,7 +163,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .of b a:focus-visible{outline:3px solid var(--o)}
 </style>
 <div id="vSell" hidden></div>
-<div id="vGrid" hidden><div id="shead"></div><div class="vh"><h2 id="gTitle"></h2><div class="fbar"><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fp" data-t>Filters</button><label id="sortl"><span data-t>Sort</span> <select id="sort"><option value="deal" data-t>Biggest saving</option><option value="low" data-t>Lowest price</option><option value="high" data-t>Highest price</option><option value="stores" data-t>Most stores</option></select></label></div></div><form class="fp" id="fp" hidden></form><p id="fcount" aria-live="polite"></p><div class="grid" id="grid"></div><button class="more" id="wide" type="button" hidden></button><button class="more" id="more" data-t>Show more</button></div>
+<div id="vGrid" hidden><div id="shead"></div><div class="vh"><h2 id="gTitle"></h2><div class="fbar"><button class="fbtn" type="button" id="shl"></button><button class="fbtn" id="fbtn" type="button" aria-expanded="false" aria-controls="fp" data-t>Filters</button><label id="sortl"><span data-t>Sort</span> <select id="sort"><option value="deal" data-t>Biggest saving</option><option value="low" data-t>Lowest price</option><option value="high" data-t>Highest price</option><option value="stores" data-t>Most stores</option></select></label></div></div><form class="fp" id="fp" hidden></form><p id="fcount" aria-live="polite"></p><div class="grid" id="grid"></div><button class="more" id="wide" type="button" hidden></button><button class="more" id="more" data-t>Show more</button></div>
 <div id="vProd" hidden></div>
 </div></main>
 
@@ -255,6 +255,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .sts b{font-size:clamp(16px,4.6vw,20px);font-weight:900}
 .fbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fbtn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);font-weight:700;cursor:pointer}
+.fbtn.shr{display:block;width:100%;margin:10px 0 0}
 .fbtn[aria-expanded=true]{background:var(--k);color:var(--y)}
 .fp{background:var(--card);border:2px solid var(--k);border-radius:18px;box-shadow:4px 4px 0 var(--k);margin-bottom:20px;display:flex;flex-direction:column;overflow:hidden}
 .fp[hidden]{display:none}
@@ -685,10 +686,11 @@ async function product(id){
 <div class="st">${esc(t(p.c))}${p.b?` · ${esc(p.b)}`:""}</div><h2>${esc(p.n)}</h2>
 <div class="pr"><strong>${jd(p.p)}</strong>${p.o?`<s>${jd(p.o)}</s>`:""}</div>
 <div class="st">${p.x?`${T("Cheapest at","الأرخص عند")} <b><bdi>${esc(p.s)}</bdi></b>${RTL?"\u200f":""} · ${nStores(p.k)}`:`<span class="oos">${t("Out of stock everywhere right now")}</span>`}</div>
-<div id="buy"></div><div class="sav" id="sav"></div>
+<div id="buy"></div><button class="fbtn shr" type="button" id="shp">${T("Share this product","ابعت المنتج لصاحبك")} 📤</button><div class="sav" id="sav"></div>
 <div class="offers" id="offers"><div class="of"><span>${t("Loading store prices…")}</span></div></div>
 <div class="hist"><h3>${t("Price history")}</h3><div id="hist"><p class="st">${t("Loading…")}</p></div></div>
 </div></div>`;
+  $("shp").onclick=e=>shareLink(location.origin+location.pathname+"#p-"+id,p.n,e.currentTarget);
   savBox(p);scrollTo(0,0);HO=null;HR="all";HT="";
   const O=full?full[1]:[];
   const best=O.find(o=>o[3])||O[0];
@@ -820,7 +822,13 @@ const day=k=>new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8));
 const fmtDay=k=>day(k).toLocaleDateString(LOC,{day:"numeric",month:"short"});
 const todayKey=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
 
-function show(v){for(const x of ["vHome","vGrid","vProd","vSell"])$(x).hidden=x!==v;if(v!=="vGrid"){toUrl(false);UL=null}$("home").hidden=v!=="vHome";
+// send a product or a filtered list: the phone's own share sheet, or copy the link where there is none (inside Instagram)
+async function shareLink(url,title,btn){
+  if(navigator.share){try{await navigator.share({title,url});return}catch(e){if(e.name==="AbortError")return}}
+  const was=btn.textContent;
+  try{await navigator.clipboard.writeText(url);btn.textContent=T("Link copied ✓","انتسخ الرابط ✓");setTimeout(()=>btn.textContent=was,2000)}catch(e){prompt(T("Copy this link","انسخ الرابط"),url)}
+}
+function show(v){if(v==="vGrid"){$("shl").textContent=T("Share list","شارك القائمة")+" 📤";$("shl").onclick=e=>shareLink(location.href,$("gTitle").textContent,e.currentTarget)}for(const x of ["vHome","vGrid","vProd","vSell"])$(x).hidden=x!==v;if(v!=="vGrid"){toUrl(false);UL=null}$("home").hidden=v!=="vHome";
   const home=v==="vHome",h=location.hash;$("weekly").hidden=$("shops").hidden=!home;$("cbar").hidden=home;
   for(const a of $("cbar").children){const on=a.getAttribute("href")===h;a.classList.toggle("on",on);if(on&&!home)$("cbar").scrollLeft+=a.getBoundingClientRect().left-$("cbar").getBoundingClientRect().left-12}
   for(const a of $("tabs").querySelectorAll("a"))a.classList.toggle("on",a.getAttribute("href")===(h||"#"));
