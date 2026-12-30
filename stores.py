@@ -66,7 +66,7 @@ STORES = [
     {"name": "Abu Tawileh", "bot": "sitemap", "base": "https://abutawileh.com", "product": r"abutawileh\.com/p/", "status": "ready"},  # Hisense, Conti agent
     {"name": "Newton", "bot": "sitemap", "base": "https://newtonstores.com", "product": r"newtonstores\.com/shop/(?!category|cart)", "status": "ready"},
     {"name": "Action Market", "bot": "sitemap", "base": "https://action.jo", "child": r"/en/product",
-     "product": r"/en/product/", "status": "ready"},
+     "product": r"/en/product/", "listed": True, "status": "ready"},  # 2026-12-30: the shop said "not found" for every page for one night
     # ---- more than electronics, added 2026-12-23. "section" = what a specialist shop sells; it decides how unclear titles are filed.
     # Tools & hardware
     {"name": "Bashiti Hardware", "bot": "shopify", "base": "https://bashitihardware.com", "section": "tools", "status": "ready"},        # Sweileh, since the 1970s

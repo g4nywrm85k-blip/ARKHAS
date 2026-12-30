@@ -518,15 +518,26 @@ def sitemap(store):
     def plain(u):  # read before we took the type from the Arabic headline
         e = PAGES.d.get(u)
         return bool(store.get("kind_from_og") and e and e[1] and not re.search(r"[\u0600-\u06ff]", e[1]["title"]))
-    due, errors, reached = sorted([u for u in urls if PAGES.due(u) or plain(u)], key=rank), 0, 0
+    def lost(u):  # "listed" shops: a page the shop still lists but that showed no product last time is tried again the next time, not a week later
+        e = PAGES.d.get(u)
+        return bool(store.get("listed") and e and e[1] is None)
+    due, errors, reached = sorted([u for u in urls if PAGES.due(u) or plain(u) or lost(u)], key=rank), 0, 0
+    empty, fine = {}, 0  # "listed" shops: pages without a product tonight, and pages with one
     busy, stopped = 0, None  # busy: how many times in a row the store said "too much right now"
     for u in due:
         if time.time() > end:
+            break
+        if len(empty) > 100 and len(empty) > fine:  # not a few removed products, the shop itself is broken: keep what we know and report it
+            stopped = RuntimeError(f"{len(empty)} listed pages show no product, {fine} do; answers {sorted(set(empty.values()))}")
             break
         page = re.sub(*store["swap"], u) if store.get("swap") else u
         try:
             h = requests.get(page, headers=HEADERS, timeout=30)
             if h.status_code in (404, 410):
+                if store.get("listed"):
+                    empty[u] = h.status_code
+                    time.sleep(store.get("pause", 0.6))
+                    continue
                 PAGES.put(u, None)
                 continue
             busy = busy + 1 if h.status_code in (429, 503) else 0
@@ -545,8 +556,16 @@ def sitemap(store):
                 time.sleep(store.get("pause", 0.6))
             continue
         reached += 1
-        PAGES.put(u, _page_row(store, page, h.content.decode("utf-8", "replace")))
+        row = _page_row(store, page, h.content.decode("utf-8", "replace"))
+        if store.get("listed") and not row:
+            empty[u] = h.status_code
+        else:
+            PAGES.put(u, row)
+            fine += 1
         time.sleep(store.get("pause", 0.6))
+    if not stopped:
+        for u in empty:
+            PAGES.put(u, None)
     print(f"   {store['name']}: {len(urls)} pages listed, {reached} read, {errors} errors", flush=True)
     out = []
     for u in urls:
