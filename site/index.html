@@ -451,7 +451,7 @@ const SMALL=[["media.action.jo",/(media\.action\.jo\/)(?!cdn-cgi)/,"$1cdn-cgi/im
 const small=window.hdSmall=u=>{const r=SMALL.find(x=>u.startsWith("https://"+x[0]+"/"));return r?u.replace(r[1],r[2]):u};
 window.hdPic=e=>{const u=e.dataset.u;if(u){delete e.dataset.u;e.src=u}else e.outerHTML=e.dataset.f};
 const pic=(p,big)=>{const u=safe(p.g),s=u&&!big?small(u):u,f=ICON[p.c]||ICON.Other;return u?`<img src="${esc(s)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.className='ok'" onerror="hdPic(this)"${s!==u?` data-u="${esc(u)}"`:""} data-f="${esc(f)}">`:f};
-const badge=p=>p.q?`<span class="bd" dir="ltr">↓ ${Math.round((p.q-p.p)/p.q*100)}%</span>`:p.win?`<span class="bd">${t("Cheapest")}</span>`:p.o&&p.x?`<span class="bd" dir="ltr">-${Math.round((p.o-p.p)/p.o*100)}%</span>`:p.d>0&&!p.at?`<span class="bd">${T("Save","وفّر")} ${jd(p.d)}</span>`:"";
+const badge=p=>p.q?`<span class="bd" dir="ltr">↓ ${Math.round((p.q-p.p)/p.q*100)}%</span>`:p.win?`<span class="bd">${t("Cheapest")}</span>`:p.o&&p.x&&Math.round((p.o-p.p)/p.o*100)>0?`<span class="bd" dir="ltr">-${Math.round((p.o-p.p)/p.o*100)}%</span>`:p.d>0&&!p.at?`<span class="bd">${T("Save","وفّر")} ${jd(p.d)}</span>`:"";
 const card=p=>`<a class="c" href="#p-${esc(p.i)}">${badge(p)}<div class="im">${pic(p)}</div><h3>${esc(p.n)}</h3>
 <div class="pr"><strong>${jd(p.p)}</strong>${p.q||p.o?`<s>${jd(p.q||p.o)}</s>`:""}</div>
 <div class="st">${p.at?`<span class="ch">${T("Cheaper at","أرخص عند")} <bdi>${esc(p.at[0])}</bdi>${RTL?"\u200f":""}: ${jd(p.at[1])}</span>`:p.x?`${T("at","عند")} <b><bdi>${esc(p.s)}</bdi></b>${RTL?"\u200f":""}`:`<span class="oos">${t("Out of stock")}</span>`}${p.k>1?` · ${nStores(p.k)}`:""}</div></a>`;
