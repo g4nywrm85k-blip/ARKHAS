@@ -502,20 +502,32 @@ let DEV=null;
 const gOf=p=>{if(!DEV)return "";if(DEV[0]==="console")return isGame(p)?"game":isConsole(p)?"main":"acc";return DEV.includes(p.t)&&p.c!=="Accessories"?"main":"acc"};
 const GO={main:0,game:1,acc:2};
 const gName=g=>g==="game"?T("Games","ألعاب"):g==="acc"?T("Accessories","إكسسوارات"):DEV.length>1?T("Devices","أجهزة"):t(KN[DEV[0]]);
-const FT={t:(p,v)=>p.t===v,b:(p,v)=>p.b===v,w:(p,v)=>p.w&&p.w.includes(+v),gb:(p,v)=>p.gb===+v,z:(p,v)=>p.z===+v,
+const FT={t:(p,v)=>p.t===v,b:(p,v)=>[].concat(v).includes(p.b),w:(p,v)=>p.w&&p.w.includes(+v),gb:(p,v)=>p.gb===+v,z:(p,v)=>p.z===+v,
   g:(p,v)=>gOf(p)===v,lo:(p,v)=>p.p>=+v,hi:(p,v)=>p.p<=+v,x:p=>p.x,o:p=>p.x&&p.o,k:p=>p.k>1};
 const pass=(p,skip)=>{for(const k in F)if(k!==skip&&F[k]!==""&&F[k]!==false&&!FT[k](p,F[k]))return false;return true};
 const nF=()=>Object.values(F).filter(v=>v!==""&&v!==false).length;
+// the chosen filters live in the address, so a copied link opens the same list
+const UK={t:"type",b:"brand",gb:"storage",z:"size",w:"store",g:"show",lo:"min",hi:"max",x:"stock",o:"sale",k:"multi"},UB=["x","o","k"];
+let UL=(()=>{const u=new URLSearchParams(location.search),f={};for(const k in UK){const v=u.getAll(UK[k]);if(v.length)f[k]=k==="b"?v:UB.includes(k)?true:v[0]}
+  const sort=u.get("sort");return Object.keys(f).length||sort?{h:location.hash,f,sort}:null})();
+function toUrl(on){
+  const u=new URLSearchParams(location.search),was=u.toString();for(const n of [...Object.values(UK),"q","sort"])u.delete(n);
+  if(on){if(FK.startsWith("q:")&&!location.hash)u.set("q",$("q").value.trim()||FK.slice(2));
+    for(const k in UK){const v=F[k];if(v===undefined||v===""||v===false)continue;
+      for(const x of [].concat(v)){const y=k==="w"?(D.stores[+x]||{}).slug:v===true?1:x;if(y!==undefined&&y!=="")u.append(UK[k],y)}}
+    if($("sort").value!=="deal")u.set("sort",$("sort").value)}
+  if(u.toString()!==was)history.replaceState(history.state,"",location.pathname+(u.toString()?"?"+u:"")+location.hash);
+}
 function grid(items,name,key,head){
   $("shead").innerHTML=head||"";$("sort").options[0].text=head?t("Where it is cheapest"):String(key||name).startsWith("q:")?T("Best match","الأنسب"):t("Biggest saving");
-  key=key||name;if(PF){FK=key;F=PF;PF=null}else if(key!==FK){FK=key;F={}}  // keep the filters when coming back from a product
+  key=key||name;if(UL&&UL.h===location.hash){FK=key;F=UL.f;if(F.w!==undefined){const i=D.stores.findIndex(s=>s.slug===F.w);if(i<0)delete F.w;else F.w=String(i)}if([...$("sort").options].some(o=>o.value===UL.sort))$("sort").value=UL.sort;UL=null;PF=null}else if(PF){FK=key;F=PF;PF=null}else if(key!==FK){FK=key;F={}}  // keep the filters when coming back from a product
   DEV=String(key).startsWith("q:")?devOf(key.slice(2)):null;
   if(DEV&&DEV[0]==="console")items=items.filter(gamey);
   base=items;title=name;$("gTitle").textContent=name;apply();
 }
 function apply(){
   list=base.filter(p=>pass(p));shown=0;$("grid").innerHTML="";
-  const n=nF(),kt=F.t&&!FK.includes(":")&&KN[F.t]?t(KN[F.t]):"",kl=F.b&&/^[A-Z][a-z]/.test(kt)?kt[0].toLowerCase()+kt.slice(1):kt;$("gTitle").textContent=kt?(F.b?RTL?kt+" "+F.b:F.b+" "+kl:kt):title;$("fbtn").textContent=t("Filters")+(n?` (${n})`:"");
+  const n=nF(),kt=F.t&&!FK.includes(":")&&KN[F.t]?t(KN[F.t]):"",br=[].concat(F.b||[]).join(RTL?"، ":", "),kl=br&&/^[A-Z][a-z]/.test(kt)?kt[0].toLowerCase()+kt.slice(1):kt;$("gTitle").textContent=kt?(br?RTL?kt+" "+br:br+" "+kl:kt):title;$("fbtn").textContent=t("Filters")+(n?` (${n})`:"");
   $("fcount").textContent=n?T(`${list.length.toLocaleString("en")} of ${base.length.toLocaleString("en")} products`,`${list.length.toLocaleString("en")} من ${base.length.toLocaleString("en")} منتج`):"";
   $("fbtn").hidden=!base.length;
   if(!$("fp").hidden)panel();
@@ -524,22 +536,22 @@ function apply(){
     const ks=Object.keys(GO).filter(g=>n[g]);
     if(ks.length>1||F.g){$("shead").innerHTML=`<div class="gchips">${["",...ks].map(g=>`<button type="button" data-g="${g}" aria-pressed="${(F.g||"")===g}">${g?esc(gName(g)):t("All")}${g?` <small>${n[g].toLocaleString("en")}</small>`:""}</button>`).join("")}</div>`;
       list.sort((a,b)=>GO[gOf(a)]-GO[gOf(b)])}else $("shead").innerHTML=""}
-  more();
+  more();toUrl(true);
 }
 $("shead").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;F.g=b.dataset.g;apply()});
 function panel(){
   // each list counts what is left with the other filters on, so no choice leads to an empty page
   const count=(k,get)=>{const m=new Map();for(const p of base)if(pass(p,k))for(const v of [].concat(get(p)))if(v!==undefined&&v!=="")m.set(v,(m.get(v)||0)+1);return m};
-  const sel=(k,name,m,label,cmp)=>{const cur=F[k]??"";let ks=[...m.keys()];if(cur!==""&&!ks.some(v=>String(v)===String(cur)))ks.push(cur);
-    if(ks.length<2&&cur==="")return "";ks.sort(cmp);
+  const sel=(k,name,m,label,cmp)=>{const many=k==="b",cur=[].concat(F[k]??[]).map(String).filter(v=>v!=="");let ks=[...m.keys()];for(const c of cur)if(!ks.some(v=>String(v)===c))ks.push(c);
+    if(ks.length<2&&!cur.length)return "";ks.sort(cmp);
     const long=ks.length>9,open=OPEN[k];
-    if(long&&!open){const top=new Set([...ks].sort((a,b)=>(m.get(b)||0)-(m.get(a)||0)).slice(0,8).map(String));if(cur!=="")top.add(String(cur));ks=ks.filter(v=>top.has(String(v)))}
-    const pill=(v,l,n)=>`<label class="pl"><input type="radio" name="${k}" value="${esc(v)}"${String(v)===String(cur)?" checked":""}><span>${esc(l)}${n?` <small>${n.toLocaleString("en")}</small>`:""}</span></label>`;
+    if(long&&!open){const top=new Set([...ks].sort((a,b)=>(m.get(b)||0)-(m.get(a)||0)).slice(0,8).map(String));for(const c of cur)top.add(c);ks=ks.filter(v=>top.has(String(v)))}
+    const pill=(v,l,n)=>`<label class="pl"><input type="${many?"checkbox":"radio"}" name="${k}" value="${esc(v)}"${(v===""?!cur.length:cur.includes(String(v)))?" checked":""}><span>${esc(l)}${n?` <small>${n.toLocaleString("en")}</small>`:""}</span></label>`;
     return `<fieldset><legend>${t(name)}</legend>${pill("",t("All"))}${ks.map(v=>pill(v,label(v),m.get(v)||0)).join("")}${long?`<button type="button" class="pm" data-open="${k}">${open?T("Show less","أقل"):T("Show all","الكل")}</button>`:""}</fieldset>`};
   const num=(a,b)=>a-b,az=(a,b)=>String(a).localeCompare(String(b));
   const st=v=>D.stores[+v].name,ty=v=>t(KN[v]||v);
   const ck=(k,l)=>`<label class="ck"><input type="checkbox" name="${k}"${F[k]?" checked":""}>${t(l)}</label>`;
-  const f=document.activeElement&&$("fp").contains(document.activeElement)?document.activeElement.name:"";
+  const act=document.activeElement&&$("fp").contains(document.activeElement)?document.activeElement:null,f=act?act.name:"",fv=act?act.value:"";
   const sc=$("fp").querySelector(".fb"),y=sc?sc.scrollTop:0;
   $("fp").innerHTML=`<div class="fh"><b>${t("Filters")}</b><button type="button" id="fx" aria-label="${T("Close","إغلاق")}">✕</button></div><div class="fb">`+
     sel("t","Type",count("t",p=>p.t),ty,(a,b)=>az(ty(a),ty(b)))+sel("b","Brand",count("b",p=>p.b),v=>v,az)+
@@ -549,7 +561,7 @@ function panel(){
     `<div class="sw">${ck("x","In stock")}${ck("o","On sale")}${ck("k","In 2+ stores")}</div></div>`+
     `<div class="ff"><button class="clr" type="button" id="clr"${nF()?"":" disabled"}>${t("Clear all")}</button><button type="button" id="fdone">${T(`Show ${list.length.toLocaleString("en")} products`,`اعرض ${list.length.toLocaleString("en")} منتج`)}</button></div>`;
   $("fp").querySelector(".fb").scrollTop=y;
-  if(f){let e=$("fp").elements[f];if(e&&!e.focus)e=[...e].find(x=>x.checked);e&&e.focus({preventScroll:true})}
+  if(f){let e=$("fp").elements[f];if(e&&!e.focus)e=[...e].find(x=>x.value===fv)||[...e].find(x=>x.checked);e&&e.focus({preventScroll:true})}
 }
 function sortList(){
   const s=$("sort").value,q=FK.startsWith("q:"),ac=p=>p.c==="Accessories"?1:0,said=p=>{const x=nrm(FK.slice(2)).trim();return x.includes(" ")&&nrm(p.n).includes(x)?1:0};  // the exact words first  // searching "iphone 17": the phones before their cases
@@ -808,7 +820,7 @@ const day=k=>new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8));
 const fmtDay=k=>day(k).toLocaleDateString(LOC,{day:"numeric",month:"short"});
 const todayKey=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
 
-function show(v){for(const x of ["vHome","vGrid","vProd","vSell"])$(x).hidden=x!==v;$("home").hidden=v!=="vHome";
+function show(v){for(const x of ["vHome","vGrid","vProd","vSell"])$(x).hidden=x!==v;if(v!=="vGrid"){toUrl(false);UL=null}$("home").hidden=v!=="vHome";
   const home=v==="vHome",h=location.hash;$("weekly").hidden=$("shops").hidden=!home;$("cbar").hidden=home;
   for(const a of $("cbar").children){const on=a.getAttribute("href")===h;a.classList.toggle("on",on);if(on&&!home)$("cbar").scrollLeft+=a.getBoundingClientRect().left-$("cbar").getBoundingClientRect().left-12}
   for(const a of $("tabs").querySelectorAll("a"))a.classList.toggle("on",a.getAttribute("href")===(h||"#"));
@@ -835,8 +847,10 @@ ${R.length?`<div><b>${stars(avg)} ${avg.toFixed(1)}</b> <span class="st">(${R.le
   show("vGrid");
 }
 let lastHit="";
+let RH=null;
 function route(){
   if(!D)return;
+  RH=location.hash;
   $("wide").hidden=true;
   const h=location.hash.slice(1),pg=h.startsWith("p-")?"/product":h?"/"+h:"/";
   if(h!==lastHit||!route.n){route.n=1;lastHit=h;hit(pg,"")}
@@ -845,7 +859,7 @@ function route(){
   if(h.startsWith("c-")&&SLUG[h.slice(2)]){const c=SLUG[h.slice(2)],s=h.slice(2);const go=()=>{grid(SEC[s]||[],t(c));show("vGrid")};
     if(SEC[s]){go();return scrollTo(0,0)}
     wait(t(c));const on=()=>location.hash.slice(1)===h;let first=false;
-    if(!PF&&D.cats[s]>1500&&$("sort").value==="deal")get(`d/f-${s}.json`).then(m=>{if(!m||SEC[s]||!on())return;first=true;grid(m.map(prep),t(c));$("fbtn").hidden=$("sortl").hidden=true;$("fcount").textContent=t("Loading…");if(shown>=list.length)$("more").hidden=true;show("vGrid")});  // the first products now, the rest in a few seconds
+    if(!PF&&!UL&&D.cats[s]>1500&&$("sort").value==="deal")get(`d/f-${s}.json`).then(m=>{if(!m||SEC[s]||!on())return;first=true;grid(m.map(prep),t(c));$("fbtn").hidden=$("sortl").hidden=true;$("fcount").textContent=t("Loading…");if(shown>=list.length)$("more").hidden=true;show("vGrid")});  // the first products now, the rest in a few seconds
     return section(s).then(()=>{$("sortl").hidden=false;if(!on()||first&&!SEC[s])return;if(!first)return go();const n=shown,y=scrollY;go();while(shown<n&&shown<list.length)more();scrollTo(0,y)})}
   if(h==="deals"){wait(t("Best offers in Jordan today"));return get("d/deals.json").then(m=>{if(location.hash!=="#deals")return;$("sort").value="deal";grid((m||[]).map(prep),t("Best offers in Jordan today"));show("vGrid")})}
   if(h==="drops"){const n=t("Price drops this week");wait(n);return get("d/drops.json").then(m=>{if(location.hash!=="#drops")return;$("sort").value="deal";grid((m||[]).map(own),n,"drops");
@@ -888,7 +902,7 @@ function sgFind(q){
   q=spell(q,true);
   const W=lgw(nrm(q)).split(/[^a-z0-9\u0621-\u064a.+]+/).filter(Boolean).map(x=>{const y=x.replace(/^ال(?=..)/,""),alt=[x,y];
     if(y.length>2)for(const k in SY)if(k.startsWith(y))for(const o of SY[k])if(!o.startsWith("k:")&&/^[a-z]/.test(o))alt.push(o);
-    return [...new Set(alt)]});if(!W.length||!SG)return [];
+    return [...new Set(alt)]});if(!W.length||!SG||!SG.K)return [];
   const kw=(r,a)=>a.some(x=>r.w.some(w=>w.startsWith(x)))?2:a.some(x=>x.length>2&&r.y.some(w=>w.startsWith(x)))?1:0,bw=(r,a)=>a.some(x=>r.w.some(w=>x.length>2?w.startsWith(x):w===x)),top=(r,a)=>a.some(x=>r.w[0].startsWith(x))?5:0,ex=(r,a)=>a.some(x=>r.y.includes(x))?7:0;
   const K=SG.T.map(r=>{const s=W.map(a=>kw(r,a));return s.every(Boolean)?[r,Math.max(Math.min(...s)*10+top(r,W[0]),ex(r,W[0])*2+10)+Math.log10(r[2])]:0}).filter(Boolean).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   let B=SG.B.filter(r=>SG.K[r[1]]&&W.some(a=>bw(r,a))&&W.every(a=>bw(r,a)||kw(SG.K[r[1]],a))).sort((a,b)=>b[2]-a[2]);
@@ -926,12 +940,12 @@ $("q").addEventListener("keydown",e=>{
   else if(e.key==="Enter"&&SI>=0){e.preventDefault();sgGo(SX[SI])}});
 addEventListener("resize",()=>{if(!sg.hidden)sgPlace()});addEventListener("scroll",()=>{if(!sg.hidden)sgPlace()},{passive:true});
 $("q").addEventListener("input",()=>{clearTimeout(QT);const q=$("q").value.trim();if(!q){sgHide();return route()}sgLoad();QT=setTimeout(sgDraw,60)});
-$("sort").addEventListener("change",()=>{$("grid").innerHTML="";shown=0;sortList();more()});
+$("sort").addEventListener("change",()=>{$("grid").innerHTML="";shown=0;sortList();more();toUrl(true)});
 $("more").addEventListener("click",more);
 const fpOpen=o=>{$("fp").hidden=!o;$("fbtn").setAttribute("aria-expanded",o);document.body.classList.toggle("fopen",o);if(o){OPEN={};panel()}};
 $("fbtn").addEventListener("click",()=>fpOpen($("fp").hidden));
 addEventListener("hashchange",()=>fpOpen(false));addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("fp").hidden)fpOpen(false)});
-$("fp").addEventListener("change",e=>{const x=e.target;if(!x.name)return;F[x.name]=x.type==="checkbox"?x.checked:x.value;apply()});
+$("fp").addEventListener("change",e=>{const x=e.target;if(!x.name)return;if(x.name==="b"){const set=new Set([].concat(F.b||[]));if(x.value==="")set.clear();else if(x.checked)set.add(x.value);else set.delete(x.value);F.b=set.size?[...set]:""}else F[x.name]=x.type==="checkbox"?x.checked:x.value;apply()});
 $("fp").addEventListener("submit",e=>e.preventDefault());
 $("fp").addEventListener("click",e=>{const id=e.target.id,o=e.target.dataset.open;if(id==="clr"){F={};apply()}else if(id==="fx"||id==="fdone"||e.target===$("fp"))fpOpen(false);else if(o){OPEN[o]=!OPEN[o];panel()}});
 // Back: the site keeps its own trail of pages, so it works when a product was opened from Instagram, Google or a shared link,
@@ -957,6 +971,8 @@ addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^
 addEventListener("hashchange",()=>{const h=location.hash,back=!CL&&TR.length>1&&TR[TR.length-2]===h;CL=false;
   if(back){TR.pop();keep()}else trail(h);
   route();if(back)restore(h)});
+// going back between addresses with different filters does not always announce a new page
+addEventListener("popstate",()=>setTimeout(()=>{if(RH!==null&&location.hash!==RH)dispatchEvent(new HashChangeEvent("hashchange"))},60));
 addEventListener("claude:export",e=>e.detail.setRows("#grid",list.map(p=>({Product:p.n,Category:p.c,Cheapest:jd(p.p)+" at "+p.s,Stores:p.k}))));
 
 window.TOP.then(d=>{
@@ -964,7 +980,7 @@ window.TOP.then(d=>{
 const s0=d.stores.length,day0=new Date(d.updated+"T12:00").toLocaleDateString(LOC,{day:"numeric",month:"short"});
   $("sub").textContent=T(`Comparing ${n} products from ${s0} stores. Updated ${day0}.`,`منقارن ${n} منتج من ${s0} متجر. آخر تحديث ${day0}.`);
   $("stores").innerHTML=[...d.stores].sort((a,b)=>a.name.localeCompare(b.name,"en",{sensitivity:"base"})).map(s=>`<a href="#s-${esc(s.slug)}"><b>${esc(s.name)}</b><span>${T(`${s.n.toLocaleString("en")} products`,`${s.n.toLocaleString("en")} منتج`)}${s.note?`<br>${esc(t(s.note))}`:""}</span></a>`).join("")+SOON.filter(x=>!d.stores.some(s=>s.name===x[0])).map(x=>`<a data-go="${esc(x[0])}" href="${esc(out(x[1]))}" target="_blank" rel="noopener"><b>${esc(x[0])}</b><span>${T("Prices coming soon. Visit the store","الأسعار قريباً. زيارة المتجر")}</span></a>`).join("");
-  const q0=new URLSearchParams(location.search).get("q");if(q0){$("q").value=q0;history.replaceState(null,"",location.pathname+location.hash)}
+  const q0=new URLSearchParams(location.search).get("q");if(q0)$("q").value=q0;
   home();ads();svDraw();svHome();insDraw();route();svLoad().then(svHome);
 }).catch(()=>{$("vHome").innerHTML=`<p class="empty">${t("Prices could not load. Please try again in a minute.")}</p>`});
 }
