@@ -260,6 +260,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .fbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fbtn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);font-weight:700;cursor:pointer}
 .fbtn.shr{display:block;width:100%;margin:10px 0 0}
+.pp .im{position:relative}.pp .im .hrt{position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:46px;height:46px;padding:0;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:#ff5a1f;font-size:28px;line-height:1;cursor:pointer}
 .fbtn[aria-expanded=true]{background:var(--k);color:var(--y)}
 .fp{background:var(--card);border:2px solid var(--k);border-radius:18px;box-shadow:4px 4px 0 var(--k);margin-bottom:20px;display:flex;flex-direction:column;overflow:hidden}
 .fp[hidden]{display:none}
@@ -686,7 +687,7 @@ async function product(id){
   if(location.hash!=="#p-"+id)return;
   if(!p){$("vProd").innerHTML=`<a class="back" href="#" data-back>${t("← Back")}</a><p class="empty">${t("This product isn't in today's prices.")}</p>`;return}
   $("vProd").innerHTML=`<a class="back" href="#" data-back>${t("← Back")}</a>
-<div class="pp"><div class="im">${pic(p,1)}</div><div>
+<div class="pp"><div class="im">${pic(p,1)}<button type="button" class="hrt" id="hrt"></button></div><div>
 <div class="st">${esc(t(p.c))}${p.b?` · ${esc(p.b)}`:""}</div><h2>${esc(p.n)}</h2>
 <div class="pr"><strong>${jd(p.p)}</strong>${p.o?`<s>${jd(p.o)}</s>`:""}</div>
 <div class="st">${p.x?`${T("Cheapest at","الأرخص عند")} <b><bdi>${esc(p.s)}</bdi></b>${RTL?"\u200f":""} · ${nStores(p.k)}`:`<span class="oos">${t("Out of stock everywhere right now")}</span>`}</div>
@@ -712,6 +713,8 @@ const svNow=(s,p)=>{s.u=D.updated;if(p){s.now=p.p;s.x=p.x?1:0;s.s=p.s;s.n=p.n;s.
 async function svLoad(){const old=SV.filter(s=>s.u!==D.updated);if(!old.length)return;
   await Promise.all(old.map(async s=>{const m=await get(`d/p/${s.i.slice(0,2)}.json`);if(m)svNow(s,m[s.i]&&m[s.i][0])}));svKeep()}
 function savBox(p){const b=$("sav"),s=SV.find(x=>x.i===p.i);b.classList.toggle("on",!!s);
+  const h=$("hrt");if(h){h.textContent=s?"♥\uFE0E":"♡\uFE0E";h.setAttribute("aria-pressed",!!s);h.setAttribute("aria-label",T("Favorite","المفضلة"));
+    h.onclick=()=>{if(s){SV=SV.filter(x=>x!==s);svKeep();savBox(p)}else b.querySelector("button").click()}}  // the heart on the picture: same list as the box below
   if(!s){b.innerHTML=`<button type="button">♡ ${T("Save and watch the price","احفظه وراقب السعر")}</button>`;
     b.firstChild.onclick=()=>{if(SV.length>=60){b.insertAdjacentHTML("beforeend",`<small>${T("Your list is full (60). Remove one first.","القائمة مليانة (60). احذف منتج أول.")}</small>`);return}
       const n={i:p.i,p:p.p,t:0,d:D.updated};svNow(n,p);SV.unshift(n);const ok=svKeep();hit("save","",true);savBox(p);if(!ok)b.insertAdjacentHTML("beforeend",`<small>${T("This browser doesn't let us keep the list.","المتصفح مش سامح نحفظ القائمة.")}</small>`)};return}
