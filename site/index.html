@@ -12,9 +12,13 @@
 <link rel="manifest" href="app.webmanifest"><meta name="theme-color" content="#141109"><meta name="apple-mobile-web-app-title" content="Habibi Deals">
 <title>Habibi Deals حبيبي ديلز | Compare prices in Jordan مقارنة أسعار الأردن</title>
 <meta name="description" content="قارن أسعار الموبايلات والشاشات والأجهزة المنزلية والعدد والألعاب والكاميرات والقرطاسية بين متاجر الأردن، ولاقي أرخص سعر. Compare prices of phones, TVs, appliances, tools, toys, perfume and stationery across stores in Jordan, updated every day.">
-<link rel="canonical" href="https://habibideal.com/">
+<script>
+// Phones and apps share the "canonical" address instead of the one on screen. So it exists only on the plain home page; anywhere else the real address is shared.
+function canon(){let c=document.querySelector("link[rel=canonical]");if(location.hash||location.search){if(c)c.remove();return}if(!c){c=document.createElement("link");c.rel="canonical";document.head.append(c)}c.href=location.origin+location.pathname}
+canon();addEventListener("hashchange",canon);
+</script>
 <meta name="google-site-verification" content="athh4OECa6oWv1LN29ls5ngWSJ1SMH1lfQYJ83kJekU" />
-<meta property="og:type" content="website"><meta property="og:site_name" content="Habibi Deals"><meta property="og:url" content="https://habibideal.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Habibi Deals">
 <meta property="og:title" content="Habibi Deals | حبيبي ديلز"><meta property="og:description" content="لاقي أرخص سعر بالأردن. Find the cheapest price in Jordan."><meta property="og:image" content="https://habibideal.com/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Habibi Deals","alternateName":["حبيبي ديلز","habibideal.com"],"url":"https://habibideal.com/"},{"@type":"Organization","name":"Habibi Deals","alternateName":"حبيبي ديلز","url":"https://habibideal.com/","logo":"https://habibideal.com/logo.png","sameAs":["https://www.instagram.com/habibi.deal/"]}]}</script>
 <meta name="claude:search" content="Price comparison website for electronics and home appliances in Jordan, in Arabic and English. Shoppers search a product, browse deal rows by category and open a product page with every store's price, cheapest first, plus price history. Bright yellow, black and orange deal-finder look like PriceRunner or idealo.">
@@ -517,7 +521,7 @@ function toUrl(on){
     for(const k in UK){const v=F[k];if(v===undefined||v===""||v===false)continue;
       for(const x of [].concat(v)){const y=k==="w"?(D.stores[+x]||{}).slug:v===true?1:x;if(y!==undefined&&y!=="")u.append(UK[k],y)}}
     if($("sort").value!=="deal")u.set("sort",$("sort").value)}
-  if(u.toString()!==was)history.replaceState(history.state,"",location.pathname+(u.toString()?"?"+u:"")+location.hash);
+  if(u.toString()!==was)history.replaceState(history.state,"",location.pathname+(u.toString()?"?"+u:"")+location.hash);canon();
 }
 function grid(items,name,key,head){
   $("shead").innerHTML=head||"";$("sort").options[0].text=head?t("Where it is cheapest"):String(key||name).startsWith("q:")?T("Best match","الأنسب"):t("Biggest saving");
@@ -858,7 +862,7 @@ let lastHit="";
 let RH=null;
 function route(){
   if(!D)return;
-  RH=location.hash;
+  RH=location.hash;canon();
   $("wide").hidden=true;
   const h=location.hash.slice(1),pg=h.startsWith("p-")?"/product":h?"/"+h:"/";
   if(h!==lastHit||!route.n){route.n=1;lastHit=h;hit(pg,"")}
