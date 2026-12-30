@@ -122,6 +122,9 @@ STORES = [
     # Sports
     {"name": "Brothers Sport", "bot": "shopify", "base": "https://brotherssportjo.com", "section": "sports", "status": "ready"},
     {"name": "Baraka Sports", "bot": "shopify", "base": "https://www.barakasports.com", "section": "sports", "status": "ready"},         # since 1975
+    # added 31 Dec 2026: TV shops with no website, a follower sent their offer posts; prices typed by hand from those posts, links open WhatsApp
+    {"name": "Al Muhandis for Screens", "bot": "by_hand", "base": "https://wa.me/962795340945", "file": "hand/almuhandis.tsv", "status": "ready"},  # المهندس للشاشات
+    {"name": "Naza Center", "bot": "by_hand", "base": "https://wa.me/962799940161", "file": "hand/naza.tsv", "status": "ready"},  # Tabarbour and Salt
     {"name": "Dumyah", "bot": "by_hand", "base": "https://www.dumyah.com", "file": "hand/dumyah.tsv", "status": "ready"},  # a first set, until it sends a product file
     # Dumyah, 24 Dec 2026: robots.txt and the sitemap (75,686 products) allow us, but category and product pages answer 403 with a check page. Off until they allow HabibiDealsPriceBot.
     # Not added: Dumyah and Bath & Body Works (answer our reader with "forbidden"), ACE (its site is an empty page), Total Tools (no prices shown),
