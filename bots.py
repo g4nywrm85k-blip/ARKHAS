@@ -861,7 +861,7 @@ def by_hand(store):
     rows = []
     for price, old, cat, url, title in (l.split("\t") for l in lines[1:]):
         rows.append({"store": store["name"], "title": title, "variant": "", "sku": "", "price_jod": float(price), "old_price_jod": float(old) if old else None,
-                     "in_stock": True, "url": url, "image": "", "category": cat, "note": f"Checked {day}"})
+                     "in_stock": True, "url": url, "image": store.get("logo", ""), "category": cat, "note": f"Checked {day}"})
     return rows
 
 

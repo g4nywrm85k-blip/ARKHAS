@@ -396,6 +396,9 @@ $("lp").addEventListener("keydown",e=>{if(e.key==="Escape")setLang("en");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const jd=v=>{v=+v;return (Number.isInteger(v)?v:v.toFixed(2))+T(" JOD"," د.أ")};
 // Every link to a store says it came from us, so the store sees it in its own visitor statistics too.
+const LOGO={"Al Muhandis for Screens":"/logos/almuhandis.png"};
+const logoOf=n=>LOGO[n]?`<img src="${LOGO[n]}" alt="" width="28" height="28" style="border-radius:7px;vertical-align:middle;margin-inline-end:8px">`:"";
+const isWa=u=>/^https:\/\/wa\.me\//.test(u||"");
 const out=u=>{u=safe(u);if(!u)return "";try{const x=new URL(u);x.searchParams.set("utm_source","habibideal");x.searchParams.set("utm_medium","price_comparison");return x.href}catch(e){return u}};
 // Visits and store clicks are counted without cookies or personal data (GoatCounter). Empty = counter off.
 const COUNTER="habibideal";
@@ -464,7 +467,7 @@ const bigcard=i=>{const f=AF[i];if(!f)return "";const p=byId[i]||f[0],L=f[1].fil
   const b=L[0],gap=Math.round((Math.max(...L.map(o=>o[1]))-b[1])*100)/100,u=safe(b[4]);
   return `<div class="bg">${gap>0?`<div class="bgs"><div>${T("Save up to","وفّر لحد")} <b>${jd(gap)}</b></div><span>${T("We compared","قارنا")} ${nStores(L.length)}</span></div>`:""}
 <a class="bgm" href="#p-${esc(i)}"><div class="im">${pic(p)}</div><div><h3>${esc(p.n)}</h3><strong>${jd(b[1])}</strong><small>${T("Cheapest at","الأرخص عند")} <bdi>${esc(b[0])}</bdi></small></div></a>
-${u?`<a class="gob" data-go="${esc(b[0])}" data-id="${esc(i)}" href="${esc(out(u))}" target="_blank" rel="noopener">${T("Go to store","اذهب إلى المتجر")}</a>`:""}</div>`};
+${u?`<a class="gob" data-go="${esc(b[0])}" data-id="${esc(i)}" href="${esc(out(u))}" target="_blank" rel="noopener">${isWa(u)?T("Order on WhatsApp","اطلب ع الواتساب"):T("Go to store","اذهب إلى المتجر")}</a>`:""}</div>`};
 const dealcard=p=>p.x?`<div class="cw">${card(p)}<button type="button" class="gob" data-gid="${esc(p.i)}">${T("Go to store","اذهب إلى المتجر")}</button></div>`:card(p);
 // the deal cards look up the store's page only when tapped, so the home page stays light
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("button[data-gid]");if(!b)return;
@@ -699,8 +702,8 @@ async function product(id){
   savBox(p);scrollTo(0,0);HO=null;HR="all";HT="";
   const O=full?full[1]:[];
   const best=O.find(o=>o[3])||O[0];
-  if(best&&safe(best[4]))$("buy").innerHTML=`<a class="buy" data-go="${esc(best[0])}" data-id="${esc(id)}" href="${esc(out(best[4]))}" target="_blank" rel="noopener">${T("Buy at","اشترِ من")} ${esc(best[0])}</a>`;
-  $("offers").innerHTML=[...O].sort((a,b)=>a[1]-b[1]||b[3]-a[3]).map(o=>`<div class="of${o===best?" best":""}"><div><b>${shopOf(o[0])?`<a href="#s-${shopOf(o[0]).slug}">${esc(o[0])}</a>`:esc(o[0])}</b><small>${t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(o[5].startsWith("Checked ")?T("Price checked on ","السعر بتاريخ ")+o[5].slice(8):o[5].startsWith("Code ")?T("Discount code on their site: ","كود خصم على موقعهم: ")+o[5].slice(5):t(o[5]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
+  if(best&&safe(best[4]))$("buy").innerHTML=`<a class="buy" data-go="${esc(best[0])}" data-id="${esc(id)}" href="${esc(out(best[4]))}" target="_blank" rel="noopener">${isWa(best[4])?T("Order on WhatsApp from","اطلب ع الواتساب من"):T("Buy at","اشترِ من")} ${esc(best[0])}</a>`;
+  $("offers").innerHTML=[...O].sort((a,b)=>a[1]-b[1]||b[3]-a[3]).map(o=>`<div class="of${o===best?" best":""}"><div><b>${logoOf(o[0])}${shopOf(o[0])?`<a href="#s-${shopOf(o[0]).slug}">${esc(o[0])}</a>`:esc(o[0])}</b><small>${t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(o[5].startsWith("Checked ")?T("Price checked on ","السعر بتاريخ ")+o[5].slice(8):o[5].startsWith("Code ")?T("Discount code on their site: ","كود خصم على موقعهم: ")+o[5].slice(5):t(o[5]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${isWa(o[4])?T("WhatsApp","واتساب"):t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
   drawHist(full?full[2]:[]);
 }
 // Saved products and price alerts. The list stays on this phone; we never see it. A target price is optional: without one, any drop counts.

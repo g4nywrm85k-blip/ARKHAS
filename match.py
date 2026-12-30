@@ -1344,7 +1344,7 @@ def stable_id(g):
 
 # picture files that do not open, or only say "no picture"
 CLOSED = re.compile(r"mediatekjo\.com|^https?://[^/]+https?:|placeholder", re.I)
-LATER = re.compile(r"clean-acabes-gcp")  # these did not always open: used when no other shop has a picture
+LATER = re.compile(r"clean-acabes-gcp|habibideal\.com/logos/")  # these did not always open: used when no other shop has a picture
 
 
 def shown_image(offers, by_code, kind):
