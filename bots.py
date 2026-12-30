@@ -853,10 +853,10 @@ def solar(store):
 
 
 def by_hand(store):
-    """Prices somebody looked up on the shop's website (hand/<name>.tsv). Shown with their date, and only for 7 days."""
+    """Prices somebody looked up on the shop's website (hand/<name>.tsv). Shown with their date, and only for 7 days, unless the store is marked "keep"."""
     lines = [l for l in (pathlib.Path(__file__).parent / store["file"]).read_text(encoding="utf-8").splitlines() if l and l[0] != "#"]
     day = datetime.date.fromisoformat(lines[0].strip())
-    if (datetime.date.today() - day).days > 7:
+    if not store.get("keep") and (datetime.date.today() - day).days > 7:
         raise RuntimeError(f"the prices looked up by hand on {day} are over a week old")
     rows = []
     for price, old, cat, url, title in (l.split("\t") for l in lines[1:]):
