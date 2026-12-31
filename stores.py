@@ -137,7 +137,7 @@ STORES = [
     {"name": "Al-Aryan Mobile", "bot": "woocommerce", "base": "https://alaryanmobile.com", "status": "ready"},
     {"name": "Al Mohanad Tech", "bot": "woocommerce", "base": "https://almohanadtech.com", "status": "ready"},  # Al Gardens
     {"name": "Pro4Card", "bot": "woocommerce", "base": "https://pro4card.com", "status": "ready"},              # Jabal Al Zohour
-    {"name": "Abulawi", "bot": "woocommerce", "base": "https://abulawi.com", "ask": {"lang": None, "per_page": 25}, "status": "ready"},  # its server fails on pages of 100
+    {"name": "Abulawi", "bot": "woocommerce", "base": "https://abulawi.com", "ask": {"lang": None}, "status": "ready"},
     {"name": "Jarir Store Jordan", "bot": "shopify", "base": "https://jarirstore.com", "max_price": 20000, "status": "ready"},  # one webcam is listed there at 74,990
     {"name": "BMS", "bot": "shopify", "base": "https://bmsmena.com", "status": "ready"},                        # Abdoun Square
     {"name": "NaserTech", "bot": "shopify", "base": "https://nasertech.com", "status": "ready"},

@@ -146,12 +146,11 @@ def woocommerce(store):
             try:
                 r = requests.get(f"{store['base']}/wp-json/wc/store/v1/products",
                                  params={"per_page": 100, "page": page, "lang": "en", **store.get("ask", {})}, headers=HEADERS, timeout=60 if go else 30)
-                if r.status_code not in (500, 502, 504) or go == 3:
-                    break
+                break
             except requests.Timeout:
                 if go == 3:
                     raise
-            time.sleep(20 * (go + 1))
+                time.sleep(20 * (go + 1))
         if r.status_code == 400:  # past the last page
             break
         if r.status_code == 429 and waits < 5:  # the store asks us to slow down: wait as long as it says
