@@ -745,10 +745,29 @@ def group(rows):
             for y in range(x + 1, len(idx)):
                 if rows[idx[x]]["kind"] not in NAMED or hi_lo(rows[idx[x]], rows[idx[y]]) <= 1.75:
                     union(idx[x], idx[y])
+    # d) listings somebody checked by hand as the same product (same.tsv): joined whatever the titles say
+    at = collections.defaultdict(list)
+    for i, r in enumerate(rows):
+        at[(r["store"], f'{r["title"]} {r.get("variant") or ""}'.strip(), "" if "wa.me/" in r["url"] else r["url"])].append(i)
+    for block in same_by_hand():
+        idx = [i for k in block for i in at.get(k, [])]
+        for i in idx[1:]:
+            a, b = find(idx[0]), find(i)
+            if a != b:
+                parent[b] = a
+                members[a] += members.pop(b)
     groups = collections.defaultdict(list)
     for i in range(len(rows)):
         groups[find(i)].append(rows[i])
     return list(groups.values())
+
+
+def same_by_hand():
+    f = pathlib.Path(__file__).parent / "same.tsv"
+    if not f.exists():
+        return []
+    text = "\n".join(l for l in f.read_text(encoding="utf-8").split("\n") if not l.startswith("#"))
+    return [[tuple(l.split("\t")) for l in b.split("\n") if l.count("\t") == 2] for b in text.split("\n\n") if b.strip()]
 
 
 def parent_codes(r):
