@@ -693,7 +693,7 @@ function warr(w){if(!w)return askShop();const[n,u,part]=w;
   const d=u==="m"?T(`${n} months`,`${n} شهر`):T(n===1?"1 year":`${n} years`,n===1?"سنة":n===2?"سنتين":n<11?`${n} سنين`:`${n} سنة`);
   return d+(part==="compressor"?T(" on the compressor"," على الكمبرسر"):part==="motor"?T(" on the motor"," على الماتور"):"")}
 function details(id,x){
-  const imgs=(x.i||[]).filter(safe),th=u=>u.includes("cdn.shopify.com")?u+(u.includes("?")?"&":"?")+"width=200":u;
+  const imgs=(x.i||[]).filter(safe).slice(0,4),th=u=>u.includes("cdn.shopify.com")?u+(u.includes("?")?"&":"?")+"width=200":u;
   const box=document.createElement("div");box.className="xinfo";
   box.innerHTML=(imgs.length>1?`<div class="xth">${imgs.map(u=>`<button type="button" data-img="${esc(u)}"><img src="${esc(th(u))}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>`:"")+
     (x.p?`<ul>${x.p.map(s=>`<li dir="auto">${esc(s)}</li>`).join("")}</ul>`:"")+

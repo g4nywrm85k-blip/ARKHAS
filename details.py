@@ -2,7 +2,7 @@
 
   note()                 the store bots call it while they read a shop (no extra visits)
   save()                 keeps what was read in data/details.json.gz
-  python details.py site writes site/d/x/<id[:2]>.json for products sold in 2+ stores
+  python details.py site writes site/d/x/<id[:2]>.json for every product
 
 Only what a store states itself is shown. Anything missing is left out and the page says to ask the store.
 """
@@ -82,7 +82,8 @@ def points(soup):
 
 
 def key(url):
-    return (url or "").split("?")[0]
+    """A shop page without the size/colour choice. Other parts after "?" can name the product itself, so they stay."""
+    return re.sub(r"\?variant=[^&]*$", "", url or "")
 
 
 def note(url, title, html, images):
@@ -95,8 +96,7 @@ def note(url, title, html, images):
         d = {}
         imgs = [(i.get("src") or "", f'{i.get("alt") or ""} {i.get("src") or ""}') for i in images or [] if str(i.get("src") or "").startswith("https://")]
         if imgs:
-            d["i"] = [s for s, _ in imgs[:4]]
-            d["a"] = re.sub(r"[^a-z0-9]", "", " ".join(a for _, a in imgs[:4]).lower())[:600]
+            d["i"] = [s for s, _ in imgs[:8]]
         if points(soup):
             d["p"] = points(soup)
         y = TITLE_YEAR.search(title or "") or YEAR.search(f"{title}\n{text}")
@@ -156,39 +156,67 @@ def model_number(rows):
     return collections.Counter(best[1].values()).most_common(1)[0][0]
 
 
+def codes_in(text):
+    """Words that look like a maker's code."""
+    out = set()
+    for word in re.split(r"[\s,;()\[\]|+]+", text):
+        c = code(word)
+        if (len(c) >= 6 and re.search(r"[a-z]", c) and re.search(r"\d{2}", c) and not re.search(r"[^\x00-\x7f]", word)
+                and not re.fullmatch(r"a\d{4}|\d+(gb|tb|mah|ml|mm|cm|inch|hz|rpm|btu|kg|watt)|(iphone|galaxy|ipad|redmi)\w*", c)):
+            out.add(c)
+    return out
+
+
+def photo_name(src):
+    return code(re.sub(r"\.\w{3,4}$", "", src.split("?")[0].rsplit("/", 1)[-1]))
+
+
+def sure_photos(model, rows, found):
+    """Only photos we can check without looking: the file is named after this product's code,
+    or two different stores use the very same named file for it. Everything else is left out."""
+    codes = codes_in(" ".join(f'{r["title"]} {r["sku"]}' for r in rows))
+    if model:
+        codes |= {c for c in [code(re.split(r"[./]", model)[0])] if len(c) >= 6}
+    at = collections.defaultdict(set)
+    for r, x in found:
+        for src in x.get("i", []):
+            at[photo_name(src)].add(r["store"])
+    out, names = [], set()
+    for r, x in found:
+        for src in x.get("i", []):
+            n = photo_name(src)
+            same = len(at[n]) > 1 and len(n) >= 14 and not re.match(r"(image|img|whatsapp|screenshot|untitled|download|photo|picture|product|whitebackground|default|placeholder|noimage)", n)
+            if n not in names and (same or any(c in n for c in codes)):
+                names.add(n)
+                out.append(src)
+    return out
+
+
 def build(site="site"):
     seen = load()
     products = collections.defaultdict(list)
     with open("data/matched.csv", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             products[r["id"]].append(r)
-    # the same photo on products of different brands is a placeholder or a mistake
+    # one photo on products of different brands is a placeholder or a mistake
     brands = collections.defaultdict(set)
     for rows in products.values():
         for r in rows:
             for src in seen.get(key(r["url"]), {}).get("i", []):
-                brands[src.split("?")[0]].add(rows[0]["brand"])
+                brands[photo_name(src)].add(rows[0]["brand"])
     # one shop page for several products (sizes) may describe only one of them
     shared = collections.Counter(u for rows in products.values() for u in {key(r["url"]) for r in rows})
     out = collections.defaultdict(dict)
     count = collections.Counter()
     for pid, rows in products.items():
-        if len({r["store"] for r in rows}) < 2:
-            continue
         found = [(r, seen[key(r["url"])]) for r in rows if key(r["url"]) in seen]
         d = {}
         m = model_number(rows)
         if m:
             d["m"] = m
-        brand = code(rows[0]["brand"])
-        sets = []
-        for r, x in found:
-            imgs = [s for s in x.get("i", []) if len(brands[s.split("?")[0]]) < 2]
-            if imgs:
-                fits = (bool(m) and code(m)[:7] in x["a"]) * 2 + (bool(brand) and brand in x["a"])
-                sets.append((fits, len(imgs), imgs))
-        if sets:  # one store's set, preferring file names that name this model or brand
-            d["i"] = max(sets)[2]
+        imgs = [s for s in sure_photos(m, rows, found) if len(brands[photo_name(s)]) < 2]
+        if imgs:
+            d["i"] = imgs[:4]
         lists = [x["p"] for r, x in found if len(x.get("p", [])) >= 2 and shared[key(r["url"])] == 1]
         if lists:
             d["p"] = max(lists, key=lambda p: (len(p), sum(bool(re.search(r"\d", s)) for s in p)))
@@ -201,8 +229,9 @@ def build(site="site"):
                 w[r["store"]] = warranty(r["title"])
         if w:
             d["w"] = w
-        out[pid[:2]][pid] = d
-        count.update(["products"] + [k for k in d])
+        if d:
+            out[pid[:2]][pid] = d
+        count.update(["all"] + list(d))
     folder = pathlib.Path(site) / "d" / "x"
     folder.mkdir(parents=True, exist_ok=True)
     for k, v in out.items():

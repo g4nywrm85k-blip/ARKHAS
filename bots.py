@@ -466,6 +466,9 @@ def _page_row(store, page, html):
         price = _num(offer.get("price") or offer.get("lowPrice")) if offer.get("priceCurrency", "JOD") == "JOD" else None
         name, sku, cat = (p.get("alternateName") or p.get("name", "")) if store.get("alt") else p.get("name", ""), p.get("mpn") or p.get("model") or p.get("sku") or "", p.get("category") or ""
         sku = sku.get("name", "") if isinstance(sku, dict) else sku
+        pics = p.get("image") or []
+        pics = [i.get("url") or i.get("contentUrl") if isinstance(i, dict) else i for i in (pics if isinstance(pics, list) else [pics])]
+        details.note(page, str(name), str(p.get("description") or ""), [{"src": i.replace(" ", "%20")} for i in pics if isinstance(i, str)])
         gone = re.search(r"outofstock|soldout|discontinued", str(offer.get("availability", "")), re.I)
     else:  # older shops write the same facts as itemprop="..." (Newton)
         s = BeautifulSoup(html, "html.parser")
