@@ -81,6 +81,18 @@ def points(soup):
     return out[:6]
 
 
+# table header rows and a shop's own shipping times are not facts about the product
+HEADER = re.compile(r":\s*(details?|value|التفاصيل|القيمة|تفاصيل)\s*$|^(czas wysy|المواصفة\s*:|attribute\s*:)", re.I)
+# a size, power or duration is not a model number
+MEASURE = re.compile(r"\d+(months?|days?|hours?|years?|k|w|v|a|l|g|m|lm|lumens?|gb|tb|mah|ml|mm|cm|inch(es)?|hz|khz|mhz|ghz|mbps|gbps|rpm|btu|kg|pcs|pieces|watts?|ton|ports?|cups?|lit(er|re)s?|seater)")
+
+
+def clean(points_):
+    """Drop header rows and repeats; fewer than two real points is not worth showing."""
+    out = [s for s in dict.fromkeys(points_) if not HEADER.search(s)]
+    return out if len(out) >= 2 else []
+
+
 def key(url):
     """A shop page without the size/colour choice. Other parts after "?" can name the product itself, so they stay."""
     return re.sub(r"\?variant=[^&]*$", "", url or "")
@@ -146,7 +158,7 @@ def model_number(rows):
             word = word.strip(".:-_/\"'")
             c = code(word)
             if (len(c) < 5 or not re.search(r"[a-z]", c) or not re.search(r"\d", c) or re.fullmatch(r"a\d{4}", c)  # Apple's A numbers: stores mix them up
-                    or re.search(r"[^\x00-\x7f]", word) or re.fullmatch(r"\d+(\.\d+)?(gb|tb|mah|ml|mm|cm|inch|hz|rpm|btu|kg|pcs|years?|watt|ton)|(\d+x)+\d+", c)
+                    or re.search(r"[^\x00-\x7f]", word) or MEASURE.fullmatch(c) or re.fullmatch(r"(?i)([a-z]{4,}-){2,}\d+", word) or re.fullmatch(r"\d+(\.\d+)?(gb|tb|mah|ml|mm|cm|inch|hz|rpm|btu|kg|pcs|years?|watt|ton)|(\d+x)+\d+", c)
                     or re.fullmatch(r"(iphone|galaxy|ipad|redmi|wifi|usb|type)\w{0,4}", c)):
                 continue
             said[c].setdefault(r["store"], word.upper())
@@ -217,7 +229,8 @@ def build(site="site"):
         imgs = [s for s in sure_photos(m, rows, found) if len(brands[photo_name(s)]) < 2]
         if imgs:
             d["i"] = imgs[:4]
-        lists = [x["p"] for r, x in found if len(x.get("p", [])) >= 2 and shared[key(r["url"])] == 1]
+        lists = [clean(x.get("p", [])) for r, x in found if shared[key(r["url"])] == 1]
+        lists = [p for p in lists if p]
         if lists:
             d["p"] = max(lists, key=lambda p: (len(p), sum(bool(re.search(r"\d", s)) for s in p)))
         years = collections.Counter(x["y"] for _, x in found if x.get("y"))
