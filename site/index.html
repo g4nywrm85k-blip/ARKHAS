@@ -180,6 +180,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .pp .pr strong{font-size:clamp(34px,5vw,46px)}
 .buy{display:inline-grid;place-items:center;min-height:50px;padding:0 22px;border-radius:12px;background:var(--k);color:var(--y);font-weight:800;text-decoration:none;margin:12px 8px 0 0}
 .soon{display:inline-grid;place-items:center;min-height:50px;padding:0 18px;border-radius:12px;border:2px dashed var(--mut);color:var(--mut);font-weight:600;margin-top:12px}
+.xinfo{margin-top:18px}.xinfo ul{margin:0 0 10px;padding-inline-start:20px}.xinfo p{margin:4px 0}.xth{display:flex;gap:8px;margin-bottom:12px}.xth button{width:72px;height:72px;padding:2px;border:2px solid var(--k);border-radius:10px;background:#fff;cursor:pointer}.xth img{width:100%;height:100%;object-fit:contain}
 .offers{margin-top:24px;border:2px solid var(--k);border-radius:16px;background:var(--card);overflow:hidden}
 .of{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
 .of:first-child{border-top:0}
@@ -685,6 +686,21 @@ async function search(typed,all){
   }
   if(later.some(c=>!SEC[c])){$("wide").textContent=T("Search the other sections too","ابحث بباقي الأقسام كمان");$("wide").hidden=false;$("wide").onclick=()=>search(typed,true)}
 }
+// product photos, key points and warranty: shown only with ?new=1 until he approves them
+const NEWINFO=/[?&]new=1\b/.test(location.search);
+const askShop=()=>T("Ask the store","اسأل المحل");
+function warr(w){if(!w)return askShop();const[n,u,part]=w;
+  const d=u==="m"?T(`${n} months`,`${n} شهر`):T(n===1?"1 year":`${n} years`,n===1?"سنة":n===2?"سنتين":n<11?`${n} سنين`:`${n} سنة`);
+  return d+(part==="compressor"?T(" on the compressor"," على الكمبرسر"):part==="motor"?T(" on the motor"," على الماتور"):"")}
+function details(id,x){
+  const imgs=(x.i||[]).filter(safe),th=u=>u.includes("cdn.shopify.com")?u+(u.includes("?")?"&":"?")+"width=200":u;
+  const box=document.createElement("div");box.className="xinfo";
+  box.innerHTML=(imgs.length>1?`<div class="xth">${imgs.map(u=>`<button type="button" data-img="${esc(u)}"><img src="${esc(th(u))}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>`:"")+
+    (x.p?`<ul>${x.p.map(s=>`<li dir="auto">${esc(s)}</li>`).join("")}</ul>`:"")+
+    `<p><b>${T("Model number","رقم الموديل")}:</b> ${x.m?`<bdi dir="ltr">${esc(x.m)}</bdi>`:askShop()}</p><p><b>${T("Model year","سنة الإصدار")}:</b> ${x.y?esc(x.y):askShop()}</p>`;
+  $("offers").before(box);
+  box.querySelectorAll("[data-img]").forEach(b=>{b.querySelector("img").onerror=()=>b.remove();b.onclick=()=>{const i=$("vProd").querySelector(".pp .im img");if(i){delete i.dataset.u;i.src=b.dataset.img}}});
+}
 async function product(id){
   show("vProd");const full=(await get(`d/p/${id.slice(0,2)}.json`)||{})[id],p=byId[id]||(full&&prep(full[0]));
   if(location.hash!=="#p-"+id)return;
@@ -702,8 +718,11 @@ async function product(id){
   savBox(p);scrollTo(0,0);HO=null;HR="all";HT="";
   const O=full?full[1]:[];
   const best=O.find(o=>o[3])||O[0];
+  const X=NEWINFO?(await get(`d/x/${id.slice(0,2)}.json`)||{})[id]||{}:null;
+  if(location.hash!=="#p-"+id)return;
   if(best&&safe(best[4]))$("buy").innerHTML=`<a class="buy" data-go="${esc(best[0])}" data-id="${esc(id)}" href="${esc(out(best[4]))}" target="_blank" rel="noopener">${isWa(best[4])?T("Order on WhatsApp from","اطلب ع الواتساب من"):T("Buy at","اشترِ من")} ${esc(best[0])}</a>`;
-  $("offers").innerHTML=[...O].sort((a,b)=>a[1]-b[1]||b[3]-a[3]).map(o=>`<div class="of${o===best?" best":""}"><div><b>${logoOf(o[0])}${shopOf(o[0])?`<a href="#s-${shopOf(o[0]).slug}">${esc(o[0])}</a>`:esc(o[0])}</b><small>${o[3]&&isWa(o[4])?T("Ask about stock on WhatsApp","اسأل عن التوفر ع الواتساب"):t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(o[5].startsWith("Checked ")?T("Price checked on ","السعر بتاريخ ")+o[5].slice(8):o[5].startsWith("Code ")?T("Discount code on their site: ","كود خصم على موقعهم: ")+o[5].slice(5):t(o[5]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${isWa(o[4])?T("WhatsApp","واتساب"):t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
+  $("offers").innerHTML=[...O].sort((a,b)=>a[1]-b[1]||b[3]-a[3]).map(o=>`<div class="of${o===best?" best":""}"><div><b>${logoOf(o[0])}${shopOf(o[0])?`<a href="#s-${shopOf(o[0]).slug}">${esc(o[0])}</a>`:esc(o[0])}</b><small>${o[3]&&isWa(o[4])?T("Ask about stock on WhatsApp","اسأل عن التوفر ع الواتساب"):t(o[3]?"In stock":"Out of stock")}${o[2]&&o[2]>o[1]?` · ${T("was","كان")} ${jd(o[2])}`:""}${o[5]?` · ${esc(o[5].startsWith("Checked ")?T("Price checked on ","السعر بتاريخ ")+o[5].slice(8):o[5].startsWith("Code ")?T("Discount code on their site: ","كود خصم على موقعهم: ")+o[5].slice(5):t(o[5]))}`:""}${X?` · ${T("Warranty","الكفالة")}: ${esc(warr(X.w&&X.w[o[0]]))}`:""}</small></div><em>${jd(o[1])}</em>${safe(o[4])?`<a data-go="${esc(o[0])}" data-id="${esc(id)}" href="${esc(out(o[4]))}" target="_blank" rel="noopener">${isWa(o[4])?T("WhatsApp","واتساب"):t("Go to store")}</a>`:"<span></span>"}</div>`).join("")||`<div class="of"><span>${t("No store details.")}</span></div>`;
+  if(X)details(id,X);
   drawHist(full?full[2]:[]);
 }
 // Saved products and price alerts. The list stays on this phone; we never see it. A target price is optional: without one, any drop counts.

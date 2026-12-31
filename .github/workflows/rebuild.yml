@@ -28,7 +28,7 @@ jobs:
       - run: |
           for i in 1 2 3; do git clone -q --depth 1 -b data https://github.com/${{ github.repository }}.git /tmp/last && break || sleep 20; done
           test -d /tmp/last/.git && mkdir -p data
-          for f in pages.json.gz ids.json.gz seen.json.gz good.json alert.txt; do cp "/tmp/last/$f" data/ 2>/dev/null || echo "no $f"; done
+          for f in pages.json.gz ids.json.gz seen.json.gz details.json.gz good.json alert.txt; do cp "/tmp/last/$f" data/ 2>/dev/null || echo "no $f"; done
           P=$(ls /tmp/last/prices-*.csv.gz | sort | tail -1); gunzip -c "$P" > "data/$(basename "$P" .gz)"; ls -la data
           gunzip -c /tmp/last/history.json.gz > site/history.json
       - env:
@@ -67,8 +67,13 @@ jobs:
               for rows in got.values():
                   w.writerows(rows)
           json.dump(good, open("data/good.json", "w", encoding="utf-8"), ensure_ascii=False)
+          import details
+          details.save()
           PY
       - run: python match.py
+      # photos, key points and warranty for product pages; prices go out without them if this fails
+      - run: python details.py site
+        continue-on-error: true
       - run: python sug.py site
       # the newlywed list's "Buy all" button; the site still goes out without it
       - run: python carts.py

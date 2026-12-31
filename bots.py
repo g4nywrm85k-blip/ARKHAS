@@ -14,6 +14,8 @@ import requests
 from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 
+import details
+
 HEADERS = {"User-Agent": "HabibiDealsPriceBot/0.2 (+contact: habibi.deals11@gmail.com)"}
 PAUSE = 1.5  # seconds between requests, to be polite to the stores
 
@@ -109,6 +111,7 @@ def shopify(store):
         if store.get("skip") and re.search(store["skip"], p.get("product_type") or "", re.I):  # novels and so on: we have no place for them
             continue
         many = len(p.get("variants", [])) > 1
+        details.note(f"{store['base']}/products/{p.get('handle')}", p.get("title", ""), p.get("body_html"), p.get("images"))
         for v in p.get("variants", []):
             if store.get("max_price") and (_num(v.get("price")) or 0) > store["max_price"]:  # an obvious typing mistake in the shop
                 continue
@@ -159,6 +162,8 @@ def woocommerce(store):
             div = 10 ** int(pr.get("currency_minor_unit", 3))
             price = int(pr["price"]) / div if pr.get("price") else None
             old = int(pr["regular_price"]) / div if pr.get("regular_price") else None
+            details.note(p.get("permalink", ""), BeautifulSoup(p.get("name", ""), "html.parser").get_text().strip(),
+                         f'{p.get("short_description") or ""} {p.get("description") or ""}', p.get("images"))
             rows.append({
                 "store": store["name"],
                 "title": BeautifulSoup(p.get("name", ""), "html.parser").get_text().strip(),

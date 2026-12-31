@@ -18,6 +18,7 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor
 
 from stores import STORES
+import details
 from bots import BOTS, PAGES
 
 MIN_PRODUCTS = 5  # fewer than this = treat the store as broken and alert
@@ -67,6 +68,7 @@ def main():
     with ThreadPoolExecutor(len(stores) or 1) as pool:
         results = list(pool.map(read, stores))
     PAGES.save()
+    details.save()
     for s, (got, error) in zip(stores, results):
         try:
             if error and not got:
