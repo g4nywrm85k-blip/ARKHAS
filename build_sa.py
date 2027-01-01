@@ -73,7 +73,7 @@ if LIVE:
     s=s.replace('<div class="draft">Saudi draft, not public · 🇸🇦 نسخة تجريبية</div>','').replace('<meta name="robots" content="noindex,nofollow">','')
     s=re.sub(r'<meta name="claude:search"[^>]*>','<meta name="claude:search" content="Price comparison website for Saudi Arabia, in Arabic and English. Shoppers search a product, browse sections and see each store price in riyals, cheapest first.">',s,count=1)
     s=re.sub(r'<title>.*?</title>','<title>حبيبي ديلز السعودية Habibi Deals | مقارنة أسعار المحلات في السعودية</title><meta name="description" content="قارن أسعار الجوالات والشاشات والمكيفات والأجهزة المنزلية والعدد والألعاب بين محلات السعودية، واعرف أرخص سعر. Compare prices in Saudi Arabia, free, in Arabic and English."><meta property="og:type" content="website"><meta property="og:site_name" content="Habibi Deals"><meta property="og:title" content="حبيبي ديلز السعودية | Habibi Deals KSA"><meta property="og:description" content="اعرف أرخص سعر في السعودية. Find the cheapest price in Saudi Arabia."><meta property="og:image" content="https://habibideal.com/logo.png">',s,count=1)
-    s=s.replace('const COUNTER=""','const COUNTER="habibideal"')
+    s=s.replace('const COUNTER=""','const COUNTER="habibideal-sa"')  # Saudi has its own counter, apart from Jordan's
     # Saudi visits are counted apart: every path starts with /sa (events with sa/). Fails the build if main's code moves
     s,k=re.subn(r'(const hit=\([^)]*\)=>\{)',r'\1path=event?"sa/"+path:"/sa"+path;',s,count=1); assert k==1,'visit counter not found'
     s=s.replace('href="https://habibideal.com/">🇯🇴 الأردن','href="/" onclick="try{localStorage.setItem(\'hd-country\',\'jo\')}catch(e){}">🇯🇴 الأردن')
@@ -97,6 +97,7 @@ if LIVE:
 import habib_sa
 h=habib_sa.change(open('site/habib.js',encoding='utf8').read(),len(sys.argv)>2,LIVE); h=h.replace('fetch("/"+u','fetch("/sa/"+u').replace('e:"true"','e:"true"') if LIVE else h; h=h.replace('p:path,t:title','p:"sa/"+path,t:title') if LIVE else h; assert not LIVE or '/sa/"+u' in h; 
 if LIVE:
+    x='habibideal.goatcounter.com'; assert x in h,'Habib visit counter not found'; h=h.replace(x,'habibideal-sa.goatcounter.com')
     for x,y in HFRESH:
         assert x in h,x; h=h.replace(x,y)
 (out/'habib.js').write_text(h,encoding='utf8')
