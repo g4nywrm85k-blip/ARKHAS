@@ -1,0 +1,20 @@
+Saudi prices 2026-12-31
+extra          8453 in stock   4307 offers  1530 - kept prices of 2026-12-30
+jarir          2738 in stock   2450 offers     0 - 3 prices changed
+almanea        2896 in stock   2896 offers   448 - 75 prices changed
+khunaizan      1964 in stock   1446 offers     0 - 23 prices changed
+tamkeen        2796 in stock   1232 offers     0 - 121 prices changed
+saco           4127 in stock   2886 offers     0 - 119 prices changed, 3 by a lot
+alsaif         2442 in stock   1675 offers     0 - 3 prices changed
+zamil            23 in stock     12 offers     0 - 0 prices changed
+abdulwahed      359 in stock    216 offers     0 - 2 prices changed
+redsea          634 in stock    532 offers     0 - 0 prices changed
+sony            298 in stock    256 offers     0 - 0 prices changed
+apple           322 in stock    322 offers     0 - 0 prices changed
+samsung         144 in stock    138 offers     0 - 0 prices changed
+zagzoog         188 in stock    159 offers     0 - 0 prices changed
+infiniarc       298 in stock    255 offers     0 - 0 prices changed
+bh              566 in stock    566 offers   168 - 0 prices changed
+hnak           1739 in stock   1622 offers     0 - 0 prices changed
+total 29987
+PROBLEMS: extra: read 0, normally 8453

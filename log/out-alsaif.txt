@@ -1,0 +1,6 @@
+Alsaif Gallery to read 2730 at the same time 1 own limit 0.0
+   Alsaif Gallery 2000 of 2730 2688 s
+NOLD Alsaif Gallery https://alsaifgallery.com/SA_en/p-29357/wireless-plastic-headphones-noise-cancellation-bluetooth-support-8040024.html 177124 [] []
+Alsaif Gallery read 2684 no data 1 bad {404: 45} fast 3658 s
+alsaif saved 2416 Counter({'InStock': 1652, 'OutOfStock': 764}) with offer 0 []
+[{"store": "Alsaif Gallery", "title": "Alsada Home Iron Bed, 190x90 CM - White", "brand": "ALSADA HOME", "sku": "mpasMB33-3829-90X190-WHITE", "mpn": "", "gtin": "", "price": "599", "old": "876", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//f/9/f907e771740c11d051e957417faa69fb8c595480309865a469f17b4f73dc7eab.jpeg", "url": "https://alsaifgallery.com/SA_en/p-20736/iron-frame-bed-190-70-86-cm-white-mpasmb33-3829-90x190-white.html"}, {"store": "Alsaif Gallery", "title": "قلاية هوائية فيليبس سيريس 2000، 1700 واط، 6.2 لتر، NA230/00 - اسود - حماصة خبز فيليبس، 650 واط، شريحتين، 6 مستويات، HD2510/90 - اسود", "brand": "Philips", "sku": "MPBA573-10-NA230/00,HD2510/90", "mpn": "", "gtin": "", "price": "625", "old": "928", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/produ

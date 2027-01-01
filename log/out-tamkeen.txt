@@ -1,0 +1,5 @@
+Tamkeen to read 2791 at the same time 1 own limit 0.0
+   Tamkeen 2000 of 2791 2773 s
+Tamkeen read 2791 no data 0 bad {} fast 3821 s
+tamkeen saved 2778 Counter({'OutOfStock': 1558, 'InStock': 1220}) with offer 0 []
+[{"store": "Tamkeen", "title": "General Supreme Chest Freezer (13.4 Cu ft, 380 L), Silver, GSHF632HS", "brand": "General Supreme", "sku": "GSHF632HS", "mpn": "", "gtin": "", "price": 1549, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://images.tamkeenstores.com.sa/assets/new-media/GSHF632HS-11FEB.webp", "url": "https://tamkeenstores.com.sa/en/product/general-supreme-chest-freezer-134-cu-ft380-l-silver-gshf632hs"}, {"store": "Tamkeen", "title": "Ariston built-in hob 86CM 6 Plates Gas, Enameled, Italy, steel AM96T0GMIXSA", "brand": "Ariston", "sku": "AM96T0GMIXSA", "mpn": "", "gtin": "", "price": 1795, "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://images.tamkeenstores.com.sa/assets/new-media/AM96T0GMIXSA-31OCT.webp", "url": "https://tamkeenstores.com.sa/en/product/ariston-built-in-hob-86cm-6-plates-gas-am96t0gmixsa"}]

@@ -1,0 +1,5 @@
+Jarir to read 2777 at the same time 1 own limit 1.0
+   Jarir 2000 of 2777 2084 s
+Jarir read 2775 no data 0 bad {404: 2} fast 2893 s
+jarir saved 2775 Counter({'InStock': 2436, 'OutOfStock': 339}) with offer 0 []
+[{"store": "Jarir", "title": "Xiaomi Redmi Buds 5 Pro Earbuds Bluetooth Black - Jarir Bookstore KSA", "brand": "Xiaomi", "sku": "633156", "mpn": "BHR7660GL", "gtin": "6941812746165", "price": "199.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ak-asset.jarir.com/akeneo-prod/asset/3/9/c/4/39c462f9ab99adc9e3a802ddf576b21c29a81510_633156.jpg", "url": "https://www.jarir.com/sa-en/xiaomi-headsets-633156.html"}, {"store": "Jarir", "title": "Roco Desk Organizer Mesh, Envelope Holder - Jarir Bookstore KSA", "brand": "Roco", "sku": "210772", "mpn": "LD01481", "gtin": "", "price": "15.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ak-asset.jarir.com/akeneo-prod/asset/m1images/2/1/210772.jpg", "url": "https://www.jarir.com/sa-en/non-branded-desktop-organizers-210772.html"}]

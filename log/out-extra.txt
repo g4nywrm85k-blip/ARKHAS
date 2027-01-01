@@ -1,0 +1,11 @@
+eXtra wanted 8528
+eXtra to read 8528 at the same time 1 own limit 0.0
+NOLD eXtra https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-12-5g-256gb-red/p/100203652 979747 [] ['<meta property="og:title" content="Apple iPhone 12, 5G, 256GB, Red" />', '<meta property="og:type" content="PRODUCT" />', '<meta property="og:image" content="https://media.extra.com/s/aurora/100203652_800/Apple-iPhone-12%2C-5G%2C-256GB%2C-Red?locale=en-GB,en-*,*" />', '<meta property="og:url" content="https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-12-5g-256gb-red/p/100203652" />', '<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />', '<meta property="og:description" content="" />', '<meta property="og:locale" content="en-sa" />']
+NOLD eXtra https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-12-5g-64gb-white/p/100199990 979641 [] ['<meta property="og:title" content="Apple iPhone 12, 5G, 64GB, White" />', '<meta property="og:type" content="PRODUCT" />', '<meta property="og:image" content="https://media.extra.com/s/aurora/100199990_800/Apple-iPhone-12%2C-5G%2C-64GB%2C-White?locale=en-GB,en-*,*" />', '<meta property="og:url" content="https://www.extra.com/en-sa/mobiles-tablets/mobiles/smartphone/apple-iphone-12-5g-64gb-white/p/100199990" />', '<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />', '<meta property="og:description" content="" />', '<meta property="og:locale" content="en-sa" />']
+   eXtra 2000 of 8528 2911 s
+   eXtra 4000 of 8528 5690 s
+   eXtra 6000 of 8528 8670 s
+   eXtra 8000 of 8528 11580 s
+eXtra read 0 no data 8527 bad {404: 1} fast 12319 s
+extra saved 0 Counter() with offer 0 []
+[]
