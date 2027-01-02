@@ -1,0 +1,7 @@
+PC Palace to read 2712 at the same time 5 own limit 0.0
+   PC Palace 2000 of 2712 673 s
+PC Palace read 2712 no data 0 bad {} fast 917 s
+pcpalace 0 saved 2712 Counter({'OutOfStock': 1844, 'InStock': 868})
+   {"store": "PC Palace", "title": "Tp-Link EAP110 300 Mbps Ceiling Mount Wi-Fi Access Point - Delivery within 7 days", "brand": "", "sku": "292176", "mpn": "", "gtin": "", "price": "238.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-4ecb-b286-5cfefed6d23c/4f66a10e-7731-4e1a-8f6
+   {"store": "PC Palace", "title": "Mowsil HDMI to VGA Cable 2Mtr, MOHV02", "brand": "", "sku": "611572", "mpn": "", "gtin": "", "price": "55.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-4ecb-b286-5cfefed6d23c/70c7ff66-67c4-4ad7-8da3-8dda370fc954.png", "url": "https://pcpalace
+   {"store": "PC Palace", "title": "APC Smart UPS Tower SMT 1000IC 1000VA 230V Line Interactive", "brand": "", "sku": "FF641040", "mpn": "", "gtin": "", "price": "1878.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-4ecb-b286-5cfefed6d23c/60c65b5c-ec73-418b-9e2f-f1897c01adf9.jpg"

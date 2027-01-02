@@ -1,0 +1,6 @@
+Bostan read 368
+Bostan kept 368 of 368
+bostan 0 saved 368 Counter({'InStock': 332, 'OutOfStock': 36})
+   {"store": "Bostan", "title": "الفراشة البيضاء (سينجونيوم بودوفيلوم)", "brand": "Living Plants", "sku": "9187726098743", "mpn": "", "gtin": "", "price": "40.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0859/0272/1335/files/WhiteButterfly_Syngoniumpodophyllum.webp?v=1782807674", "url": "https://bostan.com.sa/products/syngonium-podophyllum-white-butterfly", 
+   {"store": "Bostan", "title": "نبات مارانتا لوكونيورا", "brand": "Living Plants", "sku": "9187803955511", "mpn": "", "gtin": "", "price": "60.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0859/0272/1335/files/maranta-leuconeura-7155017.jpg?v=1761820835", "url": "https://bostan.com.sa/products/maranta-leuconeura", "cat": ""}
+   {"store": "Bostan", "title": "زهرة الفلامنجو (أنثوريوم أندريانوم)", "brand": "Living Plants", "sku": "9187720528183", "mpn": "", "gtin": "", "price": "90.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0859/0272/1335/files/flamingo-lily-anthurium-andraeanum-4311975.png?v=1777137008", "url": "https://bostan.com.sa/products/flamingo-lily-anthurium-andraeanum",

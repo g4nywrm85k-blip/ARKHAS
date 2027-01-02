@@ -1,0 +1,7 @@
+Mamas & Papas to read 3962 at the same time 5 own limit 0.0
+   Mamas & Papas 2000 of 3962 260 s
+Mamas & Papas read 3649 no data 0 bad {404: 313} fast 515 s
+mamas 0 saved 3649 Counter({'OutOfStock': 2829, 'InStock': 820})
+   {"store": "Mamas & Papas", "title": "Cybex Solution G2 Magic Car Seat Black", "brand": "Cybex", "sku": "218437410", "mpn": "218437410", "gtin": "", "price": "1029", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://en.mamasandpapas.com.sa/dw/image/v2/BDSP_PRD/on/demandware.static/-/Sites-MnP-master-catalog/default/dw64dbec88/sfcc-mnp-production/2/1/8/4/3/218437410_E1.jpeg?sw=540&sh=720&sm=f
+   {"store": "Mamas & Papas", "title": "Beaba 2-in-1Learning Cup - Sage Green", "brand": "Beaba", "sku": "217891810", "mpn": "217891810", "gtin": "", "price": "119", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://en.mamasandpapas.com.sa/dw/image/v2/BDSP_PRD/on/demandware.static/-/Sites-MnP-master-catalog/default/dw288f67d1/sfcc-mnp-production/2/1/7/8/9/217891810_FR.jpg?sw=540&sh=720&sm=f
+   {"store": "Mamas & Papas", "title": "YOYO Bag Ginger", "brand": "Babyzen Yoyo", "sku": "212682953", "mpn": "212682953", "gtin": "", "price": "262", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://en.mamasandpapas.com.sa/dw/image/v2/BDSP_PRD/on/demandware.static/-/Sites-MnP-master-catalog/default/dw9c6b52c5/sfcc-mnp-production/2/1/2/6/8/212682953_fr.jpg?sw=540&sh=720&sm=fit&q=90", "url"

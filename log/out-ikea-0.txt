@@ -1,0 +1,9 @@
+IKEA to read 7294 at the same time 5 own limit 0.0
+   IKEA 2000 of 7294 374 s
+   IKEA 4000 of 7294 742 s
+   IKEA 6000 of 7294 1105 s
+IKEA read 7294 no data 0 bad {} fast 1338 s
+ikea 0 saved 2987 Counter({'InStock': 1817, 'InStoreOnly': 777, 'OutOfStock': 393})
+   {"store": "IKEA", "title": "METOD Wall cabinet with shelves - white/Nickebo matt anthracite 40x100 cm", "brand": "IKEA", "sku": "994.989.20", "mpn": "994.989.20", "gtin": "", "price": "579", "old": "", "cur": "SAR", "stock": "InStoreOnly", "stock2": "", "image": "https://www.ikea.com/sa/en/images/products/metod-wall-cabinet-with-shelves-white-nickebo-matt-anthracite__1145322_pe882690_s5.jpg", "url": "https://www.ikea
+   {"store": "IKEA", "title": "SKÅLBODA Armchair - white", "brand": "IKEA", "sku": "205.820.35", "mpn": "205.820.35", "gtin": "", "price": "345", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.ikea.com/sa/en/images/products/skalboda-armchair-white__1322491_pe942188_s5.jpg", "url": "https://www.ikea.com/sa/en/p/skalboda-armchair-white-20582035/"}
+   {"store": "IKEA", "title": "METOD Corner base cabinet with carousel - white/Bodbyn black 88x88 cm", "brand": "IKEA", "sku": "595.846.08", "mpn": "595.846.08", "gtin": "", "price": "1439", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.ikea.com/sa/en/images/products/metod-corner-base-cabinet-with-carousel-white-bodbyn-black__1400848_pe968832_s5.jpg", "url": "https://www.ikea.com/sa/en

@@ -1,0 +1,11 @@
+Masdar product pages 6224
+Masdar to read 6224 at the same time 5 own limit 0.0
+   Masdar 2000 of 6224 270 s
+   Masdar 4000 of 6224 540 s
+   Masdar 6000 of 6224 835 s
+Masdar read 6224 no data 0 bad {} fast 865 s
+Masdar kept 6224 of 6224
+masdar 0 saved 6224 Counter({'OutOfStock': 3624, 'InStock': 2600})
+   {"store": "Masdar", "title": "CURBSTONE SIEFCO DR (50*30*18cm) M", "brand": "SIEFCO", "sku": "1000058089", "mpn": "", "gtin": "", "price": "28.75", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://api.masdaronline.com/medias/96Wx96H-A671000058088-1200Wx1200H-0.jpg?context=bWFzdGVyfGltYWdlc3wzMjE1fGltYWdlL2pwZWd8YUdKbEwyZzVNQzh4TlRVMk9EY3hPRFEyTXpBd05pODVObGQ0T1RaSVgwRTJOekV3TURBd05UZ3dP
+   {"store": "Masdar", "title": "UPVC PIPE 110 MM (4\") 3.2 MM CLASS-3 WHITE 6 MTRS WITHOUT SOCKET BAHRAIN PIPES", "brand": "BAHRAIN PIPES", "sku": "1000041678", "mpn": "", "gtin": "", "price": "74.29", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://api.masdaronline.com/medias/96Wx96H-A661000040686-1200Wx1200H-0.jpg?context=bWFzdGVyfGltYWdlc3wxMTU2MHxpbWFnZS9qcGVnfGFHSTJMMmhoWVM4eE5EZzFN
+   {"store": "Masdar", "title": "CPVC PIPE 1/2 INCH (0.5\") 3.73mm SCHEDULE 80 SOLVENT JOINT GREY 6mtr BAHRAIN PIPES", "brand": "BAHRAIN PIPES", "sku": "1000040802", "mpn": "", "gtin": "", "price": "23.91", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://api.masdaronline.com/medias/96Wx96H-A661000040802-1200Wx1200H-0.jpg?context=bWFzdGVyfGltYWdlc3w5MDIxfGltYWdlL2pwZWd8YURJd0wyZ3lOQzh4TkRnMU1

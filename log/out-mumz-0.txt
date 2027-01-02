@@ -1,0 +1,50 @@
+Mumzworld sections 45
+toys-learning/figures-dolls + 375 total 375 61 s
+toys-learning/arts-crafts + 1000 total 1375 179 s
+toys-learning/baby-s-first-toys + 997 total 2372 299 s
+toys-learning/games-puzzles + 208 total 2580 337 s
+toys-learning/construction-toys + 570 total 3150 414 s
+toys-learning/dolls-accessories + 362 total 3512 455 s
+toys-learning/educational-toys + 604 total 4116 541 s
+toys-learning/musical-instruments + 368 total 4484 602 s
+toys-learning/indoor-sporting-games + 343 total 4827 657 s
+toys-learning/collectables + 264 total 5091 702 s
+toys-learning/outdoor + 242 total 5333 733 s
+toys-learning/puzzles + 423 total 5756 797 s
+toys-learning/make-believe + 911 total 6667 915 s
+toys-learning/soft-toys + 594 total 7261 995 s
+toys-learning/top-wooden-toys + 55 total 7316 1012 s
+toys-learning/vehicles-r-c-products + 230 total 7546 1055 s
+toys-learning/storage-organization + 1 total 7547 1073 s
+toys-learning + 1 total 7548 1194 s
+nursery-bedroom/baby-furniture + 625 total 8173 1265 s
+nursery-bedroom/beds-bedding + 606 total 8779 1346 s
+nursery-bedroom/furniture + 201 total 8980 1374 s
+nursery-bedroom/kids-furniture + 243 total 9223 1418 s
+nursery-bedroom/swaddles-and-sleeping-bags + 596 total 9819 1497 s
+nursery-bedroom + 0 total 9819 1624 s
+diapers/disposable-mats + 85 total 9904 1650 s
+diapers/creams-ointments + 33 total 9937 1657 s
+diapers/diaper-bins-refills + 102 total 10039 1672 s
+diapers/diapers-wipes + 239 total 10278 1713 s
+diapers/potty-training + 45 total 10323 1735 s
+diapers/baby-wipes + 99 total 10422 1749 s
+diapers/cloth-reusable-diapers + 10 total 10432 1767 s
+diapers/bundles-excluding-diapers-wipes-bundles + 7 total 10439 1785 s
+diapers/diaper-caddies + 69 total 10508 1809 s
+diapers + 0 total 10508 1904 s
+back-to-school/school-bags + 943 total 11451 2011 s
+back-to-school/essentials-bundles + 371 total 11822 2078 s
+back-to-school/stickers-labels-stamps + 999 total 12821 2188 s
+back-to-school/lunch + 905 total 13726 2313 s
+back-to-school/stationery + 549 total 14275 2399 s
+back-to-school/educational-toys-books + 291 total 14566 2432 s
+back-to-school/study-table-organizers + 4 total 14570 2450 s
+back-to-school/e-gadgets + 46 total 14616 2475 s
+back-to-school/bottles + 889 total 15505 2597 s
+back-to-school/sports-collection + 37 total 15542 2606 s
+back-to-school + 6 total 15548 2730 s
+mumz 0 saved 15548 Counter({'InStock': 15548})
+   {"store": "Mumzworld", "title": "Paw Patrol - Marshall And Farmer Al Action Figure - 3 Pc Set", "brand": "PAW PATROL", "sku": "34056781-6072994", "mpn": "", "gtin": "", "price": 71, "old": 77, "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.mumzworld.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/34056781-6072994-1.jpg", "url": "https://www.mumzworld.com/sa-en/paw-patrol-marsha
+   {"store": "Mumzworld", "title": "Transformers - 2-In-1 Optimus Prime Mask w/ Action Figure - 9.9-inch", "brand": "Transformers", "sku": "3777-HTRF91825L0", "mpn": "", "gtin": "", "price": 258, "old": 299, "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.mumzworld.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/3777-HTRF91825L0-1.jpg", "url": "https://www.mumzworld.com/sa-en/trans
+   {"store": "Mumzworld", "title": "Paw Patrol - All Paws Gift Set - 10 Pc Set", "brand": "PAW PATROL", "sku": "34056781-6065255", "mpn": "", "gtin": "", "price": 215, "old": 233, "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.mumzworld.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/34056781-6065255-1.jpg", "url": "https://www.mumzworld.com/sa-en/paw-patrol-all-paws-gift-set-10-p

@@ -1,0 +1,7 @@
+PC Palace to read 2800 at the same time 5 own limit 0.0
+   PC Palace 2000 of 2800 617 s
+PC Palace read 2800 no data 0 bad {} fast 837 s
+pcpalace 1 saved 2800 Counter({'OutOfStock': 1923, 'InStock': 877})
+   {"store": "PC Palace", "title": "CYBEART Vintage Gaming/Office Chair (874629001614), 4D Armrest, Inbuilt Lumbar, Supreme PU Leather, Ergonomic, Recline & Tilt", "brand": "", "sku": "191283", "mpn": "", "gtin": "", "price": "1449.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-
+   {"store": "PC Palace", "title": " HP 410A Magenta Original LaserJet Toner Cartridge CF413A", "brand": "", "sku": "FF271786", "mpn": "", "gtin": "", "price": "529.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-4ecb-b286-5cfefed6d23c/dae94d8f-3cda-4705-9173-ad7f834a7f5e.jpg", "url": "
+   {"store": "PC Palace", "title": "CASE GAMDIAS AURA GC1 MID Tower Mesh Front Panel Gaming, Black", "brand": "", "sku": "191407", "mpn": "", "gtin": "", "price": "199.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/e4aadd21-62d3-4ecb-b286-5cfefed6d23c/92f11109-861e-4052-bfa2-640230810cb4.jpg"

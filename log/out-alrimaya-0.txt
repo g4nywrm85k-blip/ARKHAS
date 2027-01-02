@@ -1,0 +1,12 @@
+Alrimaya product pages 4345
+Alrimaya to read 4345 at the same time 5 own limit 0.0
+NOLD Alrimaya https://alrimaya.com/طقم-تنظيف-19-388 411852 ['طقم تنظيف '] []
+NOLD Alrimaya https://alrimaya.com/شاور-18-817 411104 ['الرماية - شاور للبر  20 لتر'] []
+   Alrimaya 2000 of 4345 773 s
+   Alrimaya 4000 of 4345 1566 s
+Alrimaya read 4140 no data 201 bad {404: 4} fast 1702 s
+Alrimaya kept 4022 of 4140
+alrimaya 0 saved 4022 Counter({'Out of Stock': 2364, 'InStock': 1658})
+   {"store": "Alrimaya", "title": "بندقية جامو هنتر 440 بندقية الهوائية - عيار 4.5", "brand": "Gamo", "sku": "", "mpn": "", "gtin": "", "price": "999", "old": "", "cur": "SAR", "stock": "Out of Stock", "stock2": "", "image": "https://alrimaya.com/image/cache/catalog/product/1933/wiatrowka-gamo-hunter-440-17J-6110056-16J-1933-thumb-600x600.jpg", "url": "https://alrimaya.com/بندقية-hunter-44-من-جامو-1-64"}
+   {"store": "Alrimaya", "title": "سفاري سنوركل نيسان باترول Y62 - SS62HF", "brand": "ARB", "sku": "", "mpn": "", "gtin": "", "price": "1695", "old": "", "cur": "SAR", "stock": "Out of Stock", "stock2": "", "image": "https://alrimaya.com/image/cache/catalog/product/2382/ss62hf_uebnxv3ky3r5bh01-2382-thumb-600x600.jpg", "url": "https://alrimaya.com/سنوركل-سفاري-نيسان-بلاتينوم-26-1056"}
+   {"store": "Alrimaya", "title": "الرماية - وعاء غلي الحليب ستانلس ستيل بمقبض طويل", "brand": "Alrimaya", "sku": "", "mpn": "", "gtin": "", "price": "29", "old": "", "cur": "SAR", "stock": "Out of Stock", "stock2": "", "image": "https://alrimaya.com/image/cache/catalog/product/5950/22-40483%20(1)-5950-thumb-600x600.jpg", "url": "https://alrimaya.com/الرماية---وعاء-غلي-الحليب-ستانلس-ستيل-بمقبض-طويل-22-40483"}

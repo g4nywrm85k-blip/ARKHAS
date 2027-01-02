@@ -1,0 +1,10 @@
+Tamam product pages 3773
+Tamam to read 3773 at the same time 5 own limit 0.0
+Tamam said 429 after 26 pages -> slow reading
+   Tamam 2000 of 3773 8355 s
+Tamam read 3239 no data 0 bad {410: 261, 404: 273} slow 15800 s
+Tamam kept 3239 of 3239
+tamam 0 saved 3239 Counter({'InStock': 2622, 'OutOfStock': 617})
+   {"store": "Tamam", "title": "Jifco Portable Butterfly Clip Board", "brand": "JIFCO", "sku": "JIF745", "mpn": "", "gtin": "", "price": 14.95, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/DPxbG/YIHqG5YKFeYesUXmpo9tTWJdNgXcg0Qa7IFKAz5d.jpg", "url": "https://tamamstore.com/en/jifco-portable-butterfly-clip-board/p1317835867"}
+   {"store": "Tamam", "title": "Deli Phillips Screwdriver PH3X250 mm", "brand": "DELI", "sku": "DE-EDL628250", "mpn": "", "gtin": "", "price": 11.5, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/DPxbG/a013dbce-7435-4dc8-bf72-3825e84c436e-1000x1000-mvSbGLMjmprOxLIJklXbyQjhHtt5Xf8YRkz4ByJR.jpg", "url": "https://tamamstore.com/en/Deli-Phillips-Screwdriver/p1093631504"}
+   {"store": "Tamam", "title": "Atlas Water Bottle Sipper Stainless Steel 600 ml Gray", "brand": "ATLAS", "sku": "AS-WB0686-GY", "mpn": "", "gtin": "", "price": 23, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/DPxbG/6aFlCQe5qd7EYyppBf2uSPZZXgvSvJqrdCPX374G.jpg", "url": "https://tamamstore.com/en/atlas-water-bottle-sipper-stainless-steel-600-ml-gray/p1949974248"}

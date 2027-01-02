@@ -1,0 +1,6 @@
+Missions read 705
+Missions kept 705 of 705
+missions 0 saved 705 Counter({'InStock': 616, 'OutOfStock': 89})
+   {"store": "Missions", "title": "4100 MISSIONS POLO T-SHIRTS", "brand": "Missions Tactical Gear | 5.11 Tactical", "sku": "7738984988730", "mpn": "", "gtin": "", "price": "210.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0069/6749/2677/files/71182_019_01_mr.jpg?v=1798619412", "url": "https://missions.com.sa/products/missions-polo-t-shirts", "cat": "T-Shirts
+   {"store": "Missions", "title": "5830071 Rapid SL 2AA Swivel Flashlight", "brand": "5.11 Tactical", "sku": "7738914865210", "mpn": "", "gtin": "", "price": "240.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0069/6749/2677/files/5830071_019_01.webp?v=1798615395", "url": "https://missions.com.sa/products/5830071-rapid-sl-2aa-swivel-flashlight", "cat": "Appare
+   {"store": "Missions", "title": "53381 EDC PL 1AAA Flashlight", "brand": "5.11 Tactical", "sku": "7738906083386", "mpn": "", "gtin": "", "price": "170.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0069/6749/2677/files/53381_019_01.webp?v=1798614920", "url": "https://missions.com.sa/products/53381-edc-pl-1aaa-flashlight", "cat": "Apparel & Accessories"}

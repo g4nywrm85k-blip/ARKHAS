@@ -1,0 +1,10 @@
+Al Assly product pages 5291
+Al Assly to read 5291 at the same time 5 own limit 0.0
+   Al Assly 2000 of 5291 685 s
+   Al Assly 4000 of 5291 1345 s
+Al Assly read 5282 no data 0 bad {410: 6, 404: 3} fast 1774 s
+Al Assly kept 5245 of 5282
+alassly 0 saved 5245 Counter({'InStock': 2627, 'OutOfStock': 2618})
+   {"store": "Al Assly", "title": "مكنسة ميديا مسطحة - 1400 وات - أحمر | الأصلي", "brand": "جري", "sku": "Vcb32a13s", "mpn": "Vcb32a13s", "gtin": "", "price": "164", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://alassly.com/wp-content/uploads/2024/09/مكنسة-1.png", "url": "https://alassly.com/product/%d9%85%d9%83%d9%86%d8%b3%d8%a9-%d9%85%d9%8a%d8%af%d9%8a%d8%a7-%d9%85%d8%b3%d8%b7%d8%ad%d
+   {"store": "Al Assly", "title": "برادة ماء الكوثر 90 لتر 2 بزبوز - بودي ستيل", "brand": "الكوثر", "sku": "", "mpn": "", "gtin": "", "price": "0", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "instock", "image": "https://alassly.com/wp-content/uploads/2020/05/برادة-ماء-13.webp", "url": "https://alassly.com/product/%d8%a8%d8%b1%d8%a7%d8%af%d8%a9-%d9%85%d8%a7%d8%a1-%d8%a7%d9%84%d9%83%d9%88%d8%ab%d8%b1-90-%d9%84
+   {"store": "Al Assly", "title": "مكواة هاكتك بخار يدوي 1000 وات - أزرق - الأفضل سعرًا", "brand": "هاكتك", "sku": "", "mpn": "", "gtin": "", "price": "0", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "instock", "image": "https://alassly.com/wp-content/uploads/2019/03/مكواة-هاكتك-.webp", "url": "https://alassly.com/product/%d9%85%d9%83%d9%88%d8%a7%d8%a9-%d9%87%d8%a7%d9%83%d8%aa%d9%83-%d8%a8%d8%ae%d8%a7%d8%b1-%

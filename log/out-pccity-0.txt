@@ -1,0 +1,9 @@
+PC City product pages 461
+PC City to read 461 at the same time 5 own limit 0.0
+NOLD PC City https://pccity.com.sa/shop/ 582905 ['المتجر | PC CITY'] ['<meta property="og:locale" content="ar_AR" />', '<meta property="og:type" content="article" />', '<meta property="og:title" content="المتجر | PC CITY" />', '<meta property="og:description" content="في المتجر لمدينة الحاسب الآلي نعرض لكم جميع منتجاتنا الاحترافية تجميعات قيمنق كراسي العاب كيسات قطع الكمبيوتر شاشات بي سي قيمنق pc city" />', '<meta property="og:url" content="https://pccity.com.sa/shop/" />', '<meta property="og:site_name" content="مدينة الحاسب الآلي PC CITY | أفضل متجر اون لاين بي سي قيمنق في السعودية" />']
+PC City read 458 no data 1 bad {404: 2} fast 107 s
+PC City kept 458 of 458
+pccity 0 saved 457 Counter({'OutOfStock': 355, 'InStock': 102})
+   {"store": "PC City", "title": "كرسي قيمنق /احمر اسود Gamin Chair Black Red | PC CITY", "brand": "", "sku": "", "mpn": "", "gtin": "", "price": "650.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://pccity.com.sa/wp-content/uploads/2023/02/pccity-Gamin-Chair-red2.jpg", "url": "https://pccity.com.sa/accessories-ar/%d9%83%d8%b1%d8%b3%d9%8a-%d9%82%d9%8a%d9%85%d9%86%d9%82-%d8%a7%d8%ad%d9
+   {"store": "PC City", "title": "Nebula gaming case", "brand": "", "sku": "Nebula", "mpn": "", "gtin": "", "price": "220.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://pccity.com.sa/wp-content/uploads/2023/06/16.jpg", "url": "https://pccity.com.sa/computer-parts/nebula-gaming-case-2/"}
+   {"store": "PC City", "title": "لوحة مفاتيح Corsair Gaming K55 RGB|مدينة الحاسب الالي", "brand": "", "sku": "Corsair", "mpn": "", "gtin": "", "price": "269.00", "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://pccity.com.sa/wp-content/uploads/2023/06/11.jpg", "url": "https://pccity.com.sa/accessories-ar/corsair-gaming-k55-rgb/"}

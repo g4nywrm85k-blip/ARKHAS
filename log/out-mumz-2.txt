@@ -1,0 +1,32 @@
+Mumzworld sections 27
+baby-activity-gear/baby-swaddlers + 0 total 0 19 s
+baby-activity-gear/sheets-pillowcases + 0 total 0 34 s
+baby-activity-gear/nursery-furniture + 0 total 0 49 s
+baby-activity-gear/bassinets-cradles + 0 total 0 64 s
+baby-activity-gear + 0 total 0 79 s
+feeding-and-nursing/nutrition + 3 total 3 97 s
+feeding-and-nursing/bibs + 350 total 353 151 s
+feeding-and-nursing/bottle-feeding + 990 total 1343 281 s
+feeding-and-nursing/breastfeeding + 350 total 1693 336 s
+feeding-and-nursing/bundles + 305 total 1998 373 s
+feeding-and-nursing/high-chairs + 274 total 2272 405 s
+feeding-and-nursing/cutlery + 781 total 3053 514 s
+feeding-and-nursing/pacifiers-soothers + 1000 total 4053 648 s
+feeding-and-nursing/bottles-containers + 538 total 4591 709 s
+feeding-and-nursing + 1 total 4592 853 s
+health-safety/baby-hygiene + 13 total 4605 872 s
+health-safety/monitors + 51 total 4656 884 s
+health-safety/bath-safety + 5 total 4661 903 s
+health-safety/baby-safety + 179 total 4840 927 s
+health-safety/face-masks + 8 total 4848 946 s
+health-safety/gates-playpens + 70 total 4918 971 s
+health-safety/sleep-safety + 25 total 4943 978 s
+health-safety + 1 total 4944 1034 s
+party-supplies/birthday-special-occasion + 976 total 5920 1143 s
+party-supplies/party-acessories + 215 total 6135 1182 s
+party-supplies/tableware + 719 total 6854 1271 s
+party-supplies + 24 total 6878 1332 s
+mumz 2 saved 6878 Counter({'InStock': 6878})
+   {"store": "Mumzworld", "title": "Ordesa - Blevit Rice Dry Cereal - 350g", "brand": "Ordesa", "sku": "NCHL-BLE-108314", "mpn": "", "gtin": "", "price": 44, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.mumzworld.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/8/4/8426594253011.jpg", "url": "https://www.mumzworld.com/sa-en/ordesa-blevit-plus-rice-and-corn-cereals", "c
+   {"store": "Mumzworld", "title": "Blemil Plus 2 Optimum ProTech Nutritional Infant Formula Milk Powder - 400g", "brand": "Ordesa", "sku": "NHCL-ORDE0025", "mpn": "", "gtin": "", "price": 72, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.mumzworld.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/8426594119294-1.jpg", "url": "https://www.mumzworld.com/sa-en/ordesa-blemi
+   {"store": "Mumzworld", "title": "Cute Baby - Organic Goat Milk Infant Powder Formula - 400 gm", "brand": "Cute Baby", "sku": "46104973-YNM01-0006-CONFIG", "mpn": "", "gtin": "", "price": 104, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.mumzworld.com/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/46104973-YNM01-0006-CONFIG-1.jpg", "url": "https://www.mumzworld.com/sa-

@@ -1,0 +1,7 @@
+Nahdi listed 211783 wanted 3248
+Nahdi to read 1080 at the same time 5 own limit 0.0
+Nahdi read 1080 no data 0 bad {} fast 172 s
+nahdi 2 saved 1080 Counter({'InStock': 1080})
+   {"store": "Nahdi", "title": "Lego Duplo Airport 2 - 5 Years", "brand": "Lego", "sku": "101126403", "mpn": "", "gtin": "", "price": 136.85, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/101126403_thumbnail_a01jb19f1jke358y8sme6wke4jz_49980.jpg", "url": "https://www.nahdionline.com/en-sa/lego-duplo-airport-2-5-years/pdp/101126403"}
+   {"store": "Nahdi", "title": "Loveabowl Herring, Salmon & Lobester Dry Food For Cat - 1 kg", "brand": "Loveabowl", "sku": "104059031", "mpn": "", "gtin": "", "price": 39.7, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/104059031_a2146bdb8e9883bc3_41806.jpg", "url": "https://www.nahdionline.com/en-sa/loveabowl-herring-salmon-lobester-dry-fo
+   {"store": "Nahdi", "title": "Xin Yan 15 Soft Beautiful Girl Winter Doll", "brand": "Xin Yan", "sku": "103697621", "mpn": "", "gtin": "", "price": 47.4, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103697621_a73a829e82f56a67c_51602.jpg", "url": "https://www.nahdionline.com/en-sa/xin-yan-15-soft-beautiful-girl-winter-doll/pdp/103697621"}

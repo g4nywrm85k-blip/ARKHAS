@@ -1,0 +1,9 @@
+Alsaif Gallery to read 6990 at the same time 5 own limit 0.0
+   Alsaif Gallery 2000 of 6990 501 s
+   Alsaif Gallery 4000 of 6990 992 s
+   Alsaif Gallery 6000 of 6990 1485 s
+Alsaif Gallery read 6853 no data 0 bad {404: 137} fast 1728 s
+alsaif 0 saved 5500 Counter({'InStock': 3562, 'OutOfStock': 1938})
+   {"store": "Alsaif Gallery", "title": "Edison Churros Maker, 750 Watt - Black", "brand": "Edison", "sku": "CAT17-003068", "mpn": "", "gtin": "", "price": "69", "old": "119", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//2/e/2e4ffd638dadf5102451ba9d6ed11d454aa9a20ad4fdb5c10c689d16b0357f48.jpeg", "url": "https://alsaifgallery.com/SA_en/p-9982/628536025
+   {"store": "Alsaif Gallery", "title": "Al Saif Gallery Date tray with porcelain lid, 18x18x5 cm, acrylic lid, round - white-grey", "brand": "Alsaif Gallery", "sku": "CAT08-005245", "mpn": "", "gtin": "", "price": "69", "old": "99", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//d/6/d61c4abc02be5d79c76ecdda903f1b4cfcb644c750f3de2647bde0cee89c17ee.jpeg"
+   {"store": "Alsaif Gallery", "title": "Glory Thermos, 1 liter, glass inner container, plastic outer shell - dark pink", "brand": "Glory", "sku": "CAT01-002429", "mpn": "", "gtin": "", "price": "39", "old": "89", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//e/9/e9a1384dd673431cb05f514025337e19214fc481cf6e8d281fbe157cd6d3f2d1.jpeg", "url": "https://al

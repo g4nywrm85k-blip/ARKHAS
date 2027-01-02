@@ -1,0 +1,9 @@
+Alsaif Gallery to read 6867 at the same time 5 own limit 0.0
+   Alsaif Gallery 2000 of 6867 575 s
+   Alsaif Gallery 4000 of 6867 1129 s
+   Alsaif Gallery 6000 of 6867 1689 s
+Alsaif Gallery read 6707 no data 0 bad {404: 160} fast 1931 s
+alsaif 1 saved 5330 Counter({'InStock': 3413, 'OutOfStock': 1917})
+   {"store": "Alsaif Gallery", "title": "Al Saif Gallery Plastic Geek, 1.6 Liter - Clear Black", "brand": "Alsaif Gallery", "sku": "CAT07-001613", "mpn": "", "gtin": "", "price": "9", "old": "28", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//6/8/682f9e4e1cf74018d95a283be6d7581348ea1b9949b396d0595ee442c662b219.jpeg", "url": "https://alsaifgallery.com/S
+   {"store": "Alsaif Gallery", "title": "Al Saif Gallery steel tray, round - black", "brand": "Alsaif Gallery", "sku": "CAT02-002285", "mpn": "", "gtin": "", "price": "5", "old": "29", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//b/0/b0cb2f941c687382ee3c7c9ed3ebc11a0709d5ec89b0c96752ba7a257ce03826.jpeg", "url": "https://alsaifgallery.com/SA_en/p-1215/
+   {"store": "Alsaif Gallery", "title": "Al Saif Gallery Plastic Sports Cup, 350 ml - Blue", "brand": "Alsaif Gallery", "sku": "CAT01-003485", "mpn": "", "gtin": "", "price": "9", "old": "29", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//7/e/7e56220ddcc95949b506ae752a3a1be95bdf1bfa327e6e347bf918e32da51e23.jpeg", "url": "https://alsaifgallery.com/SA_en

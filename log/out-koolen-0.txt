@@ -1,0 +1,9 @@
+Koolen product pages 393
+Koolen to read 393 at the same time 5 own limit 0.0
+Koolen said 429 after 37 pages -> slow reading
+Koolen read 393 no data 0 bad {} slow 1343 s
+Koolen kept 393 of 393
+koolen 0 saved 393 Counter({'InStock': 220, 'OutOfStock': 173})
+   {"store": "Koolen", "title": "كولن صانعة الثلج 95 واط، سعة 2.2 لتر، متعددة الالوان", "brand": "Koolen", "sku": "808100001", "mpn": "", "gtin": "6285353008024", "price": 590, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/xAYdov/0b85cc35-5e59-4da9-b899-3bbb4e28fcb3-1000x1000-Ymp3pPxUbH8vDMNlOTbZVffS614yXlj7NxsyMPVV.jpg", "url": "https://koolen.com.sa/كولن-صانعة-الثلج-
+   {"store": "Koolen", "title": "كولن دفاية كهربائية 2000 واط، 5 أوجه للتدفئة، متعددة الالوان", "brand": "Koolen", "sku": "807102052", "mpn": "", "gtin": "6285353008529", "price": 240, "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://cdn.salla.sa/xAYdov/50ad7096-942d-4d3a-96dc-0f184a17c868-1000x1000-6eOcaXPsDe2IWMF1ashso66oeTvHzfcKgJsLhhEz.jpg", "url": "https://koolen.com.sa/كو
+   {"store": "Koolen", "title": "كولن غلاية كهربائية ذكية مع شاشة رقمية 2200 واط، سعة 1.7 لتر، لون اسود", "brand": "Koolen", "sku": "800102024", "mpn": "", "gtin": "6285353008758", "price": 160, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/xAYdov/e2c76b24-55e7-4b24-bd5a-f17e18e75c09-1000x1000-faAz7cU4193QDDXnG7eg3N2kEpxyTG6ePcTCCVfZ.jpg", "url": "https://koolen.com.sa

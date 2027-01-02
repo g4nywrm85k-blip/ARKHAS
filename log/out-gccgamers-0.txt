@@ -1,0 +1,9 @@
+GCC Gamers to read 6264 at the same time 5 own limit 0.0
+   GCC Gamers 2000 of 6264 222 s
+   GCC Gamers 4000 of 6264 417 s
+   GCC Gamers 6000 of 6264 605 s
+GCC Gamers read 6264 no data 0 bad {} fast 630 s
+gccgamers 0 saved 5433 Counter({'OutOfStock': 2758, 'InStock': 2675})
+   {"store": "GCC Gamers", "title": "Gaming PC Cruiser (Core i5-14400F, 16 GB DDR5 RAM, RTX 5060 8GB GPU)", "brand": "GCC GAMERS", "sku": "Gaming_PC_Cruiser", "mpn": "", "gtin": "", "price": 5616.07, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.gccgamers.com/media/ex-products/2e423383-0ed6-4709-a862-4712be9064f3.webp", "url": "https://gccgamers.com/sa/product/gcc-gamers-gaming_pc_crui
+   {"store": "GCC Gamers", "title": "DeepCool PQ850G Fully Modular 850W 80 PLUS Gold Power Supply - Black R-PQ850G-FD1B-JGUK-V1", "brand": "DEEPCOOL", "sku": "R-PQ850G-FD1B-JGUK-V1", "mpn": "", "gtin": "", "price": 356.36, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.gccgamers.com/media/products/39db1372-4364-4fdb-94df-1849b4525766.webp", "url": "https://gccgamers.com/sa/product/deepc
+   {"store": "GCC Gamers", "title": "Custom PC for School and Gaming (Core i5-14400F, 32GB DDR5, RTX 5060 8GB) - Custom_PC_for_School_and_Gaming", "brand": "GCC GAMERS", "sku": "Custom_PC_for_School_and_Gaming", "mpn": "", "gtin": "", "price": 6892.45, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.gccgamers.com/media/ex-products/0c2fff54-023d-47fb-97e3-677def4a936d.webp", "url": "https

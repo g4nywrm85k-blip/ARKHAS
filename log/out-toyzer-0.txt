@@ -1,0 +1,9 @@
+Toyzer product pages 345
+Toyzer to read 345 at the same time 5 own limit 0.0
+Toyzer said 429 after 34 pages -> slow reading
+Toyzer read 309 no data 0 bad {410: 36} slow 1157 s
+Toyzer kept 296 of 309
+toyzer 0 saved 296 Counter({'InStock': 260, 'OutOfStock': 36})
+   {"store": "Toyzer", "title": "جوراسيك وورلد بيضة ديناصور ميغا مفاجآت للأطفال", "brand": "", "sku": "TM-JW-DMGE", "mpn": "", "gtin": "", "price": 119, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/jZyRQ/31bc3d7a-b621-476c-8dde-f9e02326d345-897.05882352941x1000-7rel37zFzd13MuNVriYJfUl0xoM1VyLBhIwyy0MD.png", "url": "https://toyzer.sa/p1310490001-جوراسيك-وورلد-بيضة-دينا
+   {"store": "Toyzer", "title": "سجادة الصلاة التعليمية التفاعلية للأطفال | 36 زر | 7 لغات | من عمر 3 سنوات", "brand": "", "sku": "J-231-007", "mpn": "", "gtin": "", "price": 109, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/jZyRQ/f6d6b188-1735-43b6-81f6-f0901835536c-1000x1000-g2xVTNUirxuzRcY8kO4Pf7vvVuzZgdqlAno69JWn.png", "url": "https://toyzer.sa/p1227588789-سجادة-ا
+   {"store": "Toyzer", "title": "مجسم كايدو على العرش - ون بيس", "brand": "", "sku": "470-0103*", "mpn": "", "gtin": "", "price": 108, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/jZyRQ/c9db1bcb-bbe0-467a-bd70-39d65fa2d3c4-1000x1000-33JhEc1GDM8SvqiGn6fHLj5SHB66VydzOzBjkjXW.png", "url": "https://toyzer.sa/p2091561707-تمثال-كايدو-على-العرش-ون-بيس"}

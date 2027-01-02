@@ -1,0 +1,11 @@
+Nice product pages 3072
+Nice to read 3072 at the same time 5 own limit 0.0
+NOLD Nice https://www.nice.com.sa/en/buy/travel-square-jewelry-box-offwhite-ITEM_00000310.html 2030730 ['customers favoriteShop customers favorite Online in Saudi Arabia | Nice'] []
+NOLD Nice https://www.nice.com.sa/en/buy/2pc-emperor-border-face-towel-30x30-ITEM_00000586.html 1340400 ['Bath Towels Online | Buy Cotton Face &amp; Hand Towels in Saudi Arabia | Nice'] []
+   Nice 2000 of 3072 680 s
+Nice read 3038 no data 34 bad {} fast 1038 s
+Nice kept 3038 of 3038
+nice 0 saved 3038 Counter({'InStock': 3037, 'OutOfStock': 1})
+   {"store": "Nice", "title": "Rio Oval Bowl 2 Pieces Set Green Glaze", "brand": "La Mesa", "sku": "100098676", "mpn": "", "gtin": "", "price": "69.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.nice.com.sa/dw/image/v2/BDJX_PRD/on/demandware.static/-/Sites-nice-master-catalog/default/dw10407a07/images/hi-res/100098676_001.jpg?sw=612&sh=612", "url": "https://www.nice.com.sa/en/buy/l
+   {"store": "Nice", "title": "Alberto Silver Aluminum Dish Rack 2 Tiers 56.8*37*27cm", "brand": "Alberto", "sku": "100113448", "mpn": "", "gtin": "", "price": "189.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.nice.com.sa/dw/image/v2/BDJX_PRD/on/demandware.static/-/Sites-nice-master-catalog/default/dw84aae574/images/hi-res/100113448_000.jpg?sw=612&sh=612", "url": "https://www.nic
+   {"store": "Nice", "title": "Boutique Blanche Gray Cotton Face Towel 30*30 cm", "brand": "Boutique Blanche", "sku": "100111536", "mpn": "", "gtin": "", "price": "7.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://www.nice.com.sa/dw/image/v2/BDJX_PRD/on/demandware.static/-/Sites-nice-master-catalog/default/dw835820c6/images/hi-res/100111536_000.jpg?sw=612&sh=612", "url": "https://www.ni

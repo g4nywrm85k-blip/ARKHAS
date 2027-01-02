@@ -1,0 +1,7 @@
+Nahdi listed 214307 wanted 2809
+Nahdi to read 917 at the same time 5 own limit 0.0
+Nahdi read 917 no data 0 bad {} fast 155 s
+nahdi 1 saved 917 Counter({'InStock': 917})
+   {"store": "Nahdi", "title": "Martini To Go Ultralight Backpack", "brand": "Martini", "sku": "101779789", "mpn": "", "gtin": "", "price": 13.72, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/101779789_60be348f20f819ece_66002.jpg", "url": "https://www.nahdionline.com/en-sa/martini-to-go-ultralight-backpack/pdp/101779789"}
+   {"store": "Nahdi", "title": "Foppapedretti FP360 i-Size Car Seat - Desert", "brand": "Foppa Pedretti", "sku": "103640203", "mpn": "", "gtin": "", "price": 2202.71, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103640203_a66bc623c1c3e4143_35742.jpg", "url": "https://www.nahdionline.com/en-sa/foppapedretti-fp360-i-size-car-seat-desert/pdp/1
+   {"store": "Nahdi", "title": "Bourjois Brow Reveal Pencil Soft Brown", "brand": "Bourjois", "sku": "102626709", "mpn": "", "gtin": "", "price": 27.51, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/102626709_65926f733767a80f0_437.jpg", "url": "https://www.nahdionline.com/en-sa/bourjois-brow-reveal-pencil-soft-brown/pdp/102626709"}

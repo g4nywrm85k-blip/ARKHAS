@@ -1,0 +1,9 @@
+Alsaif Gallery to read 6875 at the same time 5 own limit 0.0
+   Alsaif Gallery 2000 of 6875 588 s
+   Alsaif Gallery 4000 of 6875 1159 s
+   Alsaif Gallery 6000 of 6875 1729 s
+Alsaif Gallery read 6716 no data 0 bad {404: 159} fast 1982 s
+alsaif 2 saved 5365 Counter({'InStock': 3521, 'OutOfStock': 1844})
+   {"store": "Alsaif Gallery", "title": "Al Saif Gallery Side Handle Wooden Serving Board, 36 x 14 x 2 cm - Brown", "brand": "Alsaif Gallery", "sku": "CAT08-002363", "mpn": "", "gtin": "", "price": "32", "old": "42", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//5/7/57e949984023c477fa8f0b41a616e51cfece48b17c40619d068b218c61921631.jpeg", "url": "https:/
+   {"store": "Alsaif Gallery", "title": "Al Saif Gallery Doha thermos set, 1/0.7 litre, golden mouth, 2 pieces, thermal glass inner case, steel outer case - light green", "brand": "Alsaif Gallery", "sku": "CAT01-003565", "mpn": "", "gtin": "", "price": "89", "old": "179", "cur": "SAR", "stock": "OutOfStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//0/a/0a0727fc401a855f74f3a62a6593
+   {"store": "Alsaif Gallery", "title": "Lalooza Bran Thermos Set, 0.7/1 Liter, Glass Interior, Push-Button Lid - Shiny Silver", "brand": "Laloza", "sku": "CAT01-004768", "mpn": "", "gtin": "", "price": "109", "old": "149", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ms-cdn2.alsaifgallery.com/media/catalog/product//a/8/a83dcd8ee00f4d717d040d51a9a3f2199c6e9a313d1f4cd631a136b38013d8c9.jpeg", "url": "

@@ -1,0 +1,7 @@
+Nahdi listed 237686 wanted 3229
+Nahdi to read 1101 at the same time 5 own limit 0.0
+Nahdi read 1101 no data 0 bad {} fast 183 s
+nahdi 0 saved 1101 Counter({'InStock': 1101})
+   {"store": "Nahdi", "title": "Hauck Alpha Bouncer 2 In 1 - Stretch Beige", "brand": "Hauck", "sku": "103556044", "mpn": "", "gtin": "", "price": 355.38, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/103556044_a84eeeb3050a57e1e_24649.jpg", "url": "https://www.nahdionline.com/en-sa/hauck-alpha-bouncer-2-in-1-stretch-beige/pdp/103556044"}
+   {"store": "Nahdi", "title": "Bright Starts Roll & Pop Fire Truck Toy", "brand": "Bright Starts", "sku": "101849901", "mpn": "", "gtin": "", "price": 115.37, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/101849901_612f7550a6d18a306_61467.jpg", "url": "https://www.nahdionline.com/en-sa/bright-starts-roll-pop-fire-truck-toy/pdp/101849901"}
+   {"store": "Nahdi", "title": "Loveabowl Chicken Dry Food For Cat - 1 kg", "brand": "Loveabowl", "sku": "104058928", "mpn": "", "gtin": "", "price": 35.19, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://ecombe.nahdionline.com/media/catalog/product/1/0/104058928_a5c0357daa160c1a2_31267.jpg", "url": "https://www.nahdionline.com/en-sa/loveabowl-chicken-dry-food-for-cat-1-kg/pdp/104058928"}

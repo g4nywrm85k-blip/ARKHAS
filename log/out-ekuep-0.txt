@@ -1,0 +1,15 @@
+Ekuep product pages 11016
+Ekuep to read 11016 at the same time 5 own limit 0.0
+NOLD Ekuep https://www.ekuep.com/en/alliance-laundry-systems 824393 ['Alliance Laundry Systems Parts | Ekuep KSA'] []
+NOLD Ekuep https://www.ekuep.com/en/elite-orient 826574 ['Elite Orient: Commercial Food Service Equipment | Ekuep KSA'] []
+   Ekuep 2000 of 11016 534 s
+   Ekuep 4000 of 11016 1024 s
+   Ekuep 6000 of 11016 1436 s
+   Ekuep 8000 of 11016 1862 s
+   Ekuep 10000 of 11016 2284 s
+Ekuep read 10905 no data 92 bad {404: 19} fast 2495 s
+Ekuep kept 10867 of 10905
+ekuep 0 saved 10866 Counter({'InStock': 6276, 'OutOfStock': 4590})
+   {"store": "Ekuep", "title": "HALLDE 63128 JULIENNE 4X4MM COMPATIBLE WITH RG-100", "brand": "Hallde", "sku": "SA55180", "mpn": "63128", "gtin": "", "price": 709, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.ekuep.com/v4ekuep/img/p/7/5/7/5/5/75755-large_default.jpg", "url": "https://www.ekuep.com/en/hallde-63128-julienne-4x4mm-compatible-with-rg-100"}
+   {"store": "Ekuep", "title": "Nuova Simonelli 15030221 Channel", "brand": "Nuova Simonelli", "sku": "SA60721", "mpn": "15030221", "gtin": "", "price": 59, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.ekuep.com/v4ekuep/img/p/7/0/9/4/8/70948-large_default.jpg", "url": "https://www.ekuep.com/en/nuova-simonelli-15030221-channel"}
+   {"store": "Ekuep", "title": "Victoria Arduino Black Eagle Volumetric 2 Group Espresso Machine", "brand": "Victoria Arduino", "sku": "SA52511", "mpn": "MVA388AVT3020078", "gtin": "", "price": 56249, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.ekuep.com/v4ekuep/img/p/5/6/5/2/1/56521-large_default.jpg", "url": "https://www.ekuep.com/en/victoria-arduino-black-eagle-volumetric-2-group-

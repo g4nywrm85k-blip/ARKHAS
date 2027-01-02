@@ -1,0 +1,11 @@
+El Buroj product pages 3874
+El Buroj to read 3874 at the same time 5 own limit 0.0
+El Buroj said 429 after 21 pages -> slow reading
+   El Buroj 2000 of 3874 14150 s
+El Buroj time up at 2722
+El Buroj read 2666 no data 0 bad {'none': 5, 410: 51} slow 19243 s
+El Buroj kept 2666 of 2666
+elburoj 0 saved 2554 Counter({'InStock': 1698, 'OutOfStock': 856})
+   {"store": "El Buroj", "title": "Schneider 3-Pole Circuit Breaker, 100A - C10F32D100", "brand": "Schneider", "sku": "30902313", "mpn": "", "gtin": "", "price": 1848.64, "old": "", "cur": "SAR", "stock": "OutOfStock", "stock2": "out of stock", "image": "https://cdn.salla.sa/vXZPEy/d4d718a1-d642-4cec-a076-ea208ede774d-1000x1000-3FdlGFilwO4Yh0MOO5BrvR7C4hbzP7xB2bozeaYD.jpg", "url": "https://elburoj.com/en/schneider-3-pol
+   {"store": "El Buroj", "title": "Modulating Float Control Valve – DN80", "brand": "", "sku": "12102521", "mpn": "", "gtin": "", "price": 380, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/vXZPEy/2dfd4e7d-9085-4978-b129-10751ed0db4a-1000x878.0487804878-tWkUg9pz6rJAJFnwJxJMvr2SqcSVT2xhO6RolVtL.png", "url": "https://elburoj.com/en/modulating-float-control-valve-dn80/p13
+   {"store": "El Buroj", "title": "Copper Cable Lug - 240 mm² - 14 mm Hole", "brand": "Generic", "sku": "90101954", "mpn": "", "gtin": "", "price": 22, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/vXZPEy/bba22e0d-9dfd-483d-a5bb-ed036500cb7e-1000x1000-11hMErRykygac2kyZ9hnJmWKEC6HxrOYr8urugnV.jpg", "url": "https://elburoj.com/en/indian-copper-cable-lug-240-mm2-14-mm-hol

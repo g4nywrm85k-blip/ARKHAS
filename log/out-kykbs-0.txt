@@ -1,0 +1,6 @@
+Kan Yama Kan read 554
+Kan Yama Kan kept 547 of 554
+kykbs 0 saved 547 Counter({'InStock': 543, 'OutOfStock': 4})
+   {"store": "Kan Yama Kan", "title": "بيت صغير في البراري", "brand": "مكتبة الملك عبدالعزيز", "sku": "6765770997878", "mpn": "", "gtin": "", "price": "17.25", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0643/2867/products/d65993680e5275bc17da6e849d4b9af0.jpg?v=1739984205", "url": "https://www.kykbs.com/products/product-12260", "cat": "Books"}
+   {"store": "Kan Yama Kan", "title": "انا وماما - مدارس تالات", "brand": "مكتبة كان ياما كان", "sku": "9302538190966", "mpn": "", "gtin": "", "price": "120.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0643/2867/files/WhatsAppImage_1448-07-20at03.44.20_1.jpg?v=1798536313", "url": "https://www.kykbs.com/products/product-926", "cat": "Ticket"}
+   {"store": "Kan Yama Kan", "title": "مسرح العرائس - مكتبة كان ياماكان", "brand": "مكتبة كان ياما كان", "sku": "9302525116534", "mpn": "", "gtin": "", "price": "85.00", "old": "", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0643/2867/files/WhatsAppImage_1448-07-20at03.44.22_1_ed86d82e-74a4-43ff-9245-4cbbf0d7f735.jpg?v=1798536213", "url": "https://www.kykbs.com/products/pr

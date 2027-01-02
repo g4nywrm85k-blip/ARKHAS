@@ -1,0 +1,10 @@
+Mahd Eledad product pages 3363
+Mahd Eledad to read 3363 at the same time 5 own limit 0.0
+Mahd Eledad said 429 after 38 pages -> slow reading
+   Mahd Eledad 2000 of 3363 6869 s
+Mahd Eledad read 3363 no data 0 bad {} slow 11904 s
+Mahd Eledad kept 3300 of 3363
+mahd 0 saved 3300 Counter({'InStock': 3116, 'OutOfStock': 184})
+   {"store": "Mahd Eledad", "title": "طقم مفتاح ألنكي مسدس قصير 9Pcs WADFOW WHK2291", "brand": "وادفو - WADFOW", "sku": "W-30285", "mpn": "", "gtin": "", "price": 31.25, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/lGNAwd/1ed8fbe3-28ae-4657-b1fd-2c786e8eb1ca-1000x1000-UpGWRql1xABkC7u28yzVhqXPpp0dbvbKmzCeYe9G.png", "url": "https://mahdeledad.com/طقم-مفتاح-ألنكي-مسدس-قص
+   {"store": "Mahd Eledad", "title": "مفتاح ثلاثي 10-12-14MM WADFOW WTH2102", "brand": "وادفو - WADFOW", "sku": "W-30334", "mpn": "", "gtin": "", "price": 15, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/lGNAwd/05780db1-43b7-470c-a6ca-4f6bb1c84597-1000x1000-Vijeb82DyFW0W4ZhaBkdFCzKHSbTTCx0BHprE9Hu.png", "url": "https://mahdeledad.com/مفتاح-ثلاثي-10-12-14mm-wadfow-wth2
+   {"store": "Mahd Eledad", "title": "سكين معجون متعدد الاستخدام يد بلاستيك 2.5\" WADFOW WPT6388", "brand": "وادفو - WADFOW", "sku": "W-31367", "mpn": "", "gtin": "", "price": 12.5, "old": "", "cur": "SAR", "stock": "InStock", "stock2": "in stock", "image": "https://cdn.salla.sa/lGNAwd/147b9dff-8af6-435c-ad1e-3f06a0cff354-1000x1000-TrU3sTmL3f5FYrje213kuT5pVcIZMArRx1YCUorC.png", "url": "https://mahdeledad.com/سكين-معجون-

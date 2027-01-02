@@ -1,0 +1,6 @@
+Cat Shoo read 815
+Cat Shoo kept 778 of 815
+catshoo 0 saved 778 Counter({'InStock': 773, 'OutOfStock': 5})
+   {"store": "Cat Shoo", "title": "مكافأة موتشي بنكهة الدجاج والبطاطا الحلوة للقطط 5×15 جرام", "brand": "موتشي", "sku": "15406734049458", "mpn": "", "gtin": "", "price": "4.50", "old": "11.50", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0797/2749/3298/files/db5fa29adc3f1172e813e351adab427a.jpg?v=1791207813", "url": "https://catshoop1.com/products/مكافاة-موتشي-بنكهة-الدجاج
+   {"store": "Cat Shoo", "title": "مكافأة موتشي بنكهة التونة والكمأة للقطط 5×15 جرام", "brand": "موتشي", "sku": "15406734999730", "mpn": "", "gtin": "", "price": "9.69", "old": "11.50", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0797/2749/3298/files/863f145b058a8ba11e0905cd0d232c64.jpg?v=1791207857", "url": "https://catshoop1.com/products/مكافاة-موتشي-بنكهة-التونة-و-الكمأ
+   {"store": "Cat Shoo", "title": "عرض إنتر نوتري 20 كيلو + كيس كات بلس سلمون 1.5 كيلو", "brand": "كات شوو", "sku": "15675490631858", "mpn": "", "gtin": "", "price": "159.99", "old": "210.00", "cur": "SAR", "stock": "InStock", "stock2": "", "image": "https://cdn.shopify.com/s/files/1/0797/2749/3298/files/internutri-20kg-catplus-salmon-offer.jpg?v=1798206157", "url": "https://catshoop1.com/products/عرض-انتر-نوتري-فيتاليت
