@@ -65,8 +65,8 @@ STORES = [
     {"name": "The Professional", "bot": "sitemap", "base": "https://www.theprofpc.com", "child": "ecommerce", "product": r"/shop/", "status": "ready"},
     {"name": "Abu Tawileh", "bot": "sitemap", "base": "https://abutawileh.com", "product": r"abutawileh\.com/p/", "status": "ready"},  # Hisense, Conti agent
     {"name": "Newton", "bot": "sitemap", "base": "https://newtonstores.com", "product": r"newtonstores\.com/shop/(?!category|cart)", "status": "ready"},
-    {"name": "Action Market", "bot": "sitemap", "base": "https://action.jo", "child": r"/en/product",
-     "product": r"/en/product/", "listed": True, "status": "ready"},  # 2026-12-30: the shop said "not found" for every page for one night
+    # moved to Shopify (seen 2027-01-02). Sold-out variants there carry made-up prices (100 JD iPhones), so only what is in stock is read.
+    {"name": "Action Market", "bot": "shopify", "base": "https://action.jo", "lang": "/en", "stock_only": True, "status": "ready"},
     # ---- more than electronics, added 2026-12-23. "section" = what a specialist shop sells; it decides how unclear titles are filed.
     # Tools & hardware
     {"name": "Bashiti Hardware", "bot": "shopify", "base": "https://bashitihardware.com", "section": "tools", "status": "ready"},        # Sweileh, since the 1970s
@@ -155,7 +155,7 @@ STORES = [
     {"name": "Anker Jordan", "bot": "shopify", "base": "https://www.goldjo.com", "status": "ready"},
 
     # WooCommerce: store API (checked; lang=en gives English names)
-    {"name": "Leaders Center", "bot": "woocommerce", "base": "https://leaders.jo", "status": "ready"},
+    {"name": "Leaders Center", "bot": "shopify", "base": "https://leaders.jo", "lang": "/en", "status": "ready"},  # new Shopify site, seen 2027-01-02
 
     # nopCommerce: category pages
     {"name": "Zain", "bot": "nopcommerce", "base": "https://eshop.jo.zain.com",

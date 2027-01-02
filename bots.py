@@ -115,6 +115,8 @@ def shopify(store):
         for v in p.get("variants", []):
             if store.get("max_price") and (_num(v.get("price")) or 0) > store["max_price"]:  # an obvious typing mistake in the shop
                 continue
+            if store.get("stock_only") and not v.get("available"):
+                continue
             rows.append({
                 "store": store["name"],
                 "title": p.get("title", "").strip(),
