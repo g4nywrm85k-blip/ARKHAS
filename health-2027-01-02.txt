@@ -1,0 +1,91 @@
+OK   Xmart: 17162 products
+OK   Cart: 41417 products
+OK   EcoFlow Jordan: 19 products
+OK   SmartBuy: 2818 products
+OK   Jafar Shop: 34029 products
+OK   iGeek: 6104 products
+OK   Haider Murad: 327 products
+OK   Smart Touch: 476 products
+OK   IKEA: 15203 products
+OK   Straps JO: 260 products
+OK   DNA: 12219 products
+OK   AOT Electronics: 215 products
+OK   Naya Electronics: 409 products
+OK   Mamba Gears: 1320 products
+OK   Mega Electronics (Aqaba): 2937 products
+OK   Cellbay: 872 products
+OK   eStore: 970 products
+OK   Ward Mobile: 3736 products
+OK   iService: 1815 products
+OK   PC Circle: 5620 products
+OK   WeTechJo: 1555 products
+OK   YouCam: 2093 products
+OK   Mediatek: 530 products
+OK   New Vision: 158 products
+OK   Homeplug: 144 products
+OK   Garmin Jordan: 86 products
+OK   City Center: 10295 products
+OK   GTS: 4436 products
+OK   MIDTeks: 7433 products
+OK   Oriental Store: 5866 products
+OK   Eagle Computer: 2628 products
+OK   Ayyad PC: 792 products
+OK   The Professional: 1174 products
+OK   Abu Tawileh: 407 products
+OK   Newton: 1710 products
+LOW  Action Market: 0 products
+OK   Bashiti Hardware: 3822 products
+OK   Bashiti Depot: 4150 products
+OK   Bashiti Stores: 8602 products
+OK   Amman Hardware: 45893 products
+OK   Safari Hardware: 4103 products
+OK   Al Mashreq: 3434 products
+OK   Istiklal Library: 11932 products
+OK   Samir & Ghassan: 308 products
+OK   Shalati: 5237 products
+OK   Kenzi: 1857 products
+OK   The Outfit: 2741 products
+OK   Bambini JO: 17389 products
+OK   HUNA: 59312 products
+OK   Zananiri: 791 products
+OK   PRINTie 3D: 56 products
+OK   Amman 3D: 44 products
+OK   3D I/O: 258 products
+OK   MikroElectron: 389 products
+OK   Brandat: 347 products
+OK   Amman Cart: 5498 products
+OK   Tahboub: 678 products
+OK   Arabi E-Mart: 16647 products
+OK   ElectroBuzz: 4413 products
+OK   Al Najm Al Thaqib: 6 products
+OK   Izzat Marji: 11 products
+OK   AUX Jordan: 16 products
+OK   Rokon Baghdad: 1799 products
+OK   Brothers Sport: 1659 products
+OK   Baraka Sports: 1237 products
+OK   Al Muhandis for Screens: 26 products
+FAIL Dumyah: RuntimeError: the prices looked up by hand on 2026-12-24 are over a week old
+OK   Yellow Store: 369 products
+OK   Al-Aryan Mobile: 485 products
+OK   Al Mohanad Tech: 3564 products
+OK   Pro4Card: 1725 products
+FAIL Abulawi: ReadTimeout: HTTPSConnectionPool(host='abulawi.com', port=443): Read timed out. (read timeout=30)
+OK   Jarir Store Jordan: 1633 products
+OK   BMS: 338 products
+OK   NaserTech: 4155 products
+OK   Macfront: 154 products
+OK   Platinum: 1735 products
+OK   Compu Jordan: 2810 products
+OK   GDS: 2296 products
+OK   CSE: 5342 products
+OK   White Angel: 757 products
+OK   Midas: 4593 products
+OK   Ammar Mobile: 437 products
+OK   Anker Jordan: 338 products
+LOW  Leaders Center: 0 products
+FAIL Orange: TimeoutError: Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://eshop.orange.jo/en/mobile-phone", waiting until "domcontentloaded"
+
+OK   Samsung: 27 products
+OK   Talabat Mart: 22 products

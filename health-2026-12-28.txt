@@ -1,0 +1,83 @@
+OK   Xmart: 17157 products
+OK   Cart: 40912 products
+OK   EcoFlow Jordan: 19 products
+OK   SmartBuy: 2735 products
+OK   Jafar Shop: 34024 products
+OK   iGeek: 6099 products
+OK   Haider Murad: 327 products
+OK   Smart Touch: 467 products
+OK   IKEA: 14834 products
+OK   Straps JO: 260 products
+OK   DNA: 11990 products
+OK   Cellbay: 884 products
+OK   eStore: 970 products
+OK   Ward Mobile: 3736 products
+OK   iService: 1806 products
+OK   PC Circle: 5711 products
+OK   WeTechJo: 1555 products
+OK   YouCam: 2091 products
+OK   Mediatek: 530 products
+OK   New Vision: 158 products
+OK   Homeplug: 144 products
+OK   Garmin Jordan: 86 products
+OK   City Center: 10259 products
+OK   GTS: 4363 products
+OK   MIDTeks: 7425 products
+OK   Oriental Store: 5803 products
+OK   Eagle Computer: 2613 products
+OK   Ayyad PC: 918 products
+OK   The Professional: 1150 products
+OK   Abu Tawileh: 474 products
+OK   Newton: 1706 products
+OK   Action Market: 4660 products
+OK   Bashiti Hardware: 3822 products
+OK   Bashiti Depot: 4167 products
+OK   Bashiti Stores: 8602 products
+OK   Amman Hardware: 45893 products
+OK   Safari Hardware: 4103 products
+OK   Al Mashreq: 3434 products
+OK   Istiklal Library: 11932 products
+OK   Samir & Ghassan: 308 products
+OK   Shalati: 5266 products
+OK   Kenzi: 1857 products
+OK   The Outfit: 2742 products
+OK   Bambini JO: 17284 products
+OK   HUNA: 61076 products
+OK   Zananiri: 791 products
+OK   PRINTie 3D: 56 products
+OK   Amman 3D: 44 products
+OK   3D I/O: 258 products
+OK   MikroElectron: 389 products
+OK   Brandat: 347 products
+OK   Amman Cart: 5503 products
+OK   Tahboub: 673 products
+OK   Arabi E-Mart: 16673 products
+OK   ElectroBuzz: 4362 products
+OK   Al Najm Al Thaqib: 6 products
+OK   Izzat Marji: 11 products
+OK   AUX Jordan: 16 products
+OK   Rokon Baghdad: 1854 products
+OK   Brothers Sport: 1651 products
+OK   Baraka Sports: 1237 products
+OK   Dumyah: 312 products
+OK   Yellow Store: 369 products
+OK   Al-Aryan Mobile: 483 products
+OK   Al Mohanad Tech: 3608 products
+OK   Pro4Card: 1719 products
+FAIL Abulawi: ReadTimeout: HTTPSConnectionPool(host='abulawi.com', port=443): Read timed out. (read timeout=30)
+OK   Jarir Store Jordan: 1574 products
+OK   BMS: 372 products
+OK   NaserTech: 4160 products
+OK   Macfront: 154 products
+OK   Platinum: 1735 products
+OK   Compu Jordan: 2810 products
+OK   GDS: 2296 products
+OK   CSE: 5331 products
+OK   White Angel: 755 products
+OK   Midas: 4593 products
+OK   Ammar Mobile: 381 products
+OK   Anker Jordan: 299 products
+OK   Leaders Center: 3076 products
+OK   Orange: 56 products
+OK   Samsung: 28 products
+OK   Talabat Mart: 22 products

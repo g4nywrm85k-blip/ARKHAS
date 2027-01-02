@@ -1,0 +1,62 @@
+OK   Xmart: 17146 products
+OK   Cart: 29661 products
+OK   SmartBuy: 2737 products
+OK   Jafar Shop: 27363 products
+OK   iGeek: 6098 products
+OK   Haider Murad: 327 products
+OK   Smart Touch: 467 products
+OK   IKEA: 14660 products
+OK   Straps JO: 260 products
+OK   DNA: 11868 products
+OK   Cellbay: 887 products
+OK   eStore: 971 products
+OK   Ward Mobile: 3733 products
+OK   iService: 1806 products
+OK   PC Circle: 5706 products
+OK   WeTechJo: 1555 products
+OK   YouCam: 2091 products
+OK   Mediatek: 530 products
+OK   New Vision: 158 products
+OK   Homeplug: 144 products
+OK   Garmin Jordan: 86 products
+OK   City Center: 10292 products
+OK   GTS: 4337 products
+OK   MIDTeks: 7418 products
+OK   Oriental Store: 5782 products
+OK   Eagle Computer: 2611 products
+OK   Ayyad PC: 918 products
+OK   The Professional: 1145 products
+OK   Abu Tawileh: 439 products
+OK   Newton: 1706 products
+OK   Action Market: 4654 products
+OK   Bashiti Hardware: 3822 products
+OK   Bashiti Depot: 4163 products
+OK   Bashiti Stores: 8602 products
+OK   Amman Hardware: 28488 products
+OK   Safari Hardware: 4103 products
+OK   Al Mashreq: 3434 products
+OK   Istiklal Library: 11962 products
+OK   Samir & Ghassan: 308 products
+OK   Shalati: 5225 products
+OK   Kenzi: 1857 products
+OK   The Outfit: 2742 products
+OK   Bambini JO: 16937 products
+OK   HUNA: 57129 products
+OK   Zananiri: 791 products
+OK   PRINTie 3D: 56 products
+OK   Amman 3D: 44 products
+OK   3D I/O: 258 products
+OK   MikroElectron: 389 products
+OK   Brandat: 347 products
+OK   Amman Cart: 5488 products
+OK   Izzat Marji: 11 products
+OK   AUX Jordan: 16 products
+OK   Rokon Baghdad: 1837 products
+OK   Brothers Sport: 1648 products
+OK   Baraka Sports: 1234 products
+OK   Dumyah: 312 products
+OK   Anker Jordan: 299 products
+OK   Leaders Center: 3112 products
+OK   Orange: 56 products
+OK   Samsung: 34 products
+OK   Talabat Mart: 22 products
