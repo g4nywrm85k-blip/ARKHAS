@@ -1,0 +1,33 @@
+name: Check store answers
+on:
+  push:
+    branches: [check-stores-0102]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -r requirements.txt
+      - run: |
+          python - <<'PY'
+          import re, time, requests
+          from bots import HEADERS
+          L = "https://leaders.jo/wp-json/wc/store/v1/products?per_page=5"
+          for u in ["https://action.jo/robots.txt", "https://action.jo/sitemap.xml", "https://action.jo/en", "https://action.jo/en/product/samsung-galaxy-z-fold6",
+                    "https://leaders.jo/robots.txt", L + "&page=1&lang=en", L, "https://leaders.jo/",
+                    "https://abulawi.com/", "https://abulawi.com/wp-json/wc/store/v1/products?per_page=5",
+                    "https://eshop.orange.jo/robots.txt", "https://eshop.orange.jo/en/mobile-phone"]:
+              print("=====", u, flush=True)
+              try:
+                  r = requests.get(u, headers=HEADERS, timeout=40)
+                  html = "html" in r.headers.get("content-type", "")
+                  print(r.status_code, r.url, [h.status_code for h in r.history], len(r.content), {k: v for k, v in r.headers.items() if k.lower() in ("server", "content-type", "x-wp-total", "retry-after", "cf-mitigated", "last-modified")})
+                  t = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[\s\S]*?</\1>", " ", r.text)) if html else r.text
+                  print(re.sub(r"\s+", " ", t)[:1200], flush=True)
+              except Exception as e:
+                  print("ERR", repr(e)[:300], flush=True)
+              time.sleep(2)
+          PY
